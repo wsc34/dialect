@@ -1,6 +1,6 @@
 # Phase 0: clarifying questions
 
-Status: **awaiting answers** (sent 2026-12-01)
+Status: **answered 2026-12-01: all defaults accepted** (recorded as D-002 to D-045 in `docs/decision-log.md`)
 
 Each question has a recommended default. Reply "accept all", or accept all except the IDs you want to change, e.g. "accept all except C3: floating windows; H2: Apache-2.0".
 Answers will be recorded in `docs/decision-log.md` and folded into `docs/requirements.md`.

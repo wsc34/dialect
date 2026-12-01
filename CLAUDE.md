@@ -9,10 +9,9 @@ A Markdown extension library that compiles notes written in an easy code form in
 
 ## Current status
 <!-- Claude: update this block at every gate. Keep it to a few lines. -->
-- Phase: **0 (Clarify requirements)**, questions sent 2026-12-01 (`docs/phase0-questions.md`)
+- Phase: **0 (Clarify requirements)**, at **Gate 1**. All defaults accepted 2026-12-01 (D-002 to D-045); `docs/requirements.md` drafted
 - Last gate passed: none
-- Pending: folder rename `interactive-notes` → `dialect` (done by the user outside Claude; the folder was locked by the session)
-- Next action: record the user's answers in `docs/decision-log.md`, then write `docs/requirements.md` and stop at Gate 1
+- Next action: wait for the user to approve `docs/requirements.md` (incl. assumptions AS-1 to AS-8), then start Phase 1 (WBS, risks, DoD, traceability) and stop at Gate 2
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.
