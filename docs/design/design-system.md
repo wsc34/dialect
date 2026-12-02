@@ -1,0 +1,151 @@
+# Dialect design system
+
+Status: **draft for Gate 3** (WBS 1.2.6). Resolves OQ-3.
+
+Files:
+
+- `tokens.css`: every token, light and dark.
+- `check-contrast.mjs`: the contrast check.
+- `fonts/`: the font subsets and their OFL licences.
+- `mockups/`: the mock-ups (WBS 1.2.7).
+
+## 1. Direction: "annotated notebook"
+
+Dialect turns revision notes into something students explore, so the look borrows from a well-kept notebook rather than a dashboard:
+
+- warm paper, deep ink and a serif for reading;
+- a highly legible sans for everything you click or label;
+- a monospace for the values that move.
+
+Colour is used sparingly, and always with meaning:
+
+| Colour | Meaning |
+|--------|---------|
+| **Blue** | You can interact with it. |
+| **Copper** | A bus, kept visually separate from wires. |
+| **Amber** | Something just changed. |
+
+Everything else is ink on paper. Motion is calm. Tokens move at constant speed (the locked timing rule), and nothing bounces.
+
+## 2. Typography (OQ-3)
+
+| Role | Face | Licence | Subset | Size |
+|------|------|---------|--------|-----:|
+| Prose (page text, card bodies) | **Source Serif 4**: variable weight 400–600, optical size fixed at 16 | OFL 1.1 | Latin, Latin-1, punctuation, arrows | 51.5 KB |
+| Prose italic | **Source Serif 4 Italic**, 400 | OFL 1.1 | same | 24.8 KB |
+| UI and labels (tree, card titles, diagram labels, controls) | **Atkinson Hyperlegible Next**: variable weight 400–700 | OFL 1.1 | same | 18.2 KB |
+| Values (badges, tokens) | **Atkinson Hyperlegible Mono**: variable weight 400–700 | OFL 1.1 | same | 15.0 KB |
+| **Total** | | | | **109.5 KB** (budget 120 KB, NFR-02) |
+
+Why these faces:
+
+- **Atkinson Hyperlegible** was designed by the Braille Institute so that easily confused characters stay distinct (I/l/1, 0/O, rn/m). That matters most for the small labels and register values students read on diagrams.
+- **Its Mono sibling** shares the same letterforms, so a value reads the same in a badge and in a label.
+- **Source Serif 4** is a calm, sturdy reading face that pairs well with Atkinson's open shapes.
+
+None of the three fonts declares a Reserved Font Name, so subsetting is permitted. The licences ship next to the font files (NFR-13).
+
+Notes:
+
+- **Bold prose uses weight 600** (semibold), which keeps the serif subset small. Bold italic is synthesised by the browser, and it is rare in notes.
+- **Without the fonts:** `--system-fonts` drops all four files and uses the fallback stacks in `tokens.css` (FR-87).
+- **Measured, not estimated:** these sizes come from real subsets, not estimates. The first option tried, the full variable serif plus italic, was 131 KB and over budget. **Fallback if the budget tightens:** set prose in Atkinson Hyperlegible Next too, for about 70 KB in total.
+
+**Scale** (rem, at a 16 px root):
+
+| Token | Size | Use |
+|-------|------|-----|
+| `--dl-text-xs` | 13 px | Diagram labels, badges, tokens |
+| `--dl-text-sm` | 14 px | Tree, captions, controls |
+| `--dl-text-base` | 17 px | Prose |
+| `--dl-text-lg` | 20 px | Card title on mobile |
+| `--dl-text-xl` | 24 px | Card title |
+| `--dl-text-2xl` | 30 px | Page headings |
+
+Prose line height is 1.6, UI line height 1.35, and the prose measure is 72 ch (D-022).
+
+## 3. Colour
+
+The values are in `tokens.css`. Both themes are checked by `node docs/design/check-contrast.mjs`, which checks every pairing the components use and fails if any falls short. As of 2026-12-02:
+
+- **All 48 pairings pass** (24 per theme).
+- Text pairings need 4.5:1; the lowest is 5.75:1.
+- Graphics (outlines, rails, rings) need 3:1; the lowest is 3.82:1, the light-theme arrival ring on paper.
+
+Rules:
+
+- **`--dl-line`** is for decorative hairlines only. Anything that carries meaning (element outlines, wires, rails, rings) uses a token that has passed the 3:1 check.
+- **Clickable tree nodes** are blue **and** underlined on hover, **and** carry a "opens card" icon, so colour is never the only cue (WCAG 1.4.1).
+- **Highlights** use both the amber ring **and** a soft fill. The live region describes the change in words as well.
+- **Dark theme** is not an inversion: surfaces get *lighter* as they rise (paper → surface → sunk), and shadows give way to a 1 px outline.
+
+## 4. Space, shape and elevation
+
+- **Spacing** uses a 4 px grid (`--dl-space-1` to `--dl-space-12`).
+- **Radii:**
+
+  | Token | Size | Use |
+  |-------|-----:|-----|
+  | `--dl-radius-sm` | 4 px | Badges |
+  | `--dl-radius-md` | 8 px | Diagram elements, tables |
+  | `--dl-radius-lg` | 14 px | Cards, containers |
+  | `--dl-radius-pill` | — | Tokens |
+
+- **Elevation:** only cards are raised (`--dl-shadow`). Everything else is flat on the paper.
+
+## 5. Motion
+
+| Token | Value | Use |
+|-------|------:|-----|
+| `--dl-dur-fast` | 120 ms | Hover, focus |
+| `--dl-dur-base` | 200 ms | Tree expand and collapse, badge appearing |
+| `--dl-dur-card` | 260 ms | Card grows from the clicked node (scale and translate, `--dl-ease-out`) |
+| `--dl-dur-flash` | 300 ms | Arrival highlight, which equals the default hold (D-027) |
+| Token travel | 900 ms, **linear** | Locked: constant speed, so tokens arrive together |
+
+Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animation engine switches to instant steps (FR-69).
+
+## 6. Components
+
+### Tree
+
+- **Structure.** UI font, 14 px. Guide lines in `--dl-line` join each node to its parent. The disclosure chevron sits in a 24 px target (44 px on touch).
+- **Plain nodes** are ink text, with no hover effect: they are not interactive.
+- **Clickable nodes** are `--dl-accent` text with a small "card" icon after the title. On hover or focus they get an `--dl-accent-soft` background and an underline. Keyboard focus shows `--dl-focus-ring`.
+- **The root** is weight 600, slightly larger.
+- **Narrow screens.** Long titles wrap with a hanging indent. Deep trees scroll horizontally inside the tree (FR-24).
+
+### Card
+
+- **Shape.** `--dl-surface`, `--dl-radius-lg` and `--dl-shadow`, on a `--dl-scrim` backdrop.
+- **Header.** Title in the UI font, 24 px, weight 600. Back and close controls are 44 px. The header stays fixed while the body scrolls (D-022).
+- **Body.** Serif prose at 17 px, at most 72 ch wide. Diagrams may extend to 960 px.
+- **Opening.** The card grows from the clicked node's position (FLIP transform, 260 ms) and shrinks back on close.
+- **Below 640 px** it is a bottom sheet with a grab handle and a 14 px top radius only (D-021).
+
+### Table
+
+- **Header.** Header row in `--dl-surface-sunk`, UI font, 14 px, weight 600.
+- **Cells.** Body cells use the serif at 16 px, with 1 px `--dl-line` row rules and no vertical rules. A row header (first column) is weight 600.
+- **Symbols.** ✓ and ✗ use ink, never colour alone.
+- **Wide tables** scroll inside a focusable region with a fading edge, which shows there is more to see.
+
+### Diagram (bus template)
+
+- **Elements.** Each component is drawn on `--dl-surface`, with a 1.5 `--dl-stroke` outline, an 8 px radius, and its label in the UI font at 13 px.
+- **Containers.** `--dl-surface-sunk`, with a 1.5 `--dl-stroke` outline, a 14 px radius, and a weight-600 label at the top left.
+- **Wires.** 1.5 `--dl-stroke`. Arrowheads are 8 units, in `userSpaceOnUse`.
+- **Buses.**
+  - Each rail is a 4-unit line in `--dl-bus`, with its label in weight-600 copper at its left end.
+  - Taps are 2 units, with 3.5-unit junction dots where they meet a rail.
+  - One-way buses show the arrowhead where the tap meets the **destination** element. Two-way buses show "⇄" after the label (ADR 003).
+- **Crossings** get a 6-unit halo in the background colour. Only junctions get dots.
+- **Value badge.** A mono 12 px pill at the element's top-right corner: `--dl-surface`, a 1 px `--dl-stroke` outline, and ink text. Hidden when the element is empty (D-026).
+
+### Animation
+
+- **Tokens.** A mono 12 px, weight-600 pill in `--dl-token`, with `--dl-on-token` text, at least 36 × 20 units. The pill sits **above** all strokes, so it is never hidden.
+- **Arrival.** The destination gets a 2 px `--dl-highlight` ring and a `--dl-highlight-soft` fill for 300 ms. Its badge then updates. `highlight X` uses the same ring for the whole step.
+- **Controls** go below the diagram, as one row of 44 px buttons in the UI font: play/pause, step back, step forward, reset, and the speed control (Should). After them comes "Step 2 of 4".
+- **Caption.** The serif at 16 px, in `--dl-ink-muted`, under the controls. The same text goes to the polite live region.
+- **Several animations** on one diagram get a labelled tab row above the controls (FR-61).

@@ -1,0 +1,168 @@
+/*
+ * Dialect design tokens (WBS 1.2.6). Source of truth until WBS 3.1.1 moves them into the runtime package.
+ * Every visual value in Dialect comes from these custom properties (FR-90).
+ * Contrast for every pairing used in components is checked by docs/design/check-contrast.mjs.
+ */
+
+@font-face {
+  font-family: 'Dialect Serif';
+  src: url('fonts/source-serif-4-roman.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dialect Serif';
+  src: url('fonts/source-serif-4-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dialect Sans';
+  src: url('fonts/atkinson-hyperlegible-next.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Dialect Mono';
+  src: url('fonts/atkinson-hyperlegible-mono.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root,
+.dl-theme-light {
+  color-scheme: light;
+
+  /* Colour: paper and ink */
+  --dl-paper: #fbfaf7;          /* page background */
+  --dl-surface: #ffffff;        /* cards, diagram elements */
+  --dl-surface-sunk: #f1efe8;   /* containers, table header, code */
+  --dl-ink: #1d222c;            /* body text */
+  --dl-ink-muted: #565d6b;      /* secondary text, captions */
+  --dl-line: #dcd8cd;           /* decorative hairlines only (never the only cue) */
+  --dl-stroke: #4a5263;         /* element outlines, wires (meaningful graphics) */
+  --dl-accent: #1c5aa6;         /* interactive: clickable nodes, links, focus */
+  --dl-accent-soft: #e3ecf7;    /* hover and selected backgrounds */
+  --dl-on-accent: #ffffff;
+  --dl-bus: #9c4219;            /* bus rails, taps and labels: copper, distinct from wires */
+  --dl-token: #1d222c;          /* moving value pills */
+  --dl-on-token: #ffffff;
+  --dl-highlight: #b86e00;      /* arrival and highlight ring */
+  --dl-highlight-soft: #fbedd3; /* arrival and highlight fill */
+  --dl-danger: #b3261e;         /* dev diagnostics panel */
+  --dl-shadow: 0 1px 2px rgb(20 24 32 / 0.06), 0 12px 32px rgb(20 24 32 / 0.14);
+  --dl-scrim: rgb(20 24 32 / 0.42);
+}
+
+.dl-theme-dark {
+  color-scheme: dark;
+  --dl-paper: #13151a;
+  --dl-surface: #1b1e25;
+  --dl-surface-sunk: #23272f;
+  --dl-ink: #e8e6e0;
+  --dl-ink-muted: #a6abb5;
+  --dl-line: #353a45;
+  --dl-stroke: #a9b0bd;
+  --dl-accent: #84b4f2;
+  --dl-accent-soft: #1f2b3d;
+  --dl-on-accent: #0d1420;
+  --dl-bus: #e5935f;
+  --dl-token: #e8e6e0;
+  --dl-on-token: #13151a;
+  --dl-highlight: #f0b44a;
+  --dl-highlight-soft: #3a2e17;
+  --dl-danger: #f2877f;
+  --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
+  --dl-scrim: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* Follows the system unless the document forces a theme (D-034). */
+  :root:not(.dl-theme-light) {
+    color-scheme: dark;
+    --dl-paper: #13151a;
+    --dl-surface: #1b1e25;
+    --dl-surface-sunk: #23272f;
+    --dl-ink: #e8e6e0;
+    --dl-ink-muted: #a6abb5;
+    --dl-line: #353a45;
+    --dl-stroke: #a9b0bd;
+    --dl-accent: #84b4f2;
+    --dl-accent-soft: #1f2b3d;
+    --dl-on-accent: #0d1420;
+    --dl-bus: #e5935f;
+    --dl-token: #e8e6e0;
+    --dl-on-token: #13151a;
+    --dl-highlight: #f0b44a;
+    --dl-highlight-soft: #3a2e17;
+    --dl-danger: #f2877f;
+    --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
+    --dl-scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root {
+  /* Type */
+  --dl-font-prose: 'Dialect Serif', Charter, 'Iowan Old Style', Georgia, serif;
+  --dl-font-ui: 'Dialect Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --dl-font-mono: 'Dialect Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --dl-text-xs: 0.8125rem;   /* 13px: diagram labels, badges */
+  --dl-text-sm: 0.875rem;    /* 14px: tree, captions, controls */
+  --dl-text-base: 1.0625rem; /* 17px: prose */
+  --dl-text-lg: 1.25rem;     /* 20px: card title (mobile) */
+  --dl-text-xl: 1.5rem;      /* 24px: card title */
+  --dl-text-2xl: 1.875rem;   /* 30px: page headings */
+  --dl-leading-prose: 1.6;
+  --dl-leading-ui: 1.35;
+  --dl-measure: 72ch;        /* D-022 */
+  --dl-weight-regular: 400;
+  --dl-weight-strong: 600;
+
+  /* Spacing (4px grid) */
+  --dl-space-1: 0.25rem;
+  --dl-space-2: 0.5rem;
+  --dl-space-3: 0.75rem;
+  --dl-space-4: 1rem;
+  --dl-space-6: 1.5rem;
+  --dl-space-8: 2rem;
+  --dl-space-12: 3rem;
+
+  /* Radius */
+  --dl-radius-sm: 4px;
+  --dl-radius-md: 8px;
+  --dl-radius-lg: 14px;
+  --dl-radius-pill: 999px;
+
+  /* Diagram geometry (SVG user units) */
+  --dl-stroke-element: 1.5;
+  --dl-stroke-wire: 1.5;
+  --dl-stroke-bus: 4;
+  --dl-stroke-tap: 2;
+  --dl-halo: 6;              /* background stroke behind crossings */
+  --dl-junction-r: 3.5;
+  --dl-arrow-size: 8;        /* markerUnits=userSpaceOnUse: same size on every stroke */
+
+  /* Motion */
+  --dl-dur-fast: 120ms;      /* hover, focus */
+  --dl-dur-base: 200ms;      /* tree expand, badge flash in */
+  --dl-dur-card: 260ms;      /* card open from node */
+  --dl-dur-flash: 300ms;     /* arrival highlight = default hold (D-027) */
+  --dl-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dl-ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+  /* Tokens travel linearly: constant speed is part of the locked timing rule. */
+
+  /* Targets */
+  --dl-target-min: 24px;     /* WCAG 2.2 AA */
+  --dl-target-touch: 44px;   /* D-021 */
+  --dl-focus-ring: 0 0 0 2px var(--dl-paper), 0 0 0 4px var(--dl-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dl-dur-fast: 0ms;
+    --dl-dur-base: 0ms;
+    --dl-dur-card: 0ms;
+  }
+}
