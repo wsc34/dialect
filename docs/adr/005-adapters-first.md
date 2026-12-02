@@ -38,6 +38,21 @@ function compile(source: string, host: MarkdownHost, options?: CompileOptions): 
 4. **remark adapter.** It does the same with a unified processor.
 5. Neither adapter registers fence or container rules of its own, so there is nothing for them to disagree on (R-10).
 
+## Amendment (WBS 2.5.1, D-056)
+
+Two refinements, found while building the render skeleton:
+
+1. **One prose pass (closes R-18).** Rendering each Markdown chunk separately would break reference links, footnotes and other document-wide Markdown across Dialect blocks. Instead, the core replaces every Dialect block and page boundary with a placeholder paragraph, calls `host.renderBlocks` **once** on the whole prose document, and splits the result at the placeholders. The placeholder is a letters-only token chosen so that it does not occur in the source. If a host plugin, or an unclosed HTML comment with `html: true`, swallows a placeholder, the core falls back to one render per chunk; `compile` reports this as `proseFallback`.
+2. **The core reads titles itself.** `renderInline` and `inlineText` are dropped from the interface: the core computes a title's plain text with its own inline reader (checked against markdown-it, see `grammar-tree-page.md` §3.2) and escapes titles itself. Matching keys and slugs therefore cannot differ between hosts (FR-81, FR-82), and no host HTML ever lands inside a clickable node. The interface is now:
+
+```ts
+interface MarkdownHost {
+  renderBlocks(markdown: string): string;   // block Markdown -> HTML; raw HTML escaped unless the author opted in (D-016)
+}
+```
+
+Styled titles (emphasis, code) will be rendered by the core in WBS 3.2.x.
+
 ## Consequences
 
 - One scanner, one renderer, and the same output from every host. The shared fixture suite compares the adapters (FR-81, FR-82).

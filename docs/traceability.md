@@ -20,7 +20,7 @@ Test locations:
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
 | FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
-| FR-06 | M | 2.5.1 | `core/render/escape.test.ts`, `e2e/raw-html-escaped.spec.ts` |
+| FR-06 | M | 2.5.1 | `packages/core/test/compile.test.ts` (escaping in prose, titles, names, captions, attributes) ✓, `e2e/raw-html-escaped.spec.ts` |
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
 | FR-11 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (2 trees, root, depth 5, DL0304) ✓ |
@@ -93,7 +93,7 @@ Test locations:
 | NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |
 | NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
 | NFR-08 | M | 2.4.2 | `core/fuzz.test.ts` |
-| NFR-09 | M | 2.5.1 | `core/determinism.test.ts` |
+| NFR-09 | M | 2.5.1 | `packages/core/test/compile.test.ts` (same input, same bytes; HTML snapshot) ✓ |
 | NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px |

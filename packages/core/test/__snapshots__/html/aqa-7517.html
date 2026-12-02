@@ -1,0 +1,34 @@
+<h1>AQA 7517 reference sample</h1>
+<p>Expected behaviour:</p>
+<ul>
+<li>Only node 4.7 is clickable. It opens a card with the text, the table and the CPU diagram.</li>
+<li>Clicking the diagram plays the fetch animation. In step 2, &quot;0&quot; and &quot;read&quot; set off together and arrive together.</li>
+<li>After each step, the destination shows its new value.</li>
+</ul>
+<dl-tree id="dl_tree0" data-open="2"><nav class="dl-tree" aria-label="AQA 7517"><ul><li id="dl_tree0.n0"><span class="dl-node dl-root">AQA 7517</span><ul><li id="dl_tree0.n1"><span class="dl-node">4.1 Fundamentals of programming</span></li><li id="dl_tree0.n2"><span class="dl-node">4.2 Fundamentals of data structures</span></li><li id="dl_tree0.n3"><span class="dl-node">4.3 Fundamentals of algorithms</span></li><li id="dl_tree0.n4"><span class="dl-node">4.4 Theory of computation</span></li><li id="dl_tree0.n5"><span class="dl-node">4.5 Fundamentals of data representation</span></li><li id="dl_tree0.n6"><span class="dl-node">4.6 Fundamentals of computer systems</span></li><li id="dl_tree0.n7"><a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture">4.7 Fundamentals of computer organisation and architecture</a></li><li id="dl_tree0.n8"><span class="dl-node">4.8 Consequences of uses of computing</span></li><li id="dl_tree0.n9"><span class="dl-node">4.9 Fundamentals of communication and networking</span></li><li id="dl_tree0.n10"><span class="dl-node">4.10 Fundamentals of databases</span></li><li id="dl_tree0.n11"><span class="dl-node">4.11 Big Data</span></li><li id="dl_tree0.n12"><span class="dl-node">4.12 Fundamentals of functional programming</span></li><li id="dl_tree0.n13"><span class="dl-node">4.13 Systematic approach to problem solving</span></li><li id="dl_tree0.n14"><span class="dl-node">4.14 Non-exam assessment</span></li></ul></li></ul></nav></dl-tree>
+<dl-page id="4-7-fundamentals-of-computer-organisation-and-architecture"><section class="dl-page" aria-labelledby="4-7-fundamentals-of-computer-organisation-and-architecture-title"><h2 id="4-7-fundamentals-of-computer-organisation-and-architecture-title">4.7 Fundamentals of computer organisation and architecture</h2>
+<p>Some content inside.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>VNA</th>
+<th>HA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Bottleneck</td>
+<td>✓</td>
+<td>✗</td>
+</tr>
+</tbody>
+</table>
+<dl-diagram id="dl_diagram0" data-diagram-id="cpu" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of CPU and Main Memory</figcaption><ul class="dl-elements"><li>CPU<ul><li>CU</li><li>PC</li><li>MAR</li><li>MDR</li><li>CIR</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>PC → MAR</li><li>MDR → CIR</li><li>address bus: MAR → Main Memory</li><li>data bus: MDR ↔ Main Memory</li><li>control bus: CU ↔ Main Memory</li></ul></figure></dl-diagram>
+<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300"><section class="dl-animation" aria-label="Animation 1"><p class="dl-start">Start: PC = 0</p><ol class="dl-steps"><li>PC → MAR</li><li>MAR → Main Memory; read: CU → Main Memory</li><li>inst: Main Memory → MDR</li><li>MDR → CIR</li></ol></section></dl-animation>
+</section></dl-page>

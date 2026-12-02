@@ -6,3 +6,6 @@ docs/design/mockups/index.html
 docs/design/mockups/build-mockups.mjs
 docs/design/mockups/mockups.css
 docs/design/tokens.css
+
+# Test snapshots are compared byte for byte
+**/__snapshots__/**

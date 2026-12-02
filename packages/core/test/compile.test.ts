@@ -1,0 +1,171 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import MarkdownIt from 'markdown-it';
+import { describe, expect, it } from 'vitest';
+import { compile, type MarkdownHost } from '../src/compile.js';
+
+/** The reference host: markdown-it with raw HTML escaped (its default, D-016). */
+const markdownIt = new MarkdownIt();
+const host: MarkdownHost = { renderBlocks: (md) => markdownIt.render(md) };
+const fixtures = new URL('../../../demo/fixtures/', import.meta.url);
+const fixture = (name: string) => readFileSync(new URL(name, fixtures), 'utf8');
+const md = (...lines: string[]) => lines.join('\n') + '\n';
+
+describe('compile: reference sample (2.5.1 acceptance)', () => {
+  const result = compile(fixture('aqa-7517.md'), host, { file: 'aqa-7517.md' });
+
+  it('renders readable static HTML: tree links, the page with its table, diagram and animation', () => {
+    expect(result.diagnostics).toEqual([]);
+    expect(result.proseFallback).toBe(false);
+    const { html } = result;
+    expect(html).toContain(
+      '<a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture">4.7 Fundamentals of computer organisation and architecture</a>',
+    );
+    expect(html).toContain('<dl-page id="4-7-fundamentals-of-computer-organisation-and-architecture">');
+    expect(html).toMatch(/<table>[\s\S]*<\/table>/);
+    expect(html).toContain('<figcaption>Diagram of CPU and Main Memory</figcaption>');
+    expect(html).toContain(
+      '<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300">',
+    );
+    expect(html).toContain('<li>read: CU → Main Memory</li>'.replace('<li>', '<li>MAR → Main Memory; '));
+  });
+
+  it('matches the HTML snapshot', async () => {
+    await expect(result.html).toMatchFileSnapshot('__snapshots__/html/aqa-7517.html');
+  });
+
+  it('is deterministic (NFR-09)', () => {
+    expect(compile(fixture('aqa-7517.md'), host).html).toBe(result.html);
+  });
+});
+
+describe('compile: one prose pass (R-18)', () => {
+  it('resolves a reference link defined after a Dialect block, and inside a page', () => {
+    const { html, proseFallback } = compile(
+      md(
+        'See [the spec][s].',
+        '',
+        '```tree',
+        'R',
+        '- P',
+        '```',
+        '',
+        ':::page P',
+        'Also [here][s].',
+        ':::',
+        '',
+        '[s]: https://example.com/spec',
+      ),
+      host,
+    );
+    expect(proseFallback).toBe(false);
+    expect(html.match(/<a href="https:\/\/example.com\/spec">/g)).toHaveLength(2);
+  });
+
+  it('keeps a page body inside its page, with nested pages in order', () => {
+    const { html } = compile(fixture('nested-pages.md'), host);
+    const outer = html.indexOf('<dl-page id="4-7-fundamentals');
+    const inner = html.indexOf('<dl-page id="4-7-1-internal');
+    const table = html.indexOf('<table>');
+    const closeOuter = html.lastIndexOf('</section></dl-page>');
+    expect(outer).toBeGreaterThan(0);
+    expect(outer < inner && inner < table && table < closeOuter).toBe(true);
+    expect(html).toContain('<h3 id="4-7-1-internal-hardware-components-of-a-computer-title">');
+  });
+
+  it('avoids a placeholder that occurs in the source', () => {
+    const { html, proseFallback } = compile(
+      md('dlblockmarker0 is text.', '```tree', 'R', '```', 'After.'),
+      host,
+    );
+    expect(proseFallback).toBe(false);
+    expect(html).toContain('<p>dlblockmarker0 is text.</p>');
+    expect(html).toContain('<p>After.</p>');
+  });
+
+  it('falls back to one render per chunk if a placeholder is swallowed', () => {
+    const htmlHost: MarkdownHost = { renderBlocks: (s) => new MarkdownIt({ html: true }).render(s) };
+    const { html, proseFallback } = compile(
+      md('<!-- unclosed comment', '', '```tree', 'R', '```', '', 'After.'),
+      htmlHost,
+    );
+    expect(proseFallback).toBe(true);
+    expect(html).toContain('<dl-tree id="dl_tree0"');
+  });
+});
+
+describe('compile: pages', () => {
+  it('renders orphans as collapsible <details>, duplicates and untitled pages inline', () => {
+    const { html } = compile(
+      md(':::page Orphan', 'o', ':::', ':::page Orphan', 'd', ':::', ':::page', 'u', ':::'),
+      host,
+    );
+    expect(html).toContain('<details class="dl-page dl-orphan" id="orphan"><summary>Orphan</summary>');
+    expect(html).toContain('<section class="dl-page dl-duplicate" id="orphan-2"><h2>Orphan</h2>');
+    expect(html).toContain('<section class="dl-page dl-untitled"><h2>Untitled page</h2>');
+  });
+
+  it('keeps page slugs and internal ids apart', () => {
+    const { html } = compile(md('```tree', 'tree0', '```', ':::page tree0', ':::'), host);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(expect.arrayContaining(['dl_tree0', 'tree0']));
+  });
+
+  it('shows unbound animations and broken blocks as source', () => {
+    const { html } = compile(
+      md('```animation for=nope', '1: A -> B', '```', '```animation', '1: A -> B', '```'),
+      host,
+    );
+    expect(html.match(/<pre class="dl-source"/g)).toHaveLength(2);
+    expect(html).toContain('<code>```animation for=nope\n1: A -&gt; B\n```\n</code>');
+  });
+});
+
+describe('compile: author content is escaped everywhere (FR-06, NFR-06)', () => {
+  const evil = '<img src=x onerror=alert(1)><script>alert(1)</script>';
+  const source = md(
+    `Prose ${evil} and [x](javascript:alert(1)).`,
+    '',
+    '```tree',
+    `Root ${evil}`,
+    `- Item "quoted" ${evil}`,
+    '```',
+    '',
+    `:::page Item "quoted" ${evil}`,
+    ':::',
+    '',
+    `\`\`\`diagram id=d title="${evil.replace(/"/g, '')}"`,
+    `box "${evil.replace(/"/g, '')}"`,
+    'box B',
+    `wire "${evil.replace(/"/g, '')}" -> B`,
+    '```',
+    '',
+    `\`\`\`animation for=d name="${evil.replace(/"/g, '')}"`,
+    `start: B = "${evil.replace(/"/g, '')}"`,
+    `1: caption "${evil.replace(/"/g, '')}"`,
+    '```',
+  );
+  const { html } = compile(source, host);
+
+  it('never emits a live tag, handler or javascript: URL', () => {
+    // Real tags, with quoted attribute values blanked (escaped author text inside them is inert).
+    const tags = (html.match(/<[a-z][^>]*>/gi) ?? []).map((t) => t.replace(/"[^"]*"/g, '""'));
+    expect(tags.filter((t) => /^<(script|img|iframe|object)/i.test(t))).toEqual([]);
+    expect(tags.filter((t) => /\son[a-z]+=/i.test(t))).toEqual([]);
+    expect(html).not.toMatch(/href="javascript:/i);
+    expect(html).toContain('&lt;script&gt;');
+  });
+
+  it('never emits an inline style or event handler attribute (CSP)', () => {
+    for (const name of readdirSync(fixtures).filter((n) => n.endsWith('.md'))) {
+      const out = compile(fixture(name), host).html;
+      expect(out).not.toMatch(/\sstyle=|\son[a-z]+=/i);
+    }
+  });
+
+  it('escapes quotes inside attributes', () => {
+    expect(html).toContain(
+      'aria-label="Root &lt;img src=x onerror=alert(1)&gt;&lt;script&gt;alert(1)&lt;/script&gt;"',
+    );
+  });
+});

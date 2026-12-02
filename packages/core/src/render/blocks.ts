@@ -1,0 +1,163 @@
+/**
+ * Static HTML for Dialect blocks (WBS 2.5.1, ADR 002). This is the no-JS and print form; the
+ * runtime (M3+) upgrades it in place. Prose comes from the host (compile.ts).
+ *
+ * Titles render as escaped plain text for now; styled titles (emphasis, code) come with the tree
+ * and card components (WBS 3.2.x, 3.3.x).
+ */
+import type {
+  AnimationBlock,
+  DiagramBlock,
+  ElementDecl,
+  LinkResult,
+  PageBlock,
+  PageLink,
+  SourceFallbackBlock,
+  StepItem,
+  TreeBlock,
+  TreeNode,
+} from '../ast.js';
+import { attr, ident, internalId, text } from './html.js';
+
+export interface RenderContext {
+  readonly links: LinkResult;
+  readonly pages: ReadonlyMap<string, PageLink>;
+  /** Animation names default to "Animation n" in document order (grammar-animation §2.7). */
+  readonly animationNumbers: ReadonlyMap<string, number>;
+}
+
+export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
+  const node = (n: TreeNode): string => {
+    const slug = ctx.links.nodeTargets[n.id];
+    const label = text(n.title.text);
+    const cls = n.depth === 0 ? 'dl-node dl-root' : 'dl-node';
+    const head = slug
+      ? `<a class="${cls} dl-link" href="#${ident(slug)}">${label}</a>`
+      : `<span class="${cls}">${label}</span>`;
+    const children = n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : '';
+    return `<li id="${internalId(n.id)}">${head}${children}</li>`;
+  };
+  const open = tree.open === 'all' ? 'all' : String(tree.open);
+  return (
+    `<dl-tree id="${internalId(tree.id)}" data-open="${open}">` +
+    `<nav class="dl-tree" aria-label="${attr(tree.root.title.text)}"><ul>${node(tree.root)}</ul></nav>` +
+    `</dl-tree>\n`
+  );
+}
+
+/** Opening HTML of a page; the body follows, then `pageClose`. */
+export function pageOpen(page: PageBlock, depth: number, ctx: RenderContext): string {
+  const link = ctx.pages.get(page.id);
+  const level = Math.min(6, 2 + depth);
+  const title = page.title ? text(page.title.text) : 'Untitled page';
+  if (!link) {
+    return `<section class="dl-page dl-untitled"><h${level}>${title}</h${level}>\n`;
+  }
+  const slug = ident(link.slug);
+  switch (link.presentation) {
+    case 'card':
+      return (
+        `<dl-page id="${slug}"><section class="dl-page" aria-labelledby="${slug}-title">` +
+        `<h${level} id="${slug}-title">${title}</h${level}>\n`
+      );
+    case 'orphan':
+      return `<details class="dl-page dl-orphan" id="${slug}"><summary>${title}</summary>\n`;
+    case 'duplicate':
+      return `<section class="dl-page dl-duplicate" id="${slug}"><h${level}>${title}</h${level}>\n`;
+  }
+}
+
+export function pageClose(page: PageBlock, ctx: RenderContext): string {
+  const link = ctx.pages.get(page.id);
+  if (link?.presentation === 'card') return '</section></dl-page>\n';
+  if (link?.presentation === 'orphan') return '</details>\n';
+  return '</section>\n';
+}
+
+export function renderDiagram(d: DiagramBlock): string {
+  const top = d.elements.filter((e) => e.parent === undefined);
+  const name = d.title ?? `Diagram of ${list(top.map((e) => e.name.text))}`;
+  const children = new Map<string, ElementDecl[]>();
+  for (const e of d.elements) {
+    if (e.parent === undefined) continue;
+    children.set(e.parent, [...(children.get(e.parent) ?? []), e]);
+  }
+  const element = (e: ElementDecl): string => {
+    const inner = children.get(e.name.key);
+    return `<li>${text(e.name.text)}${inner ? `<ul>${inner.map(element).join('')}</ul>` : ''}</li>`;
+  };
+  const arrow = (direction: string): string => (direction === '<->' ? '↔' : '→');
+  const connections = [
+    ...d.wires.map((w) => `${text(w.from.text)} ${arrow(w.direction)} ${text(w.to.text)}`),
+    ...d.buses.flatMap((b) =>
+      b.links.map(
+        (l) => `${text(b.label.text)} bus: ${text(l.from.text)} ${arrow(l.direction)} ${text(l.to.text)}`,
+      ),
+    ),
+  ];
+  const dataId = d.diagramId !== undefined ? ` data-diagram-id="${ident(d.diagramId)}"` : '';
+  return (
+    `<dl-diagram id="${internalId(d.id)}"${dataId} data-layout="${d.layout}">` +
+    `<figure class="dl-figure"><figcaption>${text(name)}</figcaption>` +
+    (top.length ? `<ul class="dl-elements">${top.map(element).join('')}</ul>` : '') +
+    (connections.length
+      ? `<ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
+      : '') +
+    `</figure></dl-diagram>\n`
+  );
+}
+
+export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: RenderContext): string {
+  const name = a.name ?? `Animation ${ctx.animationNumbers.get(a.id) ?? 1}`;
+  const start = a.start.length
+    ? `<p class="dl-start">Start: ${a.start.map((s) => `${text(s.target.text)} = ${text(s.value.text)}`).join(', ')}</p>`
+    : '';
+  const steps = a.steps
+    .map((s) => {
+      const caption = s.items.find((i) => i.kind === 'caption');
+      const body = caption ? text(caption.text) : s.items.length ? s.items.map(itemText).join('; ') : 'pause';
+      return `<li>${body}</li>`;
+    })
+    .join('');
+  return (
+    `<dl-animation id="${internalId(a.id)}" data-for="${internalId(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}">` +
+    `<section class="dl-animation" aria-label="${attr(name)}">${start}<ol class="dl-steps">${steps}</ol></section>` +
+    `</dl-animation>\n`
+  );
+}
+
+/** A block shown as its source text (FR-18). */
+export function renderSource(source: string, language: string, id?: string): string {
+  const idAttr = id !== undefined ? ` id="${internalId(id)}"` : '';
+  return `<pre class="dl-source"${idAttr} data-language="${attr(language)}"><code>${text(source)}</code></pre>\n`;
+}
+
+export function renderFallback(b: SourceFallbackBlock): string {
+  return renderSource(b.source, b.language, b.id);
+}
+
+function itemText(i: StepItem): string {
+  switch (i.kind) {
+    case 'transfer':
+    case 'signal': {
+      const what = i.what ? `${text(i.what.text)}: ` : '';
+      const via = i.via.length ? ` via ${i.via.map((v) => text(v.text)).join(', ')}` : '';
+      const kind = i.kind === 'signal' ? ' (signal)' : '';
+      return `${what}${text(i.from.text)} → ${text(i.to.text)}${via}${kind}`;
+    }
+    case 'set':
+      return `${text(i.assignment.target.text)} set to ${text(i.assignment.value.text)}`;
+    case 'clear':
+      return `${text(i.target.text)} cleared`;
+    case 'highlight':
+      return `${text(i.target.text)} highlighted`;
+    case 'caption':
+      return text(i.text);
+  }
+}
+
+/** "A", "A and B", "A, B and C". */
+function list(items: readonly string[]): string {
+  if (items.length <= 1) return items[0] ?? 'nothing';
+  return `${items.slice(0, -1).join(', ')} and ${items.at(-1) as string}`;
+}
