@@ -76,8 +76,8 @@ Test locations:
 | FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
 | FR-87 | M | 4.1.1, 7.2.1 | `cli/fonts.test.ts` |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
-| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `ci:lint-colours` |
-| FR-91 | M | 3.1.1, 4.1.2 | `e2e/color-scheme.spec.ts` |
+| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
+| FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (with the harness, 3.1.3; checked by hand in 3.1.1 in three engines) |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | `e2e/no-js.spec.ts` |
 

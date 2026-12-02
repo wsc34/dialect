@@ -1,6 +1,6 @@
 /*
- * Dev gallery layout (WBS 2.5.2). Uses the design tokens only. The `dl-*` rules here are a
- * minimal readable baseline for the static output; the real component styles arrive with the components (M2 onwards).
+ * Dev gallery layout (WBS 2.5.2). Uses the design tokens only. Dialect's own output is styled by
+ * the runtime stylesheet (packages/core/dist/runtime/dialect.css, WBS 3.1.1), not here.
  */
 
 *,
@@ -109,61 +109,6 @@ pre {
 
 .g-output {
   padding: var(--dl-space-4);
-  background: var(--dl-surface);
   border: 1px solid var(--dl-line);
   border-radius: var(--dl-radius-md);
-  font-family: var(--dl-font-prose);
-  line-height: var(--dl-leading-prose);
-}
-
-/* Minimal baseline for the static Dialect output. */
-.g-output table {
-  border-collapse: collapse;
-}
-.g-output th,
-.g-output td {
-  padding: var(--dl-space-1) var(--dl-space-3);
-  border: 1px solid var(--dl-line);
-}
-.g-output .dl-tree ul {
-  padding-left: var(--dl-space-6);
-}
-.g-output .dl-tree > ul {
-  padding-left: 0;
-  list-style: none;
-}
-.g-output .dl-page {
-  margin: var(--dl-space-4) 0;
-  padding: var(--dl-space-3) var(--dl-space-4);
-  border: 1px solid var(--dl-line);
-  border-radius: var(--dl-radius-md);
-}
-.g-output .dl-figure {
-  margin: var(--dl-space-4) 0;
-  padding: var(--dl-space-3) var(--dl-space-4);
-  background: var(--dl-surface-sunk);
-  border-radius: var(--dl-radius-md);
-}
-.g-output .dl-figure figcaption {
-  font-family: var(--dl-font-ui);
-  font-weight: 600;
-}
-.g-output .dl-source {
-  padding: var(--dl-space-3);
-  overflow: auto;
-  background: var(--dl-surface-sunk);
-  border-left: 4px solid var(--dl-danger);
-}
-.g-output .dl-animation-name {
-  font-family: var(--dl-font-ui);
-  font-weight: 600;
-}
-.g-output .dl-not-understood {
-  margin-top: var(--dl-space-3);
-  padding: var(--dl-space-2) var(--dl-space-3);
-  border-left: 4px solid var(--dl-danger);
-}
-.g-output summary {
-  cursor: pointer;
-  font-weight: 600;
 }

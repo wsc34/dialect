@@ -56,7 +56,7 @@ ${diagnostics}
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 ${shiftHeadings(result.html)}
 </div>
 </div>
@@ -72,7 +72,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Dialect dev gallery</title>
-<link rel="stylesheet" href="../docs/design/tokens.css">
+<link rel="stylesheet" href="../packages/core/dist/runtime/dialect.css">
 <link rel="stylesheet" href="gallery.css">
 </head>
 <body>

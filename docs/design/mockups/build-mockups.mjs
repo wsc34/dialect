@@ -126,7 +126,7 @@ const column = (theme) => `<section class="dl-theme-${theme} col" aria-label="${
 writeFileSync(new URL('./index.html', import.meta.url), `<!doctype html>
 <html lang="en" class="dl-theme-light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dialect mock-ups (Gate 3)</title>
-<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="mockups.css"></head>
+<link rel="stylesheet" href="../../../packages/core/styles/tokens.css"><link rel="stylesheet" href="mockups.css"></head>
 <body><header class="mock-top"><p><strong>Dialect mock-ups</strong> for Gate 3 (WBS 1.2.7). Static: nothing here is interactive. Tree branch 4.6 is illustrative content; everything else is the AQA 7517 reference sample.</p></header>
 <main class="cols">${column('light')}${column('dark')}</main></body></html>
 `);

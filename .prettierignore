@@ -5,7 +5,7 @@ docs/design/mockups/index.html
 # Throwaway generators kept for reference, not maintained code.
 docs/design/mockups/build-mockups.mjs
 docs/design/mockups/mockups.css
-docs/design/tokens.css
+packages/core/styles/tokens.css
 
 # Test snapshots are compared byte for byte
 **/__snapshots__/**

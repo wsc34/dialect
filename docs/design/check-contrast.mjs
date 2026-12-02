@@ -2,7 +2,7 @@
 // Usage: node docs/design/check-contrast.mjs  (exit code 1 if any pairing fails)
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../../packages/core/styles/tokens.css', import.meta.url), 'utf8');
 const block = (re) => {
   const m = css.match(re);
   return Object.fromEntries(

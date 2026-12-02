@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Dialect dev gallery</title>
-<link rel="stylesheet" href="../docs/design/tokens.css">
+<link rel="stylesheet" href="../packages/core/dist/runtime/dialect.css">
 <link rel="stylesheet" href="gallery.css">
 </head>
 <body>
@@ -84,7 +84,7 @@ start: PC = 0
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 <h4>AQA 7517 reference sample</h4>
 <p>Expected behaviour:</p>
 <ul>
@@ -168,7 +168,7 @@ start: ACC = 5
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 <h4>Edge cases: binding animations to diagrams</h4>
 <p>An animation attaches to the diagram whose <code>id</code> matches its <code>for=</code>, anywhere in the document.</p>
 <dl-diagram id="dl_animation-binding_diagram0" data-diagram-id="alu" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of ALU and Bus</figcaption><ul class="dl-elements"><li>ALU<ul><li>ACC</li><li>Adder</li></ul></li><li>Bus</li></ul><ul class="dl-connections"><li>ACC ↔ Adder</li><li>result bus: Adder → Bus</li></ul></figure></dl-diagram>
@@ -214,7 +214,7 @@ This second page has the same title. It appears inline, as a plain section.
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 <h4>Edge case: two pages with one title</h4>
 <p>Page titles share one namespace. The first page opens from the tree. The second gives error DL0302, naming both lines, and is shown inline here, so its content is not lost.</p>
 <dl-tree id="dl_duplicate-pages_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_duplicate-pages_tree0.n0"><span class="dl-node dl-root">Data representation</span><ul><li id="dl_duplicate-pages_tree0.n1"><a class="dl-node dl-link" href="#duplicate-pages_4-5-1-number-systems">4.5.1 Number systems</a></li></ul></li></ul></div></dl-tree>
@@ -269,7 +269,7 @@ The **processor**, **main memory**, the **address**, **data** and **control buse
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 <h4>Nested pages</h4>
 <p>A page can hold another page. Make the outer fence longer than the inner one: here <code>::::</code> outside and <code>:::</code> inside. Both pages open from nodes of the tree.</p>
 <dl-tree id="dl_nested-pages_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_nested-pages_tree0.n0"><span class="dl-node dl-root">Computer systems</span><ul><li id="dl_nested-pages_tree0.n1"><span class="dl-node">4.6 Fundamentals of computer systems</span></li><li id="dl_nested-pages_tree0.n2"><a class="dl-node dl-link" href="#nested-pages_4-7-fundamentals-of-computer-organisation-and-architecture">4.7 Fundamentals of computer organisation and architecture</a><ul><li id="dl_nested-pages_tree0.n3"><a class="dl-node dl-link" href="#nested-pages_4-7-1-internal-hardware-components-of-a-computer">4.7.1 Internal hardware components of a computer</a></li><li id="dl_nested-pages_tree0.n4"><a class="dl-node dl-link" href="#nested-pages_4-7-3-the-processor-and-its-components">4.7.3 The processor and its components</a></li></ul></li></ul></li></ul></div></dl-tree>
@@ -336,7 +336,7 @@ Hardware and software, classification of software, system software.
 </div>
 <div class="g-column">
 <h3>Output (static, no JavaScript)</h3>
-<div class="g-output">
+<div class="g-output dl-document">
 <h4>Edge case: a page no node opens</h4>
 <p>The page title below has a typo, so no tree node matches it. It gives warning DL0303 with a suggestion, and is shown inline as a collapsible section.</p>
 <dl-tree id="dl_orphan-page_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_orphan-page_tree0.n0"><span class="dl-node dl-root">Computer systems</span><ul><li id="dl_orphan-page_tree0.n1"><span class="dl-node">4.6 Fundamentals of computer systems</span></li></ul></li></ul></div></dl-tree>

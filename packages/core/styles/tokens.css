@@ -1,5 +1,6 @@
 /*
- * Dialect design tokens (WBS 1.2.6). Source of truth until WBS 3.1.1 moves them into the runtime package.
+ * Dialect design tokens (WBS 1.2.6; moved into the core package in WBS 3.1.1). The only file
+ * allowed to contain colour values (FR-90, `pnpm lint:colours`).
  * Every visual value in Dialect comes from these custom properties (FR-90).
  * Contrast for every pairing used in components is checked by docs/design/check-contrast.mjs.
  */

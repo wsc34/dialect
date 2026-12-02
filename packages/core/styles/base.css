@@ -1,0 +1,177 @@
+/*
+ * Dialect base stylesheet (WBS 3.1.1): the static output's layout, built only from tokens.
+ *
+ * Scope: rules match Dialect's own `dl-*` classes and elements, so the stylesheet can sit beside
+ * any host site's CSS. `.dl-document` is an optional wrapper (used by the CLI page and the dev
+ * gallery) that also gives prose Dialect's typography; embedded output leaves prose to the host.
+ * Component styles for the runtime (tree disclosure, cards, diagrams) arrive with their packages.
+ *
+ * No colour values here: every colour is a token (FR-90, `pnpm lint:colours`).
+ */
+
+/* Custom elements are inline by default; they wrap block content. */
+dl-tree,
+dl-page,
+dl-diagram,
+dl-animation {
+  display: block;
+}
+
+/* Optional document wrapper */
+.dl-document {
+  background: var(--dl-paper);
+  color: var(--dl-ink);
+  font-family: var(--dl-font-prose);
+  font-size: var(--dl-text-base);
+  line-height: var(--dl-leading-prose);
+}
+.dl-document > :where(p, ul, ol, blockquote, pre, table, h1, h2, h3, h4, h5, h6) {
+  max-width: var(--dl-measure);
+}
+.dl-document :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--dl-font-ui);
+  line-height: 1.25;
+}
+.dl-document :where(code, pre, kbd, samp) {
+  font-family: var(--dl-font-mono);
+  font-size: 0.9em;
+}
+.dl-document :where(a) {
+  color: var(--dl-accent);
+  text-underline-offset: 3px;
+}
+.dl-document :where(strong) {
+  font-weight: var(--dl-weight-strong);
+}
+.dl-document :where(table) {
+  border-collapse: collapse;
+  margin: var(--dl-space-4) 0;
+}
+.dl-document :where(th, td) {
+  padding: var(--dl-space-2) var(--dl-space-4);
+  border-bottom: 1px solid var(--dl-line);
+  text-align: left;
+}
+.dl-document :where(thead th) {
+  background: var(--dl-surface-sunk);
+  font-family: var(--dl-font-ui);
+}
+
+/* Focus: one visible style for every Dialect control (token is a box-shadow list). */
+:where(.dl-tree, .dl-page, .dl-figure, .dl-animation) :focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--dl-focus-ring);
+}
+
+/* Tree (static: a fully expanded nested list, FR-93) */
+.dl-tree {
+  margin: var(--dl-space-4) 0;
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+  line-height: var(--dl-leading-ui);
+  overflow-x: auto;
+}
+.dl-tree ul {
+  margin: 0 0 0 11px;
+  padding: 0 0 0 var(--dl-space-4);
+  border-left: 1px solid var(--dl-line);
+  list-style: none;
+}
+.dl-tree > ul {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+.dl-node {
+  display: inline-block;
+  padding: 3px var(--dl-space-2);
+  min-height: var(--dl-target-min);
+  border-radius: var(--dl-radius-sm);
+  color: var(--dl-ink);
+}
+.dl-root {
+  font-size: var(--dl-text-base);
+  font-weight: var(--dl-weight-strong);
+}
+a.dl-link {
+  background: var(--dl-accent-soft);
+  color: var(--dl-accent);
+  font-weight: var(--dl-weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Pages (static: sections after the tree; orphans collapsible) */
+.dl-page {
+  margin: var(--dl-space-6) 0;
+  padding: var(--dl-space-4) var(--dl-space-6);
+  background: var(--dl-surface);
+  border: 1px solid var(--dl-line);
+  border-radius: var(--dl-radius-lg);
+}
+.dl-page > :first-child {
+  margin-top: 0;
+}
+.dl-orphan > summary {
+  cursor: pointer;
+  font-family: var(--dl-font-ui);
+  font-weight: var(--dl-weight-strong);
+}
+
+/* Diagrams and animations (static: element and connection lists, step list) */
+.dl-figure {
+  margin: var(--dl-space-4) 0;
+  padding: var(--dl-space-3) var(--dl-space-4);
+  max-width: 960px;
+  background: var(--dl-surface-sunk);
+  border-radius: var(--dl-radius-md);
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+}
+.dl-figure > figcaption,
+.dl-animation-name {
+  margin: 0 0 var(--dl-space-2);
+  font-weight: var(--dl-weight-strong);
+}
+.dl-animation {
+  margin: var(--dl-space-2) 0 var(--dl-space-4);
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+}
+.dl-start {
+  margin: 0 0 var(--dl-space-2);
+  color: var(--dl-ink-muted);
+}
+
+/* Broken blocks and lines: shown as written (FR-18) */
+.dl-source,
+.dl-not-understood {
+  border-left: 4px solid var(--dl-danger);
+}
+.dl-source {
+  margin: var(--dl-space-4) 0;
+  padding: var(--dl-space-3) var(--dl-space-4);
+  overflow-x: auto;
+  background: var(--dl-surface-sunk);
+  font-family: var(--dl-font-mono);
+  font-size: var(--dl-text-sm);
+}
+.dl-not-understood {
+  margin-top: var(--dl-space-3);
+  padding: var(--dl-space-2) var(--dl-space-3);
+}
+.dl-not-understood > p {
+  margin: 0;
+  color: var(--dl-ink-muted);
+}
+.dl-not-understood code {
+  font-family: var(--dl-font-mono);
+}
+
+@media print {
+  .dl-page,
+  .dl-figure {
+    break-inside: avoid;
+  }
+}

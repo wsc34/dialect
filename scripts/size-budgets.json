@@ -18,10 +18,10 @@
     {
       "name": "fonts",
       "files": [
-        "docs/design/fonts/source-serif-4-roman.woff2",
-        "docs/design/fonts/source-serif-4-italic.woff2",
-        "docs/design/fonts/atkinson-hyperlegible-next.woff2",
-        "docs/design/fonts/atkinson-hyperlegible-mono.woff2"
+        "packages/core/styles/fonts/source-serif-4-roman.woff2",
+        "packages/core/styles/fonts/source-serif-4-italic.woff2",
+        "packages/core/styles/fonts/atkinson-hyperlegible-next.woff2",
+        "packages/core/styles/fonts/atkinson-hyperlegible-mono.woff2"
       ],
       "gzip": false,
       "limit": 122880

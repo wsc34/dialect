@@ -9,18 +9,19 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p packages/core/tsconfig.build.json",
+    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:types": "tsc --noEmit -p tsconfig.typetests.json",
     "lint": "eslint .",
     "lint:rules": "node scripts/check-lint-rules.mjs",
+    "lint:colours": "node scripts/check-colours.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "contrast": "node docs/design/check-contrast.mjs",
-    "check:size": "node scripts/check-size.mjs",
+    "check:size": "pnpm build && node scripts/check-size.mjs",
     "check:licences": "node scripts/check-licences.mjs"
   },
   "devDependencies": {

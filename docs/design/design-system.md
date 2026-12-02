@@ -4,9 +4,9 @@ Status: **draft for Gate 3** (WBS 1.2.6). Resolves OQ-3.
 
 Files:
 
-- `tokens.css`: every token, light and dark.
+- `packages/core/styles/tokens.css`: every token, light and dark (moved there in WBS 3.1.1).
 - `check-contrast.mjs`: the contrast check.
-- `fonts/`: the font subsets and their OFL licences.
+- `packages/core/styles/fonts/`: the font subsets and their OFL licences.
 - `mockups/`: the mock-ups (WBS 1.2.7).
 
 ## 1. Direction: "annotated notebook"
@@ -48,7 +48,7 @@ None of the three fonts declares a Reserved Font Name, so subsetting is permitte
 Notes:
 
 - **Bold prose uses weight 600** (semibold), which keeps the serif subset small. Bold italic is synthesised by the browser, and it is rare in notes.
-- **Without the fonts:** `--system-fonts` drops all four files and uses the fallback stacks in `tokens.css` (FR-87).
+- **Without the fonts:** `--system-fonts` drops all four files and uses the fallback stacks in `packages/core/styles/tokens.css` (FR-87).
 - **Measured, not estimated:** these sizes come from real subsets, not estimates. The first option tried, the full variable serif plus italic, was 131 KB and over budget. **Fallback if the budget tightens:** set prose in Atkinson Hyperlegible Next too, for about 70 KB in total.
 
 **Scale** (rem, at a 16 px root):
@@ -66,7 +66,7 @@ Prose line height is 1.6, UI line height 1.35, and the prose measure is 72 ch (D
 
 ## 3. Colour
 
-The values are in `tokens.css`. Both themes are checked by `node docs/design/check-contrast.mjs`, which checks every pairing the components use and fails if any falls short. As of 2026-12-02:
+The values are in `packages/core/styles/tokens.css`. Both themes are checked by `node docs/design/check-contrast.mjs`, which checks every pairing the components use and fails if any falls short. As of 2026-12-02:
 
 - **All 48 pairings pass** (24 per theme).
 - Text pairings need 4.5:1; the lowest is 5.75:1.
