@@ -6,7 +6,11 @@
  * global namespace (D-010).
  */
 import type {
+  AnimationBlock,
   Block,
+  DiagramBlock,
+  Name,
+  StepItem,
   DialectDocument,
   Diagnostic,
   NodeId,
@@ -24,7 +28,7 @@ export const MAX_SLUG_LENGTH = 64;
 
 export function link(doc: DialectDocument): LinkResult {
   const diagnostics: Diagnostic[] = [];
-  const { pages, trees } = collect(doc.blocks);
+  const { pages, trees, diagrams, animations } = collect(doc.blocks);
 
   // Pages, in document order. The first page with a key owns it.
   const slugs = new Slugger();
@@ -101,13 +105,108 @@ export function link(doc: DialectDocument): LinkResult {
       owner.get(l.key)?.page.id !== l.pageId ? 'duplicate' : matchedKeys.has(l.key) ? 'card' : 'orphan',
   }));
 
-  return { pages: result, nodeTargets, animationTargets: {}, diagnostics };
+  return {
+    pages: result,
+    nodeTargets,
+    animationTargets: bindAnimations(diagrams, animations, diagnostics),
+    diagnostics,
+  };
+}
+
+/**
+ * Binds each animation to its diagram by `for=` (FR-14), anywhere in the document, and checks
+ * the element names the animation uses (FR-51). Unbound animations are absent from the result
+ * and render as source (DL0502). Items naming unknown elements are reported here (DL0503); the
+ * timeline compiler skips them without reporting again.
+ */
+function bindAnimations(
+  diagrams: readonly DiagramBlock[],
+  animations: readonly AnimationBlock[],
+  diagnostics: Diagnostic[],
+): Record<NodeId, NodeId> {
+  const byId = new Map<string, DiagramBlock>();
+  for (const d of diagrams) {
+    if (d.diagramId === undefined) continue;
+    const first = byId.get(d.diagramId);
+    if (first) {
+      diagnostics.push(
+        diagnostic(
+          'DL0412',
+          `duplicate diagram id \`${d.diagramId}\` (first at line ${first.span.start.line})`,
+          d.span,
+          {
+            related: [first.span],
+            suggestion: 'give each diagram its own id; animations attach to the first',
+          },
+        ),
+      );
+    } else {
+      byId.set(d.diagramId, d);
+    }
+  }
+
+  const targets: Record<NodeId, NodeId> = {};
+  for (const animation of animations) {
+    if (animation.target === undefined) continue; // DL0501, already a source fallback
+    const diagram = byId.get(animation.target);
+    if (!diagram) {
+      const guess = nearest(animation.target, byId.keys());
+      diagnostics.push(
+        diagnostic('DL0502', `no diagram with id \`${animation.target}\``, animation.span, {
+          suggestion: guess
+            ? `did you mean \`${guess}\`?`
+            : byId.size === 0
+              ? 'give the diagram an id, e.g. ```diagram id=cpu'
+              : `diagram ids in this document: ${[...byId.keys()].map((k) => `\`${k}\``).join(', ')}`,
+        }),
+      );
+      continue;
+    }
+    targets[animation.id] = diagram.id;
+    const known = new Set(diagram.elements.map((e) => e.name.key));
+    const names = diagram.elements.map((e) => e.name.text);
+    const check = (name: Name): void => {
+      if (known.has(name.key)) return;
+      const guess = nearest(name.text, names);
+      diagnostics.push(
+        diagnostic('DL0503', `unknown element \`${name.text}\``, name.span, {
+          suggestion: guess ? `did you mean \`${guess}\`?` : `it is not in diagram \`${animation.target}\``,
+        }),
+      );
+    };
+    for (const a of animation.start) check(a.target);
+    for (const step of animation.steps) for (const item of step.items) itemNames(item).forEach(check);
+  }
+  return targets;
+}
+
+/** Element names an animation item refers to. */
+export function itemNames(item: StepItem): Name[] {
+  switch (item.kind) {
+    case 'transfer':
+    case 'signal':
+      return [item.from, item.to, ...item.via];
+    case 'set':
+      return [item.assignment.target];
+    case 'clear':
+    case 'highlight':
+      return [item.target];
+    case 'caption':
+      return [];
+  }
 }
 
 /** Every page and tree in document order, including those nested in pages. */
-function collect(blocks: readonly Block[]): { pages: PageBlock[]; trees: TreeBlock[] } {
+function collect(blocks: readonly Block[]): {
+  pages: PageBlock[];
+  trees: TreeBlock[];
+  diagrams: DiagramBlock[];
+  animations: AnimationBlock[];
+} {
   const pages: PageBlock[] = [];
   const trees: TreeBlock[] = [];
+  const diagrams: DiagramBlock[] = [];
+  const animations: AnimationBlock[] = [];
   const visit = (list: readonly Block[]): void => {
     for (const block of list) {
       if (block.type === 'page') {
@@ -115,11 +214,15 @@ function collect(blocks: readonly Block[]): { pages: PageBlock[]; trees: TreeBlo
         visit(block.children);
       } else if (block.type === 'tree') {
         trees.push(block);
+      } else if (block.type === 'diagram') {
+        diagrams.push(block);
+      } else if (block.type === 'animation') {
+        animations.push(block);
       }
     }
   };
   visit(blocks);
-  return { pages, trees };
+  return { pages, trees, diagrams, animations };
 }
 
 /** Tree nodes in document order (iterative, so deep trees cannot overflow the stack). */

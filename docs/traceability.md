@@ -26,7 +26,7 @@ Test locations:
 | FR-11 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (2 trees, root, depth 5, DL0304) ✓ |
 | FR-12 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/duplicate-pages.md`) ✓, `e2e/duplicate-titles.spec.ts` |
 | FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/orphan-page.spec.ts` |
-| FR-14 | M | 2.3.3 | `core/link/animation-binding.test.ts` |
+| FR-14 | M | 2.3.3 | `packages/core/test/link/animations.test.ts` (`demo/fixtures/animation-binding.md`) ✓ |
 | FR-15 | M | 1.2.4, 2.4.1 | `core/diagnostics/format.test.ts`, `core/snapshots/diagnostics.test.ts` |
 | FR-16 | M | 2.4.1, 7.2.3 | `cli/exit-codes.test.ts` |
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
@@ -44,7 +44,7 @@ Test locations:
 | FR-35 | M | 3.3.1 | `e2e/lazy-cards.spec.ts` |
 | FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
 | FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
-| FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `core/link/elements.test.ts` (animation references) |
+| FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `packages/core/test/link/animations.test.ts` (animation references → DL0503) ✓ |
 | FR-52 | M | 5.2.1, 5.2.2 | `core/layout/bus.test.ts`, `core/snapshots/aqa-7517.svg.test.ts`, `e2e/visual/diagram.spec.ts` |
 | FR-53 | S | 5.4.1 | `core/layout/flow.test.ts`, `e2e/visual/flow.spec.ts` |
 | FR-54 | C | 1.2.2, 2.2.4, 5.4.2 | `packages/core/test/parse/diagram.test.ts` (reserved syntax: DL0408, DL0409) ✓ |

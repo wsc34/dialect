@@ -12,8 +12,8 @@ A Markdown extension library that compiles notes written in an easy code form in
 - Phase: **3 (Build)**, milestone **M1** (core parser, AST, link pass, diagnostics)
 - Last gate passed: Gate 3, spec approved 2026-12-02 (D-051)
 - npm scope: `@dialect-md/*` (D-052); CLI command `dialect`
-- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages)
-- Next action: WBS 2.3.3 (animation binding and element checks). Open risk R-18 (split Markdown) must be solved in 2.5.1
+- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages), 2.3.3 (animation binding)
+- Next action: WBS 2.4.1 (diagnostic model and formatter). Open risk R-18 (split Markdown) must be solved in 2.5.1
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.
