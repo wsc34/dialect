@@ -52,8 +52,8 @@ test('opens as a modal card with focus on its title (FR-30)', async ({ page }) =
 
 test('keeps Tab inside the card (FR-30)', async ({ page }) => {
   await openCard(page);
-  for (let k = 0; k < 6; k++) {
-    await page.keyboard.press(k % 2 ? 'Shift+Tab' : 'Tab');
+  for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Alt+Tab', 'Alt+Shift+Tab']) {
+    await page.keyboard.press(key);
     expect(await page.evaluate(() => !!document.activeElement?.closest('dialog.dl-card'))).toBe(true);
   }
 });

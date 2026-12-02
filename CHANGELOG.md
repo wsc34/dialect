@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Card stack (WBS 3.3.2): nested pages open as cards, from the tree or from links inside their parent card, stacking on top with a Back control; Close and Esc close the whole stack and return focus to the tree item. Tab moves through a card in document order in every engine.
 - Card dialog (WBS 3.3.1): a linked tree item opens its page as a modal card (native `<dialog>`): focus moves to the title and stays inside; Esc, the close button or the backdrop close it, and focus returns to the tree item. Card content stays in an inert template until the first open. Browser tests and visual baselines for the open card.
 - Tree responsive (WBS 3.2.4): at narrow widths long titles wrap beside their chevron and deep trees scroll inside the tree, never the page; tested at 320 px with visual baselines at 320 and 1280 px.
 - Tree collapse and keyboard (WBS 3.2.2, 3.2.3): the WAI-ARIA tree pattern with one tab stop, arrow keys, Home/End and typeahead; items start expanded to the `open=` depth and toggle on click; linked items open their page with click, Enter or Space. New `deep-tree.md` fixture (seven levels, `open=1`, `open=all`, a long title).

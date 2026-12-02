@@ -12,7 +12,7 @@ import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
 import { TreeController } from './tree.js';
 
-export { PAGE_REQUEST, type PageRequestDetail } from './tree.js';
+export { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 
 export const READY = 'data-dl-ready';
 
@@ -78,6 +78,8 @@ export class DlPage extends DialectElement {
   }
 
   protected enhance(): void {
+    // A nested page is held by its outer page, from inside that page's template.
+    if (!this.isConnected || this.parentElement?.closest('dl-page')) return;
     holdCardPage(this);
   }
 }

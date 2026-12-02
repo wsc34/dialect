@@ -237,6 +237,25 @@ html:has(dialog.dl-card[open]) {
 .dl-card-close {
   order: 1;
 }
+.dl-card-back {
+  order: -1;
+  margin-left: calc(-1 * var(--dl-space-3));
+}
+.dl-card-back[hidden] {
+  display: none;
+}
+/* A nested page inside its parent's card (WBS 3.3.2): a link that opens it on top. */
+.dl-subpage {
+  margin: var(--dl-space-2) 0;
+}
+.dl-subpage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+  min-height: var(--dl-target-min);
+  font-family: var(--dl-font-ui);
+  font-weight: var(--dl-weight-strong);
+}
 .dl-card-body {
   flex: 1;
   min-height: 0;

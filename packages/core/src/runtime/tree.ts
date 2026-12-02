@@ -17,14 +17,10 @@
  * No HTML strings and no inline styles (D-041): elements are created through the DOM.
  */
 
-export const PAGE_REQUEST = 'dl-page-request';
+import { isCardPage } from './cards.js';
+import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 
-export interface PageRequestDetail {
-  /** The page's id (the anchor's target, without `#`). */
-  readonly id: string;
-  /** The tree item that asked, so focus can return to it. */
-  readonly trigger: HTMLElement;
-}
+export { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const CHEVRON = 'M9 7l5 5-5 5z';
@@ -99,7 +95,7 @@ export class TreeController {
       row.dataset['dlTarget'] = id;
       row.classList.add('dl-has-page');
       // Card pages open as a dialog (WBS 3.3.1); other targets are in-page sections.
-      if (row.ownerDocument.getElementById(id)?.localName === 'dl-page') {
+      if (isCardPage(id)) {
         row.setAttribute('aria-haspopup', 'dialog');
       }
     }

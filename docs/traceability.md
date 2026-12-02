@@ -37,7 +37,7 @@ Test locations:
 | FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
 | FR-24 | M | 3.2.4 | `e2e/tree-responsive.spec.ts` (320 px: wraps, scrolls inside, no page scroll) ✓, visual `e2e/visual/gallery.spec.ts` (deep tree at 320 and 1280 px) ✓ |
 | FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: 3.3.5 |
-| FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |
+| FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` (nested-pages fixture: open A, then B from a link; Back shows A with focus on the link; Close and Esc close the stack, focus back on the tree item; axe) ✓, visual `card-stacked` ✓ |
 | FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` |
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` |
 | FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
