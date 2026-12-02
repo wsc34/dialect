@@ -72,15 +72,15 @@ for (const width of [320, 390]) {
       expect((await rect(page, 'dialog.dl-card')).top).toBeGreaterThan(head.top + 30);
       await page.mouse.up();
       await expect(page.getByRole('dialog')).toBeVisible();
+      expect(await page.evaluate(() => getSelection()?.toString() ?? '')).toBe('');
       await page.waitForFunction(
         () => !document.querySelector('dialog.dl-card')?.classList.contains('dl-dragging'),
       );
-      // A long drag closes it, and focus returns to the tree item. (Pause first, so the two
-      // presses are not one double-click to WebKit's test driver.)
-      await page.waitForTimeout(600);
-      await page.mouse.move(x + 30, y);
+      // A long drag closes it, and focus returns to the tree item. Same spot as the first drag:
+      // the first must not have selected text that the second would drag instead.
+      await page.mouse.move(x, y);
       await page.mouse.down();
-      await page.mouse.move(x + 30, y + 300, { steps: 8 });
+      await page.mouse.move(x, y + 300, { steps: 8 });
       await page.mouse.up();
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(

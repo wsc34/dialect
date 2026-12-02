@@ -292,6 +292,9 @@ export class CardManager {
     };
     head.addEventListener('pointerdown', (event) => {
       if (!sheet.matches || event.button !== 0 || (event.target as Element).closest('button')) return;
+      // No text selection: a later press on selected text would start a native drag, which
+      // swallows the pointer events (WebKit, found in CI).
+      event.preventDefault();
       start = { id: event.pointerId, y: event.clientY };
       dy = 0;
       head.setPointerCapture(event.pointerId);
