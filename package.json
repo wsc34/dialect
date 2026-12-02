@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm format:check && pnpm test",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:types": "tsc --noEmit -p tsconfig.typetests.json",
     "lint": "eslint .",

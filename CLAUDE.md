@@ -40,7 +40,7 @@ A Markdown extension library that compiles notes written in an easy code form in
 ## Commands
 <!-- Claude: fill in once the tooling is chosen (install, dev server, test, lint, build demo). -->
 - Setup: Node 24+, then `pnpm i` (pnpm via corepack)
-- `pnpm check`: typecheck, lint, lint-rule proofs, format check, tests (run before every commit)
+- `pnpm check`: typecheck, lint, lint-rule proofs, format check, tests, size budgets, licences (run before every commit)
 - `pnpm test`: Vitest (unit + `*.test-d.ts` type tests via `tsconfig.typetests.json`)
 - `pnpm contrast`: WCAG check of the design tokens
 - `pnpm check:size`, `pnpm check:licences`: size budgets and licence allowlist (also run in CI)

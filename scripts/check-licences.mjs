@@ -10,6 +10,7 @@ const shipped = new Set([
   'Apache-2.0',
   '0BSD',
   'BlueOak-1.0.0',
+  'PSF-2.0', // D-054: argparse, via markdown-it
 ]);
 const devOnly = new Set([...shipped, 'MPL-2.0']);
 

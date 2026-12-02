@@ -45,7 +45,9 @@ Licences checked on the npm registry on 2026-12-02. Everything above is MIT, exc
 - `subset-font` and `license-checker-rseidelsohn`: BSD-3-Clause;
 - `@axe-core/playwright`: MPL-2.0.
 
-These are development tools that are never distributed with Dialect, so they put no conditions on Dialect's MIT licence. The CI licence allowlist (NFR-13) applies strictly to **shipped** dependencies (MIT, ISC, BSD-2/3-Clause, Apache-2.0) and also allows MPL-2.0 for dev-only packages.
+These are development tools that are never distributed with Dialect, so they put no conditions on Dialect's MIT licence. The CI licence allowlist (NFR-13) applies strictly to **shipped** dependencies (MIT, ISC, BSD-2/3-Clause, Apache-2.0, 0BSD, BlueOak-1.0.0, PSF-2.0) and also allows MPL-2.0 for dev-only packages.
+
+**Amendment (WBS 2.2.1, D-054):** `markdown-it` depends on `argparse` (PSF-2.0, the Python Software Foundation licence) for its command line. PSF-2.0 is an OSI-approved permissive licence that, like MIT, only requires keeping its copyright notice, so it is compatible with Dialect's MIT licence. It is added to the shipped allowlist, and argparse will be listed in `THIRD_PARTY_NOTICES` (WBS 8.3.2).
 
 ## Consequences
 
