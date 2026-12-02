@@ -113,7 +113,8 @@ title        = ? inline Markdown, at least one non-space character ? ;
   - an item with less indent closes levels until an open level with the same indent is found.
 - **Inconsistent indent.** If no open level has the same indent (e.g. 0, 4, then 2), the item becomes a child of the nearest open item with less indent, and **DL0204** (warning: inconsistent indentation) is given. This matches how CommonMark reads a 2-space indent under `- `.
 - **Children of the root.** Items with the smallest indent in the block are children of the root.
-- **Stray lines.** A non-blank line with no marker becomes a sibling of the previous item, so no content is lost, and **DL0203** (warning: "not a list item") is given.
+- **Stray lines.** A non-blank line with no marker becomes a sibling of the previous item, so no content is lost, and **DL0203** (warning: "not a list item") is given. A stray line directly after the root becomes a child of the root.
+- **Below every level.** An item indented less than every open item is a child of the root, with no diagnostic (this is the "children of the root" rule).
 - **Empty items.** An item whose title is empty after trimming is dropped, with **DL0205** (warning).
 - **Empty trees.** A tree with no root gives **DL0201** (warning) and renders nothing.
 - **Mixed markers.** Mixed markers (`-`, `*`, `+`) are allowed, with no diagnostic.
@@ -128,6 +129,10 @@ title        = ? inline Markdown, at least one non-space character ? ;
   4. Lower-case with the locale-independent Unicode default mapping (`String.prototype.toLowerCase`).
 
 Numbering is part of the title: `4.7 Foo` and `Foo` do not match (D-012).
+
+**Following the host.** Step 1 follows markdown-it, the reference host (ADR 005), and is checked against it on generated titles. Where markdown-it and the CommonMark reference implementation differ (for example, a link inside an image inside a link), the key matches what the reader sees rendered. Brackets nested more than 32 deep are plain text, so hostile input cannot exhaust the stack.
+
+**Reference-style links** (`[text][ref]`) in a title are only recognised once the document's link definitions are known. Until WBS 2.5.1 (risk R-18), the parser keeps them as literal text in the key.
 
 ### 3.3 Fence attribute `open`
 

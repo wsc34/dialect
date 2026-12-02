@@ -17,9 +17,9 @@ Test locations:
 |-----|---|---------------|-------|
 | FR-01 | M | 7.1.1 | `mdit/commonmark-gfm.test.ts` |
 | FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `core/parse/page.test.ts`, `core/snapshots/aqa-7517.ast.test.ts` |
-| FR-03 | M | 1.2.1, 2.2.6 | `core/parse/attributes.test.ts` |
+| FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
-| FR-05 | S | 2.2.6, 4.1.2 | `core/parse/front-matter.test.ts`, `e2e/theme-forced.spec.ts` |
+| FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
 | FR-06 | M | 2.5.1 | `core/render/escape.test.ts`, `e2e/raw-html-escaped.spec.ts` |
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `core/link/normalise.test.ts` |
@@ -31,7 +31,7 @@ Test locations:
 | FR-16 | M | 2.4.1, 7.2.3 | `cli/exit-codes.test.ts` |
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `core/fallback.test.ts`, `core/fuzz.test.ts` |
-| FR-20 | M | 1.2.1, 2.2.2 | `core/parse/tree.test.ts` |
+| FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
 | FR-21 | M | 3.2.1 | `e2e/tree-links.spec.ts` |
 | FR-22 | M | 3.2.2 | `e2e/tree-collapse.spec.ts` |
 | FR-23 | M | 3.2.3 | `e2e/tree-keyboard.spec.ts` |

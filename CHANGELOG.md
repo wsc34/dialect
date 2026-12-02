@@ -5,6 +5,8 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Tree parser (WBS 2.2.2): roots, nesting by indent stack, DL0201–DL0205; titles get plain text and matching keys from a small inline reader checked against markdown-it.
+- Fence attributes and front matter (WBS 2.2.6): shared `key=value` reader (DL0101–DL0103) and `theme:` (DL0104, DL0105).
 - Document scanner (WBS 2.2.1): finds `tree`, `diagram` and `animation` fences, `:::page` containers and front matter with exact positions; checked against markdown-it on generated documents. New diagnostic DL0109 (unclosed code fence).
 - CI on GitHub Actions (WBS 2.1.2): checks on Node 24 and 26, size budgets, `pnpm audit` and a licence allowlist.
 - Monorepo scaffold (WBS 2.1.1): pnpm workspaces, strict TypeScript, ESLint with project rules, Prettier and Vitest. Node 24+ (D-053).
