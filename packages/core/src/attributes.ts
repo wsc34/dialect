@@ -18,13 +18,13 @@ export interface AttributeSpec<T> {
   readonly rule: string;
 }
 
-export type Schema = Readonly<Record<string, AttributeSpec<unknown>>>;
+type Schema = Readonly<Record<string, AttributeSpec<unknown>>>;
 
-export type Parsed<S extends Schema> = {
+type Parsed<S extends Schema> = {
   -readonly [K in keyof S]?: S[K] extends AttributeSpec<infer T> ? T : never;
 };
 
-export interface AttributeResult<S extends Schema> {
+interface AttributeResult<S extends Schema> {
   readonly values: Parsed<S>;
   /** Spans of each attribute that was read, for diagnostics raised later (e.g. an unknown `for=` id). */
   readonly spans: Readonly<Partial<Record<keyof S, SourceSpan>>>;

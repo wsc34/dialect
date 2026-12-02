@@ -1,0 +1,484 @@
+{
+  "file": "diagram-edge-cases.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Edge cases: diagrams\n\nLong labels are kept in full. Syntax reserved for later versions gives an info diagnostic and is ignored, so the rest of the diagram still works.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 171
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "cache",
+      "layout": "bus",
+      "title": "A processor with a very long descriptive label next to its cache",
+      "elements": [
+        {
+          "name": {
+            "text": "Central processing unit with two cores",
+            "key": "central processing unit with two cores",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 280
+              },
+              "end": {
+                "line": 6,
+                "column": 43,
+                "offset": 318
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Arithmetic and logic unit",
+            "key": "arithmetic and logic unit",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 45,
+                "offset": 320
+              },
+              "end": {
+                "line": 6,
+                "column": 70,
+                "offset": 345
+              }
+            }
+          },
+          "parent": "central processing unit with two cores"
+        },
+        {
+          "name": {
+            "text": "Level 1 instruction cache",
+            "key": "level 1 instruction cache",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 72,
+                "offset": 347
+              },
+              "end": {
+                "line": 6,
+                "column": 97,
+                "offset": 372
+              }
+            }
+          },
+          "parent": "central processing unit with two cores"
+        },
+        {
+          "name": {
+            "text": "Main Memory",
+            "key": "main memory",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 377
+              },
+              "end": {
+                "line": 7,
+                "column": 16,
+                "offset": 388
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "Arithmetic and logic unit",
+            "key": "arithmetic and logic unit",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 6,
+                "offset": 423
+              },
+              "end": {
+                "line": 9,
+                "column": 31,
+                "offset": 448
+              }
+            }
+          },
+          "to": {
+            "text": "Level 1 instruction cache",
+            "key": "level 1 instruction cache",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 35,
+                "offset": 452
+              },
+              "end": {
+                "line": 9,
+                "column": 60,
+                "offset": 477
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 9,
+              "column": 6,
+              "offset": 423
+            },
+            "end": {
+              "line": 9,
+              "column": 60,
+              "offset": 477
+            }
+          }
+        }
+      ],
+      "buses": [
+        {
+          "label": {
+            "text": "data",
+            "key": "data",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 5,
+                "offset": 482
+              },
+              "end": {
+                "line": 10,
+                "column": 9,
+                "offset": 486
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "Level 1 instruction cache",
+                "key": "level 1 instruction cache",
+                "span": {
+                  "start": {
+                    "line": 10,
+                    "column": 11,
+                    "offset": 488
+                  },
+                  "end": {
+                    "line": 10,
+                    "column": 36,
+                    "offset": 513
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 10,
+                    "column": 41,
+                    "offset": 518
+                  },
+                  "end": {
+                    "line": 10,
+                    "column": 52,
+                    "offset": 529
+                  }
+                },
+                "index": 0
+              },
+              "direction": "<->",
+              "span": {
+                "start": {
+                  "line": 10,
+                  "column": 11,
+                  "offset": 488
+                },
+                "end": {
+                  "line": 10,
+                  "column": 52,
+                  "offset": 529
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 171
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 569
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nA misspelt keyword gives DL0401. That line and the rest of the diagram are shown as written, so nothing is lost.\n\n",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 569
+        },
+        "end": {
+          "line": 16,
+          "column": 1,
+          "offset": 684
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram1",
+      "diagramId": "typo",
+      "layout": "bus",
+      "elements": [
+        {
+          "name": {
+            "text": "CPU",
+            "key": "cpu",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 5,
+                "offset": 707
+              },
+              "end": {
+                "line": 17,
+                "column": 8,
+                "offset": 710
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 10,
+                "offset": 712
+              },
+              "end": {
+                "line": 17,
+                "column": 12,
+                "offset": 714
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 14,
+                "offset": 716
+              },
+              "end": {
+                "line": 17,
+                "column": 17,
+                "offset": 719
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "Main Memory",
+            "key": "main memory",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 5,
+                "offset": 724
+              },
+              "end": {
+                "line": 18,
+                "column": 16,
+                "offset": 735
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 6,
+                "offset": 774
+              },
+              "end": {
+                "line": 20,
+                "column": 8,
+                "offset": 776
+              }
+            }
+          },
+          "to": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 12,
+                "offset": 780
+              },
+              "end": {
+                "line": 20,
+                "column": 15,
+                "offset": 783
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 6,
+              "offset": 774
+            },
+            "end": {
+              "line": 20,
+              "column": 15,
+              "offset": 783
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 1,
+          "offset": 684
+        },
+        "end": {
+          "line": 22,
+          "column": 1,
+          "offset": 788
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "DL0408",
+      "severity": "info",
+      "message": "layout `grid` is not supported yet; using `bus`",
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 21,
+          "offset": 191
+        },
+        "end": {
+          "line": 5,
+          "column": 32,
+          "offset": 202
+        }
+      }
+    },
+    {
+      "code": "DL0409",
+      "severity": "info",
+      "message": "manual placement is not supported yet; ignored",
+      "span": {
+        "start": {
+          "line": 8,
+          "column": 1,
+          "offset": 389
+        },
+        "end": {
+          "line": 8,
+          "column": 29,
+          "offset": 417
+        }
+      }
+    },
+    {
+      "code": "DL0410",
+      "severity": "info",
+      "message": "addressed memory is not supported yet; treated as `Main Memory`",
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 41,
+          "offset": 518
+        },
+        "end": {
+          "line": 10,
+          "column": 55,
+          "offset": 532
+        }
+      }
+    },
+    {
+      "code": "DL0406",
+      "severity": "warning",
+      "message": "`Main Memory` is connected to itself; ignored",
+      "span": {
+        "start": {
+          "line": 11,
+          "column": 6,
+          "offset": 538
+        },
+        "end": {
+          "line": 11,
+          "column": 32,
+          "offset": 564
+        }
+      }
+    },
+    {
+      "code": "DL0401",
+      "severity": "error",
+      "message": "unknown keyword `buss`",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 1,
+          "offset": 736
+        },
+        "end": {
+          "line": 19,
+          "column": 5,
+          "offset": 740
+        }
+      },
+      "suggestion": "did you mean `bus`?"
+    }
+  ]
+}

@@ -12,13 +12,13 @@ import { measureIndent } from '../text.js';
 import { makeTitle } from '../title.js';
 
 /** Default levels expanded (D-014). */
-export const DEFAULT_OPEN = 2;
+const DEFAULT_OPEN = 2;
 
 const openValue: AttributeSpec<number | 'all'> = {
   parse: (raw) => (raw === 'all' ? 'all' : /^[1-9]\d{0,2}$/.test(raw) ? Number(raw) : undefined),
   rule: '`all` or a whole number from 1 to 999',
 };
-export const treeAttributes = { open: openValue } as const;
+const treeAttributes = { open: openValue } as const;
 
 const ITEM = /^([-*+])(?:([ \t]+)(.*))?$/;
 
@@ -46,7 +46,7 @@ interface Line {
   readonly titleAt: number;
 }
 
-export interface TreeResult {
+interface TreeResult {
   /** Absent for an empty tree (DL0201). */
   readonly block?: TreeBlock;
   readonly diagnostics: readonly Diagnostic[];

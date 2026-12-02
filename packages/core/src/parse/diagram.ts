@@ -22,13 +22,13 @@ import { nearest, SuggestionBudget } from '../suggest.js';
 import { Cursor, lex, problemSpan, spanOn, type Token } from './lexer.js';
 
 /** More elements than this gives DL0411. */
-export const CROWDED = 40;
+const CROWDED = 40;
 
 const layoutValue: AttributeSpec<LayoutName | 'tree' | 'grid'> = {
   parse: (raw) => (raw === 'bus' || raw === 'flow' || raw === 'tree' || raw === 'grid' ? raw : undefined),
   rule: '`bus` or `flow`',
 };
-export const diagramAttributes = { id: idValue, layout: layoutValue, title: textValue } as const;
+const diagramAttributes = { id: idValue, layout: layoutValue, title: textValue } as const;
 
 const KEYWORDS = ['box', 'wire', 'bus', 'at'] as const;
 
@@ -42,7 +42,7 @@ interface PendingConnection extends Connection {
   readonly bus?: string;
 }
 
-export interface DiagramResult {
+interface DiagramResult {
   readonly block: DiagramBlock;
   readonly diagnostics: readonly Diagnostic[];
 }

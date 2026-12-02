@@ -1,0 +1,319 @@
+{
+  "file": "front-matter-and-attributes.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "\n# Edge cases: front matter and attributes\n\nThe front matter above is YAML. Dialect reads only `theme`; `ocean` is reserved for future presets, so it gives DL0105 and is ignored. Other keys, such as `tags`, are left for other tools.\n\nFence attributes Dialect does not know are ignored with DL0101; a bad value falls back to the default (DL0102); a repeated attribute uses its first value (DL0103).\n\n",
+      "span": {
+        "start": {
+          "line": 6,
+          "column": 1,
+          "offset": 82
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 481
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Fundamentals of programming",
+          "text": "Fundamentals of programming",
+          "key": "fundamentals of programming",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 1,
+              "offset": 517
+            },
+            "end": {
+              "line": 14,
+              "column": 28,
+              "offset": 544
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "Data types",
+              "text": "Data types",
+              "key": "data types",
+              "span": {
+                "start": {
+                  "line": 15,
+                  "column": 3,
+                  "offset": 547
+                },
+                "end": {
+                  "line": 15,
+                  "column": 13,
+                  "offset": 557
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 1,
+                "offset": 545
+              },
+              "end": {
+                "line": 15,
+                "column": 13,
+                "offset": 557
+              }
+            }
+          },
+          {
+            "id": "tree0.n2",
+            "title": {
+              "source": "Programming concepts",
+              "text": "Programming concepts",
+              "key": "programming concepts",
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 3,
+                  "offset": 560
+                },
+                "end": {
+                  "line": 16,
+                  "column": 23,
+                  "offset": 580
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n3",
+                "title": {
+                  "source": "Iteration",
+                  "text": "Iteration",
+                  "key": "iteration",
+                  "span": {
+                    "start": {
+                      "line": 17,
+                      "column": 5,
+                      "offset": 585
+                    },
+                    "end": {
+                      "line": 17,
+                      "column": 14,
+                      "offset": 594
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 3,
+                    "offset": 583
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 14,
+                    "offset": 594
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 1,
+                "offset": 558
+              },
+              "end": {
+                "line": 16,
+                "column": 23,
+                "offset": 580
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 14,
+            "column": 1,
+            "offset": 517
+          },
+          "end": {
+            "line": 14,
+            "column": 28,
+            "offset": 544
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 481
+        },
+        "end": {
+          "line": 19,
+          "column": 1,
+          "offset": 599
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nA closing fence with nothing to close is shown as text (DL0107):\n\n:::\n\nAn animation with no `for=` cannot be played, so it gives DL0501 and is shown as its source text:\n\n",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 1,
+          "offset": 599
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 770
+        }
+      }
+    },
+    {
+      "type": "source-fallback",
+      "id": "animation0",
+      "language": "animation",
+      "source": "```animation\n1: PC -> MAR\n```\n",
+      "reason": "DL0501",
+      "span": {
+        "start": {
+          "line": 26,
+          "column": 1,
+          "offset": 770
+        },
+        "end": {
+          "line": 29,
+          "column": 1,
+          "offset": 800
+        }
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "DL0105",
+      "severity": "info",
+      "message": "theme `ocean` is reserved for future presets; ignored",
+      "span": {
+        "start": {
+          "line": 3,
+          "column": 1,
+          "offset": 45
+        },
+        "end": {
+          "line": 3,
+          "column": 13,
+          "offset": 57
+        }
+      },
+      "suggestion": "use `theme: light` or `theme: dark`"
+    },
+    {
+      "code": "DL0102",
+      "severity": "warning",
+      "message": "invalid value `lots` for `open`: `all` or a whole number from 1 to 999",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 9,
+          "offset": 489
+        },
+        "end": {
+          "line": 13,
+          "column": 18,
+          "offset": 498
+        }
+      }
+    },
+    {
+      "code": "DL0101",
+      "severity": "warning",
+      "message": "unknown attribute `colour` for `tree`; ignored",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 19,
+          "offset": 499
+        },
+        "end": {
+          "line": 13,
+          "column": 29,
+          "offset": 509
+        }
+      },
+      "suggestion": "known attributes: `open`"
+    },
+    {
+      "code": "DL0103",
+      "severity": "warning",
+      "message": "attribute `open` given twice; using the first",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 30,
+          "offset": 510
+        },
+        "end": {
+          "line": 13,
+          "column": 36,
+          "offset": 516
+        }
+      }
+    },
+    {
+      "code": "DL0107",
+      "severity": "warning",
+      "message": "closing fence with nothing to close",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 1,
+          "offset": 666
+        },
+        "end": {
+          "line": 22,
+          "column": 4,
+          "offset": 669
+        }
+      }
+    },
+    {
+      "code": "DL0501",
+      "severity": "error",
+      "message": "animation has no `for=`",
+      "span": {
+        "start": {
+          "line": 26,
+          "column": 1,
+          "offset": 770
+        },
+        "end": {
+          "line": 27,
+          "column": 1,
+          "offset": 783
+        }
+      },
+      "suggestion": "name the diagram it plays on: add `for=cpu` to the fence, and `id=cpu` to the diagram"
+    }
+  ]
+}

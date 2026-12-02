@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- M1 audit follow-ups: AST and HTML snapshots of every fixture with determinism checks (A1-10); a dead-export check in `pnpm check` (A1-13); edge-case fixtures for diagrams, animations, front matter and attributes (A1-09). The DL0501 suggestion no longer prints a stray fence.
 - Inline fallback sections (WBS 3.3.6): duplicate pages show inline as plain sections and orphan pages as collapsed sections where written, with keyboard focus styling; collapsed orphans open for printing.
 - Card sizing and transition (WBS 3.3.5): cards with a diagram or table widen to fit it while prose keeps a 72ch measure; the header stays put while the body scrolls. Cards grow from the clicked node and shrink back on close (the sheet slides up on phones); no motion under reduced motion. New `long-page.md` fixture.
 - Bottom sheet (WBS 3.3.4): below 640 px a card is a full-height bottom sheet with a grab handle; swipe its header down to dismiss. Touch targets are at least 44 px on touch screens.

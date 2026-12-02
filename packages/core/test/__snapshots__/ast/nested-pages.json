@@ -1,0 +1,416 @@
+{
+  "file": "nested-pages.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Nested pages\n\nA page can hold another page. Make the outer fence longer than the inner one: here `::::` outside and `:::` inside. Both pages open from nodes of the tree.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 173
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer systems",
+          "text": "Computer systems",
+          "key": "computer systems",
+          "span": {
+            "start": {
+              "line": 6,
+              "column": 1,
+              "offset": 181
+            },
+            "end": {
+              "line": 6,
+              "column": 17,
+              "offset": 197
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "4.6 Fundamentals of computer systems",
+              "text": "4.6 Fundamentals of computer systems",
+              "key": "4.6 fundamentals of computer systems",
+              "span": {
+                "start": {
+                  "line": 7,
+                  "column": 3,
+                  "offset": 200
+                },
+                "end": {
+                  "line": 7,
+                  "column": 39,
+                  "offset": 236
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1,
+                "offset": 198
+              },
+              "end": {
+                "line": 7,
+                "column": 39,
+                "offset": 236
+              }
+            }
+          },
+          {
+            "id": "tree0.n2",
+            "title": {
+              "source": "4.7 Fundamentals of computer organisation and architecture",
+              "text": "4.7 Fundamentals of computer organisation and architecture",
+              "key": "4.7 fundamentals of computer organisation and architecture",
+              "span": {
+                "start": {
+                  "line": 8,
+                  "column": 3,
+                  "offset": 239
+                },
+                "end": {
+                  "line": 8,
+                  "column": 61,
+                  "offset": 297
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n3",
+                "title": {
+                  "source": "4.7.1 Internal hardware components of a computer",
+                  "text": "4.7.1 Internal hardware components of a computer",
+                  "key": "4.7.1 internal hardware components of a computer",
+                  "span": {
+                    "start": {
+                      "line": 9,
+                      "column": 5,
+                      "offset": 302
+                    },
+                    "end": {
+                      "line": 9,
+                      "column": 53,
+                      "offset": 350
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 9,
+                    "column": 3,
+                    "offset": 300
+                  },
+                  "end": {
+                    "line": 9,
+                    "column": 53,
+                    "offset": 350
+                  }
+                }
+              },
+              {
+                "id": "tree0.n4",
+                "title": {
+                  "source": "4.7.3 The processor and its components",
+                  "text": "4.7.3 The processor and its components",
+                  "key": "4.7.3 the processor and its components",
+                  "span": {
+                    "start": {
+                      "line": 10,
+                      "column": 5,
+                      "offset": 355
+                    },
+                    "end": {
+                      "line": 10,
+                      "column": 43,
+                      "offset": 393
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 10,
+                    "column": 3,
+                    "offset": 353
+                  },
+                  "end": {
+                    "line": 10,
+                    "column": 43,
+                    "offset": 393
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 1,
+                "offset": 237
+              },
+              "end": {
+                "line": 8,
+                "column": 61,
+                "offset": 297
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 181
+          },
+          "end": {
+            "line": 6,
+            "column": 17,
+            "offset": 197
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 173
+        },
+        "end": {
+          "line": 12,
+          "column": 1,
+          "offset": 398
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 12,
+          "column": 1,
+          "offset": 398
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 399
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "4.7 Fundamentals of computer organisation and architecture",
+        "text": "4.7 Fundamentals of computer organisation and architecture",
+        "key": "4.7 fundamentals of computer organisation and architecture",
+        "span": {
+          "start": {
+            "line": 13,
+            "column": 10,
+            "offset": 408
+          },
+          "end": {
+            "line": 13,
+            "column": 68,
+            "offset": 466
+          }
+        }
+      },
+      "fenceLength": 4,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "How a computer is put together, from the processor to its buses.\n\n",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 1,
+              "offset": 467
+            },
+            "end": {
+              "line": 16,
+              "column": 1,
+              "offset": 533
+            }
+          }
+        },
+        {
+          "type": "page",
+          "id": "page1",
+          "title": {
+            "source": "4.7.1 Internal hardware components of a computer",
+            "text": "4.7.1 Internal hardware components of a computer",
+            "key": "4.7.1 internal hardware components of a computer",
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 9,
+                "offset": 541
+              },
+              "end": {
+                "line": 16,
+                "column": 57,
+                "offset": 589
+              }
+            }
+          },
+          "fenceLength": 3,
+          "children": [
+            {
+              "type": "markdown",
+              "source": "The **processor**, **main memory**, the **address**, **data** and **control buses**, and **I/O controllers**.\n",
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 1,
+                  "offset": 590
+                },
+                "end": {
+                  "line": 18,
+                  "column": 1,
+                  "offset": 700
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 1,
+              "offset": 533
+            },
+            "end": {
+              "line": 19,
+              "column": 1,
+              "offset": 704
+            }
+          }
+        },
+        {
+          "type": "markdown",
+          "source": "\n",
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 1,
+              "offset": 704
+            },
+            "end": {
+              "line": 20,
+              "column": 1,
+              "offset": 705
+            }
+          }
+        },
+        {
+          "type": "page",
+          "id": "page2",
+          "title": {
+            "source": "4.7.3 The processor and its components",
+            "text": "4.7.3 The processor and its components",
+            "key": "4.7.3 the processor and its components",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 9,
+                "offset": 713
+              },
+              "end": {
+                "line": 20,
+                "column": 47,
+                "offset": 751
+              }
+            }
+          },
+          "fenceLength": 3,
+          "children": [
+            {
+              "type": "markdown",
+              "source": "| Register | Holds |\n|----------|-------|\n| PC | Address of the next instruction |\n| MAR | Address being read or written |\n| MDR | Data being read or written |\n| CIR | The instruction being decoded |\n",
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 1,
+                  "offset": 752
+                },
+                "end": {
+                  "line": 27,
+                  "column": 1,
+                  "offset": 952
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 1,
+              "offset": 705
+            },
+            "end": {
+              "line": 28,
+              "column": 1,
+              "offset": 956
+            }
+          }
+        },
+        {
+          "type": "markdown",
+          "source": "\n",
+          "span": {
+            "start": {
+              "line": 28,
+              "column": 1,
+              "offset": 956
+            },
+            "end": {
+              "line": 29,
+              "column": 1,
+              "offset": 957
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 399
+        },
+        "end": {
+          "line": 30,
+          "column": 1,
+          "offset": 962
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

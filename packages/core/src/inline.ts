@@ -13,7 +13,7 @@
  * It is checked differentially against markdown-it (test/inline.differential.test.ts).
  */
 
-export interface InlineText {
+interface InlineText {
   /** Plain text: markup removed, link text and image alt kept. */
   readonly text: string;
   /** Number of links and images whose target is dropped when the title is shown (DL0305). */
@@ -51,7 +51,7 @@ export function inlineText(source: string, references: ReadonlySet<string> = new
 }
 
 /** Reference label matching (CommonMark: case-fold, collapse whitespace). */
-export function normalizeLabel(label: string): string {
+function normalizeLabel(label: string): string {
   return label.trim().replace(/\s+/g, ' ').toLowerCase().toUpperCase();
 }
 

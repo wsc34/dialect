@@ -69,7 +69,7 @@ const severities = {
   DL0902: 'info',
 } as const satisfies Record<`DL${number}`, Severity>;
 
-export type KnownCode = keyof typeof severities;
+type KnownCode = keyof typeof severities;
 
 export const ALL_CODES = Object.keys(severities) as readonly KnownCode[];
 

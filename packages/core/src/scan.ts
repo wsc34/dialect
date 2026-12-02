@@ -22,7 +22,7 @@ import type { Diagnostic, SourceSpan } from './ast.js';
 import { diagnostic } from './diagnostics.js';
 import { charSpan, lineSpan, leadingSpaces, splitLines, type Line } from './source.js';
 
-export type DialectLanguage = 'tree' | 'diagram' | 'animation';
+type DialectLanguage = 'tree' | 'diagram' | 'animation';
 
 /** One line of a fence's content, with the fence's indentation removed. */
 export interface ContentLine {
@@ -40,7 +40,7 @@ export interface FrontMatterNode {
   readonly span: SourceSpan;
 }
 
-export interface MarkdownNode {
+interface MarkdownNode {
   readonly kind: 'markdown';
   readonly span: SourceSpan;
 }

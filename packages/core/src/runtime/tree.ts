@@ -20,8 +20,6 @@
 import { isCardPage } from './cards.js';
 import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 
-export { PAGE_REQUEST, type PageRequestDetail } from './events.js';
-
 const SVG = 'http://www.w3.org/2000/svg';
 const CHEVRON = 'M9 7l5 5-5 5z';
 const ITEM = '[role="treeitem"]';

@@ -7,7 +7,7 @@
  */
 
 /** The part of IntersectionObserver this module needs. */
-export interface ObserverLike<T> {
+interface ObserverLike<T> {
   observe(target: T): void;
   unobserve(target: T): void;
 }

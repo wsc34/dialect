@@ -1,0 +1,7 @@
+animation-edge-cases.md:19:1 info DL0508 step 3 is empty; it pauses for one step
+animation-edge-cases.md:20:4 warning DL0504 write transfers left to right; read as "Main Memory -> MDR"
+  suggestion: write "Main Memory -> MDR"
+animation-edge-cases.md:22:1 warning DL0505 step 6 is missing
+  suggestion: steps still run in the order written
+animation-edge-cases.md:22:13 info DL0510 computed values are not supported yet; shown as "PC + 1"
+  suggestion: computed values are reserved for a later version

@@ -11,7 +11,7 @@ import type { Name, SourceSpan } from '../ast.js';
 import type { ContentLine } from '../scan.js';
 import { cleanText, textKey } from '../text.js';
 
-export type Arrow = '->' | '<-' | '<->' | '~>';
+type Arrow = '->' | '<-' | '<->' | '~>';
 
 export type Token =
   | { readonly kind: 'word'; readonly text: string; readonly from: number; readonly to: number }
@@ -23,7 +23,7 @@ export type Token =
 const ARROWS: readonly Arrow[] = ['<->', '->', '<-', '~>'];
 const PUNCT = new Set([':', ',', ';', '[', ']', '=']);
 
-export interface LexOptions {
+interface LexOptions {
   /** Treat `{` and `}` as punctuation (animation computed values, DL0510). */
   readonly braces?: boolean;
 }

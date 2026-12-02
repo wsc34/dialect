@@ -17,8 +17,11 @@
 <nav aria-label="Fixtures"><ul class="g-toc">
 <li><a href="#g-aqa-7517">aqa-7517.md</a></li>
 <li><a href="#g-animation-binding">animation-binding.md</a></li>
+<li><a href="#g-animation-edge-cases">animation-edge-cases.md</a></li>
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
+<li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
 <li><a href="#g-duplicate-pages">duplicate-pages.md</a></li>
+<li><a href="#g-front-matter-and-attributes">front-matter-and-attributes.md</a></li>
 <li><a href="#g-long-page">long-page.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
 <li><a href="#g-orphan-page">orphan-page.md</a></li>
@@ -189,6 +192,53 @@ start: ACC = 5
 </div>
 </div>
 </section>
+<section class="g-fixture" id="g-animation-edge-cases" aria-labelledby="g-animation-edge-cases-title">
+<h2 id="g-animation-edge-cases-title">animation-edge-cases.md</h2>
+<p class="g-summary">0 errors, 2 warnings, 2 info</p>
+<ul class="g-diagnostics"><li class="g-info"><code>animation-edge-cases.md:19:1 info DL0508 step 3 is empty; it pauses for one step</code></li><li class="g-warning"><code>animation-edge-cases.md:20:4 warning DL0504 write transfers left to right; read as &quot;Main Memory -&gt; MDR&quot;
+  suggestion: write &quot;Main Memory -&gt; MDR&quot;</code></li><li class="g-warning"><code>animation-edge-cases.md:22:1 warning DL0505 step 6 is missing
+  suggestion: steps still run in the order written</code></li><li class="g-info"><code>animation-edge-cases.md:22:13 info DL0510 computed values are not supported yet; shown as &quot;PC + 1&quot;
+  suggestion: computed values are reserved for a later version</code></li></ul>
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-animation-edge-cases-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-animation-edge-cases-title g-animation-edge-cases-source"><code># Edge cases: animations
+
+Step 3 is empty, so the animation pauses for one step (DL0508). Step 2 sends a signal (`~&gt;`): it travels like a transfer, but the destination keeps its value. Step 4 writes its transfer right to left, which works with a warning (DL0504). There is no step 6 (DL0505). Step 7 sets a computed value, shown as its text for now (DL0510).
+
+```diagram id=cpu
+box CPU: CU, PC, MAR, MDR, CIR
+box Main Memory
+wire PC -&gt; MAR
+wire MDR -&gt; CIR
+bus address: MAR -&gt; Main Memory
+bus data: MDR &lt;-&gt; Main Memory
+bus control: CU &lt;-&gt; Main Memory
+```
+
+```animation for=cpu name=&quot;Fetch, with edge cases&quot;
+start: PC = 0
+1: caption &quot;Copy the address&quot;; PC -&gt; MAR
+2: MAR -&gt; Main Memory; &quot;read&quot;: CU ~&gt; Main Memory
+3:
+4: MDR &lt;- Main Memory
+5: MDR -&gt; CIR
+7: set PC = { PC + 1 }
+```
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Edge cases: animations</h4>
+<p>Step 3 is empty, so the animation pauses for one step (DL0508). Step 2 sends a signal (<code>~&gt;</code>): it travels like a transfer, but the destination keeps its value. Step 4 writes its transfer right to left, which works with a warning (DL0504). There is no step 6 (DL0505). Step 7 sets a computed value, shown as its text for now (DL0510).</p>
+<dl-diagram id="dl_animation-edge-cases_diagram0" data-diagram-id="cpu" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of CPU and Main Memory</figcaption><ul class="dl-elements"><li>CPU<ul><li>CU</li><li>PC</li><li>MAR</li><li>MDR</li><li>CIR</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>PC → MAR</li><li>MDR → CIR</li><li>address bus: MAR → Main Memory</li><li>data bus: MDR ↔ Main Memory</li><li>control bus: CU ↔ Main Memory</li></ul></figure></dl-diagram>
+<dl-animation id="dl_animation-edge-cases_animation0" data-for="dl_animation-edge-cases_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Fetch, with edge cases</p><p class="dl-start">Start: PC = 0</p><ol class="dl-steps"><li>Copy the address</li><li>MAR → Main Memory; read: CU → Main Memory (signal)</li><li>pause</li><li>Main Memory → MDR</li><li>MDR → CIR</li><li>PC set to PC + 1</li></ol></div></dl-animation>
+
+</div>
+</div>
+</div>
+</section>
 <section class="g-fixture" id="g-deep-tree" aria-labelledby="g-deep-tree-title">
 <h2 id="g-deep-tree-title">deep-tree.md</h2>
 <p class="g-summary">No diagnostics</p>
@@ -264,6 +314,50 @@ A finite state machine has a fixed set of states and moves between them on each 
 </div>
 </div>
 </section>
+<section class="g-fixture" id="g-diagram-edge-cases" aria-labelledby="g-diagram-edge-cases-title">
+<h2 id="g-diagram-edge-cases-title">diagram-edge-cases.md</h2>
+<p class="g-summary">1 errors, 1 warnings, 3 info</p>
+<ul class="g-diagnostics"><li class="g-info"><code>diagram-edge-cases.md:5:21 info DL0408 layout &quot;grid&quot; is not supported yet; using &quot;bus&quot;</code></li><li class="g-info"><code>diagram-edge-cases.md:8:1 info DL0409 manual placement is not supported yet; ignored</code></li><li class="g-info"><code>diagram-edge-cases.md:10:41 info DL0410 addressed memory is not supported yet; treated as &quot;Main Memory&quot;</code></li><li class="g-warning"><code>diagram-edge-cases.md:11:6 warning DL0406 &quot;Main Memory&quot; is connected to itself; ignored</code></li><li class="g-error"><code>diagram-edge-cases.md:19:1 error DL0401 unknown keyword &quot;buss&quot;
+  suggestion: did you mean &quot;bus&quot;?</code></li></ul>
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-diagram-edge-cases-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-diagram-edge-cases-title g-diagram-edge-cases-source"><code># Edge cases: diagrams
+
+Long labels are kept in full. Syntax reserved for later versions gives an info diagnostic and is ignored, so the rest of the diagram still works.
+
+```diagram id=cache layout=grid title=&quot;A processor with a very long descriptive label next to its cache&quot;
+box Central processing unit with two cores: Arithmetic and logic unit, Level 1 instruction cache
+box Main Memory
+at Main Memory: row 1, col 2
+wire Arithmetic and logic unit -&gt; Level 1 instruction cache
+bus data: Level 1 instruction cache &lt;-&gt; Main Memory[0]
+wire Main Memory -&gt; Main Memory
+```
+
+A misspelt keyword gives DL0401. That line and the rest of the diagram are shown as written, so nothing is lost.
+
+```diagram id=typo
+box CPU: PC, MAR
+box Main Memory
+buss address: MAR -&gt; Main Memory
+wire PC -&gt; MAR
+```
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Edge cases: diagrams</h4>
+<p>Long labels are kept in full. Syntax reserved for later versions gives an info diagnostic and is ignored, so the rest of the diagram still works.</p>
+<dl-diagram id="dl_diagram-edge-cases_diagram0" data-diagram-id="cache" data-layout="bus"><figure class="dl-figure"><figcaption>A processor with a very long descriptive label next to its cache</figcaption><ul class="dl-elements"><li>Central processing unit with two cores<ul><li>Arithmetic and logic unit</li><li>Level 1 instruction cache</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>Arithmetic and logic unit → Level 1 instruction cache</li><li>data bus: Level 1 instruction cache ↔ Main Memory</li></ul></figure></dl-diagram>
+<p>A misspelt keyword gives DL0401. That line and the rest of the diagram are shown as written, so nothing is lost.</p>
+<dl-diagram id="dl_diagram-edge-cases_diagram1" data-diagram-id="typo" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of CPU and Main Memory</figcaption><ul class="dl-elements"><li>CPU<ul><li>PC</li><li>MAR</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>PC → MAR</li></ul><div class="dl-not-understood"><p>Not understood (shown as written):</p><ul><li><code>buss address: MAR -&gt; Main Memory</code></li></ul></div></figure></dl-diagram>
+
+</div>
+</div>
+</div>
+</section>
 <section class="g-fixture" id="g-duplicate-pages" aria-labelledby="g-duplicate-pages-title">
 <h2 id="g-duplicate-pages-title">duplicate-pages.md</h2>
 <p class="g-summary">1 errors, 0 warnings, 0 info</p>
@@ -302,6 +396,65 @@ This second page has the same title. It appears inline, as a plain section.
 <section class="dl-page dl-duplicate" id="duplicate-pages_4-5-1-number-systems-2"><h5>4.5.1 Number systems</h5>
 <p>This second page has the same title. It appears inline, as a plain section.</p>
 </section>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-front-matter-and-attributes" aria-labelledby="g-front-matter-and-attributes-title">
+<h2 id="g-front-matter-and-attributes-title">front-matter-and-attributes.md</h2>
+<p class="g-summary">1 errors, 4 warnings, 1 info</p>
+<ul class="g-diagnostics"><li class="g-info"><code>front-matter-and-attributes.md:3:1 info DL0105 theme &quot;ocean&quot; is reserved for future presets; ignored
+  suggestion: use &quot;theme: light&quot; or &quot;theme: dark&quot;</code></li><li class="g-warning"><code>front-matter-and-attributes.md:13:9 warning DL0102 invalid value &quot;lots&quot; for &quot;open&quot;: &quot;all&quot; or a whole number from 1 to 999</code></li><li class="g-warning"><code>front-matter-and-attributes.md:13:19 warning DL0101 unknown attribute &quot;colour&quot; for &quot;tree&quot;; ignored
+  suggestion: known attributes: &quot;open&quot;</code></li><li class="g-warning"><code>front-matter-and-attributes.md:13:30 warning DL0103 attribute &quot;open&quot; given twice; using the first</code></li><li class="g-warning"><code>front-matter-and-attributes.md:22:1 warning DL0107 closing fence with nothing to close</code></li><li class="g-error"><code>front-matter-and-attributes.md:26:1 error DL0501 animation has no &quot;for=&quot;
+  suggestion: name the diagram it plays on: add &quot;for=cpu&quot; to the fence, and &quot;id=cpu&quot; to the diagram</code></li></ul>
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-front-matter-and-attributes-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-front-matter-and-attributes-title g-front-matter-and-attributes-source"><code>---
+title: Front matter and fence attributes
+theme: ocean
+tags: [notes, demo]
+---
+
+# Edge cases: front matter and attributes
+
+The front matter above is YAML. Dialect reads only `theme`; `ocean` is reserved for future presets, so it gives DL0105 and is ignored. Other keys, such as `tags`, are left for other tools.
+
+Fence attributes Dialect does not know are ignored with DL0101; a bad value falls back to the default (DL0102); a repeated attribute uses its first value (DL0103).
+
+```tree open=lots colour=red open=1
+Fundamentals of programming
+- Data types
+- Programming concepts
+  - Iteration
+```
+
+A closing fence with nothing to close is shown as text (DL0107):
+
+:::
+
+An animation with no `for=` cannot be played, so it gives DL0501 and is shown as its source text:
+
+```animation
+1: PC -&gt; MAR
+```
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Edge cases: front matter and attributes</h4>
+<p>The front matter above is YAML. Dialect reads only <code>theme</code>; <code>ocean</code> is reserved for future presets, so it gives DL0105 and is ignored. Other keys, such as <code>tags</code>, are left for other tools.</p>
+<p>Fence attributes Dialect does not know are ignored with DL0101; a bad value falls back to the default (DL0102); a repeated attribute uses its first value (DL0103).</p>
+<dl-tree id="dl_front-matter-and-attributes_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_front-matter-and-attributes_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Fundamentals of programming</span></span><ul><li id="dl_front-matter-and-attributes_tree0.n1"><span class="dl-node"><span class="dl-label">Data types</span></span></li><li id="dl_front-matter-and-attributes_tree0.n2"><span class="dl-node"><span class="dl-label">Programming concepts</span></span><ul><li id="dl_front-matter-and-attributes_tree0.n3"><span class="dl-node"><span class="dl-label">Iteration</span></span></li></ul></li></ul></li></ul></div></dl-tree>
+<p>A closing fence with nothing to close is shown as text (DL0107):</p>
+<p>:::</p>
+<p>An animation with no <code>for=</code> cannot be played, so it gives DL0501 and is shown as its source text:</p>
+<pre class="dl-source" id="dl_front-matter-and-attributes_animation0" data-language="animation"><code>```animation
+1: PC -&gt; MAR
+```
+</code></pre>
 
 </div>
 </div>

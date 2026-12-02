@@ -45,7 +45,7 @@ interface Parts {
   readonly back: HTMLButtonElement;
 }
 
-export class CardManager {
+class CardManager {
   private static instance: CardManager | undefined;
 
   static for(doc: Document): CardManager {

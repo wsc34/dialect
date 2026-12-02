@@ -12,9 +12,7 @@ import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
 import { TreeController } from './tree.js';
 
-export { PAGE_REQUEST, type PageRequestDetail } from './events.js';
-
-export const READY = 'data-dl-ready';
+const READY = 'data-dl-ready';
 
 const upgrader = new LazyUpgrader<DialectElement>(
   typeof IntersectionObserver === 'function'
@@ -31,7 +29,7 @@ const upgrader = new LazyUpgrader<DialectElement>(
     console.error(`Dialect: <${target.localName}> could not start; showing its static form.`, error),
 );
 
-export abstract class DialectElement extends HTMLElement implements Upgradable {
+abstract class DialectElement extends HTMLElement implements Upgradable {
   connectedCallback(): void {
     upgrader.add(this);
   }
@@ -55,7 +53,7 @@ export abstract class DialectElement extends HTMLElement implements Upgradable {
 }
 
 /** Tree (WBS 3.2.x): see tree.ts. Without JavaScript the static list is fully expanded (FR-93). */
-export class DlTree extends DialectElement {
+class DlTree extends DialectElement {
   protected enhance(): void {
     const list = this.querySelector<HTMLUListElement>(':scope > .dl-tree > ul');
     if (list) new TreeController(this, list).start(this.dataset['open'] ?? '2');
@@ -67,7 +65,7 @@ export class DlTree extends DialectElement {
  * so it would never come into view, and its content must move into a template before anything
  * inside it starts (FR-35).
  */
-export class DlPage extends DialectElement {
+class DlPage extends DialectElement {
   override connectedCallback(): void {
     const doc = this.ownerDocument;
     if (doc.readyState === 'loading') {
@@ -84,16 +82,16 @@ export class DlPage extends DialectElement {
   }
 }
 
-export class DlDiagram extends DialectElement {
+class DlDiagram extends DialectElement {
   protected enhance(): void {}
 }
 
-export class DlAnimation extends DialectElement {
+class DlAnimation extends DialectElement {
   protected enhance(): void {}
 }
 
 /** `dl-page` first: card content moves into its template before anything inside it starts. */
-export const ELEMENTS: Readonly<Record<string, CustomElementConstructor>> = {
+const ELEMENTS: Readonly<Record<string, CustomElementConstructor>> = {
   'dl-page': DlPage,
   'dl-tree': DlTree,
   'dl-diagram': DlDiagram,

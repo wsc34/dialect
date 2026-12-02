@@ -11,7 +11,7 @@
   "scripts": {
     "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm check:exports && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:types": "tsc --noEmit -p tsconfig.typetests.json",
     "lint": "eslint .",
@@ -23,7 +23,8 @@
     "e2e": "playwright test",
     "contrast": "node docs/design/check-contrast.mjs",
     "check:size": "pnpm build && node scripts/check-size.mjs",
-    "check:licences": "node scripts/check-licences.mjs"
+    "check:licences": "node scripts/check-licences.mjs",
+    "check:exports": "node scripts/check-dead-exports.mjs --self-test"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

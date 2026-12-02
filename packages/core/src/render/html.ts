@@ -29,7 +29,7 @@ export function ident(value: string): string {
  * HTML id of an internal block or node (e.g. `dl_tree0`, `dl_tree0.n7`). Page slugs use only
  * `[a-z0-9-]`, so the `_` keeps the two id spaces from ever colliding.
  */
-export function internalId(id: string): string {
+function internalId(id: string): string {
   return ident(`dl_${id}`);
 }
 

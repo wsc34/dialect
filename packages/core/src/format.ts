@@ -40,7 +40,7 @@ function plain(text: string): string {
 }
 
 /** Escapes C0, DEL, C1 and bidirectional-control characters as \u{…}. */
-export function safe(text: string): string {
+function safe(text: string): string {
   let out = '';
   for (const ch of text) {
     const code = ch.codePointAt(0) as number;

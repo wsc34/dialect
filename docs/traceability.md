@@ -16,7 +16,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | FR-01 | M | 7.1.1 | `mdit/commonmark-gfm.test.ts` |
-| FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `core/snapshots/aqa-7517.ast.test.ts` |
+| FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `packages/core/test/snapshots.test.ts` (AST snapshot of every fixture) ✓ |
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
 | FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
@@ -94,8 +94,8 @@ Test locations:
 | NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |
 | NFR-07 | M | 3.1.3, 8.2.2 | CI job `e2e` (Chromium, Firefox, WebKit) ✓, visual baselines `e2e/visual/` ✓; `audit:M5, M7 Safari/iOS` |
 | NFR-08 | M | 2.4.2 | `packages/core/test/robustness/fuzz.test.ts` (10 000 mutated fixtures; no throw, balanced HTML, spans in range) ✓ |
-| NFR-09 | M | 2.5.1 | `packages/core/test/compile.test.ts` (same input, same bytes; HTML snapshot) ✓ |
-| NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |
+| NFR-09 | M | 2.5.1 | `packages/core/test/snapshots.test.ts` (every fixture parsed and compiled twice; AST and HTML snapshots compared again in fresh CI runs on Node 24 and 26) ✓ |
+| NFR-10 | M | 2.1.1, 2.1.2 | `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm check:exports` (`scripts/check-dead-exports.mjs`, with a self-test; in `pnpm check`) ✓ |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px |
 | NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |

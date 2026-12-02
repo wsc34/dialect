@@ -1,0 +1,177 @@
+{
+  "file": "orphan-page.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Edge case: a page no node opens\n\nThe page title below has a typo, so no tree node matches it. It gives warning DL0303 with a suggestion, and is shown inline as a collapsible section.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 186
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer systems",
+          "text": "Computer systems",
+          "key": "computer systems",
+          "span": {
+            "start": {
+              "line": 6,
+              "column": 1,
+              "offset": 194
+            },
+            "end": {
+              "line": 6,
+              "column": 17,
+              "offset": 210
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "4.6 Fundamentals of computer systems",
+              "text": "4.6 Fundamentals of computer systems",
+              "key": "4.6 fundamentals of computer systems",
+              "span": {
+                "start": {
+                  "line": 7,
+                  "column": 3,
+                  "offset": 213
+                },
+                "end": {
+                  "line": 7,
+                  "column": 39,
+                  "offset": 249
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1,
+                "offset": 211
+              },
+              "end": {
+                "line": 7,
+                "column": 39,
+                "offset": 249
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 194
+          },
+          "end": {
+            "line": 6,
+            "column": 17,
+            "offset": 210
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 186
+        },
+        "end": {
+          "line": 9,
+          "column": 1,
+          "offset": 254
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 1,
+          "offset": 254
+        },
+        "end": {
+          "line": 10,
+          "column": 1,
+          "offset": 255
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "4.6 Fundementals of computer systems",
+        "text": "4.6 Fundementals of computer systems",
+        "key": "4.6 fundementals of computer systems",
+        "span": {
+          "start": {
+            "line": 10,
+            "column": 9,
+            "offset": 263
+          },
+          "end": {
+            "line": 10,
+            "column": 45,
+            "offset": 299
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "Hardware and software, classification of software, system software.\n",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 1,
+              "offset": 300
+            },
+            "end": {
+              "line": 12,
+              "column": 1,
+              "offset": 368
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 1,
+          "offset": 255
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 372
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

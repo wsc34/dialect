@@ -1,0 +1,6 @@
+diagram-edge-cases.md:5:21 info DL0408 layout "grid" is not supported yet; using "bus"
+diagram-edge-cases.md:8:1 info DL0409 manual placement is not supported yet; ignored
+diagram-edge-cases.md:10:41 info DL0410 addressed memory is not supported yet; treated as "Main Memory"
+diagram-edge-cases.md:11:6 warning DL0406 "Main Memory" is connected to itself; ignored
+diagram-edge-cases.md:19:1 error DL0401 unknown keyword "buss"
+  suggestion: did you mean "bus"?

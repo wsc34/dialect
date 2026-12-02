@@ -36,12 +36,12 @@ export function splitLines(source: string): Line[] {
 }
 
 /** Position of the character at 0-based `index` within `line`. */
-export function posIn(line: Line, index: number): SourcePos {
+function posIn(line: Line, index: number): SourcePos {
   return { line: line.number, column: index + 1, offset: line.start + index };
 }
 
 /** Position just after `line`, including its terminator. */
-export function posAfter(line: Line): SourcePos {
+function posAfter(line: Line): SourcePos {
   return line.next > line.end
     ? { line: line.number + 1, column: 1, offset: line.next }
     : { line: line.number, column: line.end - line.start + 1, offset: line.next };

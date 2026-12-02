@@ -1,0 +1,545 @@
+{
+  "file": "long-page.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# A long page\n\nA card whose content is longer than the screen. The card's header and close button stay in view while its body scrolls. Prose keeps a readable line length, and the diagram may be wider than the prose.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 217
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Memory",
+          "text": "Memory",
+          "key": "memory",
+          "span": {
+            "start": {
+              "line": 6,
+              "column": 1,
+              "offset": 225
+            },
+            "end": {
+              "line": 6,
+              "column": 7,
+              "offset": 231
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "Registers",
+              "text": "Registers",
+              "key": "registers",
+              "span": {
+                "start": {
+                  "line": 7,
+                  "column": 3,
+                  "offset": 234
+                },
+                "end": {
+                  "line": 7,
+                  "column": 12,
+                  "offset": 243
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1,
+                "offset": 232
+              },
+              "end": {
+                "line": 7,
+                "column": 12,
+                "offset": 243
+              }
+            }
+          },
+          {
+            "id": "tree0.n2",
+            "title": {
+              "source": "Cache",
+              "text": "Cache",
+              "key": "cache",
+              "span": {
+                "start": {
+                  "line": 8,
+                  "column": 3,
+                  "offset": 246
+                },
+                "end": {
+                  "line": 8,
+                  "column": 8,
+                  "offset": 251
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 1,
+                "offset": 244
+              },
+              "end": {
+                "line": 8,
+                "column": 8,
+                "offset": 251
+              }
+            }
+          },
+          {
+            "id": "tree0.n3",
+            "title": {
+              "source": "The memory hierarchy",
+              "text": "The memory hierarchy",
+              "key": "the memory hierarchy",
+              "span": {
+                "start": {
+                  "line": 9,
+                  "column": 3,
+                  "offset": 254
+                },
+                "end": {
+                  "line": 9,
+                  "column": 23,
+                  "offset": 274
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 1,
+                "offset": 252
+              },
+              "end": {
+                "line": 9,
+                "column": 23,
+                "offset": 274
+              }
+            }
+          },
+          {
+            "id": "tree0.n4",
+            "title": {
+              "source": "Secondary storage",
+              "text": "Secondary storage",
+              "key": "secondary storage",
+              "span": {
+                "start": {
+                  "line": 10,
+                  "column": 3,
+                  "offset": 277
+                },
+                "end": {
+                  "line": 10,
+                  "column": 20,
+                  "offset": 294
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 1,
+                "offset": 275
+              },
+              "end": {
+                "line": 10,
+                "column": 20,
+                "offset": 294
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 225
+          },
+          "end": {
+            "line": 6,
+            "column": 7,
+            "offset": 231
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 217
+        },
+        "end": {
+          "line": 12,
+          "column": 1,
+          "offset": 299
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 12,
+          "column": 1,
+          "offset": 299
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 300
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "The memory hierarchy",
+        "text": "The memory hierarchy",
+        "key": "the memory hierarchy",
+        "span": {
+          "start": {
+            "line": 13,
+            "column": 9,
+            "offset": 308
+          },
+          "end": {
+            "line": 13,
+            "column": 29,
+            "offset": 328
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "A computer keeps data in several kinds of memory. Each is a trade-off between speed, size and cost: the fastest memory is small and expensive, and the largest is slow and cheap.\n\n**Registers** sit inside the processor. They hold the values the processor is working on right now, such as the address of the next instruction and the instruction being decoded. Reading a register takes a fraction of a clock cycle.\n\n**Cache** is a small, fast memory between the processor and main memory. It keeps copies of the data and instructions used most recently, so that the processor rarely has to wait for main memory. Modern processors have several levels of cache: a small level 1 cache for each core, and larger, slower level 2 and level 3 caches.\n\n**Main memory** holds the programs that are running and the data they use. It is much larger than cache but takes many clock cycles to read. When the processor asks for an address that is not in cache, it waits while a whole block of memory around that address is copied into cache.\n\n**Secondary storage**, such as solid-state drives and hard disks, keeps programs and data when the power is off. It is far larger and far slower again. Data must be copied into main memory before the processor can use it.\n\n| Level | Typical size | Typical access time | Volatile |\n|-------|--------------|---------------------|----------|\n| Registers | under 1 KB | under 1 ns | Yes |\n| Level 1 cache | 32–64 KB per core | about 1 ns | Yes |\n| Level 3 cache | 8–64 MB | about 10 ns | Yes |\n| Main memory | 8–64 GB | about 80 ns | Yes |\n| Solid-state drive | 0.5–4 TB | about 0.1 ms | No |\n\n",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 1,
+              "offset": 329
+            },
+            "end": {
+              "line": 32,
+              "column": 1,
+              "offset": 1945
+            }
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "diagram0",
+          "diagramId": "hierarchy",
+          "layout": "bus",
+          "title": "Memory hierarchy",
+          "elements": [
+            {
+              "name": {
+                "text": "Processor",
+                "key": "processor",
+                "span": {
+                  "start": {
+                    "line": 33,
+                    "column": 5,
+                    "offset": 1998
+                  },
+                  "end": {
+                    "line": 33,
+                    "column": 14,
+                    "offset": 2007
+                  }
+                }
+              }
+            },
+            {
+              "name": {
+                "text": "Registers",
+                "key": "registers",
+                "span": {
+                  "start": {
+                    "line": 33,
+                    "column": 16,
+                    "offset": 2009
+                  },
+                  "end": {
+                    "line": 33,
+                    "column": 25,
+                    "offset": 2018
+                  }
+                }
+              },
+              "parent": "processor"
+            },
+            {
+              "name": {
+                "text": "Cache",
+                "key": "cache",
+                "span": {
+                  "start": {
+                    "line": 33,
+                    "column": 27,
+                    "offset": 2020
+                  },
+                  "end": {
+                    "line": 33,
+                    "column": 32,
+                    "offset": 2025
+                  }
+                }
+              },
+              "parent": "processor"
+            },
+            {
+              "name": {
+                "text": "Main memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 34,
+                    "column": 5,
+                    "offset": 2030
+                  },
+                  "end": {
+                    "line": 34,
+                    "column": 16,
+                    "offset": 2041
+                  }
+                }
+              }
+            },
+            {
+              "name": {
+                "text": "Secondary storage",
+                "key": "secondary storage",
+                "span": {
+                  "start": {
+                    "line": 35,
+                    "column": 5,
+                    "offset": 2046
+                  },
+                  "end": {
+                    "line": 35,
+                    "column": 22,
+                    "offset": 2063
+                  }
+                }
+              }
+            }
+          ],
+          "wires": [],
+          "buses": [
+            {
+              "label": {
+                "text": "memory",
+                "key": "memory",
+                "span": {
+                  "start": {
+                    "line": 36,
+                    "column": 5,
+                    "offset": 2068
+                  },
+                  "end": {
+                    "line": 36,
+                    "column": 11,
+                    "offset": 2074
+                  }
+                }
+              },
+              "links": [
+                {
+                  "from": {
+                    "text": "Cache",
+                    "key": "cache",
+                    "span": {
+                      "start": {
+                        "line": 36,
+                        "column": 13,
+                        "offset": 2076
+                      },
+                      "end": {
+                        "line": 36,
+                        "column": 18,
+                        "offset": 2081
+                      }
+                    }
+                  },
+                  "to": {
+                    "text": "Main memory",
+                    "key": "main memory",
+                    "span": {
+                      "start": {
+                        "line": 36,
+                        "column": 23,
+                        "offset": 2086
+                      },
+                      "end": {
+                        "line": 36,
+                        "column": 34,
+                        "offset": 2097
+                      }
+                    }
+                  },
+                  "direction": "<->",
+                  "span": {
+                    "start": {
+                      "line": 36,
+                      "column": 13,
+                      "offset": 2076
+                    },
+                    "end": {
+                      "line": 36,
+                      "column": 34,
+                      "offset": 2097
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": {
+                "text": "storage",
+                "key": "storage",
+                "span": {
+                  "start": {
+                    "line": 37,
+                    "column": 5,
+                    "offset": 2102
+                  },
+                  "end": {
+                    "line": 37,
+                    "column": 12,
+                    "offset": 2109
+                  }
+                }
+              },
+              "links": [
+                {
+                  "from": {
+                    "text": "Main memory",
+                    "key": "main memory",
+                    "span": {
+                      "start": {
+                        "line": 37,
+                        "column": 14,
+                        "offset": 2111
+                      },
+                      "end": {
+                        "line": 37,
+                        "column": 25,
+                        "offset": 2122
+                      }
+                    }
+                  },
+                  "to": {
+                    "text": "Secondary storage",
+                    "key": "secondary storage",
+                    "span": {
+                      "start": {
+                        "line": 37,
+                        "column": 30,
+                        "offset": 2127
+                      },
+                      "end": {
+                        "line": 37,
+                        "column": 47,
+                        "offset": 2144
+                      }
+                    }
+                  },
+                  "direction": "<->",
+                  "span": {
+                    "start": {
+                      "line": 37,
+                      "column": 14,
+                      "offset": 2111
+                    },
+                    "end": {
+                      "line": 37,
+                      "column": 47,
+                      "offset": 2144
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 1,
+              "offset": 1945
+            },
+            "end": {
+              "line": 39,
+              "column": 1,
+              "offset": 2149
+            }
+          }
+        },
+        {
+          "type": "markdown",
+          "source": "\nThe hierarchy works because programs show **locality of reference**. A program that has just used an address is likely to use it again soon (temporal locality), and is likely to use the addresses next to it (spatial locality). Copying whole blocks into cache takes advantage of both.\n\nWhen cache is full, something must be removed to make room. A common policy removes the block that has gone longest without being used. Writing to memory raises another question: whether to update main memory at once (write-through) or only when the block leaves the cache (write-back).\n\nVirtual memory extends the same idea to secondary storage. When main memory is full, pages that have not been used recently are written out to disk, and read back when they are needed. If this happens too often the computer spends most of its time moving pages instead of running programs, which is called thrashing.\n\nChoosing the right balance between these levels is one of the main decisions in designing a computer. More cache makes a processor faster but larger and more expensive; more main memory lets more programs run at once without using virtual memory.\n",
+          "span": {
+            "start": {
+              "line": 39,
+              "column": 1,
+              "offset": 2149
+            },
+            "end": {
+              "line": 47,
+              "column": 1,
+              "offset": 3288
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 300
+        },
+        "end": {
+          "line": 48,
+          "column": 1,
+          "offset": 3292
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

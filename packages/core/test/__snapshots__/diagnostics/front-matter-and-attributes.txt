@@ -1,0 +1,9 @@
+front-matter-and-attributes.md:3:1 info DL0105 theme "ocean" is reserved for future presets; ignored
+  suggestion: use "theme: light" or "theme: dark"
+front-matter-and-attributes.md:13:9 warning DL0102 invalid value "lots" for "open": "all" or a whole number from 1 to 999
+front-matter-and-attributes.md:13:19 warning DL0101 unknown attribute "colour" for "tree"; ignored
+  suggestion: known attributes: "open"
+front-matter-and-attributes.md:13:30 warning DL0103 attribute "open" given twice; using the first
+front-matter-and-attributes.md:22:1 warning DL0107 closing fence with nothing to close
+front-matter-and-attributes.md:26:1 error DL0501 animation has no "for="
+  suggestion: name the diagram it plays on: add "for=cpu" to the fence, and "id=cpu" to the diagram

@@ -140,10 +140,10 @@ The user approved the gate on a "fix first, then M2" basis (D-058).
 | A1-06 | Fixed | Lines dropped by DL0401, DL0402, DL0414, DL0503 or DL0511 are listed as written under "Not understood" in the figure or step list (D-059). |
 | A1-07 | Fixed | If the split fails, the placeholder is chosen again to avoid the rendered output too, and DL0902 reports any remaining fallback (D-061). |
 | A1-08 | Fixed | `text()` and `attr()` replace U+0000 with U+FFFD; tested. |
-| A1-09 | M2 plan | Add fixtures for deep trees, long labels, empty steps and `~>`, front matter and bad attributes, and a broken block, early in M2. |
-| A1-10 | M2 plan | AST snapshots for every fixture and determinism over all fixtures, with the first M2 package. |
+| A1-09 | Done | Done in M2: fixtures `deep-tree`, `diagram-edge-cases` (long labels, reserved syntax, DL0401 with dropped lines), `animation-edge-cases` (empty step, `~>`, reversed arrow, gap, computed value), `front-matter-and-attributes` (front matter, DL0101–DL0103, DL0107, DL0501 source fallback), plus `long-page`. |
+| A1-10 | Done | Done in M2: `packages/core/test/snapshots.test.ts` snapshots the AST and HTML of every fixture and checks each twice in one run; CI compares the committed snapshots on Node 24 and 26. |
 | A1-11 | For the user | Process rule: allow follow-up fix commits with the same WBS ID, or keep strict one-commit packages. `pnpm check` is now run with its real exit code before each commit. |
 | A1-12 | Recorded | Gallery check (Playwright, axe-core 4, Chromium): after the fixes, the only rule flagged is `empty-table-header` (minor), from the reference sample's own empty header cell, which must stay unchanged; no dark-theme contrast violations; keyboard reaches the skip link first and every source pane in Chromium, Firefox and WebKit. Automated in 3.1.3. |
-| A1-13 | M2 plan | Add a dead-export check to `pnpm check` with the M2 tooling package. |
+| A1-13 | Done | Done in M2: `scripts/check-dead-exports.mjs` (TypeScript compiler API, self-test) in `pnpm check`; 40 unused exports made module-local. |
 | A1-14 | Fixed | Status lines in `traceability.md`, `risks.md` and `CLAUDE.md` refreshed; milestone references now say M2 for trees and cards; DL0104 covers a key with no value. |
 | A1-15 to A1-21 | M2 plan | Notes carried into the relevant packages: host URL validation in ADR 005 and adapter tests; bidi controls in titles; depth caps; `getElementById` / `CSS.escape` for digit-leading ids; `exports` to `dist`; CLI catches host errors; 6.3.1 shows values in motion. |

@@ -22,10 +22,10 @@ import type { ContentLine, FenceNode } from '../scan.js';
 import { Cursor, lex, problemSpan, spanOn, type Token } from './lexer.js';
 
 /** Defaults (D-027). */
-export const DEFAULT_DURATION_MS = 900;
-export const DEFAULT_HOLD_MS = 300;
+const DEFAULT_DURATION_MS = 900;
+const DEFAULT_HOLD_MS = 300;
 
-export const animationAttributes = {
+const animationAttributes = {
   for: idValue,
   name: textValue,
   duration: durationValue(100, 10_000),
@@ -55,7 +55,7 @@ interface StepBuilder {
   last: ContentLine;
 }
 
-export interface AnimationResult {
+interface AnimationResult {
   readonly block: AnimationBlock;
   readonly diagnostics: readonly Diagnostic[];
 }
@@ -66,7 +66,7 @@ export function parseAnimation(fence: FenceNode, index: number): AnimationResult
   if (attrs.values.for === undefined) {
     diagnostics.push(
       diagnostic('DL0501', 'animation has no `for=`', fence.openSpan, {
-        suggestion: 'name the diagram it plays on, e.g. ```animation for=cpu (and give the diagram id=cpu)',
+        suggestion: 'name the diagram it plays on: add `for=cpu` to the fence, and `id=cpu` to the diagram',
       }),
     );
   }

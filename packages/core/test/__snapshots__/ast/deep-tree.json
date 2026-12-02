@@ -1,0 +1,1039 @@
+{
+  "file": "deep-tree.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Deep trees\n\nThree trees that test collapse (FR-22), the keyboard (FR-23) and narrow screens (FR-24).\n\nThe first uses the default depth: the root and its children start expanded.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 7,
+          "column": 1,
+          "offset": 181
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer science",
+          "text": "Computer science",
+          "key": "computer science",
+          "span": {
+            "start": {
+              "line": 8,
+              "column": 1,
+              "offset": 189
+            },
+            "end": {
+              "line": 8,
+              "column": 17,
+              "offset": 205
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "Theory of computation",
+              "text": "Theory of computation",
+              "key": "theory of computation",
+              "span": {
+                "start": {
+                  "line": 9,
+                  "column": 3,
+                  "offset": 208
+                },
+                "end": {
+                  "line": 9,
+                  "column": 24,
+                  "offset": 229
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n2",
+                "title": {
+                  "source": "Abstraction and automation",
+                  "text": "Abstraction and automation",
+                  "key": "abstraction and automation",
+                  "span": {
+                    "start": {
+                      "line": 10,
+                      "column": 5,
+                      "offset": 234
+                    },
+                    "end": {
+                      "line": 10,
+                      "column": 31,
+                      "offset": 260
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n3",
+                    "title": {
+                      "source": "Problem solving",
+                      "text": "Problem solving",
+                      "key": "problem solving",
+                      "span": {
+                        "start": {
+                          "line": 11,
+                          "column": 7,
+                          "offset": 267
+                        },
+                        "end": {
+                          "line": 11,
+                          "column": 22,
+                          "offset": 282
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [
+                      {
+                        "id": "tree0.n4",
+                        "title": {
+                          "source": "Following and writing algorithms",
+                          "text": "Following and writing algorithms",
+                          "key": "following and writing algorithms",
+                          "span": {
+                            "start": {
+                              "line": 12,
+                              "column": 9,
+                              "offset": 291
+                            },
+                            "end": {
+                              "line": 12,
+                              "column": 41,
+                              "offset": 323
+                            }
+                          }
+                        },
+                        "depth": 4,
+                        "children": [
+                          {
+                            "id": "tree0.n5",
+                            "title": {
+                              "source": "Pseudo-code",
+                              "text": "Pseudo-code",
+                              "key": "pseudo-code",
+                              "span": {
+                                "start": {
+                                  "line": 13,
+                                  "column": 11,
+                                  "offset": 334
+                                },
+                                "end": {
+                                  "line": 13,
+                                  "column": 22,
+                                  "offset": 345
+                                }
+                              }
+                            },
+                            "depth": 5,
+                            "children": [
+                              {
+                                "id": "tree0.n6",
+                                "title": {
+                                  "source": "Trace tables",
+                                  "text": "Trace tables",
+                                  "key": "trace tables",
+                                  "span": {
+                                    "start": {
+                                      "line": 14,
+                                      "column": 13,
+                                      "offset": 358
+                                    },
+                                    "end": {
+                                      "line": 14,
+                                      "column": 25,
+                                      "offset": 370
+                                    }
+                                  }
+                                },
+                                "depth": 6,
+                                "children": [],
+                                "span": {
+                                  "start": {
+                                    "line": 14,
+                                    "column": 11,
+                                    "offset": 356
+                                  },
+                                  "end": {
+                                    "line": 14,
+                                    "column": 25,
+                                    "offset": 370
+                                  }
+                                }
+                              }
+                            ],
+                            "span": {
+                              "start": {
+                                "line": 13,
+                                "column": 9,
+                                "offset": 332
+                              },
+                              "end": {
+                                "line": 13,
+                                "column": 22,
+                                "offset": 345
+                              }
+                            }
+                          }
+                        ],
+                        "span": {
+                          "start": {
+                            "line": 12,
+                            "column": 7,
+                            "offset": 289
+                          },
+                          "end": {
+                            "line": 12,
+                            "column": 41,
+                            "offset": 323
+                          }
+                        }
+                      }
+                    ],
+                    "span": {
+                      "start": {
+                        "line": 11,
+                        "column": 5,
+                        "offset": 265
+                      },
+                      "end": {
+                        "line": 11,
+                        "column": 22,
+                        "offset": 282
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 10,
+                    "column": 3,
+                    "offset": 232
+                  },
+                  "end": {
+                    "line": 10,
+                    "column": 31,
+                    "offset": 260
+                  }
+                }
+              },
+              {
+                "id": "tree0.n7",
+                "title": {
+                  "source": "Regular languages",
+                  "text": "Regular languages",
+                  "key": "regular languages",
+                  "span": {
+                    "start": {
+                      "line": 15,
+                      "column": 5,
+                      "offset": 375
+                    },
+                    "end": {
+                      "line": 15,
+                      "column": 22,
+                      "offset": 392
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n8",
+                    "title": {
+                      "source": "Finite state machines",
+                      "text": "Finite state machines",
+                      "key": "finite state machines",
+                      "span": {
+                        "start": {
+                          "line": 16,
+                          "column": 7,
+                          "offset": 399
+                        },
+                        "end": {
+                          "line": 16,
+                          "column": 28,
+                          "offset": 420
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 16,
+                        "column": 5,
+                        "offset": 397
+                      },
+                      "end": {
+                        "line": 16,
+                        "column": 28,
+                        "offset": 420
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 15,
+                    "column": 3,
+                    "offset": 373
+                  },
+                  "end": {
+                    "line": 15,
+                    "column": 22,
+                    "offset": 392
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 1,
+                "offset": 206
+              },
+              "end": {
+                "line": 9,
+                "column": 24,
+                "offset": 229
+              }
+            }
+          },
+          {
+            "id": "tree0.n9",
+            "title": {
+              "source": "Fundamentals of programming",
+              "text": "Fundamentals of programming",
+              "key": "fundamentals of programming",
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 3,
+                  "offset": 423
+                },
+                "end": {
+                  "line": 17,
+                  "column": 30,
+                  "offset": 450
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n10",
+                "title": {
+                  "source": "Programming concepts",
+                  "text": "Programming concepts",
+                  "key": "programming concepts",
+                  "span": {
+                    "start": {
+                      "line": 18,
+                      "column": 5,
+                      "offset": 455
+                    },
+                    "end": {
+                      "line": 18,
+                      "column": 25,
+                      "offset": 475
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n11",
+                    "title": {
+                      "source": "Data types",
+                      "text": "Data types",
+                      "key": "data types",
+                      "span": {
+                        "start": {
+                          "line": 19,
+                          "column": 7,
+                          "offset": 482
+                        },
+                        "end": {
+                          "line": 19,
+                          "column": 17,
+                          "offset": 492
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 19,
+                        "column": 5,
+                        "offset": 480
+                      },
+                      "end": {
+                        "line": 19,
+                        "column": 17,
+                        "offset": 492
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree0.n12",
+                    "title": {
+                      "source": "Programming constructs",
+                      "text": "Programming constructs",
+                      "key": "programming constructs",
+                      "span": {
+                        "start": {
+                          "line": 20,
+                          "column": 7,
+                          "offset": 499
+                        },
+                        "end": {
+                          "line": 20,
+                          "column": 29,
+                          "offset": 521
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 20,
+                        "column": 5,
+                        "offset": 497
+                      },
+                      "end": {
+                        "line": 20,
+                        "column": 29,
+                        "offset": 521
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 3,
+                    "offset": 453
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 25,
+                    "offset": 475
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 1,
+                "offset": 421
+              },
+              "end": {
+                "line": 17,
+                "column": 30,
+                "offset": 450
+              }
+            }
+          },
+          {
+            "id": "tree0.n13",
+            "title": {
+              "source": "A very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen",
+              "text": "A very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen",
+              "key": "a very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen",
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 3,
+                  "offset": 524
+                },
+                "end": {
+                  "line": 21,
+                  "column": 104,
+                  "offset": 625
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 21,
+                "column": 1,
+                "offset": 522
+              },
+              "end": {
+                "line": 21,
+                "column": 104,
+                "offset": 625
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 8,
+            "column": 1,
+            "offset": 189
+          },
+          "end": {
+            "line": 8,
+            "column": 17,
+            "offset": 205
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 7,
+          "column": 1,
+          "offset": 181
+        },
+        "end": {
+          "line": 23,
+          "column": 1,
+          "offset": 630
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nThe second starts with only the root expanded.\n\n",
+      "span": {
+        "start": {
+          "line": 23,
+          "column": 1,
+          "offset": 630
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 679
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree1",
+      "open": 1,
+      "root": {
+        "id": "tree1.n0",
+        "title": {
+          "source": "Networks",
+          "text": "Networks",
+          "key": "networks",
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 1,
+              "offset": 694
+            },
+            "end": {
+              "line": 27,
+              "column": 9,
+              "offset": 702
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree1.n1",
+            "title": {
+              "source": "Communication",
+              "text": "Communication",
+              "key": "communication",
+              "span": {
+                "start": {
+                  "line": 28,
+                  "column": 3,
+                  "offset": 705
+                },
+                "end": {
+                  "line": 28,
+                  "column": 16,
+                  "offset": 718
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree1.n2",
+                "title": {
+                  "source": "Serial and parallel",
+                  "text": "Serial and parallel",
+                  "key": "serial and parallel",
+                  "span": {
+                    "start": {
+                      "line": 29,
+                      "column": 5,
+                      "offset": 723
+                    },
+                    "end": {
+                      "line": 29,
+                      "column": 24,
+                      "offset": 742
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 3,
+                    "offset": 721
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 24,
+                    "offset": 742
+                  }
+                }
+              },
+              {
+                "id": "tree1.n3",
+                "title": {
+                  "source": "Synchronous and asynchronous",
+                  "text": "Synchronous and asynchronous",
+                  "key": "synchronous and asynchronous",
+                  "span": {
+                    "start": {
+                      "line": 30,
+                      "column": 5,
+                      "offset": 747
+                    },
+                    "end": {
+                      "line": 30,
+                      "column": 33,
+                      "offset": 775
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 3,
+                    "offset": 745
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 33,
+                    "offset": 775
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 28,
+                "column": 1,
+                "offset": 703
+              },
+              "end": {
+                "line": 28,
+                "column": 16,
+                "offset": 718
+              }
+            }
+          },
+          {
+            "id": "tree1.n4",
+            "title": {
+              "source": "The Internet",
+              "text": "The Internet",
+              "key": "the internet",
+              "span": {
+                "start": {
+                  "line": 31,
+                  "column": 3,
+                  "offset": 778
+                },
+                "end": {
+                  "line": 31,
+                  "column": 15,
+                  "offset": 790
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree1.n5",
+                "title": {
+                  "source": "Packet switching",
+                  "text": "Packet switching",
+                  "key": "packet switching",
+                  "span": {
+                    "start": {
+                      "line": 32,
+                      "column": 5,
+                      "offset": 795
+                    },
+                    "end": {
+                      "line": 32,
+                      "column": 21,
+                      "offset": 811
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 32,
+                    "column": 3,
+                    "offset": 793
+                  },
+                  "end": {
+                    "line": 32,
+                    "column": 21,
+                    "offset": 811
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 31,
+                "column": 1,
+                "offset": 776
+              },
+              "end": {
+                "line": 31,
+                "column": 15,
+                "offset": 790
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 27,
+            "column": 1,
+            "offset": 694
+          },
+          "end": {
+            "line": 27,
+            "column": 9,
+            "offset": 702
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 26,
+          "column": 1,
+          "offset": 679
+        },
+        "end": {
+          "line": 34,
+          "column": 1,
+          "offset": 816
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nThe third starts fully expanded.\n\n",
+      "span": {
+        "start": {
+          "line": 34,
+          "column": 1,
+          "offset": 816
+        },
+        "end": {
+          "line": 37,
+          "column": 1,
+          "offset": 851
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree2",
+      "open": "all",
+      "root": {
+        "id": "tree2.n0",
+        "title": {
+          "source": "Databases",
+          "text": "Databases",
+          "key": "databases",
+          "span": {
+            "start": {
+              "line": 38,
+              "column": 1,
+              "offset": 868
+            },
+            "end": {
+              "line": 38,
+              "column": 10,
+              "offset": 877
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree2.n1",
+            "title": {
+              "source": "Relational databases",
+              "text": "Relational databases",
+              "key": "relational databases",
+              "span": {
+                "start": {
+                  "line": 39,
+                  "column": 3,
+                  "offset": 880
+                },
+                "end": {
+                  "line": 39,
+                  "column": 23,
+                  "offset": 900
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree2.n2",
+                "title": {
+                  "source": "Normalisation",
+                  "text": "Normalisation",
+                  "key": "normalisation",
+                  "span": {
+                    "start": {
+                      "line": 40,
+                      "column": 5,
+                      "offset": 905
+                    },
+                    "end": {
+                      "line": 40,
+                      "column": 18,
+                      "offset": 918
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree2.n3",
+                    "title": {
+                      "source": "Third normal form",
+                      "text": "Third normal form",
+                      "key": "third normal form",
+                      "span": {
+                        "start": {
+                          "line": 41,
+                          "column": 7,
+                          "offset": 925
+                        },
+                        "end": {
+                          "line": 41,
+                          "column": 24,
+                          "offset": 942
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 41,
+                        "column": 5,
+                        "offset": 923
+                      },
+                      "end": {
+                        "line": 41,
+                        "column": 24,
+                        "offset": 942
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 40,
+                    "column": 3,
+                    "offset": 903
+                  },
+                  "end": {
+                    "line": 40,
+                    "column": 18,
+                    "offset": 918
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 39,
+                "column": 1,
+                "offset": 878
+              },
+              "end": {
+                "line": 39,
+                "column": 23,
+                "offset": 900
+              }
+            }
+          },
+          {
+            "id": "tree2.n4",
+            "title": {
+              "source": "Structured Query Language",
+              "text": "Structured Query Language",
+              "key": "structured query language",
+              "span": {
+                "start": {
+                  "line": 42,
+                  "column": 3,
+                  "offset": 945
+                },
+                "end": {
+                  "line": 42,
+                  "column": 28,
+                  "offset": 970
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 42,
+                "column": 1,
+                "offset": 943
+              },
+              "end": {
+                "line": 42,
+                "column": 28,
+                "offset": 970
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 38,
+            "column": 1,
+            "offset": 868
+          },
+          "end": {
+            "line": 38,
+            "column": 10,
+            "offset": 877
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 37,
+          "column": 1,
+          "offset": 851
+        },
+        "end": {
+          "line": 44,
+          "column": 1,
+          "offset": 975
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 44,
+          "column": 1,
+          "offset": 975
+        },
+        "end": {
+          "line": 45,
+          "column": 1,
+          "offset": 976
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "Finite state machines",
+        "text": "Finite state machines",
+        "key": "finite state machines",
+        "span": {
+          "start": {
+            "line": 45,
+            "column": 9,
+            "offset": 984
+          },
+          "end": {
+            "line": 45,
+            "column": 30,
+            "offset": 1005
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "A finite state machine has a fixed set of states and moves between them on each input.\n",
+          "span": {
+            "start": {
+              "line": 46,
+              "column": 1,
+              "offset": 1006
+            },
+            "end": {
+              "line": 47,
+              "column": 1,
+              "offset": 1093
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 45,
+          "column": 1,
+          "offset": 976
+        },
+        "end": {
+          "line": 48,
+          "column": 1,
+          "offset": 1097
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

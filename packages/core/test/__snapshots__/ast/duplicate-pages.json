@@ -1,0 +1,245 @@
+{
+  "file": "duplicate-pages.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Edge case: two pages with one title\n\nPage titles share one namespace. The first page opens from the tree. The second gives error DL0302, naming both lines, and is shown inline here, so its content is not lost.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 213
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Data representation",
+          "text": "Data representation",
+          "key": "data representation",
+          "span": {
+            "start": {
+              "line": 6,
+              "column": 1,
+              "offset": 221
+            },
+            "end": {
+              "line": 6,
+              "column": 20,
+              "offset": 240
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "4.5.1 Number systems",
+              "text": "4.5.1 Number systems",
+              "key": "4.5.1 number systems",
+              "span": {
+                "start": {
+                  "line": 7,
+                  "column": 3,
+                  "offset": 243
+                },
+                "end": {
+                  "line": 7,
+                  "column": 23,
+                  "offset": 263
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1,
+                "offset": 241
+              },
+              "end": {
+                "line": 7,
+                "column": 23,
+                "offset": 263
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 221
+          },
+          "end": {
+            "line": 6,
+            "column": 20,
+            "offset": 240
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 213
+        },
+        "end": {
+          "line": 9,
+          "column": 1,
+          "offset": 268
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 1,
+          "offset": 268
+        },
+        "end": {
+          "line": 10,
+          "column": 1,
+          "offset": 269
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "4.5.1 Number systems",
+        "text": "4.5.1 Number systems",
+        "key": "4.5.1 number systems",
+        "span": {
+          "start": {
+            "line": 10,
+            "column": 9,
+            "offset": 277
+          },
+          "end": {
+            "line": 10,
+            "column": 29,
+            "offset": 297
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "Natural numbers, integers, rational, irrational and real numbers.\n",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 1,
+              "offset": 298
+            },
+            "end": {
+              "line": 12,
+              "column": 1,
+              "offset": 364
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 10,
+          "column": 1,
+          "offset": 269
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 368
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 368
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "offset": 369
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page1",
+      "title": {
+        "source": "4.5.1 Number systems",
+        "text": "4.5.1 Number systems",
+        "key": "4.5.1 number systems",
+        "span": {
+          "start": {
+            "line": 14,
+            "column": 9,
+            "offset": 377
+          },
+          "end": {
+            "line": 14,
+            "column": 29,
+            "offset": 397
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "This second page has the same title. It appears inline, as a plain section.\n",
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 1,
+              "offset": 398
+            },
+            "end": {
+              "line": 16,
+              "column": 1,
+              "offset": 474
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 1,
+          "offset": 369
+        },
+        "end": {
+          "line": 17,
+          "column": 1,
+          "offset": 478
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

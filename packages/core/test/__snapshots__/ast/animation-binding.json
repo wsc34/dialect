@@ -1,0 +1,610 @@
+{
+  "file": "animation-binding.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Edge cases: binding animations to diagrams\n\nAn animation attaches to the diagram whose `id` matches its `for=`, anywhere in the document.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 141
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "alu",
+      "layout": "bus",
+      "elements": [
+        {
+          "name": {
+            "text": "ALU",
+            "key": "alu",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 163
+              },
+              "end": {
+                "line": 6,
+                "column": 8,
+                "offset": 166
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 10,
+                "offset": 168
+              },
+              "end": {
+                "line": 6,
+                "column": 13,
+                "offset": 171
+              }
+            }
+          },
+          "parent": "alu"
+        },
+        {
+          "name": {
+            "text": "Adder",
+            "key": "adder",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 15,
+                "offset": 173
+              },
+              "end": {
+                "line": 6,
+                "column": 20,
+                "offset": 178
+              }
+            }
+          },
+          "parent": "alu"
+        },
+        {
+          "name": {
+            "text": "Bus",
+            "key": "bus",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 183
+              },
+              "end": {
+                "line": 7,
+                "column": 8,
+                "offset": 186
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 6,
+                "offset": 192
+              },
+              "end": {
+                "line": 8,
+                "column": 9,
+                "offset": 195
+              }
+            }
+          },
+          "to": {
+            "text": "Adder",
+            "key": "adder",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 14,
+                "offset": 200
+              },
+              "end": {
+                "line": 8,
+                "column": 19,
+                "offset": 205
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 8,
+              "column": 6,
+              "offset": 192
+            },
+            "end": {
+              "line": 8,
+              "column": 19,
+              "offset": 205
+            }
+          }
+        }
+      ],
+      "buses": [
+        {
+          "label": {
+            "text": "result",
+            "key": "result",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 5,
+                "offset": 210
+              },
+              "end": {
+                "line": 9,
+                "column": 11,
+                "offset": 216
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "Adder",
+                "key": "adder",
+                "span": {
+                  "start": {
+                    "line": 9,
+                    "column": 13,
+                    "offset": 218
+                  },
+                  "end": {
+                    "line": 9,
+                    "column": 18,
+                    "offset": 223
+                  }
+                }
+              },
+              "to": {
+                "text": "Bus",
+                "key": "bus",
+                "span": {
+                  "start": {
+                    "line": 9,
+                    "column": 22,
+                    "offset": 227
+                  },
+                  "end": {
+                    "line": 9,
+                    "column": 25,
+                    "offset": 230
+                  }
+                }
+              },
+              "direction": "->",
+              "span": {
+                "start": {
+                  "line": 9,
+                  "column": 13,
+                  "offset": 218
+                },
+                "end": {
+                  "line": 9,
+                  "column": 25,
+                  "offset": 230
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 141
+        },
+        "end": {
+          "line": 11,
+          "column": 1,
+          "offset": 235
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nA second diagram reuses the id `alu`. It gives error DL0412; animations attach to the first.\n\n",
+      "span": {
+        "start": {
+          "line": 11,
+          "column": 1,
+          "offset": 235
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "offset": 330
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram1",
+      "diagramId": "alu",
+      "layout": "bus",
+      "elements": [
+        {
+          "name": {
+            "text": "Other",
+            "key": "other",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 5,
+                "offset": 352
+              },
+              "end": {
+                "line": 15,
+                "column": 10,
+                "offset": 357
+              }
+            }
+          }
+        }
+      ],
+      "wires": [],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 1,
+          "offset": 330
+        },
+        "end": {
+          "line": 17,
+          "column": 1,
+          "offset": 362
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nThis animation names a diagram that does not exist (`for=alus`), so it gives DL0502 with a suggestion and is shown as its source text.\n\n",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 1,
+          "offset": 362
+        },
+        "end": {
+          "line": 20,
+          "column": 1,
+          "offset": 499
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "alus",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "ACC",
+                "key": "acc",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 4,
+                    "offset": 524
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 7,
+                    "offset": 527
+                  }
+                }
+              },
+              "to": {
+                "text": "Adder",
+                "key": "adder",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 11,
+                    "offset": 531
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 16,
+                    "offset": 536
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 4,
+                  "offset": 524
+                },
+                "end": {
+                  "line": 21,
+                  "column": 16,
+                  "offset": 536
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 21,
+              "column": 1,
+              "offset": 521
+            },
+            "end": {
+              "line": 21,
+              "column": 16,
+              "offset": 536
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 20,
+          "column": 1,
+          "offset": 499
+        },
+        "end": {
+          "line": 23,
+          "column": 1,
+          "offset": 541
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nThis one binds correctly, but its second step names `Addr`, which is not in the diagram: DL0503 suggests `Adder`, and only that item is dropped.\n\n",
+      "span": {
+        "start": {
+          "line": 23,
+          "column": 1,
+          "offset": 541
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 688
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation1",
+      "target": "alu",
+      "name": "Add",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 27,
+                "column": 8,
+                "offset": 727
+              },
+              "end": {
+                "line": 27,
+                "column": 11,
+                "offset": 730
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "5",
+            "span": {
+              "start": {
+                "line": 27,
+                "column": 14,
+                "offset": 733
+              },
+              "end": {
+                "line": 27,
+                "column": 15,
+                "offset": 734
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 27,
+              "column": 8,
+              "offset": 727
+            },
+            "end": {
+              "line": 27,
+              "column": 15,
+              "offset": 734
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "ACC",
+                "key": "acc",
+                "span": {
+                  "start": {
+                    "line": 28,
+                    "column": 4,
+                    "offset": 738
+                  },
+                  "end": {
+                    "line": 28,
+                    "column": 7,
+                    "offset": 741
+                  }
+                }
+              },
+              "to": {
+                "text": "Adder",
+                "key": "adder",
+                "span": {
+                  "start": {
+                    "line": 28,
+                    "column": 11,
+                    "offset": 745
+                  },
+                  "end": {
+                    "line": 28,
+                    "column": 16,
+                    "offset": 750
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 28,
+                  "column": 4,
+                  "offset": 738
+                },
+                "end": {
+                  "line": 28,
+                  "column": 16,
+                  "offset": 750
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 28,
+              "column": 1,
+              "offset": 735
+            },
+            "end": {
+              "line": 28,
+              "column": 16,
+              "offset": 750
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Addr",
+                "key": "addr",
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 4,
+                    "offset": 754
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 8,
+                    "offset": 758
+                  }
+                }
+              },
+              "to": {
+                "text": "Bus",
+                "key": "bus",
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 12,
+                    "offset": 762
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 15,
+                    "offset": 765
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 29,
+                  "column": 4,
+                  "offset": 754
+                },
+                "end": {
+                  "line": 29,
+                  "column": 15,
+                  "offset": 765
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 29,
+              "column": 1,
+              "offset": 751
+            },
+            "end": {
+              "line": 29,
+              "column": 15,
+              "offset": 765
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 26,
+          "column": 1,
+          "offset": 688
+        },
+        "end": {
+          "line": 31,
+          "column": 1,
+          "offset": 770
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

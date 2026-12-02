@@ -24,7 +24,7 @@ import type {
 import { diagnostic } from './diagnostics.js';
 import { nearest, SuggestionBudget } from './suggest.js';
 
-export const MAX_SLUG_LENGTH = 64;
+const MAX_SLUG_LENGTH = 64;
 
 export function link(doc: DialectDocument): LinkResult {
   const budget = new SuggestionBudget();
@@ -183,7 +183,7 @@ function bindAnimations(
 }
 
 /** Element names an animation item refers to. */
-export function itemNames(item: StepItem): Name[] {
+function itemNames(item: StepItem): Name[] {
   switch (item.kind) {
     case 'transfer':
     case 'signal':
@@ -240,7 +240,7 @@ export function walk(root: TreeNode): TreeNode[] {
 }
 
 /** Slugs from matching keys (grammar §4.3), unique in document order. */
-export class Slugger {
+class Slugger {
   private readonly used = new Set<string>();
 
   next(key: string): string {
