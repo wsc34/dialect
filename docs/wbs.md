@@ -28,7 +28,7 @@ One engineer (Claude) does all of the work. Roles show which kind of skill and r
 | **M1** | Core parser, AST and link pass, with diagnostics; dev gallery builder | 16 | M1 report and audit |
 | **M2** | Tree and page cards (runtime skeleton, browser test harness) | 13.5 | M2 report and audit |
 | **M3** | Tables and design system (fonts, full tokens, print for prose) | 5.5 | M3 report, audit, light/dark screenshots |
-| **M4** | Diagram language and bus layout (plus flow template) | 11.5 | M4 report, audit, screenshots |
+| **M4** | Diagram language and bus layout (plus flow template) | 14 | M4 report, audit, screenshots |
 | **M5** | Animation engine | 13.5 | M5 report, audit, screenshots |
 | **M6** | Adapters, CLI and demo site | 12 | M6 report and audit |
 | **M7** | Hardening and release | 10.5 | Full release audit, v1.0.0 |
@@ -139,6 +139,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 5.3.2 | Diagram text alternative | Generated accessible name and description | FE/QA | 1 | 5.3.1 | AC of FR-55 |
 | 5.3.3 | Lazy diagrams | Diagram built on visibility or card open | FE | 0.5 | 5.3.1, 3.1.2 | AC of FR-59 |
 | 5.4.1 | Flow template | `layout=flow` | CE | 1.5 | 5.2.3 | AC of FR-53 |
+| 5.4.3 | Tree chart view | `layout=chart` (default) tree: focus, parent and children on the diagram renderer's rails, label fitting and SVG; breadcrumb; drill-down runtime with keyboard and live region; `layout=outline` option | CE/FE | 2.5 | 5.2.3, 5.3.1, 3.2.4, 3.3.2 | AC of FR-25 |
 | 5.4.2 | Reserved-syntax diagnostics | "Not yet supported" info diagnostics | CE | 0.5 | 2.2.4 | AC of FR-54, FR-57 |
 
 ### 6.0 M5: animation engine
@@ -251,6 +252,7 @@ One entry per package: its scope, and what it leaves out.
 - **5.3.3** Lazy diagram building.
 - **5.4.1** The flow (pipeline) template.
 - **5.4.2** Diagnostics for reserved syntax that is not implemented yet.
+- **5.4.3** The tree chart view (D-069): the brief's planned "tree" template, reusing the bus layout's rails and taps for the parent-to-children connectors, label fitting for node titles and the SVG renderer. The layout is recomputed per width (rows of children, or a column at narrow widths).
 
 **6.0 M5: animation**
 - **6.1.1** The pure state machine that steps apply to. No timing.
