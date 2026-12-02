@@ -65,9 +65,9 @@ Test locations:
 | FR-69 | M | 6.2.5 | `e2e/animation-reduced-motion.spec.ts` |
 | FR-70 | M | 6.2.6 | `e2e/animation-offscreen.spec.ts` |
 | FR-71 | S | 6.1.3 | `core/timeline/serialise.test.ts`, `ci:bundle-analysis` |
-| FR-72 | M | 1.2.4, 6.1.1 | `core/types/value-extensibility.test-d.ts` |
+| FR-72 | M | 1.2.4, 6.1.1 | `packages/core/test/types/value-extensibility.test-d.ts` ✓ |
 | FR-73 | M | 6.2.1 | `e2e/visual/mid-animation.spec.ts`, `core/design/contrast.test.ts` |
-| FR-80 | M | 2.1.1 | `ci:lint-boundaries` |
+| FR-80 | M | 2.1.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓ |
 | FR-81 | M | 7.1.1 | `mdit/parity.test.ts` |
 | FR-82 | S | 7.1.2 | `remark/parity.test.ts` |
 | FR-83 | W | — | — |
@@ -90,7 +90,7 @@ Test locations:
 | NFR-03 | M | 1.2.5, 3.1.2 | `ci:bundle-analysis`, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
-| NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `ci:lint-security`, `ci:npm-audit` |
+| NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `ci:npm-audit` |
 | NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
 | NFR-08 | M | 2.4.2 | `core/fuzz.test.ts` |
 | NFR-09 | M | 2.5.1 | `core/determinism.test.ts` |
