@@ -98,6 +98,10 @@ export class TreeController {
       row.removeAttribute('href');
       row.dataset['dlTarget'] = id;
       row.classList.add('dl-has-page');
+      // Card pages open as a dialog (WBS 3.3.1); other targets are in-page sections.
+      if (row.ownerDocument.getElementById(id)?.localName === 'dl-page') {
+        row.setAttribute('aria-haspopup', 'dialog');
+      }
     }
     const group = li.querySelector<HTMLUListElement>(':scope > ul');
     if (group) {

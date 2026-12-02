@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Card dialog (WBS 3.3.1): a linked tree item opens its page as a modal card (native `<dialog>`): focus moves to the title and stays inside; Esc, the close button or the backdrop close it, and focus returns to the tree item. Card content stays in an inert template until the first open. Browser tests and visual baselines for the open card.
 - Tree responsive (WBS 3.2.4): at narrow widths long titles wrap beside their chevron and deep trees scroll inside the tree, never the page; tested at 320 px with visual baselines at 320 and 1280 px.
 - Tree collapse and keyboard (WBS 3.2.2, 3.2.3): the WAI-ARIA tree pattern with one tab stop, arrow keys, Home/End and typeahead; items start expanded to the `open=` depth and toggle on click; linked items open their page with click, Enter or Space. New `deep-tree.md` fixture (seven levels, `open=1`, `open=all`, a long title).
 - Tree rendering (WBS 3.2.1): linked nodes carry a card icon and become buttons when the runtime loads (click, Enter or Space sends `dl-page-request`); without JavaScript they stay in-page anchors. Browser tests for both modes.

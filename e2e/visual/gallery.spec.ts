@@ -29,3 +29,17 @@ for (const width of [320, 1280]) {
     await expect(host).toHaveScreenshot(`deep-tree-${width}.png`);
   });
 }
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`open card, ${colorScheme} (FR-30)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/demo/index.html');
+    const host = page.locator('#g-aqa-7517 dl-tree');
+    await host.scrollIntoViewIfNeeded();
+    await expect(host).toHaveAttribute('data-dl-ready', '');
+    await host.locator('.dl-has-page .dl-label').click();
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('dialog.dl-card')).toHaveScreenshot(`card-${colorScheme}.png`);
+  });
+}

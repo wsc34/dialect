@@ -9,6 +9,7 @@
  * each overriding `enhance()`.
  */
 import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
+import { holdCardPage } from './cards.js';
 import { TreeController } from './tree.js';
 
 export { PAGE_REQUEST, type PageRequestDetail } from './tree.js';
@@ -61,8 +62,24 @@ export class DlTree extends DialectElement {
   }
 }
 
+/**
+ * Card page (WBS 3.3.1). Upgrades at once, not lazily: with JavaScript its section is hidden,
+ * so it would never come into view, and its content must move into a template before anything
+ * inside it starts (FR-35).
+ */
 export class DlPage extends DialectElement {
-  protected enhance(): void {}
+  override connectedCallback(): void {
+    const doc = this.ownerDocument;
+    if (doc.readyState === 'loading') {
+      doc.addEventListener('DOMContentLoaded', () => this.upgradeNow(), { once: true });
+    } else {
+      this.upgradeNow();
+    }
+  }
+
+  protected enhance(): void {
+    holdCardPage(this);
+  }
 }
 
 export class DlDiagram extends DialectElement {
@@ -73,9 +90,10 @@ export class DlAnimation extends DialectElement {
   protected enhance(): void {}
 }
 
+/** `dl-page` first: card content moves into its template before anything inside it starts. */
 export const ELEMENTS: Readonly<Record<string, CustomElementConstructor>> = {
-  'dl-tree': DlTree,
   'dl-page': DlPage,
+  'dl-tree': DlTree,
   'dl-diagram': DlDiagram,
   'dl-animation': DlAnimation,
 };

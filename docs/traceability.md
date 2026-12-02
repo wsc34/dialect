@@ -36,12 +36,12 @@ Test locations:
 | FR-22 | M | 3.2.2 | `e2e/tree.spec.ts` (default depth 2, `open=1`, `open=all`, click to toggle) ✓ |
 | FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
 | FR-24 | M | 3.2.4 | `e2e/tree-responsive.spec.ts` (320 px: wraps, scrolls inside, no page scroll) ✓, visual `e2e/visual/gallery.spec.ts` (deep tree at 320 and 1280 px) ✓ |
-| FR-30 | M | 3.3.1, 3.3.5 | `e2e/card-dialog.spec.ts` |
+| FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: 3.3.5 |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |
 | FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` |
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` |
 | FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
-| FR-35 | M | 3.3.1 | `e2e/lazy-cards.spec.ts` |
+| FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |
 | FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
 | FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
 | FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `packages/core/test/link/animations.test.ts` (animation references → DL0503) ✓ |

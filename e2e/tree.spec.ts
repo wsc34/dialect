@@ -79,18 +79,16 @@ test.describe('with JavaScript', () => {
     });
   }
 
-  test('shows the page section when no card handles the request', async ({ page }) => {
+  test('falls back to the in-page jump when no card takes the request', async ({ page }) => {
     const t = await tree(page, SAMPLE);
+    // Stop the card manager from seeing the request, as on a page without cards.
+    await page.evaluate(() =>
+      document
+        .querySelector('#g-aqa-7517 dl-tree')
+        ?.addEventListener('dl-page-request', (e) => e.stopPropagation()),
+    );
     await t.locator('.dl-has-page .dl-label').click();
     await expect(page).toHaveURL(new RegExp(`#${SAMPLE_PAGE}$`));
-  });
-
-  test('stays put when a card cancels the request', async ({ page }) => {
-    const t = await tree(page, SAMPLE);
-    await page.evaluate(() => document.addEventListener('dl-page-request', (e) => e.preventDefault()));
-    await t.locator('.dl-has-page .dl-label').click();
-    expect(new URL(page.url()).hash).toBe('');
-    await expect(t.locator('.dl-has-page')).toBeFocused();
   });
 
   test('starts expanded to depth 2 by default (FR-22)', async ({ page }) => {
