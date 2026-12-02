@@ -4,6 +4,11 @@
  *
  * Titles render as escaped plain text for now; styled titles (emphasis, code) come with the tree
  * and card components (WBS 3.2.x, 3.3.x).
+ *
+ * The static markup creates no landmarks (D-057): a document may hold many trees and pages, and
+ * landmarks for each would clutter screen-reader navigation (and repeat names when several notes
+ * share a page). Structure comes from headings and lists; the runtime adds `role="tree"` and
+ * dialog semantics when it upgrades the markup.
  */
 import type {
   AnimationBlock,
@@ -17,13 +22,14 @@ import type {
   TreeBlock,
   TreeNode,
 } from '../ast.js';
-import { attr, ident, internalId, text } from './html.js';
+import { attr, ident, text, type Ids } from './html.js';
 
 export interface RenderContext {
   readonly links: LinkResult;
   readonly pages: ReadonlyMap<string, PageLink>;
   /** Animation names default to "Animation n" in document order (grammar-animation §2.7). */
   readonly animationNumbers: ReadonlyMap<string, number>;
+  readonly ids: Ids;
 }
 
 export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
@@ -32,15 +38,15 @@ export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
     const label = text(n.title.text);
     const cls = n.depth === 0 ? 'dl-node dl-root' : 'dl-node';
     const head = slug
-      ? `<a class="${cls} dl-link" href="#${ident(slug)}">${label}</a>`
+      ? `<a class="${cls} dl-link" href="#${ctx.ids.slug(slug)}">${label}</a>`
       : `<span class="${cls}">${label}</span>`;
     const children = n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : '';
-    return `<li id="${internalId(n.id)}">${head}${children}</li>`;
+    return `<li id="${ctx.ids.internal(n.id)}">${head}${children}</li>`;
   };
   const open = tree.open === 'all' ? 'all' : String(tree.open);
   return (
-    `<dl-tree id="${internalId(tree.id)}" data-open="${open}">` +
-    `<nav class="dl-tree" aria-label="${attr(tree.root.title.text)}"><ul>${node(tree.root)}</ul></nav>` +
+    `<dl-tree id="${ctx.ids.internal(tree.id)}" data-open="${open}">` +
+    `<div class="dl-tree"><ul>${node(tree.root)}</ul></div>` +
     `</dl-tree>\n`
   );
 }
@@ -53,11 +59,11 @@ export function pageOpen(page: PageBlock, depth: number, ctx: RenderContext): st
   if (!link) {
     return `<section class="dl-page dl-untitled"><h${level}>${title}</h${level}>\n`;
   }
-  const slug = ident(link.slug);
+  const slug = ctx.ids.slug(link.slug);
   switch (link.presentation) {
     case 'card':
       return (
-        `<dl-page id="${slug}"><section class="dl-page" aria-labelledby="${slug}-title">` +
+        `<dl-page id="${slug}"><section class="dl-page">` +
         `<h${level} id="${slug}-title">${title}</h${level}>\n`
       );
     case 'orphan':
@@ -74,7 +80,7 @@ export function pageClose(page: PageBlock, ctx: RenderContext): string {
   return '</section>\n';
 }
 
-export function renderDiagram(d: DiagramBlock): string {
+export function renderDiagram(d: DiagramBlock, ids: Ids): string {
   const top = d.elements.filter((e) => e.parent === undefined);
   const name = d.title ?? `Diagram of ${list(top.map((e) => e.name.text))}`;
   const children = new Map<string, ElementDecl[]>();
@@ -97,7 +103,7 @@ export function renderDiagram(d: DiagramBlock): string {
   ];
   const dataId = d.diagramId !== undefined ? ` data-diagram-id="${ident(d.diagramId)}"` : '';
   return (
-    `<dl-diagram id="${internalId(d.id)}"${dataId} data-layout="${d.layout}">` +
+    `<dl-diagram id="${ids.internal(d.id)}"${dataId} data-layout="${d.layout}">` +
     `<figure class="dl-figure"><figcaption>${text(name)}</figcaption>` +
     (top.length ? `<ul class="dl-elements">${top.map(element).join('')}</ul>` : '') +
     (connections.length
@@ -120,20 +126,20 @@ export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: Rende
     })
     .join('');
   return (
-    `<dl-animation id="${internalId(a.id)}" data-for="${internalId(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}">` +
+    `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}">` +
     `<section class="dl-animation" aria-label="${attr(name)}">${start}<ol class="dl-steps">${steps}</ol></section>` +
     `</dl-animation>\n`
   );
 }
 
 /** A block shown as its source text (FR-18). */
-export function renderSource(source: string, language: string, id?: string): string {
-  const idAttr = id !== undefined ? ` id="${internalId(id)}"` : '';
+export function renderSource(source: string, language: string, ids: Ids, id?: string): string {
+  const idAttr = id !== undefined ? ` id="${ids.internal(id)}"` : '';
   return `<pre class="dl-source"${idAttr} data-language="${attr(language)}"><code>${text(source)}</code></pre>\n`;
 }
 
-export function renderFallback(b: SourceFallbackBlock): string {
-  return renderSource(b.source, b.language, b.id);
+export function renderFallback(b: SourceFallbackBlock, ids: Ids): string {
+  return renderSource(b.source, b.language, ids, b.id);
 }
 
 function itemText(i: StepItem): string {

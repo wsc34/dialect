@@ -163,9 +163,39 @@ describe('compile: author content is escaped everywhere (FR-06, NFR-06)', () => 
     }
   });
 
-  it('escapes quotes inside attributes', () => {
+  it('escapes author text inside attributes', () => {
+    // The animation's name= becomes its aria-label.
     expect(html).toContain(
-      'aria-label="Root &lt;img src=x onerror=alert(1)&gt;&lt;script&gt;alert(1)&lt;/script&gt;"',
+      'aria-label="&lt;img src=x onerror=alert(1)&gt;&lt;script&gt;alert(1)&lt;/script&gt;"',
     );
+    const quoted = compile(
+      md('```diagram id=d', 'box A', '```', '```animation for=d name="say \\"hi\\" & \'bye\'"', '```'),
+      host,
+    ).html;
+    expect(quoted).toContain('aria-label="say &quot;hi&quot; &amp; &#39;bye&#39;"');
+  });
+
+  it('creates no landmarks in the static markup (D-057)', () => {
+    expect(compile(fixture('aqa-7517.md'), host).html).not.toMatch(
+      /<(nav|main|aside|header|footer)\b|aria-labelledby=/,
+    );
+  });
+});
+
+describe('compile: idPrefix (several documents on one page)', () => {
+  it('prefixes every id and link, so two documents never share an id', () => {
+    const a = compile(fixture('aqa-7517.md'), host, { idPrefix: 'aqa' }).html;
+    const b = compile(fixture('nested-pages.md'), host, { idPrefix: 'nested' }).html;
+    const ids = [...(a + b).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(a).toContain('href="#aqa_4-7-fundamentals-of-computer-organisation-and-architecture"');
+    expect(a).toContain('<dl-page id="aqa_4-7-fundamentals-of-computer-organisation-and-architecture">');
+    expect(a).toContain('data-for="dl_aqa_diagram0"');
+    const links = [...a.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    for (const target of links) expect(ids).toContain(target);
+  });
+
+  it('rejects an invalid prefix', () => {
+    expect(() => compile('x', host, { idPrefix: 'Bad_Prefix' })).toThrow(RangeError);
   });
 });

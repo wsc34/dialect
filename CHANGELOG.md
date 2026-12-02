@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Dev gallery (WBS 2.5.2): `pnpm gallery` renders every fixture into `demo/index.html` with source, output and diagnostics, under a strict CSP. New `idPrefix` compile option so several documents can share one page. The static markup no longer creates landmarks (D-057), after an axe-core check.
 - Fallback and fuzzing (WBS 2.4.2): a bug in any stage falls back to source with DL0901 (per block, or the whole document as a last resort); fault-injection tests for each stage; a fuzz harness compiling 10 000 mutated fixtures per run (no throw, balanced HTML, spans in range). Fixed: a diagnostic for a missing token at the very end of a file pointed one character past the end.
 - `compile(source, host)` (WBS 2.5.1): static HTML for trees (nested lists with `#slug` links), pages (card sections, collapsible orphans, inline duplicates), diagrams (text description) and animations (step list); source fallbacks; one host pass for all prose so reference links work across Dialect blocks (R-18 closed, D-056); every author string escaped; deterministic output.
 - Diagnostic formatter (WBS 2.4.1): `file:line:col severity code message` with the suggestion on the next line; deterministic order; control and bidi characters in author text are escaped. Snapshots of every fixture's diagnostics.

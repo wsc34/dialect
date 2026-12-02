@@ -24,6 +24,7 @@ import {
   renderTree,
   type RenderContext,
 } from './render/blocks.js';
+import { makeIds, type Ids } from './render/html.js';
 
 /** What the core needs from the host's Markdown engine (ADR 005, as amended by D-056). */
 export interface MarkdownHost {
@@ -34,6 +35,11 @@ export interface MarkdownHost {
 export interface CompileOptions {
   /** File name for diagnostics. */
   readonly file?: string;
+  /**
+   * Prefix for every HTML id and `#` link, `[a-z][a-z0-9-]*`, so several compiled documents can
+   * share one page (e.g. the demo gallery). Joined with `_`, which slugs never contain.
+   */
+  readonly idPrefix?: string;
 }
 
 export interface CompileResult {
@@ -56,16 +62,17 @@ type Piece =
  * Errors thrown by the host's own Markdown engine are passed on unchanged.
  */
 export function compile(source: string, host: MarkdownHost, options: CompileOptions = {}): CompileResult {
+  const ids = makeIds(options.idPrefix); // throws RangeError for an invalid prefix (a caller bug, not a document problem)
   let doc: DialectDocument;
   try {
     doc = parse(source, options);
   } catch {
     return lastResort(source, host, options);
   }
-  return compileDocument(source, doc, host);
+  return compileDocument(source, doc, host, ids);
 }
 
-function compileDocument(source: string, doc: DialectDocument, host: MarkdownHost): CompileResult {
+function compileDocument(source: string, doc: DialectDocument, host: MarkdownHost, ids: Ids): CompileResult {
   const internal: Diagnostic[] = [];
   let links: LinkResult;
   try {
@@ -79,6 +86,7 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     links,
     pages: new Map(links.pages.map((p) => [p.pageId, p])),
     animationNumbers,
+    ids,
   };
 
   // Flatten: prose chunks between pieces.
@@ -153,7 +161,7 @@ function guardedPiece(
       return '<section class="dl-page">\n';
     }
     const language = piece.block.type === 'source-fallback' ? piece.block.language : piece.block.type;
-    return renderSource(source.slice(span.start.offset, span.end.offset), language);
+    return renderSource(source.slice(span.start.offset, span.end.offset), language, ctx.ids);
   }
 }
 
@@ -186,16 +194,21 @@ function renderPiece(
     case 'tree':
       return renderTree(block, ctx);
     case 'diagram':
-      return renderDiagram(block);
+      return renderDiagram(block, ctx.ids);
     case 'animation': {
       const target = ctx.links.animationTargets[block.id];
       // DL0502: an animation without a diagram is shown as its source text.
       return target === undefined
-        ? renderSource(source.slice(block.span.start.offset, block.span.end.offset), 'animation', block.id)
+        ? renderSource(
+            source.slice(block.span.start.offset, block.span.end.offset),
+            'animation',
+            ctx.ids,
+            block.id,
+          )
         : renderAnimation(block, target, ctx);
     }
     case 'source-fallback':
-      return renderFallback(block);
+      return renderFallback(block, ctx.ids);
   }
 }
 
