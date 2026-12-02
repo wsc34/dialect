@@ -12,8 +12,8 @@ A Markdown extension library that compiles notes written in an easy code form in
 - Phase: **3 (Build)**, milestone **M1** (core parser, AST, link pass, diagnostics)
 - Last gate passed: Gate 3, spec approved 2026-12-02 (D-051)
 - npm scope: `@dialect-md/*` (D-052); CLI command `dialect`
-- Done: WBS 2.1.1 (scaffold)
-- Next action: WBS 2.1.2 (CI) needs a GitHub remote (user step, D-044); 2.2.1 (document scanner) can proceed meanwhile
+- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`; green and red runs verified)
+- Next action: WBS 2.2.1 (document scanner)
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.
@@ -43,6 +43,7 @@ A Markdown extension library that compiles notes written in an easy code form in
 - `pnpm check`: typecheck, lint, lint-rule proofs, format check, tests (run before every commit)
 - `pnpm test`: Vitest (unit + `*.test-d.ts` type tests via `tsconfig.typetests.json`)
 - `pnpm contrast`: WCAG check of the design tokens
+- `pnpm check:size`, `pnpm check:licences`: size budgets and licence allowlist (also run in CI)
 
 ## Keep this file short
 Put detail in `docs/`. Only update the status block and commands here, plus any rule the user asks to make permanent.

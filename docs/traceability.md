@@ -86,18 +86,18 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/offline.spec.ts` |
-| NFR-02 | M | 3.1.2, 4.1.1, 8.1.2 | `ci:size-check` |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (fonts measured; runtime pending 3.1.2) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `ci:bundle-analysis`, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
-| NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `ci:npm-audit` |
+| NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |
 | NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
 | NFR-08 | M | 2.4.2 | `core/fuzz.test.ts` |
 | NFR-09 | M | 2.5.1 | `core/determinism.test.ts` |
 | NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |
-| NFR-11 | M | 2.1.1, 2.1.2 | `ci:node-matrix` |
+| NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px |
-| NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `ci:licence-check` |
+| NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
 | NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
 | NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | `audit:M3, M4, M5 screenshot review` |
 
