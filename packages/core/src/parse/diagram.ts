@@ -19,7 +19,7 @@ import { idValue, readAttributes, textValue, type AttributeSpec } from '../attri
 import { diagnostic } from '../diagnostics.js';
 import type { FenceNode } from '../scan.js';
 import { nearest } from '../suggest.js';
-import { Cursor, lex, spanOn, type Token } from './lexer.js';
+import { Cursor, lex, problemSpan, spanOn, type Token } from './lexer.js';
 
 /** More elements than this gives DL0411. */
 export const CROWDED = 40;
@@ -82,7 +82,7 @@ export function parseDiagram(fence: FenceNode, index: number): DiagramResult {
       diagnostic(
         'DL0414',
         `line not understood: expected ${expected}`,
-        spanOn(cursor.line, from, Math.max(from + 1, token?.to ?? from)),
+        problemSpan(cursor.line, from, token?.to ?? from),
       ),
     );
   };

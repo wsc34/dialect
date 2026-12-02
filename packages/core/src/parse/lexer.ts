@@ -98,6 +98,23 @@ export function spanOn(line: ContentLine, from: number, to: number): SourceSpan 
   };
 }
 
+/**
+ * Span for a problem at [from, to) on a line, clamped to the line's text: at least one character
+ * wide when the line has any, and never past its end. A missing token at the end of the line
+ * points at the line's last character, so the span stays inside the document even without a
+ * final newline.
+ */
+export function problemSpan(line: ContentLine, from: number, to: number): SourceSpan {
+  const length = line.text.trimEnd().length;
+  let start = Math.max(0, Math.min(from, length));
+  let end = Math.max(start, Math.min(to, length));
+  if (end === start && length > 0) {
+    if (end < length) end++;
+    else start--;
+  }
+  return spanOn(line, start, end);
+}
+
 /** A cursor over one line's tokens, with name reading. */
 export class Cursor {
   private i = 0;

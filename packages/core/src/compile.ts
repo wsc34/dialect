@@ -10,6 +10,7 @@
  * Output is deterministic: the same input gives the same bytes.
  */
 import type { Block, DialectDocument, Diagnostic, LinkResult, PageBlock } from './ast.js';
+import { diagnostic } from './diagnostics.js';
 import { sortDiagnostics } from './format.js';
 import { link } from './link.js';
 import { parse } from './parse/document.js';
@@ -49,9 +50,30 @@ type Piece =
   | { readonly kind: 'open'; readonly page: PageBlock; readonly depth: number }
   | { readonly kind: 'close'; readonly page: PageBlock };
 
+/**
+ * Never throws because of the document (FR-18, NFR-08): a bug in one block shows that block as
+ * source, and a bug anywhere else shows the whole document as plain prose, each with DL0901.
+ * Errors thrown by the host's own Markdown engine are passed on unchanged.
+ */
 export function compile(source: string, host: MarkdownHost, options: CompileOptions = {}): CompileResult {
-  const doc = parse(source, options);
-  const links = link(doc);
+  let doc: DialectDocument;
+  try {
+    doc = parse(source, options);
+  } catch {
+    return lastResort(source, host, options);
+  }
+  return compileDocument(source, doc, host);
+}
+
+function compileDocument(source: string, doc: DialectDocument, host: MarkdownHost): CompileResult {
+  const internal: Diagnostic[] = [];
+  let links: LinkResult;
+  try {
+    links = link(doc);
+  } catch {
+    internal.push(internalError(START, 'the document is shown without page links'));
+    links = { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] };
+  }
   const animationNumbers = new Map<string, number>();
   const ctx: RenderContext = {
     links,
@@ -82,23 +104,83 @@ export function compile(source: string, host: MarkdownHost, options: CompileOpti
   walk(doc.blocks, 0);
 
   const { chunks, fallback } = renderProse(prose, host, source);
+  const closers = new Map<string, string>();
   let html = chunks[0] ?? '';
   pieces.forEach((piece, k) => {
-    html += renderPiece(piece, ctx, source) + (chunks[k + 1] ?? '');
+    html += guardedPiece(piece, ctx, source, closers, internal) + (chunks[k + 1] ?? '');
   });
 
   return {
     html,
-    diagnostics: sortDiagnostics([...doc.diagnostics, ...links.diagnostics]),
+    diagnostics: sortDiagnostics([...doc.diagnostics, ...links.diagnostics, ...internal]),
     document: doc,
     links,
     proseFallback: fallback,
   };
 }
 
-function renderPiece(piece: Piece, ctx: RenderContext, source: string): string {
-  if (piece.kind === 'open') return pageOpen(piece.page, piece.depth, ctx);
-  if (piece.kind === 'close') return pageClose(piece.page, ctx);
+const START = { start: { line: 1, column: 1, offset: 0 }, end: { line: 1, column: 1, offset: 0 } };
+
+function internalError(span: Diagnostic['span'], suggestion: string): Diagnostic {
+  return diagnostic('DL0901', 'internal error while processing this block; please report it', span, {
+    suggestion,
+  });
+}
+
+/**
+ * Renders one piece; a bug becomes that block's source (DL0901). A page's closing tags are
+ * remembered when it opens, so the output stays balanced whatever happens inside.
+ */
+function guardedPiece(
+  piece: Piece,
+  ctx: RenderContext,
+  source: string,
+  closers: Map<string, string>,
+  internal: Diagnostic[],
+): string {
+  if (piece.kind === 'close') return closers.get(piece.page.id) ?? '</section>\n';
+  try {
+    if (piece.kind === 'open') {
+      closers.set(piece.page.id, pageClose(piece.page, ctx));
+      return pageOpen(piece.page, piece.depth, ctx);
+    }
+    return renderPiece(piece, ctx, source);
+  } catch {
+    const span = piece.kind === 'open' ? piece.page.span : piece.block.span;
+    internal.push(internalError(span, 'the block is shown as its source text'));
+    if (piece.kind === 'open') {
+      closers.set(piece.page.id, '</section>\n');
+      return '<section class="dl-page">\n';
+    }
+    const language = piece.block.type === 'source-fallback' ? piece.block.language : piece.block.type;
+    return renderSource(source.slice(span.start.offset, span.end.offset), language);
+  }
+}
+
+/** Whole document as prose, when even parsing failed. */
+function lastResort(source: string, host: MarkdownHost, options: CompileOptions): CompileResult {
+  const span = { start: START.start, end: { line: 1, column: 1, offset: source.length } };
+  const diagnostics = [internalError(START, 'the whole document is shown as plain Markdown')];
+  const document: DialectDocument = {
+    ...(options.file !== undefined ? { file: options.file } : {}),
+    frontMatter: {},
+    blocks: [{ type: 'markdown', source, span }],
+    diagnostics,
+  };
+  return {
+    html: renderChunk(source, host),
+    diagnostics,
+    document,
+    links: { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] },
+    proseFallback: true,
+  };
+}
+
+function renderPiece(
+  piece: Exclude<Piece, { kind: 'open' | 'close' }>,
+  ctx: RenderContext,
+  source: string,
+): string {
   const block = piece.block;
   switch (block.type) {
     case 'tree':

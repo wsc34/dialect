@@ -19,7 +19,7 @@ import type {
 import { durationValue, idValue, readAttributes, textValue } from '../attributes.js';
 import { diagnostic } from '../diagnostics.js';
 import type { ContentLine, FenceNode } from '../scan.js';
-import { Cursor, lex, spanOn, type Token } from './lexer.js';
+import { Cursor, lex, problemSpan, spanOn, type Token } from './lexer.js';
 
 /** Defaults (D-027). */
 export const DEFAULT_DURATION_MS = 900;
@@ -76,7 +76,7 @@ export function parseAnimation(fence: FenceNode, index: number): AnimationResult
   let expected = 1;
 
   const notUnderstood = (line: ContentLine, message: string, from: number, to: number): void => {
-    diagnostics.push(diagnostic('DL0511', message, spanOn(line, from, Math.max(to, from + 1))));
+    diagnostics.push(diagnostic('DL0511', message, problemSpan(line, from, to)));
   };
 
   /** Parses `items` from the cursor into `step`, separated by `;`. */
@@ -102,7 +102,7 @@ export function parseAnimation(fence: FenceNode, index: number): AnimationResult
           cursor.line,
           `not understood: expected ${error.expected}`,
           error.token ? at.from : cursor.line.text.trimEnd().length,
-          error.token ? at.to : cursor.line.text.trimEnd().length + 1,
+          error.token ? at.to : cursor.line.text.trimEnd().length,
         );
         // Skip to the next item.
         while (!cursor.done && !(cursor.peek()?.kind === 'punct' && cursor.peek()?.text === ';'))
@@ -148,7 +148,7 @@ export function parseAnimation(fence: FenceNode, index: number): AnimationResult
             line,
             `not understood: expected ${error.expected}`,
             t?.from ?? line.text.length,
-            t?.to ?? line.text.length + 1,
+            t?.to ?? line.text.length,
           );
           while (!cursor.done && !(cursor.peek()?.kind === 'punct' && cursor.peek()?.text === ','))
             cursor.next();

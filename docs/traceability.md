@@ -30,7 +30,7 @@ Test locations:
 | FR-15 | M | 1.2.4, 2.4.1 | `packages/core/test/format.test.ts` (snapshots of every fixture in `test/__snapshots__/diagnostics/`) ✓, `packages/core/test/diagnostics.test.ts` (catalogue sync, suggestions) ✓ |
 | FR-16 | M | 2.4.1, 7.2.3 | `packages/core/test/format.test.ts` (format) ✓, `cli/exit-codes.test.ts` |
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
-| FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `core/fallback.test.ts`, `core/fuzz.test.ts` |
+| FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `packages/core/test/robustness/fault-injection.test.ts` (DL0901 per stage) ✓, `packages/core/test/robustness/fuzz.test.ts` ✓ |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
 | FR-21 | M | 3.2.1 | `e2e/tree-links.spec.ts` |
 | FR-22 | M | 3.2.2 | `e2e/tree-collapse.spec.ts` |
@@ -92,7 +92,7 @@ Test locations:
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
 | NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |
 | NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
-| NFR-08 | M | 2.4.2 | `core/fuzz.test.ts` |
+| NFR-08 | M | 2.4.2 | `packages/core/test/robustness/fuzz.test.ts` (10 000 mutated fixtures; no throw, balanced HTML, spans in range) ✓ |
 | NFR-09 | M | 2.5.1 | `packages/core/test/compile.test.ts` (same input, same bytes; HTML snapshot) ✓ |
 | NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |

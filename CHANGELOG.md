@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Fallback and fuzzing (WBS 2.4.2): a bug in any stage falls back to source with DL0901 (per block, or the whole document as a last resort); fault-injection tests for each stage; a fuzz harness compiling 10 000 mutated fixtures per run (no throw, balanced HTML, spans in range). Fixed: a diagnostic for a missing token at the very end of a file pointed one character past the end.
 - `compile(source, host)` (WBS 2.5.1): static HTML for trees (nested lists with `#slug` links), pages (card sections, collapsible orphans, inline duplicates), diagrams (text description) and animations (step list); source fallbacks; one host pass for all prose so reference links work across Dialect blocks (R-18 closed, D-056); every author string escaped; deterministic output.
 - Diagnostic formatter (WBS 2.4.1): `file:line:col severity code message` with the suggestion on the next line; deterministic order; control and bidi characters in author text are escaped. Snapshots of every fixture's diagnostics.
 - Animation binding (WBS 2.3.3): `for=` resolves to a diagram anywhere in the document (DL0502 with a suggestion), duplicate diagram ids keep the first (DL0412), and unknown element names in animations give DL0503 with a suggestion. New edge-case fixture `animation-binding.md`.

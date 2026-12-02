@@ -27,7 +27,7 @@ export function parse(source: string, options: ParseOptions = {}): DialectDocume
   const scanned = scan(source);
   const fm = readFrontMatter(scanned.frontMatter);
   const diagnostics: Diagnostic[] = [...scanned.diagnostics, ...fm.diagnostics];
-  const counters = { tree: 0, page: 0, diagram: 0, animation: 0 };
+  const counters = { tree: 0, page: 0, diagram: 0, animation: 0, fallback: 0 };
   const slice = (n: ScanNode): string => source.slice(n.span.start.offset, n.span.end.offset);
 
   const fence = (node: FenceNode): Block | undefined => {
@@ -84,14 +84,37 @@ export function parse(source: string, options: ParseOptions = {}): DialectDocume
     };
   };
 
+  /** FR-18: a bug while parsing one block shows that block as source (DL0901); the rest renders. */
+  const internalError = (node: FenceNode | PageNode, mark: number): Block => {
+    diagnostics.length = mark;
+    diagnostics.push(
+      diagnostic('DL0901', 'internal error while processing this block; please report it', node.openSpan, {
+        suggestion: 'the block is shown as its source text',
+      }),
+    );
+    return {
+      type: 'source-fallback',
+      id: `fallback${counters.fallback++}`,
+      language: node.kind === 'page' ? 'page' : node.language,
+      source: slice(node),
+      reason: 'DL0901',
+      span: node.span,
+    };
+  };
+
   const blocks = (nodes: readonly ScanNode[]): Block[] => {
     const out: Block[] = [];
     for (const node of nodes) {
-      if (node.kind === 'markdown') out.push({ type: 'markdown', source: slice(node), span: node.span });
-      else if (node.kind === 'page') out.push(page(node));
-      else {
-        const block = fence(node);
+      if (node.kind === 'markdown') {
+        out.push({ type: 'markdown', source: slice(node), span: node.span });
+        continue;
+      }
+      const mark = diagnostics.length;
+      try {
+        const block = node.kind === 'page' ? page(node) : fence(node);
         if (block) out.push(block);
+      } catch {
+        out.push(internalError(node, mark));
       }
     }
     return out;

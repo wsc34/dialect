@@ -276,3 +276,13 @@ describe('diagram: errors never stop the rest (FR-18)', () => {
     );
   });
 });
+
+describe('diagram: spans stay inside the document', () => {
+  it('points a missing token at the last character when there is no final newline', () => {
+    const source = '```diagram\nbox A\nwire';
+    const fence = scan(source).children[0] as FenceNode;
+    const d = parseDiagram(fence, 0).diagnostics[0];
+    expect(d?.code).toBe('DL0414');
+    expect(d && source.slice(d.span.start.offset, d.span.end.offset)).toBe('e');
+  });
+});

@@ -102,3 +102,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0901 | error | internal error while processing this block; please report it | (a Dialect bug) | The block, as its source text |
 
 DL0901 exists so that a bug in Dialect also falls back to source instead of crashing the build (FR-18). Every DL0901 found in testing is a defect.
+
+Where it applies: a bug while parsing or rendering one block shows **that block** as source; a bug in the link pass keeps all content without page links; a bug in the scanner shows the **whole document** as plain Markdown. Errors thrown by the host's own Markdown engine are passed on unchanged, because they are not Dialect's to hide.
+
+**Spans** always lie inside the document. A diagnostic about a missing token at the end of a line points at the line's last character.
