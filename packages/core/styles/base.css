@@ -190,6 +190,10 @@ dl-tree[data-dl-ready] .dl-has-page:focus-visible {
   }
 }
 dialog.dl-card {
+  /* Placed the same whether or not it is modal, so the exit transition does not jump. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
   width: min(760px, calc(100vw - 2 * var(--dl-space-4)));
   max-height: calc(100dvh - 2 * var(--dl-space-8));
   padding: 0;
@@ -204,8 +208,30 @@ dialog.dl-card[open] {
   display: flex;
   flex-direction: column;
 }
+/* A card with a diagram or table may be wider; its prose keeps the 72ch measure (FR-34). */
+dialog.dl-card.dl-card-wide {
+  width: min(calc(960px + 2 * var(--dl-space-6)), calc(100vw - 2 * var(--dl-space-4)));
+}
 dialog.dl-card::backdrop {
   background: var(--dl-scrim);
+}
+/* Closing (FR-30): the card shrinks back towards its node (--dl-from, set by the runtime) and
+   fades, staying on screen for the transition where the browser supports it. Opening is a
+   script animation from the node. Both take --dl-dur-card, which is 0 under reduced motion. */
+dialog.dl-card,
+dialog.dl-card::backdrop {
+  transition:
+    opacity var(--dl-dur-card) var(--dl-ease-out),
+    transform var(--dl-dur-card) var(--dl-ease-out),
+    overlay var(--dl-dur-card) allow-discrete,
+    display var(--dl-dur-card) allow-discrete;
+}
+dialog.dl-card:not([open]) {
+  opacity: 0;
+  transform: var(--dl-from, scale(0.96));
+}
+dialog.dl-card:not([open])::backdrop {
+  opacity: 0;
 }
 html:has(dialog.dl-card[open]) {
   overflow: hidden;
@@ -250,7 +276,8 @@ html:has(dialog.dl-card[open]) {
 /* Below 640 px the card is a full-height bottom sheet (FR-33, D-021): full width, rounded top
    corners only, a grab handle, and swipe-down to dismiss. */
 @media (max-width: 639.98px) {
-  dialog.dl-card {
+  dialog.dl-card,
+  dialog.dl-card.dl-card-wide {
     width: 100%;
     max-width: 100%;
     height: calc(100dvh - var(--dl-space-4));
@@ -258,7 +285,10 @@ html:has(dialog.dl-card[open]) {
     margin: auto 0 0;
     border-radius: var(--dl-radius-lg) var(--dl-radius-lg) 0 0;
     transform: translateY(var(--dl-drag, 0));
-    transition: transform var(--dl-dur-base) var(--dl-ease-out);
+  }
+  dialog.dl-card:not([open]) {
+    opacity: 1;
+    transform: translateY(100%);
   }
   dialog.dl-card.dl-dragging {
     transition: none;

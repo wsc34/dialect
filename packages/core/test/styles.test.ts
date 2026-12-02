@@ -28,8 +28,9 @@ const allDeclared = new Set([...tokens.matchAll(/(--dl-[\w-]+)\s*:/g)].map((m) =
 describe('runtime stylesheet (WBS 3.1.1)', () => {
   it('uses only tokens that exist', () => {
     const used = new Set([...(tokens + base).matchAll(/var\((--dl-[\w-]+)/g)].map((m) => m[1] as string));
-    // Set by the runtime, with a fallback in the stylesheet: the sheet's swipe offset (D-071).
-    const runtimeSet = new Set(['--dl-drag']);
+    // Set by the runtime, with a fallback in the stylesheet: the sheet's swipe offset (D-071)
+    // and the card's closing transform (D-072).
+    const runtimeSet = new Set(['--dl-drag', '--dl-from']);
     expect([...used].filter((t) => !allDeclared.has(t) && !runtimeSet.has(t))).toEqual([]);
   });
 

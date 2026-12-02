@@ -21,6 +21,8 @@ const CLOSE_ICON =
   'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z';
 const BACK_ICON = 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z';
 const CARD_ICON = 'M4 6h11v12H4zM17 8h3v12H9v-2h11z';
+/** Below 640 px the card is a bottom sheet (FR-33). */
+const SHEET = matchMedia('(max-width: 639.98px)');
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
@@ -65,6 +67,8 @@ export class CardManager {
   private fromLoad = false;
   /** Going back past the stack's entries, to close it. */
   private closing = false;
+  /** A card asked for while that traversal is still pending: opened when it lands. */
+  private pending: { id: string; trigger: HTMLElement | undefined } | undefined;
 
   private constructor(private readonly doc: Document) {
     doc.addEventListener(PAGE_REQUEST, (event) => {
@@ -110,6 +114,11 @@ export class CardManager {
    */
   open(id: string, trigger: HTMLElement | undefined): void {
     if (!this.pages.has(id)) return;
+    if (this.closing) {
+      // History is still going back from the last close; a push now would cross it.
+      this.pending = { id, trigger };
+      return;
+    }
     const at = this.stack.indexOf(id);
     if (at >= 0) {
       if (at < this.stack.length - 1) history.go(at + 1 - this.stack.length);
@@ -149,6 +158,9 @@ export class CardManager {
       if (pageFromHash(location.hash) !== undefined) {
         history.replaceState(history.state, '', location.pathname + location.search);
       }
+      const pending = this.pending;
+      this.pending = undefined;
+      if (pending) this.open(pending.id, pending.trigger);
       return;
     }
     const id = pageFromHash(location.hash);
@@ -179,7 +191,10 @@ export class CardManager {
     if (!dialog.open) {
       this.stack = [id];
       this.show(id);
+      dialog.style.removeProperty('--dl-drag');
+      dialog.style.removeProperty('--dl-from');
       dialog.showModal();
+      this.animateOpen(dialog);
       this.focusTitle();
       return;
     }
@@ -210,7 +225,14 @@ export class CardManager {
     }
     this.fromLoad = false;
     if (!parts) return;
-    if (parts.dialog.open) parts.dialog.close();
+    if (parts.dialog.open) {
+      // The CSS exit transition shrinks the card back towards the node (FR-30); the modal itself
+      // closes at once, so focus returns straight away.
+      const toward = this.offsetToTrigger(parts.dialog);
+      if (toward) parts.dialog.style.setProperty('--dl-from', toward);
+      else parts.dialog.style.removeProperty('--dl-from');
+      parts.dialog.close();
+    }
     parts.body.replaceChildren();
     parts.head.querySelector('.dl-card-title')?.remove();
     const trigger = this.trigger;
@@ -244,9 +266,51 @@ export class CardManager {
     }
     body.replaceChildren(content);
     body.scrollTop = 0;
+    // Prose stays at 72ch; a card with a diagram or table may widen to fit it (FR-34).
+    dialog.classList.toggle('dl-card-wide', body.querySelector('dl-diagram, dl-animation, table') !== null);
     const below = this.stack.at(-2);
     back.hidden = below === undefined;
     back.setAttribute('aria-label', below === undefined ? 'Back' : `Back to ${this.titleOf(below)}`);
+  }
+
+  /** The card's open and close duration: `--dl-dur-card`, which is 0 under reduced motion. */
+  private motion(dialog: HTMLElement): { ms: number; easing: string } {
+    const style = getComputedStyle(dialog);
+    const raw = style.getPropertyValue('--dl-dur-card').trim();
+    const ms = raw.endsWith('ms') ? Number.parseFloat(raw) : Number.parseFloat(raw) * 1000;
+    const easing = style.getPropertyValue('--dl-ease-out').trim() || 'ease-out';
+    return { ms: Number.isFinite(ms) ? ms : 0, easing };
+  }
+
+  /**
+   * The transform that puts the card over the node that opened it (FLIP), or undefined when
+   * there is no visible node. The sheet slides from the bottom instead.
+   */
+  private offsetToTrigger(dialog: HTMLElement): string | undefined {
+    if (SHEET.matches) return undefined;
+    const from = this.trigger?.isConnected ? this.trigger.getBoundingClientRect() : undefined;
+    const to = dialog.getBoundingClientRect();
+    if (!from || from.width === 0 || to.width === 0 || to.height === 0) return undefined;
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    const sx = Math.max(0.05, from.width / to.width);
+    const sy = Math.max(0.05, from.height / to.height);
+    return `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+  }
+
+  /** Grows the card from the node that opened it, or slides the sheet up (FR-30). */
+  private animateOpen(dialog: HTMLDialogElement): void {
+    const { ms, easing } = this.motion(dialog);
+    if (ms <= 0 || typeof dialog.animate !== 'function') return;
+    const from = SHEET.matches ? 'translateY(100%)' : (this.offsetToTrigger(dialog) ?? 'scale(0.96)');
+    const to = SHEET.matches ? 'translateY(0)' : 'none';
+    dialog.animate(
+      [
+        { opacity: SHEET.matches ? 1 : 0, transform: from },
+        { opacity: 1, transform: to },
+      ],
+      { duration: ms, easing },
+    );
   }
 
   private focusTitle(): void {
@@ -279,7 +343,6 @@ export class CardManager {
    * closes past a quarter of its height; otherwise it springs back. Buttons keep their clicks.
    */
   private swipeToClose(dialog: HTMLDialogElement, head: HTMLElement): void {
-    const sheet = matchMedia('(max-width: 639.98px)');
     let start: { id: number; y: number } | undefined;
     let dy = 0;
     const end = (): void => {
@@ -287,11 +350,12 @@ export class CardManager {
       const far = dy > Math.min(160, dialog.getBoundingClientRect().height / 4);
       start = undefined;
       dialog.classList.remove('dl-dragging');
-      dialog.style.removeProperty('--dl-drag');
+      // Dismissed: the sheet slides on down from where it was let go.
       if (far) this.close();
+      else dialog.style.removeProperty('--dl-drag');
     };
     head.addEventListener('pointerdown', (event) => {
-      if (!sheet.matches || event.button !== 0 || (event.target as Element).closest('button')) return;
+      if (!SHEET.matches || event.button !== 0 || (event.target as Element).closest('button')) return;
       // No text selection: a later press on selected text would start a native drag, which
       // swallows the pointer events (WebKit, found in CI).
       event.preventDefault();
@@ -357,8 +421,10 @@ export class CardManager {
     });
     // The browser may close a modal by itself (Chromium does on a second Esc in a row, without
     // sending `cancel`): keep the stack and history in step.
+    // The event comes later than the close it reports: if the card was opened again since, it
+    // is stale (found in testing, Esc then Enter).
     dialog.addEventListener('close', () => {
-      if (this.stack.length > 0) this.close();
+      if (!dialog.open && this.stack.length > 0) this.close();
     });
     // Keep Tab inside the card (FR-30). The card moves focus itself, in document order, so it
     // never escapes (WebKit's Option+Tab did) and links are reachable in every engine.

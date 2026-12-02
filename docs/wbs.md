@@ -122,7 +122,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 |----|---------|-------------|-------|----:|------|---------------------|
 | 4.1.1 | Fonts | Subset woff2 files, licences, `@font-face`, `--system-fonts` handling in the renderer | DS/RE | 1 | 1.2.6 | AC of FR-87 (renderer part); font budget in NFR-02 |
 | 4.1.2 | Full token set and theming docs | Every component styled from tokens; `docs/theming.md`; forced theme from front matter | DS/FE | 1.5 | 3.1.1 | AC of FR-90, FR-91, FR-05 |
-| 4.2.1 | Tables | Table styling, header scopes, alignment, scroll region | FE | 1 | 3.1.1 | AC of FR-40 |
+| 4.2.1 | Tables | Table styling, header scopes, alignment (as classes: the host emits `style="text-align:…"`, which a strict CSP blocks; found in 3.3.5), scroll region | FE | 1 | 3.1.1 | AC of FR-40 |
 | 4.3.1 | Print (prose) | Print stylesheet for the tree, pages and tables | FE | 1 | 3.3.x, 4.2.1 | FR-92 for everything except diagrams (diagram part in 6.3.1) |
 | 4.3.2 | No-JS check | No-JS tests for every component built so far | QA | 0.5 | 3.x | AC of FR-93 (non-diagram parts) |
 | 4.4.1 | Design review | Light and dark screenshots of every component, with design notes | DS | 0.5 | 4.1–4.3 | Shown at the M3 gate (NFR-15) |

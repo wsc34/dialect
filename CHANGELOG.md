@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Card sizing and transition (WBS 3.3.5): cards with a diagram or table widen to fit it while prose keeps a 72ch measure; the header stays put while the body scrolls. Cards grow from the clicked node and shrink back on close (the sheet slides up on phones); no motion under reduced motion. New `long-page.md` fixture.
 - Bottom sheet (WBS 3.3.4): below 640 px a card is a full-height bottom sheet with a grab handle; swipe its header down to dismiss. Touch targets are at least 44 px on touch screens.
 - Deep links and history (WBS 3.3.3): `#page=<slug>` opens a card on load; opening a card adds a history entry, so browser Back closes it (or returns to the card below) and Forward reopens it. Links to pages inside cards are copyable `#page=` links.
 - Card stack (WBS 3.3.2): nested pages open as cards, from the tree or from links inside their parent card, stacking on top with a Back control; Close and Esc close the whole stack and return focus to the tree item. Tab moves through a card in document order in every engine.

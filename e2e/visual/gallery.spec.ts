@@ -74,3 +74,19 @@ test('bottom sheet at 320 px (FR-33)', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot('card-sheet-320.png');
 });
+
+test('long card scrolled to the end (FR-34)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/demo/index.html');
+  const host = page.locator('#g-long-page dl-tree');
+  await host.scrollIntoViewIfNeeded();
+  await expect(host).toHaveAttribute('data-dl-ready', '');
+  await host
+    .getByRole('treeitem', { name: 'The memory hierarchy', exact: true })
+    .locator('.dl-label')
+    .click();
+  await page.locator('.dl-card-body').evaluate((b) => (b.scrollTop = b.scrollHeight));
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot('card-long-scrolled.png');
+});

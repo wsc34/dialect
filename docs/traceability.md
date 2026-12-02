@@ -37,11 +37,11 @@ Test locations:
 | FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
 | FR-24 | M | 3.2.4 | `e2e/tree-responsive.spec.ts` (320 px: wraps, scrolls inside, no page scroll) ✓, visual `e2e/visual/gallery.spec.ts` (deep tree at 320 and 1280 px) ✓ |
 | FR-25 | M | 5.4.3 | planned (M4) |
-| FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: 3.3.5 |
+| FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: `e2e/card-layout.spec.ts` (grows from the node, shrinks back, sheet slides up, none under reduced motion) ✓ |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` (nested-pages fixture: open A, then B from a link; Back shows A with focus on the link; Close and Esc close the stack, focus back on the tree item; axe) ✓, visual `card-stacked` ✓ |
 | FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` (load with `#page=`, unknown slug, Back/Forward after opening, Back down the stack, Close clears the link, typed fragment) ✓ |
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` (320 and 390 px: full-height sheet, top radius only, handle; Close/Back ≥ 44 px; swipe-down dismisses, short swipe springs back; axe; touch phone: tree items ≥ 44 px) ✓, visual `card-sheet-320` ✓ |
-| FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
+| FR-34 | M | 3.3.5 | `e2e/card-layout.spec.ts` (prose ≤ 72ch, diagram wider up to 960 px, prose-only card narrow, header and Close in view after scrolling) ✓, visual `card-long-scrolled` (long-page fixture) ✓ |
 | FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |
 | FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
 | FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
