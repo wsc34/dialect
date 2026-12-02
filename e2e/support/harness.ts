@@ -70,6 +70,10 @@ export async function axeViolations(page: Page, include?: string): Promise<strin
 
 /** Fails the test if axe finds any WCAG violation. */
 export async function expectAccessible(page: Page, include?: string): Promise<void> {
+  // Check the settled page: mid-transition, a fading card fails colour contrast.
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+  );
   expect(await axeViolations(page, include), 'axe-core WCAG 2.2 AA violations').toEqual([]);
 }
 
