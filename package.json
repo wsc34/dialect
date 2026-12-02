@@ -17,7 +17,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "contrast": "node docs/design/check-contrast.mjs"
+    "contrast": "node docs/design/check-contrast.mjs",
+    "check:size": "node scripts/check-size.mjs",
+    "check:licences": "node scripts/check-licences.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

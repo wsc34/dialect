@@ -1,0 +1,30 @@
+{
+  "$comment": "NFR-02 budgets (gzipped bytes for JS/CSS, raw bytes for woff2). Paths that do not exist yet are reported as pending.",
+  "budgets": [
+    {
+      "name": "runtime JS",
+      "files": ["packages/core/dist/runtime/dialect.js"],
+      "gzip": true,
+      "limit": 30720,
+      "pendingUntil": "WBS 3.1.2"
+    },
+    {
+      "name": "runtime CSS",
+      "files": ["packages/core/dist/runtime/dialect.css"],
+      "gzip": true,
+      "limit": 12288,
+      "pendingUntil": "WBS 3.1.2"
+    },
+    {
+      "name": "fonts",
+      "files": [
+        "docs/design/fonts/source-serif-4-roman.woff2",
+        "docs/design/fonts/source-serif-4-italic.woff2",
+        "docs/design/fonts/atkinson-hyperlegible-next.woff2",
+        "docs/design/fonts/atkinson-hyperlegible-mono.woff2"
+      ],
+      "gzip": false,
+      "limit": 122880
+    }
+  ]
+}
