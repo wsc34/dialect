@@ -18,7 +18,7 @@ import type {
 import { idValue, readAttributes, textValue, type AttributeSpec } from '../attributes.js';
 import { diagnostic } from '../diagnostics.js';
 import type { FenceNode } from '../scan.js';
-import { nearest } from '../suggest.js';
+import { nearest, SuggestionBudget } from '../suggest.js';
 import { Cursor, lex, problemSpan, spanOn, type Token } from './lexer.js';
 
 /** More elements than this gives DL0411. */
@@ -48,6 +48,7 @@ export interface DiagramResult {
 }
 
 export function parseDiagram(fence: FenceNode, index: number): DiagramResult {
+  const budget = new SuggestionBudget();
   const attrs = readAttributes(fence.attributes, fence.attributesSpan, 'diagram', diagramAttributes);
   const diagnostics: Diagnostic[] = [...attrs.diagnostics];
   let layout: LayoutName = 'bus';
@@ -269,7 +270,7 @@ export function parseDiagram(fence: FenceNode, index: number): DiagramResult {
     let ok = true;
     for (const end of [c.from, c.to]) {
       if (!elements.has(end.key)) {
-        const guess = nearest(end.text, declared);
+        const guess = nearest(end.text, declared, undefined, budget);
         diagnostics.push(
           diagnostic('DL0402', `unknown element \`${end.text}\` in ${c.kind}`, end.span, {
             suggestion: guess ? `did you mean \`${guess}\`?` : `declare it with \`box ${end.text}\``,

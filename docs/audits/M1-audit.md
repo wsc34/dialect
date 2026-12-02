@@ -136,7 +136,7 @@ The user approved the gate on a "fix first, then M2" basis (D-058).
 | A1-02 | Fixed | `demo/gallery.css` draws focus with `box-shadow: var(--dl-focus-ring)` plus a transparent outline for forced colours. A browser test for visible focus comes with the harness (3.1.3). |
 | A1-03 | Fixed | Animations render as `<div class="dl-animation">` with a visible `<p class="dl-animation-name">`. The D-057 test now also rejects named sections and `role="region"`, over three fixtures. |
 | A1-04 | Fixed | The gallery shifts each document's headings down three levels, so the page has one `h1` and no skipped levels. |
-| A1-05 | Fixed | Emphasis uses a delimiter stack with "openers bottom" (`*a_` × 40 000: well under 1 s). Suggestions use a bounded Levenshtein and compare at most 500 candidates. `test/robustness/hostile-input.test.ts` checks timings and agreement with markdown-it. |
+| A1-05 | Fixed | Emphasis uses a delimiter stack with "openers bottom" (`*a_` × 40 000: well under 1 s). Suggestions use a bounded Levenshtein, compare at most 500 candidates each, and share a budget of 50 000 comparisons per pass (3 000 orphans against 3 000 nodes: about 120 ms, was 31 s); after that, diagnostics have no "did you mean". `test/robustness/hostile-input.test.ts` checks timings and agreement with markdown-it. |
 | A1-06 | Fixed | Lines dropped by DL0401, DL0402, DL0414, DL0503 or DL0511 are listed as written under "Not understood" in the figure or step list (D-059). |
 | A1-07 | Fixed | If the split fails, the placeholder is chosen again to avoid the rendered output too, and DL0902 reports any remaining fallback (D-061). |
 | A1-08 | Fixed | `text()` and `attr()` replace U+0000 with U+FFFD; tested. |

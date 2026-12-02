@@ -8,6 +8,15 @@ const MAX_LENGTH = 200;
 const MAX_CANDIDATES = 500;
 
 /**
+ * A shared limit on comparisons for one pass over a document. When it runs out, later
+ * diagnostics simply have no "did you mean" (they are still reported). Only hostile or
+ * pathological documents ever reach it.
+ */
+export class SuggestionBudget {
+  constructor(public remaining = 50_000) {}
+}
+
+/**
  * Levenshtein distance by code point. With `limit`, stops early and returns `limit + 1` as soon
  * as the distance must exceed it.
  */
@@ -40,7 +49,12 @@ export function levenshtein(a: string, b: string, limit = Infinity): number {
  * The candidate nearest to `target`, compared by key (lower case), if its distance is at most
  * `ratio` of the target's length (40 % by default, grammar §4.2). Ties go to the earliest candidate.
  */
-export function nearest(target: string, candidates: Iterable<string>, ratio = 0.4): string | undefined {
+export function nearest(
+  target: string,
+  candidates: Iterable<string>,
+  ratio = 0.4,
+  budget?: SuggestionBudget,
+): string | undefined {
   const key = target.toLowerCase();
   if (key.length === 0 || key.length > MAX_LENGTH) return undefined;
   const limit = Math.max(1, Math.floor(key.length * ratio));
@@ -51,6 +65,7 @@ export function nearest(target: string, candidates: Iterable<string>, ratio = 0.
     const other = candidate.toLowerCase();
     if (other === key || other.length > MAX_LENGTH || Math.abs(other.length - key.length) > limit) continue;
     if (++compared > MAX_CANDIDATES) break;
+    if (budget && budget.remaining-- <= 0) break;
     const d = levenshtein(key, other, Math.min(limit, bestDistance - 1));
     if (d <= limit && d < bestDistance) {
       best = candidate;

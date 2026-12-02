@@ -44,8 +44,11 @@ describe('hostile input (A1-05)', () => {
     const tree = ['```tree', 'Root', ...Array.from({ length: n }, (_, k) => `- Topic number ${k}`), '```'];
     const pages = Array.from({ length: n }, (_, k) => `:::page Topic numbr ${k}\nx\n:::\n`);
     const source = [...tree, '', ...pages].join('\n');
-    let diagnostics = 0;
-    expect(timed(() => (diagnostics = compile(source, host).diagnostics.length))).toBeLessThan(3_000);
-    expect(diagnostics).toBe(n);
+    let result: ReturnType<typeof compile> | undefined;
+    expect(timed(() => (result = compile(source, host)))).toBeLessThan(1_000); // ~120 ms locally
+    const orphans = result?.diagnostics.filter((d) => d.code === 'DL0303') ?? [];
+    expect(orphans).toHaveLength(n);
+    // The shared budget still gives the first orphans a suggestion; later ones just have none.
+    expect(orphans[0]?.suggestion).toBe('did you mean `Topic number 0`?');
   });
 });

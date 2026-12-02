@@ -22,11 +22,12 @@ import type {
   LinkResult,
 } from './ast.js';
 import { diagnostic } from './diagnostics.js';
-import { nearest } from './suggest.js';
+import { nearest, SuggestionBudget } from './suggest.js';
 
 export const MAX_SLUG_LENGTH = 64;
 
 export function link(doc: DialectDocument): LinkResult {
+  const budget = new SuggestionBudget();
   const diagnostics: Diagnostic[] = [];
   const { pages, trees, diagrams, animations } = collect(doc.blocks);
 
@@ -88,7 +89,7 @@ export function link(doc: DialectDocument): LinkResult {
   for (const [key, { page }] of owner) {
     if (matchedKeys.has(key)) continue;
     const title = page.title as Title;
-    const guess = nearest(title.text, nodeTitles);
+    const guess = nearest(title.text, nodeTitles, undefined, budget);
     diagnostics.push(
       diagnostic('DL0303', `no tree node titled \`${title.text}\``, title.span, {
         suggestion: guess
@@ -108,7 +109,7 @@ export function link(doc: DialectDocument): LinkResult {
   return {
     pages: result,
     nodeTargets,
-    animationTargets: bindAnimations(diagrams, animations, diagnostics),
+    animationTargets: bindAnimations(diagrams, animations, diagnostics, budget),
     diagnostics,
   };
 }
@@ -123,6 +124,7 @@ function bindAnimations(
   diagrams: readonly DiagramBlock[],
   animations: readonly AnimationBlock[],
   diagnostics: Diagnostic[],
+  budget: SuggestionBudget,
 ): Record<NodeId, NodeId> {
   const byId = new Map<string, DiagramBlock>();
   for (const d of diagrams) {
@@ -150,7 +152,7 @@ function bindAnimations(
     if (animation.target === undefined) continue; // DL0501, already a source fallback
     const diagram = byId.get(animation.target);
     if (!diagram) {
-      const guess = nearest(animation.target, byId.keys());
+      const guess = nearest(animation.target, byId.keys(), undefined, budget);
       diagnostics.push(
         diagnostic('DL0502', `no diagram with id \`${animation.target}\``, animation.span, {
           suggestion: guess
@@ -167,7 +169,7 @@ function bindAnimations(
     const names = diagram.elements.map((e) => e.name.text);
     const check = (name: Name): void => {
       if (known.has(name.key)) return;
-      const guess = nearest(name.text, names);
+      const guess = nearest(name.text, names, undefined, budget);
       diagnostics.push(
         diagnostic('DL0503', `unknown element \`${name.text}\``, name.span, {
           suggestion: guess ? `did you mean \`${guess}\`?` : `it is not in diagram \`${animation.target}\``,
