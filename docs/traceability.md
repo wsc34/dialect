@@ -27,8 +27,8 @@ Test locations:
 | FR-12 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/duplicate-pages.md`) ✓, `e2e/duplicate-titles.spec.ts` |
 | FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/orphan-page.spec.ts` |
 | FR-14 | M | 2.3.3 | `packages/core/test/link/animations.test.ts` (`demo/fixtures/animation-binding.md`) ✓ |
-| FR-15 | M | 1.2.4, 2.4.1 | `core/diagnostics/format.test.ts`, `core/snapshots/diagnostics.test.ts` |
-| FR-16 | M | 2.4.1, 7.2.3 | `cli/exit-codes.test.ts` |
+| FR-15 | M | 1.2.4, 2.4.1 | `packages/core/test/format.test.ts` (snapshots of every fixture in `test/__snapshots__/diagnostics/`) ✓, `packages/core/test/diagnostics.test.ts` (catalogue sync, suggestions) ✓ |
+| FR-16 | M | 2.4.1, 7.2.3 | `packages/core/test/format.test.ts` (format) ✓, `cli/exit-codes.test.ts` |
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `core/fallback.test.ts`, `core/fuzz.test.ts` |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |

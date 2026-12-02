@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Diagnostic formatter (WBS 2.4.1): `file:line:col severity code message` with the suggestion on the next line; deterministic order; control and bidi characters in author text are escaped. Snapshots of every fixture's diagnostics.
 - Animation binding (WBS 2.3.3): `for=` resolves to a diagram anywhere in the document (DL0502 with a suggestion), duplicate diagram ids keep the first (DL0412), and unknown element names in animations give DL0503 with a suggestion. New edge-case fixture `animation-binding.md`.
 - Duplicate and orphan pages (WBS 2.3.2): DL0302 names both lines and keeps the first page; DL0303 suggests the nearest node title. New edge-case fixtures `duplicate-pages.md` and `orphan-page.md`.
 - Link pass, page ↔ node matching (WBS 2.3.1): `link(doc)` links each page to every node with the same matching key in any tree and at any depth, builds unique slugs, and reports repeated linking titles in one tree (DL0304).

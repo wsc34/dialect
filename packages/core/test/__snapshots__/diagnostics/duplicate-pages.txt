@@ -1,0 +1,2 @@
+duplicate-pages.md:14:9 error DL0302 duplicate page title "4.5.1 Number systems" (first defined at line 10)
+  suggestion: rename one of the pages; this one is shown inline

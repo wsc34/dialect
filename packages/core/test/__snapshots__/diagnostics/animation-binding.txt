@@ -1,0 +1,6 @@
+animation-binding.md:14:1 error DL0412 duplicate diagram id "alu" (first at line 5)
+  suggestion: give each diagram its own id; animations attach to the first
+animation-binding.md:20:1 error DL0502 no diagram with id "alus"
+  suggestion: did you mean "alu"?
+animation-binding.md:29:4 error DL0503 unknown element "Addr"
+  suggestion: did you mean "Adder"?

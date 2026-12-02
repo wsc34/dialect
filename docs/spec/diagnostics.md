@@ -20,6 +20,8 @@ notes.md:42:7 error DL0402 unknown element "MAR2" in wire
   suggestion: did you mean "MAR"?
 ```
 
+Messages mark author text as `code`. The plain-text form shows these marks as double quotes. Control characters, DEL, C1 characters and bidirectional overrides in author text are printed as `\u{…}`, so a crafted name cannot send escape sequences to a terminal. Output is sorted by position, then by code.
+
 **Severity and exit codes:**
 
 - An **error** means some content is wrong and was dropped or shown as source. With `--strict`, any error gives a non-zero exit code.

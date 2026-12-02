@@ -10,6 +10,7 @@
  */
 import type { Block, DialectDocument, Diagnostic, PageBlock } from '../ast.js';
 import { diagnostic } from '../diagnostics.js';
+import { sortDiagnostics } from '../format.js';
 import { readFrontMatter } from '../front-matter.js';
 import { scan, type FenceNode, type PageNode, type ScanNode } from '../scan.js';
 import { makeTitle } from '../title.js';
@@ -97,13 +98,11 @@ export function parse(source: string, options: ParseOptions = {}): DialectDocume
   };
 
   const result = blocks(scanned.children);
-  diagnostics.sort(
-    (a, b) => a.span.start.offset - b.span.start.offset || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0),
-  );
+  const sorted = sortDiagnostics(diagnostics);
   return {
     ...(options.file !== undefined ? { file: options.file } : {}),
     frontMatter: fm.frontMatter,
     blocks: result,
-    diagnostics,
+    diagnostics: sorted,
   };
 }
