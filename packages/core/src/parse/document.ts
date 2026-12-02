@@ -13,6 +13,7 @@ import { diagnostic } from '../diagnostics.js';
 import { readFrontMatter } from '../front-matter.js';
 import { scan, type FenceNode, type PageNode, type ScanNode } from '../scan.js';
 import { makeTitle } from '../title.js';
+import { parseDiagram } from './diagram.js';
 import { parseTree } from './tree.js';
 
 export interface ParseOptions {
@@ -34,9 +35,13 @@ export function parse(source: string, options: ParseOptions = {}): DialectDocume
         diagnostics.push(...result.diagnostics);
         return result.block;
       }
-      case 'diagram':
+      case 'diagram': {
+        const result = parseDiagram(node, counters.diagram++);
+        diagnostics.push(...result.diagnostics);
+        return result.block;
+      }
       case 'animation':
-        // Placeholder until the diagram (2.2.4) and animation (2.2.5) parsers land: shown as source.
+        // Placeholder until the animation parser (2.2.5) lands: shown as source.
         return {
           type: 'source-fallback',
           id: `${node.language}${counters[node.language]++}`,

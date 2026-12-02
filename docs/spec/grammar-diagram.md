@@ -88,7 +88,8 @@ name-char     = ? any character except whitespace and : , ; " [ ] = # < > ~ ?
 - **Containers as endpoints.** A connection to a container attaches to the container's outline.
 - **Undeclared names.** A connection naming an undeclared element gives **DL0402** (error, with the nearest declared name as a suggestion). The connection is dropped.
 - **Self-connections.** A connection from an element to itself gives **DL0406** (warning) and is dropped.
-- **Repeated wires.** A wire repeated between the same pair of elements gives **DL0407** (warning). The first one is kept. Two buses may link the same pair: they are different routes.
+- **Repeated wires.** A wire repeated between the same pair of elements, in either direction, gives **DL0407** (warning). The first one is kept. Two buses may link the same pair: they are different routes.
+- **Empty buses.** A bus whose links were all dropped is not drawn; its label keeps no rail.
 
 ### 2.3 Reserved syntax
 
@@ -116,6 +117,7 @@ These parse now, so adding them later is not a breaking change (FR-54, FR-57).
 | DL0403 | warning | The diagram declares no elements; it renders nothing |
 | DL0411 | warning | More than 40 elements; the layout may be crowded |
 | DL0413 | warning | A bus in a `layout=flow` diagram; it is drawn as a wire |
+| DL0414 | error | A line starts with a keyword but does not follow its grammar (e.g. `wire PC MAR`, an unterminated quote); the line is ignored |
 
 A broken line never stops the rest of the diagram from rendering (FR-18).
 

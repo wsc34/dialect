@@ -43,14 +43,14 @@ Test locations:
 | FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
 | FR-35 | M | 3.3.1 | `e2e/lazy-cards.spec.ts` |
 | FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
-| FR-50 | M | 1.2.2, 2.2.4 | `core/parse/diagram.test.ts` |
-| FR-51 | M | 2.2.4, 2.3.3 | `core/parse/diagram-names.test.ts`, `core/link/elements.test.ts` |
+| FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
+| FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `core/link/elements.test.ts` (animation references) |
 | FR-52 | M | 5.2.1, 5.2.2 | `core/layout/bus.test.ts`, `core/snapshots/aqa-7517.svg.test.ts`, `e2e/visual/diagram.spec.ts` |
 | FR-53 | S | 5.4.1 | `core/layout/flow.test.ts`, `e2e/visual/flow.spec.ts` |
-| FR-54 | C | 1.2.2, 5.4.2 | `core/parse/reserved.test.ts` |
+| FR-54 | C | 1.2.2, 2.2.4, 5.4.2 | `packages/core/test/parse/diagram.test.ts` (reserved syntax: DL0408, DL0409) ✓ |
 | FR-55 | M | 5.3.2 | `core/render/diagram-alt.test.ts`, `e2e/diagram-a11y.spec.ts` |
 | FR-56 | M | 5.3.1 | `e2e/diagram-badges.spec.ts` |
-| FR-57 | M | 1.2.2, 5.4.2 | `core/parse/reserved.test.ts` |
+| FR-57 | M | 1.2.2, 2.2.4, 5.4.2 | `packages/core/test/parse/diagram.test.ts` (`name[index]`: DL0410) ✓ |
 | FR-58 | M | 5.2.3 | `core/layout/labels.test.ts`, `e2e/visual/long-labels.spec.ts` |
 | FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` |
 | FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `core/parse/animation.test.ts`, `core/timeline/empty-step.test.ts` |

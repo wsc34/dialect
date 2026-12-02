@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Diagram parser (WBS 2.2.4): boxes, wires and buses with multi-word and quoted names, containment checks (DL0404, DL0405), connection checks with "did you mean" suggestions (DL0402), and the reserved `layout=tree|grid`, `at` and `name[index]` syntax. New DL0414 (line not understood, D-055).
 - Document parser (WBS 2.2.3): `parse(source)` builds the AST with nested pages, page titles (DL0301 when missing) and diagnostics from every stage in source order. New fixture `demo/fixtures/nested-pages.md`.
 - Tree parser (WBS 2.2.2): roots, nesting by indent stack, DL0201–DL0205; titles get plain text and matching keys from a small inline reader checked against markdown-it.
 - Fence attributes and front matter (WBS 2.2.6): shared `key=value` reader (DL0101–DL0103) and `theme:` (DL0104, DL0105).
