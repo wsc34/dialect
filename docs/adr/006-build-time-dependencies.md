@@ -49,6 +49,8 @@ These are development tools that are never distributed with Dialect, so they put
 
 **Amendment (WBS 2.2.1, D-054):** `markdown-it` depends on `argparse` (PSF-2.0, the Python Software Foundation licence) for its command line. PSF-2.0 is an OSI-approved permissive licence that, like MIT, only requires keeping its copyright notice, so it is compatible with Dialect's MIT licence. It is added to the shipped allowlist, and argparse will be listed in `THIRD_PARTY_NOTICES` (WBS 8.3.2).
 
+**Amendment (WBS 3.1.2, D-063):** `esbuild` is installed with its install script denied (`allowBuilds` in `pnpm-workspace.yaml`); it runs from its platform binary package without it. Every dependency's install script stays denied unless reviewed and recorded here.
+
 ## Consequences
 
 - An install for authors (CLI) is small: markdown-it, sanitize-html and our own packages.

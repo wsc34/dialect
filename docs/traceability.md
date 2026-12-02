@@ -86,8 +86,8 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/offline.spec.ts` |
-| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (fonts measured; runtime pending 3.1.2) |
-| NFR-03 | M | 1.2.5, 3.1.2 | `ci:bundle-analysis`, ADR 006 |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (runtime JS 0.7 KB, CSS 1.8 KB gzipped, fonts 109 KB) |
+| NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
 | NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |

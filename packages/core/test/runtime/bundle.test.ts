@@ -1,0 +1,29 @@
+/**
+ * WBS 3.1.2: the runtime bundle guard (NFR-03, D-041) rejects what it must, and the real
+ * runtime passes it.
+ */
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error: a plain .mjs build script without type declarations
+import { bundle } from '../../../../scripts/build-runtime.mjs';
+
+type Bundle = { code: string; problems: string[]; modules: number };
+const run = bundle as (entry: string, allowedDir?: string) => Promise<Bundle>;
+const fixtures = 'packages/core/test/runtime/fixtures/';
+
+describe('runtime bundle guard', () => {
+  it('passes the real runtime', async () => {
+    const result = await run('packages/core/src/runtime/index.ts');
+    expect(result.problems).toEqual([]);
+    expect(result.code).toContain('dl-tree');
+  });
+
+  it('rejects code from outside the runtime folder (e.g. the compiler)', async () => {
+    const result = await run(`${fixtures}imports-compiler.ts`, fixtures);
+    expect(result.problems.some((p) => p.includes('packages/core/src/compile.ts'))).toBe(true);
+  });
+
+  it('rejects eval', async () => {
+    const result = await run(`${fixtures}uses-eval.ts`, fixtures);
+    expect(result.problems).toContain('contains eval (blocked by CSP or banned, D-041)');
+  });
+});

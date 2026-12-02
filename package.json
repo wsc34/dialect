@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs",
+    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -28,6 +28,7 @@
     "@eslint/js": "^10.0.1",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "fast-check": "^4.11.0",
     "globals": "^17.14.0",

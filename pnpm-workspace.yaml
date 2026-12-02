@@ -1,2 +1,7 @@
 packages:
   - packages/*
+
+# Install scripts are denied unless reviewed. esbuild works without its postinstall (the binary
+# comes from its platform package), so it is explicitly not allowed to run (D-063).
+allowBuilds:
+  esbuild: false
