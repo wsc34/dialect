@@ -382,10 +382,31 @@ html:has(dialog.dl-card[open]) {
 .dl-page > :first-child {
   margin-top: 0;
 }
+/* A page no tree node opens (FR-13): collapsed where it was written, opened from its summary. */
 .dl-orphan > summary {
+  display: list-item;
+  min-height: var(--dl-target-min);
+  margin: calc(-1 * var(--dl-space-2)) calc(-1 * var(--dl-space-3));
+  padding: var(--dl-space-2) var(--dl-space-3);
+  border-radius: var(--dl-radius-md);
   cursor: pointer;
   font-family: var(--dl-font-ui);
   font-weight: var(--dl-weight-strong);
+}
+.dl-orphan > summary:hover {
+  background: var(--dl-surface-sunk);
+}
+.dl-orphan > summary:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
+.dl-orphan[open] > summary {
+  margin-bottom: var(--dl-space-3);
+}
+@media (pointer: coarse) {
+  .dl-orphan > summary {
+    min-height: var(--dl-target-touch);
+  }
 }
 
 /* Diagrams and animations (static: element and connection lists, step list) */

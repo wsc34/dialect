@@ -24,8 +24,8 @@ Test locations:
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
 | FR-11 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (2 trees, root, depth 5, DL0304) ✓ |
-| FR-12 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/duplicate-pages.md`) ✓, `e2e/duplicate-titles.spec.ts` |
-| FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/orphan-page.spec.ts` |
+| FR-12 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/duplicate-pages.md`) ✓, `e2e/inline-pages.spec.ts` (second page inline with and without JS; first page opens as the card) ✓ |
+| FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/inline-pages.spec.ts` (collapsed by default, Enter and Space toggle, with and without JS; opened for printing) ✓ |
 | FR-14 | M | 2.3.3 | `packages/core/test/link/animations.test.ts` (`demo/fixtures/animation-binding.md`) ✓ |
 | FR-15 | M | 1.2.4, 2.4.1 | `packages/core/test/format.test.ts` (snapshots of every fixture in `test/__snapshots__/diagnostics/`) ✓, `packages/core/test/diagnostics.test.ts` (catalogue sync, suggestions) ✓ |
 | FR-16 | M | 2.4.1, 7.2.3 | `packages/core/test/format.test.ts` (format) ✓, `cli/exit-codes.test.ts` |
