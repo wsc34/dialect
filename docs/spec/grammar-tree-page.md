@@ -113,13 +113,13 @@ title        = ? inline Markdown, at least one non-space character ? ;
 - **Inconsistent indent.** If no open level has the same indent (e.g. 0, 4, then 2), the item becomes a child of the nearest open item with less indent, and **DL0204** (warning: inconsistent indentation) is given. This matches how CommonMark reads a 2-space indent under `- `.
 - **Children of the root.** Items with the smallest indent in the block are children of the root.
 - **Stray lines.** A non-blank line with no marker becomes a sibling of the previous item, so no content is lost, and **DL0203** (warning: "not a list item") is given.
-- **Empty items.** An item whose title is empty after trimming is dropped, with **DL0206** (warning).
+- **Empty items.** An item whose title is empty after trimming is dropped, with **DL0205** (warning).
 - **Empty trees.** A tree with no root gives **DL0201** (warning) and renders nothing.
 - **Mixed markers.** Mixed markers (`-`, `*`, `+`) are allowed, with no diagnostic.
 
 ### 3.2 Titles
 
-- **Rendering.** Titles are inline Markdown. Emphasis, strong, strikethrough and code spans render normally. Links, images and raw HTML render as their plain text (link text, image alt, escaped HTML), so a clickable node never contains another interactive element. A dropped link gives **DL0306** (info).
+- **Rendering.** Titles are inline Markdown. Emphasis, strong, strikethrough and code spans render normally. Links, images and raw HTML render as their plain text (link text, image alt, escaped HTML), so a clickable node never contains another interactive element. A dropped link gives **DL0305** (info).
 - **Matching key.** The **matching key** of a title is its plain text (AS-5), with these steps applied in order:
   1. Strip inline Markdown, keeping text content: the text of code spans, emphasis and links, and the alt text of images.
   2. Unicode NFC.
@@ -155,9 +155,9 @@ Result: a root and 6 nodes, 6 levels deep. `+ Program counter` is at depth 5 (th
 | A first line of `- AQA 7517` | DL0202. The root is `AQA 7517`. |
 | Items indented 0, 4, then 2 spaces | DL0204. The 2-space item becomes a child of the 0-indent item, so it is a sibling of the 4-space item. |
 | A line `See also` with no marker | DL0203. Becomes a sibling of the previous item. |
-| A line `- ` | DL0206. Dropped. |
+| A line `- ` | DL0205. Dropped. |
 | A fence with only blank lines | DL0201. Renders nothing. |
-| `- [4.2 Data](https://example.com)` | DL0306. Renders as the text "4.2 Data". Matching key `4.2 data`. |
+| `- [4.2 Data](https://example.com)` | DL0305. Renders as the text "4.2 Data". Matching key `4.2 data`. |
 
 ## 4. `:::page` container
 

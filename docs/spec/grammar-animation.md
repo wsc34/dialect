@@ -88,7 +88,7 @@ Notes on reading:
 
 - **What moves.** `"what": From -> To` moves a token labelled `what`. Without `what`, the token carries From's value at the start of the step.
 - **Copy, not move.** On arrival, To holds the value, and From keeps its own (copy semantics, D-023).
-- **Empty source.** If From is empty and there is no `what`, **DL0604** (warning) is given. The token is labelled `?`, and To is unchanged.
+- **Empty source.** If From is empty and there is no `what`, **DL0605** (warning) is given. The token is labelled `?`, and To is unchanged.
 - **Reversed arrows.** `To <- From` is accepted as `From -> To`, with **DL0504** (warning: write transfers left to right).
 - **Routing.** The route is the shortest path through the diagram's wires and bus links that respects their directions. `via X, Y` makes the route pass through X, then Y, in that order. Route length is the drawn path length (AS-4). Routing errors are reported by the link pass:
 
@@ -96,13 +96,13 @@ Notes on reading:
   |------|----------|------|
   | DL0601 | error | No route from From to To. The item is dropped. |
   | DL0602 | error | Two or more equally short routes and no `via`. The message lists each route and suggests `via`. The first route in declaration order is used, so the animation still plays. |
-  | DL0605 | error | A route exists only against a one-way connection (D-025). The item is dropped. |
-  | DL0606 | error | A `via` element is not on any route from From to To. The `via` is ignored, and routing falls back to the shortest path. |
+  | DL0603 | error | A route exists only against a one-way connection (D-025). The item is dropped. |
+  | DL0604 | error | A `via` element is not on any route from From to To. The `via` is ignored, and routing falls back to the shortest path. |
 
 - **Same destination (D-024).** If several transfers in one step reach the same element:
   - every token is drawn arriving;
   - the element holds the value of the **first-listed** transfer;
-  - **DL0607** (info) is given.
+  - **DL0606** (info) is given.
 
   Signals (`~>`) do not count towards this rule.
 
@@ -114,8 +114,8 @@ Notes on reading:
 
 | Action | Effect | When it applies |
 |--------|--------|-----------------|
-| `set X = v` | X holds `v` | At the end of travel, with the arrivals. If a `set` and a transfer write the same element in one step, `set` wins, with **DL0608** (info). |
-| `clear X` | X becomes empty | At the end of travel. If a `clear` and a transfer target the same element, `clear` wins, with DL0608. |
+| `set X = v` | X holds `v` | At the end of travel, with the arrivals. If a `set` and a transfer write the same element in one step, `set` wins, with **DL0607** (info). |
+| `clear X` | X becomes empty | At the end of travel. If a `clear` and a transfer target the same element, `clear` wins, with DL0607. |
 | `highlight X` | X is highlighted for the whole step | From the start of the step to the end of the hold. |
 | `caption "…"` | The step's caption | Shown and announced at the start of the step. Only the first caption in a step is used; more give **DL0507** (warning). |
 
@@ -169,7 +169,7 @@ start: PC = 0
 |------------|-------|---------|
 | start | PC = 0 | |
 | 1 | PC = 0, MAR = 0 | Step 1: 0 moves PC → MAR |
-| 2 | PC = 0, MAR = 0, Main Memory = 0 (DL0607: `read` also arrives) | Step 2: 0 moves MAR → Main Memory; read moves CU → Main Memory |
+| 2 | PC = 0, MAR = 0, Main Memory = 0 (DL0606: `read` also arrives) | Step 2: 0 moves MAR → Main Memory; read moves CU → Main Memory |
 | 3 | … MDR = inst | Step 3: inst moves Main Memory → MDR |
 | 4 | … CIR = inst | Step 4: inst moves MDR → CIR |
 
@@ -179,7 +179,7 @@ start: PC = 0
 2: MAR -> Main Memory; "read": CU ~> Main Memory
 ```
 
-No DL0607. Main Memory = 0, and it is highlighted when `read` arrives.
+No DL0606. Main Memory = 0, and it is highlighted when `read` arrives.
 
 ### Valid: bubble sort swap
 
@@ -197,7 +197,7 @@ After step 1, A = 3 and B = 7, because every item reads the state at the start o
 | ` ```animation ` with no `for=` | DL0501. Renders as source. |
 | `1: PC -> MRA` | DL0503: unknown element `MRA`; did you mean `MAR`? The item is dropped. |
 | `1: Client -> Server` in the network sample | DL0602: two equally short routes (via Router B, via Router C); add `via`. The first is used. |
-| `1: Main Memory -> MAR` in the reference sample | DL0605: the address bus is one-way (MAR → Main Memory). Dropped. |
+| `1: Main Memory -> MAR` in the reference sample | DL0603: the address bus is one-way (MAR → Main Memory). Dropped. |
 | `1: MAR <- PC` | DL0504 (warning). Treated as `PC -> MAR`. |
 | `3: set PC = { PC + 1 }` | DL0510 (info). PC shows `PC + 1`. |
 | `1: PC -> MAR`, then `3: MDR -> CIR` | DL0505: step 2 is missing. Runs as two consecutive steps. |
