@@ -22,8 +22,8 @@ Test locations:
 | FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
 | FR-06 | M | 2.5.1 | `core/render/escape.test.ts`, `e2e/raw-html-escaped.spec.ts` |
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
-| FR-10 | M | 2.3.1 | `core/link/normalise.test.ts` |
-| FR-11 | M | 2.3.1 | `core/link/page-node.test.ts` |
+| FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
+| FR-11 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (2 trees, root, depth 5, DL0304) ✓ |
 | FR-12 | M | 2.3.2, 3.3.6 | `core/link/duplicates.test.ts`, `e2e/duplicate-titles.spec.ts` |
 | FR-13 | M | 2.3.2, 3.3.6 | `core/link/orphans.test.ts`, `e2e/orphan-page.spec.ts` |
 | FR-14 | M | 2.3.3 | `core/link/animation-binding.test.ts` |
@@ -38,7 +38,7 @@ Test locations:
 | FR-24 | M | 3.2.4 | `e2e/visual/tree.spec.ts` |
 | FR-30 | M | 3.3.1, 3.3.5 | `e2e/card-dialog.spec.ts` |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |
-| FR-32 | M | 3.3.3 | `e2e/card-deeplink.spec.ts`, `core/render/slug.test.ts` |
+| FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` |
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` |
 | FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
 | FR-35 | M | 3.3.1 | `e2e/lazy-cards.spec.ts` |

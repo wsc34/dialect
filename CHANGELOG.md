@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Link pass, page ↔ node matching (WBS 2.3.1): `link(doc)` links each page to every node with the same matching key in any tree and at any depth, builds unique slugs, and reports repeated linking titles in one tree (DL0304).
 - Animation parser (WBS 2.2.5): `start:`, numbered steps and continuation lines; transfers, `~>` signals, `via`, and `set`/`clear`/`highlight`/`caption`; step-order, caption, empty-step and late-start checks (DL0504–DL0512); `{ … }` reserved values; blocks without `for=` render as source (DL0501). A broken item is dropped without losing the rest of its step.
 - Diagram parser (WBS 2.2.4): boxes, wires and buses with multi-word and quoted names, containment checks (DL0404, DL0405), connection checks with "did you mean" suggestions (DL0402), and the reserved `layout=tree|grid`, `at` and `name[index]` syntax. New DL0414 (line not understood, D-055).
 - Document parser (WBS 2.2.3): `parse(source)` builds the AST with nested pages, page titles (DL0301 when missing) and diagnostics from every stage in source order. New fixture `demo/fixtures/nested-pages.md`.

@@ -212,7 +212,7 @@ page-title   = text ;                       (* inline Markdown, as for tree titl
 - **Matching.** A page matches every tree node, in any tree and at any depth, whose matching key equals the page title's matching key (section 3.2).
 - **Duplicate titles.** Pages share one global namespace, whatever their nesting. A duplicate page key gives **DL0302** (error, naming both lines). The first page in document order wins, and later ones render inline as plain sections.
 - **Orphan pages.** A page that no node matches gives **DL0303** (warning) with the nearest title as a suggestion. The nearest title is the smallest Levenshtein distance over the matching keys, offered only if the distance is ≤ 40 % of the key's length. The page renders inline as a collapsible section.
-- **Repeated node titles.** Two nodes with the same key **in the same tree** give **DL0304** (info). Both open the page.
+- **Repeated node titles.** Two nodes with the same key **in the same tree** give **DL0304** (info). Both open the page. The info is only given when a page has that title: repeated headings that open nothing (e.g. "Introduction" under several topics) are harmless.
 
 ### 4.3 Slugs (FR-32)
 
@@ -222,7 +222,7 @@ A page's slug is built from its matching key:
 2. Replace every run of characters other than `a–z` and `0–9` with `-`.
 3. Trim `-` from both ends and cut to 64 characters.
 
-An empty result becomes `page`. Repeated slugs get `-2`, `-3` … in document order. Example: `4.7 Fundamentals of computer organisation and architecture` → `4-7-fundamentals-of-computer-organisation-and-architecture`.
+An empty result becomes `page`. Repeated slugs get `-2`, `-3` … in document order, skipping any suffix another page already uses as its natural slug. Untitled pages (DL0301) get no slug. Example: `4.7 Fundamentals of computer organisation and architecture` → `4-7-fundamentals-of-computer-organisation-and-architecture`.
 
 ### 4.4 Degradation
 

@@ -1,0 +1,129 @@
+/**
+ * Document-level link pass (WBS 2.3.x, grammar-tree-page §4.2–4.3, FR-10 to FR-14).
+ *
+ * Runs after parsing and before rendering. Links every titled page to every tree node with the
+ * same matching key, in any tree and at any depth, including roots (FR-11). Pages share one
+ * global namespace (D-010).
+ */
+import type {
+  Block,
+  DialectDocument,
+  Diagnostic,
+  NodeId,
+  PageBlock,
+  PageLink,
+  TreeBlock,
+  TreeNode,
+  LinkResult,
+} from './ast.js';
+import { diagnostic } from './diagnostics.js';
+
+export const MAX_SLUG_LENGTH = 64;
+
+export function link(doc: DialectDocument): LinkResult {
+  const diagnostics: Diagnostic[] = [];
+  const { pages, trees } = collect(doc.blocks);
+
+  // Pages, in document order. The first page with a key owns it.
+  const slugs = new Slugger();
+  const owner = new Map<string, { page: PageBlock; slug: string }>();
+  const links: { pageId: NodeId; slug: string; key: string }[] = [];
+  for (const page of pages) {
+    if (!page.title) continue; // DL0301: rendered inline as "Untitled page"
+    const slug = slugs.next(page.title.key);
+    links.push({ pageId: page.id, slug, key: page.title.key });
+    if (!owner.has(page.title.key)) owner.set(page.title.key, { page, slug });
+  }
+
+  // Tree nodes → pages.
+  const nodeTargets: Record<NodeId, string> = {};
+  const matchedKeys = new Set<string>();
+  for (const tree of trees) {
+    const seen = new Map<string, TreeNode[]>();
+    for (const node of walk(tree.root)) {
+      const target = owner.get(node.title.key);
+      if (!target) continue;
+      nodeTargets[node.id] = target.slug;
+      matchedKeys.add(node.title.key);
+      const list = seen.get(node.title.key) ?? [];
+      list.push(node);
+      seen.set(node.title.key, list);
+    }
+    for (const nodes of seen.values()) {
+      if (nodes.length < 2) continue;
+      const [first, ...rest] = nodes as [TreeNode, ...TreeNode[]];
+      diagnostics.push(
+        diagnostic(
+          'DL0304',
+          `\`${first.title.text}\` appears ${nodes.length} times in this tree; all open the same page`,
+          (rest[0] as TreeNode).title.span,
+          { related: nodes.map((n) => n.title.span) },
+        ),
+      );
+    }
+  }
+
+  const result: PageLink[] = links.map((l) => ({
+    pageId: l.pageId,
+    slug: l.slug,
+    presentation:
+      owner.get(l.key)?.page.id !== l.pageId ? 'duplicate' : matchedKeys.has(l.key) ? 'card' : 'orphan',
+  }));
+
+  return { pages: result, nodeTargets, animationTargets: {}, diagnostics };
+}
+
+/** Every page and tree in document order, including those nested in pages. */
+function collect(blocks: readonly Block[]): { pages: PageBlock[]; trees: TreeBlock[] } {
+  const pages: PageBlock[] = [];
+  const trees: TreeBlock[] = [];
+  const visit = (list: readonly Block[]): void => {
+    for (const block of list) {
+      if (block.type === 'page') {
+        pages.push(block);
+        visit(block.children);
+      } else if (block.type === 'tree') {
+        trees.push(block);
+      }
+    }
+  };
+  visit(blocks);
+  return { pages, trees };
+}
+
+/** Tree nodes in document order (iterative, so deep trees cannot overflow the stack). */
+export function walk(root: TreeNode): TreeNode[] {
+  const out: TreeNode[] = [];
+  const stack: TreeNode[] = [root];
+  while (stack.length > 0) {
+    const node = stack.pop() as TreeNode;
+    out.push(node);
+    for (let k = node.children.length - 1; k >= 0; k--) stack.push(node.children[k] as TreeNode);
+  }
+  return out;
+}
+
+/** Slugs from matching keys (grammar §4.3), unique in document order. */
+export class Slugger {
+  private readonly used = new Set<string>();
+
+  next(key: string): string {
+    const base = slugify(key);
+    let slug = base;
+    for (let n = 2; this.used.has(slug); n++) slug = `${base}-${n}`;
+    this.used.add(slug);
+    return slug;
+  }
+}
+
+export function slugify(key: string): string {
+  const slug = key
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, MAX_SLUG_LENGTH)
+    .replace(/-+$/, '');
+  return slug === '' ? 'page' : slug;
+}

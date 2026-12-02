@@ -4,3 +4,4 @@
  */
 export type * from './ast.js';
 export { parse, type ParseOptions } from './parse/document.js';
+export { link } from './link.js';
