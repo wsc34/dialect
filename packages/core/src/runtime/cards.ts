@@ -128,11 +128,11 @@ export class CardManager {
   /** Closes the whole stack, removing its history entries. */
   close(): void {
     const pushed = this.stack.length - (this.fromLoad ? 1 : 0);
+    // Close at once; history catches up (its popstate is then ignored).
+    this.closeNow(pushed === 0);
     if (pushed > 0) {
       this.closing = true;
       history.go(-pushed);
-    } else {
-      this.closeNow();
     }
   }
 
@@ -143,7 +143,12 @@ export class CardManager {
   /** Makes the dialog match the URL, after Back, Forward or a typed `#page=` link. */
   private sync(): void {
     if (this.closing) {
-      this.closeNow();
+      // Back past the stack. After a deep-link load this lands on the load entry, whose
+      // `#page=` must go too.
+      this.closing = false;
+      if (pageFromHash(location.hash) !== undefined) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
       return;
     }
     const id = pageFromHash(location.hash);
@@ -196,12 +201,11 @@ export class CardManager {
     else this.focusTitle();
   }
 
-  private closeNow(): void {
+  /** Closes the dialog; `clearFragment` removes a `#page=` the current entry still holds. */
+  private closeNow(clearFragment = true): void {
     const parts = this.parts;
     this.stack = [];
-    this.closing = false;
-    // Closing never leaves a `#page=` fragment in the address bar.
-    if (pageFromHash(location.hash) !== undefined) {
+    if (clearFragment && pageFromHash(location.hash) !== undefined) {
       history.replaceState(history.state, '', location.pathname + location.search);
     }
     this.fromLoad = false;
@@ -269,6 +273,42 @@ export class CardManager {
     return p;
   }
 
+  /**
+   * Swipe down on the sheet's header to dismiss it (FR-33, a Should). The sheet follows the
+   * pointer through the `--dl-drag` custom property (CSSOM, allowed under a strict CSP) and
+   * closes past a quarter of its height; otherwise it springs back. Buttons keep their clicks.
+   */
+  private swipeToClose(dialog: HTMLDialogElement, head: HTMLElement): void {
+    const sheet = matchMedia('(max-width: 639.98px)');
+    let start: { id: number; y: number } | undefined;
+    let dy = 0;
+    const end = (): void => {
+      if (!start) return;
+      const far = dy > Math.min(160, dialog.getBoundingClientRect().height / 4);
+      start = undefined;
+      dialog.classList.remove('dl-dragging');
+      dialog.style.removeProperty('--dl-drag');
+      if (far) this.close();
+    };
+    head.addEventListener('pointerdown', (event) => {
+      if (!sheet.matches || event.button !== 0 || (event.target as Element).closest('button')) return;
+      start = { id: event.pointerId, y: event.clientY };
+      dy = 0;
+      head.setPointerCapture(event.pointerId);
+    });
+    head.addEventListener('pointermove', (event) => {
+      if (start?.id !== event.pointerId) return;
+      dy = Math.max(0, event.clientY - start.y);
+      dialog.classList.add('dl-dragging');
+      dialog.style.setProperty('--dl-drag', `${dy}px`);
+    });
+    head.addEventListener('pointerup', end);
+    head.addEventListener('pointercancel', () => {
+      dy = 0;
+      end();
+    });
+  }
+
   private build(): Parts {
     if (this.parts) return this.parts;
     const doc = this.doc;
@@ -281,7 +321,12 @@ export class CardManager {
     back.addEventListener('click', () => this.back());
     const close = button(doc, 'dl-card-close', 'Close', CLOSE_ICON);
     close.addEventListener('click', () => this.close());
-    head.append(back, close);
+    // Below 640 px the card is a bottom sheet (FR-33): a grab handle shows it can be swiped down.
+    const handle = doc.createElement('span');
+    handle.className = 'dl-card-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    head.append(handle, back, close);
+    this.swipeToClose(dialog, head);
     const body = doc.createElement('div');
     body.className = 'dl-card-body dl-document';
     // The body scrolls, so keyboard users must be able to focus it (WCAG 2.1.1); as a named

@@ -244,6 +244,59 @@ html:has(dialog.dl-card[open]) {
 .dl-card-back[hidden] {
   display: none;
 }
+.dl-card-handle {
+  display: none;
+}
+/* Below 640 px the card is a full-height bottom sheet (FR-33, D-021): full width, rounded top
+   corners only, a grab handle, and swipe-down to dismiss. */
+@media (max-width: 639.98px) {
+  dialog.dl-card {
+    width: 100%;
+    max-width: 100%;
+    height: calc(100dvh - var(--dl-space-4));
+    max-height: none;
+    margin: auto 0 0;
+    border-radius: var(--dl-radius-lg) var(--dl-radius-lg) 0 0;
+    transform: translateY(var(--dl-drag, 0));
+    transition: transform var(--dl-dur-base) var(--dl-ease-out);
+  }
+  dialog.dl-card.dl-dragging {
+    transition: none;
+  }
+  .dl-card-head {
+    position: relative;
+    padding: var(--dl-space-4) var(--dl-space-2) var(--dl-space-2) var(--dl-space-4);
+    touch-action: none;
+  }
+  .dl-card-handle {
+    display: block;
+    position: absolute;
+    top: var(--dl-space-2);
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: var(--dl-radius-pill);
+    background: var(--dl-ink-muted);
+  }
+  .dl-card-back {
+    margin-left: 0;
+  }
+  .dl-card-title {
+    font-size: var(--dl-text-lg);
+  }
+  .dl-card-body {
+    padding: var(--dl-space-4);
+  }
+}
+/* Touch screens: every control is at least 44 x 44 px (D-021). */
+@media (pointer: coarse) {
+  dl-tree[data-dl-ready] .dl-node,
+  .dl-subpage-link {
+    min-height: var(--dl-target-touch);
+    align-items: center;
+  }
+}
 /* A nested page inside its parent's card (WBS 3.3.2): a link that opens it on top. */
 .dl-subpage {
   margin: var(--dl-space-2) 0;

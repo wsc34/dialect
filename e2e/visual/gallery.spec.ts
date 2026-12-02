@@ -62,3 +62,15 @@ test('stacked card with Back (FR-31)', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('dialog.dl-card')).toHaveScreenshot('card-stacked.png');
 });
+
+test('bottom sheet at 320 px (FR-33)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/demo/index.html');
+  const host = page.locator('#g-aqa-7517 dl-tree');
+  await host.scrollIntoViewIfNeeded();
+  await expect(host).toHaveAttribute('data-dl-ready', '');
+  await host.locator('.dl-has-page .dl-label').click();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page).toHaveScreenshot('card-sheet-320.png');
+});

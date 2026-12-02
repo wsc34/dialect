@@ -1,0 +1,114 @@
+/**
+ * Bottom sheet (WBS 3.3.4, FR-33): below 640 px the card is a full-height bottom sheet with a
+ * close button and a grab handle; swipe down dismisses it; touch targets are at least 44 x 44.
+ */
+import type { Page } from '@playwright/test';
+import { expect, expectAccessible, test } from './support/harness.js';
+
+const TITLE = '4.7 Fundamentals of computer organisation and architecture';
+const INNER_TITLE = '4.7.1 Internal hardware components of a computer';
+
+async function openSheet(page: Page, sample = '#g-aqa-7517'): Promise<void> {
+  const tree = page.locator(`${sample} dl-tree`);
+  await tree.scrollIntoViewIfNeeded();
+  await expect(tree).toHaveAttribute('data-dl-ready', '');
+  await tree.getByRole('treeitem', { name: TITLE, exact: true }).locator('.dl-label').click();
+  await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
+}
+
+const rect = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((el) => el.getBoundingClientRect().toJSON() as DOMRect);
+
+for (const width of [320, 390]) {
+  test.describe(`at ${width} px`, () => {
+    test.use({ viewport: { width, height: 740 } });
+
+    test.beforeEach(async ({ page, guard }) => {
+      void guard;
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('/demo/index.html');
+    });
+
+    test('the card is a full-height bottom sheet (FR-33)', async ({ page }) => {
+      await openSheet(page);
+      const box = await rect(page, 'dialog.dl-card');
+      expect(box.left).toBe(0);
+      expect(box.width).toBe(width);
+      expect(Math.round(box.bottom)).toBe(740);
+      expect(box.height).toBeGreaterThanOrEqual(740 - 16 - 1);
+      const radius = await page
+        .locator('dialog.dl-card')
+        .evaluate((el) => [
+          getComputedStyle(el).borderTopLeftRadius,
+          getComputedStyle(el).borderBottomLeftRadius,
+        ]);
+      expect(radius).toEqual(['14px', '0px']);
+      await expect(page.locator('.dl-card-handle')).toBeVisible();
+      // The page behind never scrolls sideways.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+
+    test('card controls are at least 44 x 44 px (D-021)', async ({ page }) => {
+      await page.goto('/demo/index.html');
+      await openSheet(page, '#g-nested-pages');
+      await page.getByRole('dialog').getByRole('link', { name: INNER_TITLE }).click();
+      await expect(page.getByRole('dialog', { name: INNER_TITLE })).toBeVisible();
+      for (const name of ['Close', /^Back to /]) {
+        const box = await page.getByRole('dialog').getByRole('button', { name }).boundingBox();
+        expect(box?.width).toBeGreaterThanOrEqual(44);
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+      }
+    });
+
+    test('swiping the header down dismisses the sheet; a short swipe springs back', async ({ page }) => {
+      await openSheet(page);
+      const head = await rect(page, '.dl-card-head');
+      const x = head.left + head.width / 2;
+      const y = head.top + 12;
+      // A short drag: the sheet follows, then returns.
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + 40, { steps: 4 });
+      expect((await rect(page, 'dialog.dl-card')).top).toBeGreaterThan(head.top + 30);
+      await page.mouse.up();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.waitForFunction(
+        () => !document.querySelector('dialog.dl-card')?.classList.contains('dl-dragging'),
+      );
+      // A long drag closes it, and focus returns to the tree item. (Pause first, so the two
+      // presses are not one double-click to WebKit's test driver.)
+      await page.waitForTimeout(600);
+      await page.mouse.move(x + 30, y);
+      await page.mouse.down();
+      await page.mouse.move(x + 30, y + 300, { steps: 8 });
+      await page.mouse.up();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await expect(
+        page.locator('#g-aqa-7517 dl-tree').getByRole('treeitem', { name: TITLE, exact: true }),
+      ).toBeFocused();
+    });
+
+    test('the sheet meets WCAG 2.2 AA', async ({ page }) => {
+      await openSheet(page);
+      await expectAccessible(page, 'dialog.dl-card');
+    });
+  });
+}
+
+test.describe('on a touch phone', () => {
+  test.skip(({ browserName }) => browserName === 'firefox', 'Firefox has no mobile emulation');
+  test.use({ viewport: { width: 390, height: 740 }, hasTouch: true, isMobile: true });
+
+  test('tree items are at least 44 px tall (D-021)', async ({ page, guard }) => {
+    void guard;
+    await page.goto('/demo/index.html');
+    const tree = page.locator('#g-aqa-7517 dl-tree');
+    await tree.scrollIntoViewIfNeeded();
+    await expect(tree).toHaveAttribute('data-dl-ready', '');
+    const heights = await tree
+      .getByRole('treeitem')
+      .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().height));
+    expect(heights.length).toBe(15);
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+  });
+});

@@ -28,7 +28,9 @@ const allDeclared = new Set([...tokens.matchAll(/(--dl-[\w-]+)\s*:/g)].map((m) =
 describe('runtime stylesheet (WBS 3.1.1)', () => {
   it('uses only tokens that exist', () => {
     const used = new Set([...(tokens + base).matchAll(/var\((--dl-[\w-]+)/g)].map((m) => m[1] as string));
-    expect([...used].filter((t) => !allDeclared.has(t))).toEqual([]);
+    // Set by the runtime, with a fallback in the stylesheet: the sheet's swipe offset (D-071).
+    const runtimeSet = new Set(['--dl-drag']);
+    expect([...used].filter((t) => !allDeclared.has(t) && !runtimeSet.has(t))).toEqual([]);
   });
 
   it('declares no tokens outside tokens.css', () => {

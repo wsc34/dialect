@@ -128,15 +128,20 @@ test.describe('with JavaScript', () => {
     const t = await tree(page, DEEP, 0);
     const total = await t.locator('[role="treeitem"]').count(); // hidden ones too
     await item(t, 'Computer science').focus();
-    const focusedName = () => page.evaluate(() => (document.activeElement?.textContent ?? '').trim());
-    const visited = new Set<string>([await focusedName()]);
+    // One round trip per key press: the focused item's name and whether it is collapsed.
+    const focused = () =>
+      page.evaluate(() => ({
+        name: (document.activeElement?.textContent ?? '').trim(),
+        collapsed: document.activeElement?.getAttribute('aria-expanded') === 'false',
+      }));
+    let now = await focused();
+    const visited = new Set<string>([now.name]);
     for (let k = 0; k < 4 * total; k++) {
-      const expanded = await page.evaluate(() => document.activeElement?.getAttribute('aria-expanded'));
-      const before = await focusedName();
-      await page.keyboard.press(expanded === 'false' ? 'ArrowRight' : 'ArrowDown');
-      const after = await focusedName();
-      visited.add(after);
-      if (expanded !== 'false' && after === before) break; // the last item
+      await page.keyboard.press(now.collapsed ? 'ArrowRight' : 'ArrowDown');
+      const next = await focused();
+      visited.add(next.name);
+      if (!now.collapsed && next.name === now.name) break; // the last item
+      now = next;
     }
     expect(total).toBe(14);
     expect(visited.size).toBe(total);
