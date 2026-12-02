@@ -16,3 +16,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expect(page.locator('#g-aqa-7517 .g-output')).toHaveScreenshot(`aqa-7517-${colorScheme}.png`);
   });
 }
+
+for (const width of [320, 1280]) {
+  test(`deep tree at ${width} px (FR-24)`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/demo/index.html');
+    const host = page.locator('#g-deep-tree dl-tree').first();
+    await host.scrollIntoViewIfNeeded();
+    await expect(host).toHaveAttribute('data-dl-ready', '');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(host).toHaveScreenshot(`deep-tree-${width}.png`);
+  });
+}

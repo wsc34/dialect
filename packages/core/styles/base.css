@@ -148,6 +148,21 @@ dl-tree[data-dl-ready] .dl-has-page:focus-visible {
   background: var(--dl-accent-soft);
   text-decoration: underline;
 }
+/* Narrow screens (FR-24): a label wraps beside its chevron (a hanging indent) but keeps a
+   readable width; a tree deeper than the screen scrolls inside .dl-tree, never the page. */
+.dl-node {
+  max-width: 100%;
+}
+.dl-label {
+  min-width: min(10rem, 60vw);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .dl-tree ul {
+    margin-left: 7px;
+    padding-left: var(--dl-space-3);
+  }
+}
 .dl-disclosure {
   width: 20px;
   height: 20px;

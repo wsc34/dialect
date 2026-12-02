@@ -35,7 +35,7 @@ Test locations:
 | FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one item that opens a page among 15; click, Enter, Space) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
 | FR-22 | M | 3.2.2 | `e2e/tree.spec.ts` (default depth 2, `open=1`, `open=all`, click to toggle) ✓ |
 | FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
-| FR-24 | M | 3.2.4 | `e2e/visual/tree.spec.ts` |
+| FR-24 | M | 3.2.4 | `e2e/tree-responsive.spec.ts` (320 px: wraps, scrolls inside, no page scroll) ✓, visual `e2e/visual/gallery.spec.ts` (deep tree at 320 and 1280 px) ✓ |
 | FR-30 | M | 3.3.1, 3.3.5 | `e2e/card-dialog.spec.ts` |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |
 | FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` |
