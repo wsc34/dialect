@@ -136,7 +136,7 @@ These compile into interactive web elements: collapsible trees, pop-out page car
 | ID | P | Requirement | Acceptance criteria | Source |
 |----|---|-------------|---------------------|--------|
 | FR-80 | M | The core (`packages/core`) exposes a host-independent API: parse → AST → link → render, plus a diagnostics list. It never imports an adapter. | A dependency-boundary lint rule fails CI if it does. API docs are generated from the types. | §1 |
-| FR-81 | M | A markdown-it plugin (`@dialect/markdown-it` or the fallback name). | The reference sample rendered through markdown-it matches the CLI output (snapshot). | D-002 |
+| FR-81 | M | A markdown-it plugin (`@dialect-md/markdown-it`, D-052). | The reference sample rendered through markdown-it matches the CLI output (snapshot). | D-002 |
 | FR-82 | S | A remark/unified plugin. | It passes the same fixture snapshot suite as markdown-it. | D-002 |
 | FR-83 | W | Obsidian plugin (Could, after v1). | — | D-002 |
 | FR-84 | M | `dialect build file.md -o file.html` produces a single self-contained HTML file: runtime, CSS and fonts inlined, plus a hash-based CSP `<meta>`. | The output opens from `file://` with the network blocked and works fully (Playwright). | D-002, D-003, D-041 |
@@ -184,7 +184,7 @@ These are my working assumptions. Approving this document approves them; any can
 - **AS-4** A route's length is the drawn path length in SVG units after layout. Taps and rails count as part of a bus route.
 - **AS-5** A tree node's title is its text after inline Markdown is stripped. For example, `**4.7** Foo` matches the page `4.7 Foo`.
 - **AS-6** The performance budgets in NFR-04 are my proposal. The brief asked for these to be measured but did not set numbers.
-- **AS-7** The npm scope `@dialect` may be taken. If so, the fallback is the unscoped `dialect-md-*` (checked in Phase 1; D-001).
+- **AS-7** ~~The npm scope `@dialect` may be taken.~~ Resolved: packages are published under `@dialect-md` (D-052).
 - **AS-8** A diagram with no `id=` is still rendered. Animations simply cannot target it.
 
 ## 5. Constraints
@@ -212,7 +212,7 @@ These do not block Gate 1. Each is resolved in the phase shown.
 | ID | Question | Resolved in |
 |----|----------|-------------|
 | OQ-1 | A non-state-changing "signal" arrow (e.g. `~>`) for control signals such as `read` (D-024). Should the reference sample use it once it exists? | Phase 2 (grammar) |
-| OQ-2 | Is the `@dialect` npm scope available? Otherwise, which fallback name? | Phase 1 |
+| OQ-2 | ~~Is the `@dialect` npm scope available?~~ **Resolved:** `@dialect-md` (D-052). | Phase 1 |
 | OQ-3 | Which font pairing: prose, UI/label and monospace faces? | Phase 2 (design system) |
 | OQ-4 | Token motion technology: CSS `offset-path` or the Web Animations API along SVG paths? | Phase 2 (ADR) |
 | OQ-5 | Parser approach: a hand-written recursive-descent parser for the mini-languages, or a parser generator at build time? | Phase 2 (ADR) |

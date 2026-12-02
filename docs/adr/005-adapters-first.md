@@ -1,6 +1,6 @@
 # ADR 005: Adapters supported first, and the host interface
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Related: D-002, FR-80 to FR-85, R-10, ADR 001
 
 ## Context

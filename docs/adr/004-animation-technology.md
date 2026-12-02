@@ -1,6 +1,6 @@
 # ADR 004: Animation technology
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Resolves: OQ-4
 - Related: FR-65 (timing), FR-66, FR-69, FR-70, FR-71, R-03, R-08, D-041
 

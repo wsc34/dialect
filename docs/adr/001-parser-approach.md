@@ -1,6 +1,6 @@
 # ADR 001: Parser approach
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Resolves: OQ-5
 - Related: R-10, FR-15, FR-18, NFR-08
 

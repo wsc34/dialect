@@ -1,6 +1,6 @@
 # ADR 003: Layout engine for diagrams
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Related: FR-52, FR-53, FR-58, R-01, NFR-09 (determinism)
 
 ## Context

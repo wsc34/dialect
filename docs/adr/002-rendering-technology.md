@@ -1,6 +1,6 @@
 # ADR 002: Rendering technology
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Related: D-039 (zero runtime dependencies), D-041 (CSP), FR-35, FR-59, FR-90, FR-92, FR-93, NFR-02
 
 ## Context

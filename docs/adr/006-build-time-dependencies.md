@@ -1,6 +1,6 @@
 # ADR 006: Dependencies
 
-- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Status: **accepted** at Gate 3, 2026-12-02 (D-051)
 - Related: D-039 (zero runtime dependencies), NFR-03, NFR-06, NFR-13
 
 ## Decision
@@ -13,12 +13,12 @@ Every other dependency is justified below. Each must have a permissive licence c
 
 | Package | Used by | Why | Licence | Alternative considered |
 |---------|---------|-----|---------|------------------------|
-| `markdown-it` | `@dialect/markdown-it` (peer dependency), `@dialect/cli` | The MVP host (D-002, ADR 005) | MIT | Writing our own CommonMark renderer: far too much work, and worse quality |
+| `markdown-it` | `@dialect-md/markdown-it` (peer dependency), `@dialect-md/cli` | The MVP host (D-002, ADR 005) | MIT | Writing our own CommonMark renderer: far too much work, and worse quality |
 | `markdown-it-front-matter`: **not used** | — | Front matter is a flat key list (grammar §2); the core's 30-line reader handles it | — | A YAML library: unnecessary for flat keys |
-| `sanitize-html` | `@dialect/cli`, only for `--allow-html` (FR-07) | A maintained allowlist sanitiser that runs in Node with no DOM | MIT | DOMPurify + jsdom: a much heavier install for the same job |
-| `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-stringify` | `@dialect/remark` (peer dependencies) | The remark host (FR-82, Should) | MIT | — |
+| `sanitize-html` | `@dialect-md/cli`, only for `--allow-html` (FR-07) | A maintained allowlist sanitiser that runs in Node with no DOM | MIT | DOMPurify + jsdom: a much heavier install for the same job |
+| `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-stringify` | `@dialect-md/remark` (peer dependencies) | The remark host (FR-82, Should) | MIT | — |
 
-The core package (`@dialect/core`) has **no dependencies**.
+The core package (`@dialect-md/core`) has **no dependencies**.
 
 ### Built into Node, so no dependency is needed
 

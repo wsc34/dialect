@@ -91,7 +91,7 @@ export interface LabelValue {
 
 /**
  * Registry of value kinds. Extend by declaration merging, e.g.
- *   declare module '@dialect/core' { interface ValueKinds { expr: ExprValue } }
+ *   declare module '@dialect-md/core' { interface ValueKinds { expr: ExprValue } }
  */
 export interface ValueKinds {
   label: LabelValue;
