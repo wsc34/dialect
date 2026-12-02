@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Tree rendering (WBS 3.2.1): linked nodes carry a card icon and become buttons when the runtime loads (click, Enter or Space sends `dl-page-request`); without JavaScript they stay in-page anchors. Browser tests for both modes.
 - Browser test harness (WBS 3.1.3): `pnpm e2e` runs Playwright on Chromium, Firefox and WebKit, with guards for CSP violations, off-origin requests and console errors, axe-core WCAG 2.2 AA checks, colour-scheme tests and Linux visual baselines; a CI job runs it on every push. The harness proves itself on deliberate violations.
 - Runtime skeleton (WBS 3.1.2): custom elements `dl-tree`, `dl-page`, `dl-diagram` and `dl-animation` upgrade lazily as they near the viewport; `pnpm build` bundles `dist/runtime/dialect.js` (0.7 KB gzipped) with a guard against bundled dependencies, eval, HTML strings and inline styles; the size budget is now enforced for JS and CSS. The gallery loads the runtime under a strict CSP.
 - Base token stylesheet (WBS 3.1.1): tokens and fonts now live in `packages/core/styles/`; new `base.css` for the static output; `pnpm build` emits `dist/runtime/dialect.css` (1.8 KB gzipped) with fonts; `pnpm lint:colours` bans hard-coded colours outside the token file (FR-90); light and dark follow the system unless forced (FR-91). The gallery now uses the runtime stylesheet.

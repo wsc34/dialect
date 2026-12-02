@@ -50,8 +50,43 @@ export abstract class DialectElement extends HTMLElement implements Upgradable {
   protected abstract enhance(): void;
 }
 
+/** Fired by a linked tree node; a card (WBS 3.3.1) cancels it and opens the page itself. */
+export const PAGE_REQUEST = 'dl-page-request';
+
+export interface PageRequestDetail {
+  /** The page's id (the anchor's target, without `#`). */
+  readonly id: string;
+  /** The control that asked, so focus can return to it. */
+  readonly trigger: HTMLElement;
+}
+
+/**
+ * Tree (WBS 3.2.1, FR-21). A linked node is an anchor in the static markup. Upgraded, it becomes
+ * a button: click, Enter or Space sends a cancellable `dl-page-request`. If nothing cancels it
+ * (no card component on the page), the anchor's in-page jump still happens.
+ */
 export class DlTree extends DialectElement {
-  protected enhance(): void {}
+  protected enhance(): void {
+    for (const link of this.querySelectorAll<HTMLAnchorElement>('a.dl-link')) {
+      link.setAttribute('role', 'button');
+      link.addEventListener('click', (event) => {
+        const id = decodeURIComponent(link.hash.slice(1));
+        const request = new CustomEvent<PageRequestDetail>(PAGE_REQUEST, {
+          bubbles: true,
+          cancelable: true,
+          detail: { id, trigger: link },
+        });
+        if (!link.dispatchEvent(request)) event.preventDefault();
+      });
+      // Buttons also activate with Space (links only with Enter); Space must not scroll the page.
+      link.addEventListener('keydown', (event) => {
+        if (event.key === ' ') event.preventDefault();
+      });
+      link.addEventListener('keyup', (event) => {
+        if (event.key === ' ') link.click();
+      });
+    }
+  }
 }
 
 export class DlPage extends DialectElement {

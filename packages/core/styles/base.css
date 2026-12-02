@@ -94,12 +94,35 @@ dl-animation {
   font-size: var(--dl-text-base);
   font-weight: var(--dl-weight-strong);
 }
+/* Clickable nodes: accent text and a card icon; underline and soft fill on hover or focus. */
 a.dl-link {
-  background: var(--dl-accent-soft);
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--dl-space-1);
   color: var(--dl-accent);
   font-weight: var(--dl-weight-strong);
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
+  cursor: pointer;
+}
+a.dl-link:hover,
+a.dl-link:focus-visible {
+  background: var(--dl-accent-soft);
+  text-decoration: underline;
+}
+.dl-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.dl-card-icon {
+  margin-top: 2px;
+}
+@media (forced-colors: active) {
+  a.dl-link {
+    text-decoration: underline;
+  }
 }
 
 /* Pages (static: sections after the tree; orphans collapsible) */

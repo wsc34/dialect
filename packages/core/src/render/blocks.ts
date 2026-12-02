@@ -49,13 +49,23 @@ function notUnderstood(ctx: RenderContext, id: string): string {
   );
 }
 
+/** The "opens a card" icon (design system §6): with the colour and underline, never colour alone. */
+const CARD_ICON =
+  '<svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+  '<path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg>';
+
+/**
+ * Tree (WBS 3.2.1, FR-21, FR-93): a fully expanded nested list. A node is a link only when a page
+ * with its title exists; without JavaScript it is an in-page anchor to that page, and the runtime
+ * turns it into a button that opens the page as a card.
+ */
 export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
   const node = (n: TreeNode): string => {
     const slug = ctx.links.nodeTargets[n.id];
-    const label = text(n.title.text);
+    const label = `<span class="dl-label">${text(n.title.text)}</span>`;
     const cls = n.depth === 0 ? 'dl-node dl-root' : 'dl-node';
     const head = slug
-      ? `<a class="${cls} dl-link" href="#${ctx.ids.slug(slug)}">${label}</a>`
+      ? `<a class="${cls} dl-link" href="#${ctx.ids.slug(slug)}">${label}${CARD_ICON}</a>`
       : `<span class="${cls}">${label}</span>`;
     const children = n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : '';
     return `<li id="${ctx.ids.internal(n.id)}">${head}${children}</li>`;

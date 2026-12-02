@@ -19,7 +19,7 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
     expect(result.proseFallback).toBe(false);
     const { html } = result;
     expect(html).toContain(
-      '<a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture">4.7 Fundamentals of computer organisation and architecture</a>',
+      '<a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture"><span class="dl-label">4.7 Fundamentals of computer organisation and architecture</span><svg class="dl-icon dl-card-icon"',
     );
     expect(html).toContain('<dl-page id="4-7-fundamentals-of-computer-organisation-and-architecture">');
     expect(html).toMatch(/<table>[\s\S]*<\/table>/);
@@ -266,5 +266,31 @@ describe('compile: one prose pass resists a spelled-out placeholder (A1-07)', ()
     const r = compile(md('a', '```tree', 'R', '```', 'b'), swallowing);
     expect(r.proseFallback).toBe(true);
     expect(r.diagnostics.map((d) => d.code)).toEqual(['DL0902']);
+  });
+});
+
+describe('compile: tree nodes (WBS 3.2.1, FR-21)', () => {
+  it('makes exactly one control among the 15 nodes of the reference sample', () => {
+    const out = compile(fixture('aqa-7517.md'), host).html;
+    const tree = out.slice(out.indexOf('<dl-tree'), out.indexOf('</dl-tree>'));
+    expect(tree.match(/class="dl-node[^"]*"/g)).toHaveLength(15);
+    expect(tree.match(/<a /g)).toHaveLength(1);
+    expect(tree.match(/<button|tabindex=/g)).toBeNull();
+  });
+
+  it('marks linked nodes with the card icon, never colour alone', () => {
+    const out = compile(fixture('aqa-7517.md'), host).html;
+    expect(out.match(/dl-card-icon/g)).toHaveLength(1);
+    expect(out).toMatch(
+      /<a class="dl-node dl-link"[^>]*>.*?<svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">/,
+    );
+  });
+
+  it('links each node to a page id that exists (FR-93 without JavaScript)', () => {
+    for (const name of ['aqa-7517.md', 'nested-pages.md', 'duplicate-pages.md']) {
+      const out = compile(fixture(name), host).html;
+      const ids = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+      for (const m of out.matchAll(/href="#([^"]+)"/g)) expect(ids).toContain(m[1]);
+    }
   });
 });

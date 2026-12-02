@@ -128,7 +128,7 @@ export function unbalanced(html: string): string | undefined {
   for (const m of withoutCode.matchAll(/<(\/?)([a-zA-Z][\w-]*)(?:\s[^<>]*)?(\/?)>/g)) {
     const [, closing, rawName, selfClosing] = m;
     const name = (rawName as string).toLowerCase();
-    if (VOID.has(name) || selfClosing) continue;
+    if (VOID.has(name) || selfClosing || m[0].endsWith('/>')) continue; // e.g. <path ... />
     if (!closing) stack.push(name);
     else if (stack.pop() !== name) return `unexpected </${name}> at ${m.index}`;
   }

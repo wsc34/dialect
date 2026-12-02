@@ -32,7 +32,7 @@ Test locations:
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `packages/core/test/robustness/fault-injection.test.ts` (DL0901 per stage) ✓, `packages/core/test/robustness/fuzz.test.ts` ✓ |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
-| FR-21 | M | 3.2.1 | `e2e/tree-links.spec.ts` |
+| FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one control among 15 nodes; click, Enter, Space) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
 | FR-22 | M | 3.2.2 | `e2e/tree-collapse.spec.ts` |
 | FR-23 | M | 3.2.3 | `e2e/tree-keyboard.spec.ts` |
 | FR-24 | M | 3.2.4 | `e2e/visual/tree.spec.ts` |
@@ -79,7 +79,7 @@ Test locations:
 | FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
-| FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | `e2e/no-js.spec.ts` |
+| FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | trees: `e2e/tree.spec.ts` (JavaScript off) ✓; diagrams and steps: 4.3.2, 6.3.1 |
 
 ## Non-functional requirements
 
