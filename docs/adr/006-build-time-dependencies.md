@@ -1,0 +1,52 @@
+# ADR 006: Dependencies
+
+- Status: **proposed** (WBS 1.2.5), for approval at Gate 3
+- Related: D-039 (zero runtime dependencies), NFR-03, NFR-06, NFR-13
+
+## Decision
+
+**The browser runtime has no dependencies** (D-039).
+
+Every other dependency is justified below. Each must have a permissive licence compatible with MIT and pass `npm audit` with no high or critical issues. Adding a dependency needs a new ADR or an amendment to this one.
+
+### Shipped to users (`dependencies`)
+
+| Package | Used by | Why | Licence | Alternative considered |
+|---------|---------|-----|---------|------------------------|
+| `markdown-it` | `@dialect/markdown-it` (peer dependency), `@dialect/cli` | The MVP host (D-002, ADR 005) | MIT | Writing our own CommonMark renderer: far too much work, and worse quality |
+| `markdown-it-front-matter`: **not used** | — | Front matter is a flat key list (grammar §2); the core's 30-line reader handles it | — | A YAML library: unnecessary for flat keys |
+| `sanitize-html` | `@dialect/cli`, only for `--allow-html` (FR-07) | A maintained allowlist sanitiser that runs in Node with no DOM | MIT | DOMPurify + jsdom: a much heavier install for the same job |
+| `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-stringify` | `@dialect/remark` (peer dependencies) | The remark host (FR-82, Should) | MIT | — |
+
+The core package (`@dialect/core`) has **no dependencies**.
+
+### Built into Node, so no dependency is needed
+
+- Argument parsing: `node:util` `parseArgs`.
+- File watching: `fs.watch` with `recursive`.
+- Preview server and live reload: `node:http` and server-sent events.
+- Hashing for the CSP: `node:crypto`.
+
+### Development only (`devDependencies`, never shipped)
+
+| Package | Why |
+|---------|-----|
+| `typescript`, `eslint`, `typescript-eslint`, `prettier` | NFR-10 |
+| `vitest` | Unit and snapshot tests |
+| `fast-check` | Property-based fuzzing (NFR-08) |
+| `playwright`, `@axe-core/playwright` | Browser, accessibility and visual tests (NFR-05, NFR-07) |
+| `esbuild` | Bundling and minifying the runtime (NFR-02) |
+| `subset-font` | Font subsetting and the advance-width table (ADR 003), run once by a dev script; the output is committed |
+| `license-checker-rseidelsohn` (or equivalent) | Licence allowlist in CI (NFR-13) |
+
+Licences checked on the npm registry on 2026-12-02. Everything above is MIT, except:
+
+- `subset-font` and `license-checker-rseidelsohn`: BSD-3-Clause;
+- `@axe-core/playwright`: MPL-2.0.
+
+These are development tools that are never distributed with Dialect, so they put no conditions on Dialect's MIT licence. The CI licence allowlist (NFR-13) applies strictly to **shipped** dependencies (MIT, ISC, BSD-2/3-Clause, Apache-2.0) and also allows MPL-2.0 for dev-only packages.
+
+## Consequences
+
+- An install for authors (CLI) is small: markdown-it, sanitize-html and our own packages.
+- Every dependency added in Phase 3 needs an amendment here before its work package can be done (Definition of Done, item 4).
