@@ -1,0 +1,99 @@
+/**
+ * Document parser (WBS 2.2.3): turns the scan tree into the Dialect AST.
+ *
+ *  - Markdown runs become `markdown` blocks (rendered by the host).
+ *  - `:::page` containers become `page` blocks with their own children (FR-02, D-008, D-049).
+ *  - Fences go to their language parser.
+ *
+ * Linking (page ↔ tree node, duplicates, orphans) is a separate pass (WBS 2.3.x).
+ * Never throws.
+ */
+import type { Block, DialectDocument, Diagnostic, PageBlock } from '../ast.js';
+import { diagnostic } from '../diagnostics.js';
+import { readFrontMatter } from '../front-matter.js';
+import { scan, type FenceNode, type PageNode, type ScanNode } from '../scan.js';
+import { makeTitle } from '../title.js';
+import { parseTree } from './tree.js';
+
+export interface ParseOptions {
+  /** File name, carried into the document for diagnostics. */
+  readonly file?: string;
+}
+
+export function parse(source: string, options: ParseOptions = {}): DialectDocument {
+  const scanned = scan(source);
+  const fm = readFrontMatter(scanned.frontMatter);
+  const diagnostics: Diagnostic[] = [...scanned.diagnostics, ...fm.diagnostics];
+  const counters = { tree: 0, page: 0, diagram: 0, animation: 0 };
+  const slice = (n: ScanNode): string => source.slice(n.span.start.offset, n.span.end.offset);
+
+  const fence = (node: FenceNode): Block | undefined => {
+    switch (node.language) {
+      case 'tree': {
+        const result = parseTree(node, counters.tree++);
+        diagnostics.push(...result.diagnostics);
+        return result.block;
+      }
+      case 'diagram':
+      case 'animation':
+        // Placeholder until the diagram (2.2.4) and animation (2.2.5) parsers land: shown as source.
+        return {
+          type: 'source-fallback',
+          id: `${node.language}${counters[node.language]++}`,
+          language: node.language,
+          source: slice(node),
+          reason: 'DL0901',
+          span: node.span,
+        };
+    }
+  };
+
+  const page = (node: PageNode): PageBlock => {
+    const id = `page${counters.page++}`;
+    let title: PageBlock['title'];
+    if (node.title === '') {
+      diagnostics.push(
+        diagnostic('DL0301', '`:::page` has no title', node.openSpan, {
+          suggestion:
+            'add the title of the tree node it belongs to, e.g. `:::page 4.7 Computer organisation`',
+        }),
+      );
+    } else {
+      const made = makeTitle(node.title, node.titleSpan);
+      diagnostics.push(...made.diagnostics);
+      title = made.title;
+    }
+    return {
+      type: 'page',
+      id,
+      ...(title ? { title } : {}),
+      fenceLength: node.fenceLength,
+      children: blocks(node.children),
+      span: node.span,
+    };
+  };
+
+  const blocks = (nodes: readonly ScanNode[]): Block[] => {
+    const out: Block[] = [];
+    for (const node of nodes) {
+      if (node.kind === 'markdown') out.push({ type: 'markdown', source: slice(node), span: node.span });
+      else if (node.kind === 'page') out.push(page(node));
+      else {
+        const block = fence(node);
+        if (block) out.push(block);
+      }
+    }
+    return out;
+  };
+
+  const result = blocks(scanned.children);
+  diagnostics.sort(
+    (a, b) => a.span.start.offset - b.span.start.offset || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0),
+  );
+  return {
+    ...(options.file !== undefined ? { file: options.file } : {}),
+    frontMatter: fm.frontMatter,
+    blocks: result,
+    diagnostics,
+  };
+}

@@ -16,7 +16,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | FR-01 | M | 7.1.1 | `mdit/commonmark-gfm.test.ts` |
-| FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `core/parse/page.test.ts`, `core/snapshots/aqa-7517.ast.test.ts` |
+| FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `core/snapshots/aqa-7517.ast.test.ts` |
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
 | FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
