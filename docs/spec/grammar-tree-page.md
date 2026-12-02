@@ -85,7 +85,8 @@ Rules:
 
 - Only flat `key: value` scalars are read. Front matter is YAML, so other tools (such as Obsidian tags) can keep their own keys. Dialect **ignores keys it does not know, with no diagnostic**.
 - Dialect reads one key: `theme: light` or `theme: dark` forces the colour scheme (FR-05). Any other theme value gives **DL0105** (info: theme presets are reserved) and is ignored.
-- If the front matter is not closed, or a line Dialect needs to read is malformed, **DL0104** (warning) is given and the whole front matter is ignored. It is never rendered as content.
+- If a line Dialect needs to read is malformed, **DL0104** (warning) is given and the front matter is ignored. It is never rendered as content.
+- If the front matter is **never closed**, the opening `---` is not front matter at all: the document is treated as ordinary Markdown, with **DL0104** (warning). Otherwise one missing line would hide the whole document.
 
 ## 3. Tree
 
@@ -172,6 +173,15 @@ page-title   = text ;                       (* inline Markdown, as for tree titl
 
 - **Body.** A page holds ordinary Markdown, including other Dialect blocks and nested pages.
 - **Code blocks.** Lines inside fenced or indented code blocks are never directives.
+  - **Code fences win.** Inside any fenced code block, whatever its language, a `:::` line is code, even inside a page. This matches CommonMark and how GitHub shows the file.
+  - **Unclosed code fences.** A code fence that is never closed runs to the end of the document, so it may swallow a page's closer. It gives **DL0109** (warning) at the fence, which explains the DL0106 that follows.
+  - **Indentation.** A fence or directive line may be indented by at most 3 spaces. A line indented 4 or more columns (a tab counts as 4) is never Dialect syntax.
+  - **Fence content.** Fence content loses up to the opening fence's indentation, counted in columns as CommonMark does. A partly consumed tab leaves its remaining columns as spaces.
+- **Where blocks can go.** Dialect blocks are found at the top level of the document and inside pages. Lists and blockquotes are not containers for them:
+  - A fence inside a blockquote (`> ```tree`) is left to the host as Markdown.
+  - A fence indented 2–3 spaces under a list item is treated as a top-level block, although CommonMark would place it inside the item.
+
+  The syntax guide says: put Dialect blocks at the top level or inside a page.
 - **Matching closers (stack-based).** The scanner keeps a stack of open containers. A `page-close` line closes the innermost open container that has **the same number of colons**.
 - **Nesting.** Make the **outer** fence longer, as `remark-directive` and `markdown-it-container` expect:
 

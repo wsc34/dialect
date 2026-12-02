@@ -32,7 +32,7 @@ Dialect has to do two kinds of parsing:
   - find indented code blocks;
   - find `:::` directive lines, outside code.
 
-  It returns Dialect blocks and Markdown chunks with exact source spans. It is checked against the CommonMark spec examples for fenced and indented code.
+  It returns Dialect blocks and Markdown chunks with exact source spans. It is checked **differentially against markdown-it** (a CommonMark-compliant parser) on generated documents. The CommonMark spec examples are not copied into the repository: the spec text is CC-BY-SA, which does not mix well with Dialect's MIT licence. (Amended in WBS 2.2.1.)
 - **The mini-languages.** Each has a hand-written parser that reads one line at a time, with a small tokenizer for names, quoted strings and arrows. An unparseable line produces one diagnostic and is skipped; it never aborts the block.
 - **Hosts.** Hosts never decide what is a Dialect block. They receive placeholders from the core (ADR 005).
 

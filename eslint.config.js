@@ -77,4 +77,11 @@ export default tseslint.config(
     files: ['packages/core/**/*.ts'],
     rules: { 'no-restricted-imports': ['error', adapterImports] },
   },
+  {
+    // Tests may use markdown-it as a CommonMark reference (differential tests); source code may not.
+    files: ['packages/core/test/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: adapterImports.patterns.slice(0, 2) }],
+    },
+  },
 );

@@ -34,6 +34,7 @@ The core package (`@dialect-md/core`) has **no dependencies**.
 | `typescript`, `eslint`, `typescript-eslint`, `prettier` | NFR-10 |
 | `vitest` | Unit and snapshot tests |
 | `fast-check` | Property-based fuzzing (NFR-08) |
+| `markdown-it` (as a dev dependency of the workspace) | The CommonMark reference in the core's differential tests (ADR 001). The core's source code may not import it: the ESLint boundary rule allows it in `packages/core/test/**` only. |
 | `playwright`, `@axe-core/playwright` | Browser, accessibility and visual tests (NFR-05, NFR-07) |
 | `esbuild` | Bundling and minifying the runtime (NFR-02) |
 | `subset-font` | Font subsetting and the advance-width table (ADR 003), run once by a dev script; the output is committed |

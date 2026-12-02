@@ -48,11 +48,12 @@ notes.md:42:7 error DL0402 unknown element "MAR2" in wire
 | DL0101 | warning | unknown attribute `{key}` for `{language}` | ` ```diagram colour=red ` | The block; the attribute is ignored |
 | DL0102 | warning | invalid value `{value}` for `{key}`: {rule}; using `{default}` | ` ```tree open=lots ` | The block, with the default |
 | DL0103 | warning | attribute `{key}` given twice; using the first | ` ```animation for=cpu for=gpu ` | The block, with the first value |
-| DL0104 | warning | front matter is malformed and was ignored | `---` with no closing `---` | The document, with no front matter |
+| DL0104 | warning | front matter is malformed and was ignored, or never closed (then the `---` is treated as Markdown) | `---` with no closing `---` | The document, with no front matter |
 | DL0105 | info | theme `{name}` is reserved for future presets; ignored | `theme: ocean` | The default theme |
 | DL0106 | error | `:::page` is never closed | a page with no `:::` | The page, up to the end of its container |
 | DL0107 | warning | closing fence with nothing to close | a lone `:::` | The line, as text |
 | DL0108 | warning | closing fence has {n} colons; expected {m} | `::::page A` … `:::::` | The page, closed at that line |
+| DL0109 | warning | code fence is never closed, so it runs to the end of the document | ` ```js ` with no closing fence | Everything after it, as code (CommonMark) |
 | DL0201 | warning | tree is empty | an empty ` ```tree ` | Nothing |
 | DL0202 | warning | the first line is the root; its list marker was ignored | `- AQA 7517` as the first line | The tree |
 | DL0203 | warning | line is not a list item; treated as a sibling of the previous item | `See also` with no marker | The line, as a node |
