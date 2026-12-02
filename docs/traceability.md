@@ -24,8 +24,8 @@ Test locations:
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
 | FR-11 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (2 trees, root, depth 5, DL0304) ✓ |
-| FR-12 | M | 2.3.2, 3.3.6 | `core/link/duplicates.test.ts`, `e2e/duplicate-titles.spec.ts` |
-| FR-13 | M | 2.3.2, 3.3.6 | `core/link/orphans.test.ts`, `e2e/orphan-page.spec.ts` |
+| FR-12 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/duplicate-pages.md`) ✓, `e2e/duplicate-titles.spec.ts` |
+| FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/orphan-page.spec.ts` |
 | FR-14 | M | 2.3.3 | `core/link/animation-binding.test.ts` |
 | FR-15 | M | 1.2.4, 2.4.1 | `core/diagnostics/format.test.ts`, `core/snapshots/diagnostics.test.ts` |
 | FR-16 | M | 2.4.1, 7.2.3 | `cli/exit-codes.test.ts` |

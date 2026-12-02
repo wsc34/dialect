@@ -13,10 +13,12 @@ import type {
   PageBlock,
   PageLink,
   TreeBlock,
+  Title,
   TreeNode,
   LinkResult,
 } from './ast.js';
 import { diagnostic } from './diagnostics.js';
+import { nearest } from './suggest.js';
 
 export const MAX_SLUG_LENGTH = 64;
 
@@ -32,7 +34,21 @@ export function link(doc: DialectDocument): LinkResult {
     if (!page.title) continue; // DL0301: rendered inline as "Untitled page"
     const slug = slugs.next(page.title.key);
     links.push({ pageId: page.id, slug, key: page.title.key });
-    if (!owner.has(page.title.key)) owner.set(page.title.key, { page, slug });
+    const first = owner.get(page.title.key);
+    if (!first) {
+      owner.set(page.title.key, { page, slug });
+      continue;
+    }
+    // DL0302 (D-010): the first page wins; this one renders inline, so no content is lost.
+    const firstTitle = first.page.title as Title;
+    diagnostics.push(
+      diagnostic(
+        'DL0302',
+        `duplicate page title \`${page.title.text}\` (first defined at line ${firstTitle.span.start.line})`,
+        page.title.span,
+        { related: [firstTitle.span], suggestion: 'rename one of the pages; this one is shown inline' },
+      ),
+    );
   }
 
   // Tree nodes → pages.
@@ -61,6 +77,21 @@ export function link(doc: DialectDocument): LinkResult {
         ),
       );
     }
+  }
+
+  // DL0303: pages that no node opens render inline, collapsible (D-013).
+  const nodeTitles = [...new Set(trees.flatMap((t) => walk(t.root).map((n) => n.title.text)))];
+  for (const [key, { page }] of owner) {
+    if (matchedKeys.has(key)) continue;
+    const title = page.title as Title;
+    const guess = nearest(title.text, nodeTitles);
+    diagnostics.push(
+      diagnostic('DL0303', `no tree node titled \`${title.text}\``, title.span, {
+        suggestion: guess
+          ? `did you mean \`${guess}\`?`
+          : 'add a tree node with the same title to open it as a card; until then it is shown inline',
+      }),
+    );
   }
 
   const result: PageLink[] = links.map((l) => ({
