@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Added
+- Deep links and history (WBS 3.3.3): `#page=<slug>` opens a card on load; opening a card adds a history entry, so browser Back closes it (or returns to the card below) and Forward reopens it. Links to pages inside cards are copyable `#page=` links.
 - Card stack (WBS 3.3.2): nested pages open as cards, from the tree or from links inside their parent card, stacking on top with a Back control; Close and Esc close the whole stack and return focus to the tree item. Tab moves through a card in document order in every engine.
 - Card dialog (WBS 3.3.1): a linked tree item opens its page as a modal card (native `<dialog>`): focus moves to the title and stays inside; Esc, the close button or the backdrop close it, and focus returns to the tree item. Card content stays in an inert template until the first open. Browser tests and visual baselines for the open card.
 - Tree responsive (WBS 3.2.4): at narrow widths long titles wrap beside their chevron and deep trees scroll inside the tree, never the page; tested at 320 px with visual baselines at 320 and 1280 px.

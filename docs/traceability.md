@@ -39,7 +39,7 @@ Test locations:
 | FR-25 | M | 5.4.3 | planned (M4) |
 | FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: 3.3.5 |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` (nested-pages fixture: open A, then B from a link; Back shows A with focus on the link; Close and Esc close the stack, focus back on the tree item; axe) ✓, visual `card-stacked` ✓ |
-| FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` |
+| FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` (load with `#page=`, unknown slug, Back/Forward after opening, Back down the stack, Close clears the link, typed fragment) ✓ |
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` |
 | FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
 | FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |

@@ -46,7 +46,7 @@ test('opens as a modal card with focus on its title (FR-30)', async ({ page }) =
   await expect(dialog.getByText('Some content inside.')).toBeVisible();
   await expect(dialog.getByRole('table')).toBeVisible();
   await expect(dialog.locator('dl-diagram')).toHaveCount(1);
-  expect(new URL(page.url()).hash).toBe(''); // the card took the request; no in-page jump
+  expect(new URL(page.url()).hash).toBe(`#page=${PAGE_ID}`); // the card took the request (FR-32)
   expect(await page.evaluate(() => document.querySelector('dialog.dl-card')?.matches(':modal'))).toBe(true);
 });
 

@@ -61,6 +61,10 @@ export class CardManager {
   /** Page ids, bottom card first. */
   private stack: string[] = [];
   private trigger: HTMLElement | undefined;
+  /** The bottom card came from the URL the page loaded with, so it has no entry of its own. */
+  private fromLoad = false;
+  /** Going back past the stack's entries, to close it. */
+  private closing = false;
 
   private constructor(private readonly doc: Document) {
     doc.addEventListener(PAGE_REQUEST, (event) => {
@@ -69,6 +73,9 @@ export class CardManager {
       event.preventDefault();
       this.open(id, trigger);
     });
+    // History is the source of truth (FR-32): every open card is one history entry, so the
+    // browser's Back and Forward step through the stack.
+    addEventListener('popstate', () => this.sync());
     // Printing shows every page as a section after the tree (FR-92).
     addEventListener('beforeprint', () => {
       for (const { section, template } of this.held) {
@@ -78,6 +85,9 @@ export class CardManager {
     addEventListener('afterprint', () => {
       for (const { section } of this.held) section.replaceChildren();
     });
+    // A `#page=` link opens its card once every page has been held (they are held as the
+    // runtime starts, before this task runs).
+    setTimeout(() => this.openFromLoad(), 0);
   }
 
   hold(template: HTMLTemplateElement, section: HTMLElement, id: string): void {
@@ -93,38 +103,92 @@ export class CardManager {
     return this.pages.has(id);
   }
 
-  /** The ids of the open cards, bottom first (empty when closed). */
-  openStack(): readonly string[] {
-    return this.stack;
-  }
-
   /**
-   * Opens the card for page `id`. With no card open, it becomes the first card and focus returns
-   * to `trigger` when the stack closes; otherwise it goes on top of the stack (or, if it is
-   * already in the stack, the cards above it are dropped).
+   * Opens the card for page `id`, adding a history entry. With no card open, it becomes the
+   * first card and focus returns to `trigger` when the stack closes; otherwise it goes on top of
+   * the stack. A page already in the stack is reached by going back to it.
    */
   open(id: string, trigger: HTMLElement | undefined): void {
     if (!this.pages.has(id)) return;
+    const at = this.stack.indexOf(id);
+    if (at >= 0) {
+      if (at < this.stack.length - 1) history.go(at + 1 - this.stack.length);
+      return;
+    }
+    if (!this.isOpen()) this.trigger = trigger;
+    history.pushState(history.state, '', pageHash(id));
+    this.apply(id);
+  }
+
+  /** Shows the card below the top one (browser Back does the same). */
+  back(): void {
+    if (this.stack.length > 1) history.back();
+  }
+
+  /** Closes the whole stack, removing its history entries. */
+  close(): void {
+    const pushed = this.stack.length - (this.fromLoad ? 1 : 0);
+    if (pushed > 0) {
+      this.closing = true;
+      history.go(-pushed);
+    } else {
+      this.closeNow();
+    }
+  }
+
+  private isOpen(): boolean {
+    return this.parts?.dialog.open ?? false;
+  }
+
+  /** Makes the dialog match the URL, after Back, Forward or a typed `#page=` link. */
+  private sync(): void {
+    if (this.closing) {
+      this.closeNow();
+      return;
+    }
+    const id = pageFromHash(location.hash);
+    if (id !== undefined && this.pages.has(id)) this.apply(id);
+    else this.closeNow();
+  }
+
+  /**
+   * Loaded with `#page=<id>`: the card opens over the page (FR-32). It adds no history entry:
+   * browsers skip entries a page adds before any user interaction (D-070), so the load entry
+   * itself is the card's, and closing the card removes its fragment instead.
+   */
+  private openFromLoad(): void {
+    const id = pageFromHash(location.hash);
+    if (id === undefined || !this.pages.has(id) || this.isOpen()) return;
+    this.fromLoad = true;
+    // Focus returns to the tree item for this page, if there is one.
+    this.trigger =
+      this.doc.querySelector<HTMLElement>(
+        `[data-dl-target="${CSS.escape(id)}"], a[href="#${CSS.escape(id)}"]`,
+      ) ?? undefined;
+    this.apply(id);
+  }
+
+  /** Shows page `id` as the top card: opening, stacking or going back as needed. */
+  private apply(id: string): void {
     const { dialog } = this.build();
     if (!dialog.open) {
       this.stack = [id];
-      this.trigger = trigger;
       this.show(id);
       dialog.showModal();
-    } else {
-      const at = this.stack.indexOf(id);
-      if (at >= 0) this.stack.length = at + 1;
-      else this.stack.push(id);
-      this.show(id);
+      this.focusTitle();
+      return;
     }
-    this.focusTitle();
-  }
-
-  /** Shows the card below the top one; focus goes to the link that opened the top one. */
-  back(): void {
-    if (this.stack.length < 2) return;
-    const from = this.stack.pop() as string;
-    this.show(this.stack.at(-1) as string);
+    const at = this.stack.indexOf(id);
+    if (at < 0) {
+      this.stack.push(id);
+      this.show(id);
+      this.focusTitle();
+      return;
+    }
+    // Back: focus goes to the link that opened the card above.
+    const from = this.stack[at + 1];
+    this.stack.length = at + 1;
+    this.show(id);
     const link = [...(this.parts?.body.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])].find(
       (a) => targetOf(a) === from,
     );
@@ -132,14 +196,19 @@ export class CardManager {
     else this.focusTitle();
   }
 
-  /** Closes the whole stack. */
-  close(): void {
+  private closeNow(): void {
     const parts = this.parts;
-    if (!parts?.dialog.open) return;
-    parts.dialog.close();
+    this.stack = [];
+    this.closing = false;
+    // Closing never leaves a `#page=` fragment in the address bar.
+    if (pageFromHash(location.hash) !== undefined) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    this.fromLoad = false;
+    if (!parts) return;
+    if (parts.dialog.open) parts.dialog.close();
     parts.body.replaceChildren();
     parts.head.querySelector('.dl-card-title')?.remove();
-    this.stack = [];
     const trigger = this.trigger;
     this.trigger = undefined;
     if (trigger?.isConnected) trigger.focus();
@@ -192,7 +261,7 @@ export class CardManager {
     const p = doc.createElement('p');
     p.className = 'dl-subpage';
     const a = doc.createElement('a');
-    a.href = `#${nested.id}`;
+    a.href = pageHash(nested.id);
     a.className = 'dl-subpage-link';
     a.setAttribute('aria-haspopup', 'dialog');
     a.append(this.titleOf(nested.id), icon(doc, CARD_ICON, 'dl-icon dl-card-icon'));
@@ -238,6 +307,11 @@ export class CardManager {
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) this.close();
     });
+    // The browser may close a modal by itself (Chromium does on a second Esc in a row, without
+    // sending `cancel`): keep the stack and history in step.
+    dialog.addEventListener('close', () => {
+      if (this.stack.length > 0) this.close();
+    });
     // Keep Tab inside the card (FR-30). The card moves focus itself, in document order, so it
     // never escapes (WebKit's Option+Tab did) and links are reachable in every engine.
     dialog.addEventListener('keydown', (event) => {
@@ -266,8 +340,30 @@ export class CardManager {
   }
 }
 
+/** The URL fragment that opens page `id` as a card (FR-32). */
+function pageHash(id: string): string {
+  return `#page=${encodeURIComponent(id)}`;
+}
+
+/** The page id in a `#page=<id>` fragment, if it is one. */
+function pageFromHash(hash: string): string | undefined {
+  if (!hash.startsWith('#page=')) return undefined;
+  try {
+    return decodeURIComponent(hash.slice('#page='.length));
+  } catch {
+    return undefined;
+  }
+}
+
+/** The page a link points at: `#page=<id>` or a plain `#<id>`. */
 function targetOf(link: HTMLAnchorElement): string {
-  return decodeURIComponent(link.hash.slice(1));
+  const page = pageFromHash(link.hash);
+  if (page !== undefined) return page;
+  try {
+    return decodeURIComponent(link.hash.slice(1));
+  } catch {
+    return '';
+  }
 }
 
 function button(doc: Document, cls: string, label: string, d: string): HTMLButtonElement {
