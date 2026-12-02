@@ -13,6 +13,7 @@ import { diagnostic } from '../diagnostics.js';
 import { readFrontMatter } from '../front-matter.js';
 import { scan, type FenceNode, type PageNode, type ScanNode } from '../scan.js';
 import { makeTitle } from '../title.js';
+import { parseAnimation } from './animation.js';
 import { parseDiagram } from './diagram.js';
 import { parseTree } from './tree.js';
 
@@ -40,16 +41,20 @@ export function parse(source: string, options: ParseOptions = {}): DialectDocume
         diagnostics.push(...result.diagnostics);
         return result.block;
       }
-      case 'animation':
-        // Placeholder until the animation parser (2.2.5) lands: shown as source.
+      case 'animation': {
+        const result = parseAnimation(node, counters.animation++);
+        diagnostics.push(...result.diagnostics);
+        if (result.block.target !== undefined) return result.block;
+        // DL0501: without `for=` the block renders as its source text.
         return {
           type: 'source-fallback',
-          id: `${node.language}${counters[node.language]++}`,
-          language: node.language,
+          id: result.block.id,
+          language: 'animation',
           source: slice(node),
-          reason: 'DL0901',
+          reason: 'DL0501',
           span: node.span,
         };
+      }
     }
   };
 

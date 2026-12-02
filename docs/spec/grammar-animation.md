@@ -150,7 +150,7 @@ This keeps FR-72 open: later, an `expr` kind can be added to the value union wit
 | Code | Severity | When |
 |------|----------|------|
 | DL0503 | error | An item names an element that is not in the diagram (with a suggestion). The item is dropped. |
-| DL0511 | error | A line is neither a step, a continuation, `start:` nor a comment. It is ignored. |
+| DL0511 | error | A line is neither a step, a continuation, `start:` nor a comment. It is ignored. An **item** that does not follow the grammar (e.g. `PC MAR`, `caption Fetch` without quotes) gives DL0511 too, but only that item is dropped: the other items of the step still play. |
 | DL0512 | warning | A continuation line before any step. It is treated as step 1. |
 
 ## 3. Examples
