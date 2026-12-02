@@ -47,3 +47,5 @@
 | D-043 | 2026-12-01 | Demo hosted on GitHub Pages, deployed by GitHub Actions from `main`. | User (accepted default) | H3 |
 | D-044 | 2026-12-01 | Local git repository initialised (first commit `5c54caa`). Creating a GitHub remote is the user's step. | User (accepted default) | H4 |
 | D-045 | 2026-12-01 | No fixed deadline for M1–M7. WBS estimates are for planning only. | User (accepted default) | H5 |
+| D-046 | 2026-12-02 | **Gate 1 passed.** `docs/requirements.md` approved as drafted, including assumptions AS-1 to AS-8, the NFR-04 performance budgets, NFR-09 (deterministic output) and the FR-15 diagnostic codes. | User ("approve all") | Phase 1 starts. |
+| D-047 | 2026-12-02 | npm naming (OQ-2) finding: no packages are published under `@dialect`, but whether the org name is registered cannot be checked without an npm account. Unscoped `dialect` is taken (v1.0.4). `dialect-md` and `@dialect-md/*` are free. Plan: the user tries to create the npm org `dialect`; if refused, use `@dialect-md/*`. Not needed until WBS 8.3.2 (release). | Claude (registry check) | Action for the user before M7; it does not block earlier work. |

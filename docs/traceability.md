@@ -1,0 +1,108 @@
+# Dialect: traceability matrix
+
+Status: **draft for Gate 2** (2026-12-02). Test paths are **planned** names. Each package replaces them with the real files when it is done (Definition of Done, item 11).
+
+Test locations:
+
+- `core/…`: Vitest unit and snapshot tests in `packages/core/test/`.
+- `cli/…`: Vitest integration tests in `packages/cli/test/`.
+- `mdit/…`, `remark/…`: adapter tests.
+- `e2e/…`: Playwright tests in `e2e/` (Chromium, Firefox and WebKit, with axe-core).
+- `ci:…`: a CI job rather than a test file.
+- `audit:…`: a manual check recorded in a milestone audit.
+
+## Functional requirements
+
+| Req | P | Work packages | Tests |
+|-----|---|---------------|-------|
+| FR-01 | M | 7.1.1 | `mdit/commonmark-gfm.test.ts` |
+| FR-02 | M | 1.2.1, 2.2.3 | `core/parse/page.test.ts`, `core/snapshots/aqa-7517.ast.test.ts` |
+| FR-03 | M | 1.2.1, 2.2.6 | `core/parse/attributes.test.ts` |
+| FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
+| FR-05 | S | 2.2.6, 4.1.2 | `core/parse/front-matter.test.ts`, `e2e/theme-forced.spec.ts` |
+| FR-06 | M | 2.5.1 | `core/render/escape.test.ts`, `e2e/raw-html-escaped.spec.ts` |
+| FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
+| FR-10 | M | 2.3.1 | `core/link/normalise.test.ts` |
+| FR-11 | M | 2.3.1 | `core/link/page-node.test.ts` |
+| FR-12 | M | 2.3.2, 3.3.6 | `core/link/duplicates.test.ts`, `e2e/duplicate-titles.spec.ts` |
+| FR-13 | M | 2.3.2, 3.3.6 | `core/link/orphans.test.ts`, `e2e/orphan-page.spec.ts` |
+| FR-14 | M | 2.3.3 | `core/link/animation-binding.test.ts` |
+| FR-15 | M | 1.2.4, 2.4.1 | `core/diagnostics/format.test.ts`, `core/snapshots/diagnostics.test.ts` |
+| FR-16 | M | 2.4.1, 7.2.3 | `cli/exit-codes.test.ts` |
+| FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
+| FR-18 | M | 2.4.2 | `core/fallback.test.ts`, `core/fuzz.test.ts` |
+| FR-20 | M | 1.2.1, 2.2.2 | `core/parse/tree.test.ts` |
+| FR-21 | M | 3.2.1 | `e2e/tree-links.spec.ts` |
+| FR-22 | M | 3.2.2 | `e2e/tree-collapse.spec.ts` |
+| FR-23 | M | 3.2.3 | `e2e/tree-keyboard.spec.ts` |
+| FR-24 | M | 3.2.4 | `e2e/visual/tree.spec.ts` |
+| FR-30 | M | 3.3.1, 3.3.5 | `e2e/card-dialog.spec.ts` |
+| FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |
+| FR-32 | M | 3.3.3 | `e2e/card-deeplink.spec.ts`, `core/render/slug.test.ts` |
+| FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` |
+| FR-34 | M | 3.3.5 | `e2e/visual/card.spec.ts` |
+| FR-35 | M | 3.3.1 | `e2e/lazy-cards.spec.ts` |
+| FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
+| FR-50 | M | 1.2.2, 2.2.4 | `core/parse/diagram.test.ts` |
+| FR-51 | M | 2.2.4, 2.3.3 | `core/parse/diagram-names.test.ts`, `core/link/elements.test.ts` |
+| FR-52 | M | 5.2.1, 5.2.2 | `core/layout/bus.test.ts`, `core/snapshots/aqa-7517.svg.test.ts`, `e2e/visual/diagram.spec.ts` |
+| FR-53 | S | 5.4.1 | `core/layout/flow.test.ts`, `e2e/visual/flow.spec.ts` |
+| FR-54 | C | 1.2.2, 5.4.2 | `core/parse/reserved.test.ts` |
+| FR-55 | M | 5.3.2 | `core/render/diagram-alt.test.ts`, `e2e/diagram-a11y.spec.ts` |
+| FR-56 | M | 5.3.1 | `e2e/diagram-badges.spec.ts` |
+| FR-57 | M | 1.2.2, 5.4.2 | `core/parse/reserved.test.ts` |
+| FR-58 | M | 5.2.3 | `core/layout/labels.test.ts`, `e2e/visual/long-labels.spec.ts` |
+| FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` |
+| FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `core/parse/animation.test.ts`, `core/timeline/empty-step.test.ts` |
+| FR-61 | M | 6.2.3 | `e2e/multi-animation.spec.ts` |
+| FR-62 | M | 6.1.2 | `core/route/routing.test.ts` |
+| FR-63 | M | 6.1.1 | `core/state/transfers.test.ts` |
+| FR-64 | M | 6.1.1 | `core/state/conflicts.test.ts` |
+| FR-65 | M | 6.1.3, 6.2.1, 6.3.2 | `core/timeline/timing.test.ts`, `e2e/animation-timing.spec.ts` |
+| FR-66 | M | 6.2.2 | `e2e/animation-controls.spec.ts` |
+| FR-67 | S | 6.2.7 | `e2e/animation-speed.spec.ts` |
+| FR-68 | M | 6.1.3, 6.2.4 | `core/timeline/captions.test.ts`, `e2e/animation-live-region.spec.ts` |
+| FR-69 | M | 6.2.5 | `e2e/animation-reduced-motion.spec.ts` |
+| FR-70 | M | 6.2.6 | `e2e/animation-offscreen.spec.ts` |
+| FR-71 | S | 6.1.3 | `core/timeline/serialise.test.ts`, `ci:bundle-analysis` |
+| FR-72 | M | 1.2.4, 6.1.1 | `core/types/value-extensibility.test-d.ts` |
+| FR-73 | M | 6.2.1 | `e2e/visual/mid-animation.spec.ts`, `core/design/contrast.test.ts` |
+| FR-80 | M | 2.1.1 | `ci:lint-boundaries` |
+| FR-81 | M | 7.1.1 | `mdit/parity.test.ts` |
+| FR-82 | S | 7.1.2 | `remark/parity.test.ts` |
+| FR-83 | W | — | — |
+| FR-84 | M | 7.2.1 | `e2e/single-file-offline.spec.ts` |
+| FR-85 | M | 7.2.2 | `e2e/site-csp.spec.ts`, `cli/site.test.ts` |
+| FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
+| FR-87 | M | 4.1.1, 7.2.1 | `cli/fonts.test.ts` |
+| FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
+| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `ci:lint-colours` |
+| FR-91 | M | 3.1.1, 4.1.2 | `e2e/color-scheme.spec.ts` |
+| FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
+| FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | `e2e/no-js.spec.ts` |
+
+## Non-functional requirements
+
+| Req | P | Work packages | Tests |
+|-----|---|---------------|-------|
+| NFR-01 | M | 3.1.3, 7.2.1 | `e2e/offline.spec.ts` |
+| NFR-02 | M | 3.1.2, 4.1.1, 8.1.2 | `ci:size-check` |
+| NFR-03 | M | 1.2.5, 3.1.2 | `ci:bundle-analysis`, ADR 006 |
+| NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
+| NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
+| NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `ci:lint-security`, `ci:npm-audit` |
+| NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
+| NFR-08 | M | 2.4.2 | `core/fuzz.test.ts` |
+| NFR-09 | M | 2.5.1 | `core/determinism.test.ts` |
+| NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |
+| NFR-11 | M | 2.1.1, 2.1.2 | `ci:node-matrix` |
+| NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px |
+| NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `ci:licence-check` |
+| NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
+| NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | `audit:M3, M4, M5 screenshot review` |
+
+## Coverage check
+
+- Every Must and Should requirement maps to at least one work package and one test.
+- FR-83 (Won't) has no package.
+- FR-54 (Could) is covered only for its reserved syntax.
