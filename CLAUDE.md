@@ -9,10 +9,11 @@ A Markdown extension library that compiles notes written in an easy code form in
 
 ## Current status
 <!-- Claude: update this block at every gate. Keep it to a few lines. -->
-- Phase: **1 (Plan)**, at **Gate 2**. `docs/wbs.md` (WBS, dictionary, milestones, critical path, DoD), `docs/risks.md`, `docs/traceability.md` drafted 2026-12-02
-- Last gate passed: Gate 1, requirements approved 2026-12-02 (D-046)
-- User action before M7: try to create the npm org `dialect`; fallback `@dialect-md` (D-047)
-- Next action: wait for Gate 2 approval, then Phase 2 (WBS 1.2.1–1.2.7: grammars, AST types, ADRs with spikes, design system, mock-ups) and stop at Gate 3
+- Phase: **2 (Design and specification)**, at **Gate 3**. Done 2026-12-02: grammars + diagnostics (`docs/spec/`), AST types (`packages/core/src/ast.ts`), ADRs 001–006 (`docs/adr/`), design system (`docs/design/`), mock-ups (`docs/design/mockups/`)
+- Last gate passed: Gate 2, plan approved 2026-12-02 (D-048)
+- Awaiting approval at Gate 3: ADRs 001–006, D-049 (page nesting), D-050 (`~>` signal arrow), font choice, mock-ups
+- User action, ideally before WBS 2.1.1: create the npm org `dialect`; fallback `@dialect-md` (D-047)
+- Next action: after Gate 3, start M1 at WBS 2.1.1 (monorepo scaffold)
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.
