@@ -1,0 +1,4 @@
+# LF everywhere: snapshot tests and CSP hashes need byte-identical output on every OS (NFR-09).
+* text=auto eol=lf
+*.woff2 binary
+*.png binary

@@ -5,15 +5,25 @@ import { readFileSync } from 'node:fs';
 const css = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 const block = (re) => {
   const m = css.match(re);
-  return Object.fromEntries([...m[1].matchAll(/--(dl-[\w-]+):\s*(#[0-9a-f]{6})/gi)].map(([, k, v]) => [k, v]));
+  return Object.fromEntries(
+    [...m[1].matchAll(/--(dl-[\w-]+):\s*(#[0-9a-f]{6})/gi)].map(([, k, v]) => [k, v]),
+  );
 };
-const themes = { light: block(/:root,\s*\.dl-theme-light\s*\{([^}]*)\}/), dark: block(/\.dl-theme-dark\s*\{([^}]*)\}/) };
+const themes = {
+  light: block(/:root,\s*\.dl-theme-light\s*\{([^}]*)\}/),
+  dark: block(/\.dl-theme-dark\s*\{([^}]*)\}/),
+};
 
 const lum = (hex) => {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const c = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 };
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
 
 // [foreground, background, minimum, where it is used]
 const pairs = [
@@ -45,10 +55,17 @@ const pairs = [
 
 let failed = 0;
 const rows = [];
-for (const [theme, t] of Object.entries(themes)) for (const [fg, bg, min, use] of pairs) {
-  const r = ratio(t[fg], t[bg]); const ok = r >= min; if (!ok) failed++;
-  rows.push(`| ${theme} | \`--${fg}\` on \`--${bg}\` | ${r.toFixed(2)} | ${min} | ${ok ? 'pass' : '**FAIL**'} | ${use} |`);
-}
-console.log('| Theme | Pair | Ratio | Needs | Result | Used for |\n|---|---|---:|---:|---|---|\n' + rows.join('\n'));
+for (const [theme, t] of Object.entries(themes))
+  for (const [fg, bg, min, use] of pairs) {
+    const r = ratio(t[fg], t[bg]);
+    const ok = r >= min;
+    if (!ok) failed++;
+    rows.push(
+      `| ${theme} | \`--${fg}\` on \`--${bg}\` | ${r.toFixed(2)} | ${min} | ${ok ? 'pass' : '**FAIL**'} | ${use} |`,
+    );
+  }
+console.log(
+  '| Theme | Pair | Ratio | Needs | Result | Used for |\n|---|---|---:|---:|---|---|\n' + rows.join('\n'),
+);
 console.error(failed ? `${failed} pairing(s) fail` : 'all pairings pass');
 process.exitCode = failed ? 1 : 0;

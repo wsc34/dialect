@@ -1,0 +1,12 @@
+{
+  "name": "@dialect-md/core",
+  "version": "0.0.0",
+  "description": "Dialect core: parser, link pass, layout, timelines and renderer. Host-independent.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

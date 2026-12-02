@@ -168,7 +168,7 @@ These compile into interactive web elements: collapsible trees, pop-out page car
 | NFR-08 | M | **Robustness:** no input crashes the build. | A property-based fuzz test (10 000 generated documents, mutating the valid fixtures) never throws. Every result is valid HTML with diagnostics. | §7 Robustness |
 | NFR-09 | M | **Determinism:** the same input and options produce byte-identical output. This is needed for snapshot tests and CSP hashes. | Two builds of every fixture produce identical bytes. | Derived |
 | NFR-10 | M | **Code quality:** TypeScript strict, ESLint and Prettier clean, no dead code, small modules with clear boundaries, and the core–adapter boundary enforced. | CI runs `tsc --noEmit`, lint, a dead-export check and the boundary rule. | §7 Code quality |
-| NFR-11 | M | **Tooling:** Node 20 LTS+, pnpm workspaces, Vitest, Playwright. | CI runs on Node 20 and on the current LTS. | D-006 |
+| NFR-11 | M | **Tooling:** Node 24+ (D-053), pnpm workspaces, Vitest, Playwright. | CI runs on Node 24 and Node 26. | D-006, D-053 |
 | NFR-12 | M | **Responsive:** every component works from 320 px to 1920 px wide. | Visual regression at 320, 768 and 1280 px. | §6 |
 | NFR-13 | M | **Licensing:** the project is MIT. Fonts are OFL, and their licence texts ship with them. Every dependency licence is compatible with MIT. | Licence check in CI. A `THIRD_PARTY_NOTICES` file exists. | D-042 |
 | NFR-14 | M | **Documentation:** a syntax guide (with the formal grammar), a diagnostics reference, an API reference, theming tokens, CLI usage and a CHANGELOG. | Each Must FR is referenced from at least one docs page, which the traceability matrix checks. | §5 |

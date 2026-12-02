@@ -116,12 +116,7 @@ export interface FrontMatter {
 }
 
 export type Block =
-  | MarkdownBlock
-  | TreeBlock
-  | PageBlock
-  | DiagramBlock
-  | AnimationBlock
-  | SourceFallbackBlock;
+  MarkdownBlock | TreeBlock | PageBlock | DiagramBlock | AnimationBlock | SourceFallbackBlock;
 
 /** Ordinary Markdown between Dialect blocks. The host renders it. */
 export interface MarkdownBlock {

@@ -1,0 +1,32 @@
+{
+  "name": "dialect-monorepo",
+  "private": true,
+  "description": "Dialect: a Markdown extension for interactive notes",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm format:check && pnpm test",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck:types": "tsc --noEmit -p tsconfig.typetests.json",
+    "lint": "eslint .",
+    "lint:rules": "node scripts/check-lint-rules.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "contrast": "node docs/design/check-contrast.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

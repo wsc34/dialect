@@ -83,7 +83,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | ID | Package | Deliverable | Owner | Est | Deps | Acceptance criteria |
 |----|---------|-------------|-------|----:|------|---------------------|
 | 2.1.1 | Monorepo scaffold | pnpm workspaces (through corepack), TS strict, ESLint + Prettier, Vitest; lint rules for the core–adapter boundary and for banning `eval`, `Function` and `innerHTML` | RE | 1 | G3 | `pnpm i && pnpm check` passes on a clean clone; a deliberate rule break fails the check (NFR-10, NFR-11) |
-| 2.1.2 | CI pipeline | GitHub Actions: lint, types, unit tests, size check, `npm audit`, licence check, on Node 20 and current LTS | RE | 1 | 2.1.1 | A green run; a failing test makes the run red (NFR-06, NFR-11, NFR-13) |
+| 2.1.2 | CI pipeline | GitHub Actions: lint, types, unit tests, size check, `npm audit`, licence check, on Node 24 and 26 (D-053) | RE | 1 | 2.1.1 | A green run; a failing test makes the run red (NFR-06, NFR-11, NFR-13) |
 | 2.2.1 | Document scanner | Finds page directives and Dialect fences in the Markdown, with source positions, without depending on any host | CE | 1.5 | 2.1.1 | Positions are exact for every fixture; nested directives work; parsing the scanner's output back gives the original input (round-trip test) |
 | 2.2.2 | Tree parser | Tree AST from `tree` fences | CE | 1 | 2.2.1 | AC of FR-20; node titles stripped of inline Markdown (AS-5) |
 | 2.2.3 | Page directive parser | Page AST with nesting and the global namespace | CE | 1 | 2.2.1 | AC of FR-02 |
