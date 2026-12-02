@@ -1,0 +1,18 @@
+/**
+ * Visual regression baseline (WBS 3.1.3). Linux only: baselines are made in CI by
+ * .github/workflows/visual-baselines.yml and committed under e2e/__screenshots__/.
+ */
+import { expect, scrollThrough, test } from '../support/harness.js';
+
+test.skip(process.platform !== 'linux', 'visual baselines are Linux-only');
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`reference sample, ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/demo/index.html');
+    await scrollThrough(page);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#g-aqa-7517 .g-output')).toHaveScreenshot(`aqa-7517-${colorScheme}.png`);
+  });
+}

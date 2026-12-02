@@ -77,7 +77,7 @@ Test locations:
 | FR-87 | M | 4.1.1, 7.2.1 | `cli/fonts.test.ts` |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
 | FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
-| FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (with the harness, 3.1.3; checked by hand in 3.1.1 in three engines) |
+| FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | `e2e/no-js.spec.ts` |
 
@@ -85,13 +85,13 @@ Test locations:
 
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
-| NFR-01 | M | 3.1.3, 7.2.1 | `e2e/offline.spec.ts` |
+| NFR-01 | M | 3.1.3, 7.2.1 | `e2e/support/harness.ts` guard: every browser test blocks and fails on requests to other origins ✓ (self-test in `e2e/harness.spec.ts` ✓); CLI output in 7.2.1 |
 | NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (runtime JS 0.7 KB, CSS 1.8 KB gzipped, fonts 109 KB) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
-| NFR-05 | M | 3.1.3, every UI package, 8.2.2 | `e2e/**` (axe-core on every sample), `audit:M5, M7 screen reader` |
+| NFR-05 | M | 3.1.3, every UI package, 8.2.2 | axe-core WCAG 2.2 AA in `e2e/gallery.spec.ts` (every fixture, light and dark) ✓, self-test in `e2e/harness.spec.ts` ✓; `audit:M5, M7 screen reader` |
 | NFR-06 | M | 2.1.1, 2.5.1, 7.2.3, 8.2.1 | `core/security/xss-corpus.test.ts`, `e2e/csp.spec.ts`, `scripts/check-lint-rules.mjs` (eval, new Function, HTML sinks, inline styles) ✓, `pnpm audit --audit-level high` in CI ✓ |
-| NFR-07 | M | 3.1.3, 8.2.2 | `ci:playwright-matrix`, `audit:M5, M7 Safari/iOS` |
+| NFR-07 | M | 3.1.3, 8.2.2 | CI job `e2e` (Chromium, Firefox, WebKit) ✓, visual baselines `e2e/visual/` ✓; `audit:M5, M7 Safari/iOS` |
 | NFR-08 | M | 2.4.2 | `packages/core/test/robustness/fuzz.test.ts` (10 000 mutated fixtures; no throw, balanced HTML, spans in range) ✓ |
 | NFR-09 | M | 2.5.1 | `packages/core/test/compile.test.ts` (same input, same bytes; HTML snapshot) ✓ |
 | NFR-10 | M | 2.1.1, 2.1.2 | `ci:typecheck`, `ci:lint`, `ci:dead-exports` |

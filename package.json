@@ -20,12 +20,15 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
+    "e2e": "playwright test",
     "contrast": "node docs/design/check-contrast.mjs",
     "check:size": "pnpm build && node scripts/check-size.mjs",
     "check:licences": "node scripts/check-licences.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
     "esbuild": "^0.28.2",

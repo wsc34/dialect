@@ -12,8 +12,8 @@ A Markdown extension library that compiles notes written in an easy code form in
 - Phase: **3 (Build)**, milestone **M2** (tree and page cards)
 - Last gate passed: M1 gate, approved 2026-12-02 with conditions (D-058; audit `docs/audits/M1-audit.md`)
 - npm scope: `@dialect-md/*` (D-052); CLI command `dialect`
-- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages), 2.3.3 (animation binding), 2.4.1 (diagnostic formatter), 2.5.1 (render skeleton; R-18 closed), 2.4.2 (fallback and fuzzing), 2.5.2 (dev gallery). M1 remediation (audit A1-01 to A1-08, A1-14), 3.1.1 (base token stylesheet), 3.1.2 (runtime skeleton).
-- Next action: WBS 3.1.3 (browser harness), then 3.2.x (tree) and 3.3.x (cards). Carry the M1 audit follow-ups (A1-09 to A1-21) into M2.
+- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages), 2.3.3 (animation binding), 2.4.1 (diagnostic formatter), 2.5.1 (render skeleton; R-18 closed), 2.4.2 (fallback and fuzzing), 2.5.2 (dev gallery). M1 remediation (audit A1-01 to A1-08, A1-14), 3.1.1 (base token stylesheet), 3.1.2 (runtime skeleton), 3.1.3 (browser harness).
+- Next action: WBS 3.2.1 (tree rendering), then the rest of 3.2.x (tree) and 3.3.x (cards). Carry the M1 audit follow-ups (A1-09 to A1-21) into M2.
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.
@@ -41,6 +41,7 @@ A Markdown extension library that compiles notes written in an easy code form in
 <!-- Claude: fill in once the tooling is chosen (install, dev server, test, lint, build demo). -->
 - Setup: Node 24+, then `pnpm i` (pnpm via corepack)
 - `pnpm check`: typecheck, lint, lint-rule proofs, format check, tests, size budgets, licences (run before every commit)
+- `pnpm e2e`: Playwright browser tests (run `pnpm build` first; `pnpm exec playwright install` once). Visual baselines: run the `Visual baselines` workflow, review, commit `e2e/__screenshots__/`
 - `pnpm test`: Vitest (unit + `*.test-d.ts` type tests via `tsconfig.typetests.json`)
 - `pnpm build`: compile `@dialect-md/core` to `packages/core/dist`, the stylesheet to `dist/runtime/dialect.css` and the browser runtime to `dist/runtime/dialect.js`
 - `pnpm gallery`: build, then regenerate the dev gallery `demo/index.html` from `demo/fixtures/*.md`
