@@ -40,7 +40,7 @@ describe('formatter (FR-16)', () => {
     const d: Diagnostic = {
       code: 'DL0402',
       severity: 'error',
-      message: 'unknown element `\u001b[2J‮evil` in wire',
+      message: 'unknown element `\u001b[2J\u{202e}evil` in wire',
       span: at(1, 1),
     };
     expect(formatDiagnostic(d, 'a\nb.md')).toBe(

@@ -39,10 +39,24 @@ function plain(text: string): string {
   return safe(text.replace(/`{1,3}([^`]*)`{1,3}/g, '"$1"'));
 }
 
-/** Escapes C0, DEL, C1 and bidirectional-override characters as \u{…}. */
+/** Escapes C0, DEL, C1 and bidirectional-control characters as \u{…}. */
 export function safe(text: string): string {
-  return text.replace(
-    /[\u0000-\u001f\u007f-\u009f‎‏‪-‮⁦-⁩]/g,
-    (c) => `\\u{${(c.codePointAt(0) as number).toString(16)}}`,
+  let out = '';
+  for (const ch of text) {
+    const code = ch.codePointAt(0) as number;
+    out += isUnsafe(code) ? `\\u{${code.toString(16)}}` : ch;
+  }
+  return out;
+}
+
+/** Characters a terminal may act on, or that reorder text invisibly ("trojan source"). */
+function isUnsafe(code: number): boolean {
+  return (
+    code <= 0x1f ||
+    (code >= 0x7f && code <= 0x9f) ||
+    code === 0x200e ||
+    code === 0x200f ||
+    (code >= 0x202a && code <= 0x202e) ||
+    (code >= 0x2066 && code <= 0x2069)
   );
 }
