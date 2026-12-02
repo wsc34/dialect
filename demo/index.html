@@ -17,6 +17,7 @@
 <nav aria-label="Fixtures"><ul class="g-toc">
 <li><a href="#g-aqa-7517">aqa-7517.md</a></li>
 <li><a href="#g-animation-binding">animation-binding.md</a></li>
+<li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-duplicate-pages">duplicate-pages.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
 <li><a href="#g-orphan-page">orphan-page.md</a></li>
@@ -182,6 +183,81 @@ start: ACC = 5
 </code></pre>
 <p>This one binds correctly, but its second step names <code>Addr</code>, which is not in the diagram: DL0503 suggests <code>Adder</code>, and only that item is dropped.</p>
 <dl-animation id="dl_animation-binding_animation1" data-for="dl_animation-binding_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Add</p><p class="dl-start">Start: ACC = 5</p><ol class="dl-steps"><li>ACC → Adder</li><li>Addr → Bus</li></ol><div class="dl-not-understood"><p>Not understood (shown as written):</p><ul><li><code>2: Addr -&gt; Bus</code></li></ul></div></div></dl-animation>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-deep-tree" aria-labelledby="g-deep-tree-title">
+<h2 id="g-deep-tree-title">deep-tree.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-deep-tree-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-deep-tree-title g-deep-tree-source"><code># Deep trees
+
+Three trees that test collapse (FR-22), the keyboard (FR-23) and narrow screens (FR-24).
+
+The first uses the default depth: the root and its children start expanded.
+
+```tree
+Computer science
+- Theory of computation
+  - Abstraction and automation
+    - Problem solving
+      - Following and writing algorithms
+        - Pseudo-code
+          - Trace tables
+  - Regular languages
+    - Finite state machines
+- Fundamentals of programming
+  - Programming concepts
+    - Data types
+    - Programming constructs
+- A very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen
+```
+
+The second starts with only the root expanded.
+
+```tree open=1
+Networks
+- Communication
+  - Serial and parallel
+  - Synchronous and asynchronous
+- The Internet
+  - Packet switching
+```
+
+The third starts fully expanded.
+
+```tree open=all
+Databases
+- Relational databases
+  - Normalisation
+    - Third normal form
+- Structured Query Language
+```
+
+:::page Finite state machines
+A finite state machine has a fixed set of states and moves between them on each input.
+:::
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Deep trees</h4>
+<p>Three trees that test collapse (FR-22), the keyboard (FR-23) and narrow screens (FR-24).</p>
+<p>The first uses the default depth: the root and its children start expanded.</p>
+<dl-tree id="dl_deep-tree_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_deep-tree_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Computer science</span></span><ul><li id="dl_deep-tree_tree0.n1"><span class="dl-node"><span class="dl-label">Theory of computation</span></span><ul><li id="dl_deep-tree_tree0.n2"><span class="dl-node"><span class="dl-label">Abstraction and automation</span></span><ul><li id="dl_deep-tree_tree0.n3"><span class="dl-node"><span class="dl-label">Problem solving</span></span><ul><li id="dl_deep-tree_tree0.n4"><span class="dl-node"><span class="dl-label">Following and writing algorithms</span></span><ul><li id="dl_deep-tree_tree0.n5"><span class="dl-node"><span class="dl-label">Pseudo-code</span></span><ul><li id="dl_deep-tree_tree0.n6"><span class="dl-node"><span class="dl-label">Trace tables</span></span></li></ul></li></ul></li></ul></li></ul></li><li id="dl_deep-tree_tree0.n7"><span class="dl-node"><span class="dl-label">Regular languages</span></span><ul><li id="dl_deep-tree_tree0.n8"><a class="dl-node dl-link" href="#deep-tree_finite-state-machines"><span class="dl-label">Finite state machines</span><svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></a></li></ul></li></ul></li><li id="dl_deep-tree_tree0.n9"><span class="dl-node"><span class="dl-label">Fundamentals of programming</span></span><ul><li id="dl_deep-tree_tree0.n10"><span class="dl-node"><span class="dl-label">Programming concepts</span></span><ul><li id="dl_deep-tree_tree0.n11"><span class="dl-node"><span class="dl-label">Data types</span></span></li><li id="dl_deep-tree_tree0.n12"><span class="dl-node"><span class="dl-label">Programming constructs</span></span></li></ul></li></ul></li><li id="dl_deep-tree_tree0.n13"><span class="dl-node"><span class="dl-label">A very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen</span></span></li></ul></li></ul></div></dl-tree>
+<p>The second starts with only the root expanded.</p>
+<dl-tree id="dl_deep-tree_tree1" data-open="1"><div class="dl-tree"><ul><li id="dl_deep-tree_tree1.n0"><span class="dl-node dl-root"><span class="dl-label">Networks</span></span><ul><li id="dl_deep-tree_tree1.n1"><span class="dl-node"><span class="dl-label">Communication</span></span><ul><li id="dl_deep-tree_tree1.n2"><span class="dl-node"><span class="dl-label">Serial and parallel</span></span></li><li id="dl_deep-tree_tree1.n3"><span class="dl-node"><span class="dl-label">Synchronous and asynchronous</span></span></li></ul></li><li id="dl_deep-tree_tree1.n4"><span class="dl-node"><span class="dl-label">The Internet</span></span><ul><li id="dl_deep-tree_tree1.n5"><span class="dl-node"><span class="dl-label">Packet switching</span></span></li></ul></li></ul></li></ul></div></dl-tree>
+<p>The third starts fully expanded.</p>
+<dl-tree id="dl_deep-tree_tree2" data-open="all"><div class="dl-tree"><ul><li id="dl_deep-tree_tree2.n0"><span class="dl-node dl-root"><span class="dl-label">Databases</span></span><ul><li id="dl_deep-tree_tree2.n1"><span class="dl-node"><span class="dl-label">Relational databases</span></span><ul><li id="dl_deep-tree_tree2.n2"><span class="dl-node"><span class="dl-label">Normalisation</span></span><ul><li id="dl_deep-tree_tree2.n3"><span class="dl-node"><span class="dl-label">Third normal form</span></span></li></ul></li></ul></li><li id="dl_deep-tree_tree2.n4"><span class="dl-node"><span class="dl-label">Structured Query Language</span></span></li></ul></li></ul></div></dl-tree>
+<dl-page id="deep-tree_finite-state-machines"><section class="dl-page"><h5 id="deep-tree_finite-state-machines-title">Finite state machines</h5>
+<p>A finite state machine has a fixed set of states and moves between them on each input.</p>
+</section></dl-page>
 
 </div>
 </div>

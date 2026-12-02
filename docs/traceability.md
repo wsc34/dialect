@@ -32,9 +32,9 @@ Test locations:
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `packages/core/test/robustness/fault-injection.test.ts` (DL0901 per stage) ✓, `packages/core/test/robustness/fuzz.test.ts` ✓ |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
-| FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one control among 15 nodes; click, Enter, Space) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
-| FR-22 | M | 3.2.2 | `e2e/tree-collapse.spec.ts` |
-| FR-23 | M | 3.2.3 | `e2e/tree-keyboard.spec.ts` |
+| FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one item that opens a page among 15; click, Enter, Space) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
+| FR-22 | M | 3.2.2 | `e2e/tree.spec.ts` (default depth 2, `open=1`, `open=all`, click to toggle) ✓ |
+| FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
 | FR-24 | M | 3.2.4 | `e2e/visual/tree.spec.ts` |
 | FR-30 | M | 3.3.1, 3.3.5 | `e2e/card-dialog.spec.ts` |
 | FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` |

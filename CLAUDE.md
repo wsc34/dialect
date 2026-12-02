@@ -12,8 +12,8 @@ A Markdown extension library that compiles notes written in an easy code form in
 - Phase: **3 (Build)**, milestone **M2** (tree and page cards)
 - Last gate passed: M1 gate, approved 2026-12-02 with conditions (D-058; audit `docs/audits/M1-audit.md`)
 - npm scope: `@dialect-md/*` (D-052); CLI command `dialect`
-- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages), 2.3.3 (animation binding), 2.4.1 (diagnostic formatter), 2.5.1 (render skeleton; R-18 closed), 2.4.2 (fallback and fuzzing), 2.5.2 (dev gallery). M1 remediation (audit A1-01 to A1-08, A1-14), 3.1.1 (base token stylesheet), 3.1.2 (runtime skeleton), 3.1.3 (browser harness), 3.2.1 (tree rendering).
-- Next action: WBS 3.2.2 (tree collapse), 3.2.3 (keyboard), 3.2.4 (responsive), then 3.3.x (cards). Carry the M1 audit follow-ups (A1-09 to A1-21) into M2.
+- Done: WBS 2.1.1 (scaffold), 2.1.2 (CI on GitHub Actions, `wsc34/dialect`), 2.2.1 (scanner), 2.2.6 (attributes, front matter), 2.2.2 (tree parser), 2.2.3 (document/page parser), 2.2.4 (diagram parser), 2.2.5 (animation parser), 2.3.1 (page ↔ node links), 2.3.2 (duplicate/orphan pages), 2.3.3 (animation binding), 2.4.1 (diagnostic formatter), 2.5.1 (render skeleton; R-18 closed), 2.4.2 (fallback and fuzzing), 2.5.2 (dev gallery). M1 remediation (audit A1-01 to A1-08, A1-14), 3.1.1 (base token stylesheet), 3.1.2 (runtime skeleton), 3.1.3 (browser harness), 3.2.1 (tree rendering), 3.2.2 + 3.2.3 (tree collapse and keyboard, one commit, D-066).
+- Next action: WBS 3.2.4 (tree responsive), then 3.3.x (cards). Carry the M1 audit follow-ups (A1-09 to A1-21) into M2.
 
 ## Process rules
 - Work in phases with **gates**. Stop at each gate and wait for the user's approval. Do not write production code before Gate 2 (plan) is approved.

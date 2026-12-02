@@ -125,6 +125,42 @@ a.dl-link:focus-visible {
   }
 }
 
+/* Interactive tree (runtime, WBS 3.2.x): the row is the tree item (D-066). */
+dl-tree[data-dl-ready] .dl-node {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--dl-space-1);
+  cursor: default;
+}
+dl-tree[data-dl-ready] .dl-node:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
+dl-tree[data-dl-ready] .dl-node[aria-expanded],
+dl-tree[data-dl-ready] .dl-has-page {
+  cursor: pointer;
+}
+dl-tree[data-dl-ready] .dl-node[role='treeitem']:not([aria-expanded]) {
+  padding-left: calc(var(--dl-space-2) + 20px);
+}
+dl-tree[data-dl-ready] .dl-has-page:hover,
+dl-tree[data-dl-ready] .dl-has-page:focus-visible {
+  background: var(--dl-accent-soft);
+  text-decoration: underline;
+}
+.dl-disclosure {
+  width: 20px;
+  height: 20px;
+  color: var(--dl-ink-muted);
+  transition: transform var(--dl-dur-base) var(--dl-ease-out);
+}
+.dl-node[aria-expanded='true'] > .dl-disclosure {
+  transform: rotate(90deg);
+}
+.dl-tree ul[hidden] {
+  display: none;
+}
+
 /* Pages (static: sections after the tree; orphans collapsible) */
 .dl-page {
   margin: var(--dl-space-6) 0;
