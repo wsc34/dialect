@@ -66,6 +66,7 @@ const severities = {
   DL0607: 'info',
   // Internal
   DL0901: 'error',
+  DL0902: 'info',
 } as const satisfies Record<`DL${number}`, Severity>;
 
 export type KnownCode = keyof typeof severities;

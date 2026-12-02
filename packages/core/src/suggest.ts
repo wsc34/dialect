@@ -4,23 +4,36 @@
 
 /** Strings longer than this are never compared, so suggestion cost stays bounded. */
 const MAX_LENGTH = 200;
+/** At most this many candidates are compared per suggestion (A1-05: thousands of orphans). */
+const MAX_CANDIDATES = 500;
 
-/** Levenshtein distance by code point. */
-export function levenshtein(a: string, b: string): number {
+/**
+ * Levenshtein distance by code point. With `limit`, stops early and returns `limit + 1` as soon
+ * as the distance must exceed it.
+ */
+export function levenshtein(a: string, b: string, limit = Infinity): number {
   const x = [...a];
   const y = [...b];
-  if (x.length === 0) return y.length;
-  if (y.length === 0) return x.length;
+  if (x.length === 0) return Math.min(y.length, limit + 1);
+  if (y.length === 0) return Math.min(x.length, limit + 1);
   let previous = Array.from({ length: y.length + 1 }, (_, k) => k);
   for (let i = 1; i <= x.length; i++) {
     const current = [i];
+    let rowMin = i;
     for (let j = 1; j <= y.length; j++) {
       const cost = x[i - 1] === y[j - 1] ? 0 : 1;
-      current[j] = Math.min((previous[j] ?? 0) + 1, (current[j - 1] ?? 0) + 1, (previous[j - 1] ?? 0) + cost);
+      const value = Math.min(
+        (previous[j] ?? 0) + 1,
+        (current[j - 1] ?? 0) + 1,
+        (previous[j - 1] ?? 0) + cost,
+      );
+      current[j] = value;
+      if (value < rowMin) rowMin = value;
     }
+    if (rowMin > limit) return limit + 1;
     previous = current;
   }
-  return previous[y.length] ?? 0;
+  return Math.min(previous[y.length] ?? 0, limit + 1);
 }
 
 /**
@@ -33,10 +46,12 @@ export function nearest(target: string, candidates: Iterable<string>, ratio = 0.
   const limit = Math.max(1, Math.floor(key.length * ratio));
   let best: string | undefined;
   let bestDistance = Infinity;
+  let compared = 0;
   for (const candidate of candidates) {
     const other = candidate.toLowerCase();
     if (other === key || other.length > MAX_LENGTH || Math.abs(other.length - key.length) > limit) continue;
-    const d = levenshtein(key, other);
+    if (++compared > MAX_CANDIDATES) break;
+    const d = levenshtein(key, other, Math.min(limit, bestDistance - 1));
     if (d <= limit && d < bestDistance) {
       best = candidate;
       bestDistance = d;

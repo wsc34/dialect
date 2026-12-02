@@ -1,6 +1,6 @@
 /*
  * Dev gallery layout (WBS 2.5.2). Uses the design tokens only. The `dl-*` rules here are a
- * minimal readable baseline for the static output; the real component styles arrive in M3.
+ * minimal readable baseline for the static output; the real component styles arrive with the components (M2 onwards).
  */
 
 *,
@@ -18,9 +18,11 @@ body {
   line-height: var(--dl-leading-ui);
 }
 
+/* --dl-focus-ring is a box-shadow list (A1-02). The transparent outline shows in forced-colours mode. */
 :focus-visible {
-  outline: 3px solid var(--dl-focus-ring);
+  outline: 2px solid transparent;
   outline-offset: 2px;
+  box-shadow: var(--dl-focus-ring);
 }
 
 a {
@@ -150,6 +152,15 @@ pre {
   padding: var(--dl-space-3);
   overflow: auto;
   background: var(--dl-surface-sunk);
+  border-left: 4px solid var(--dl-danger);
+}
+.g-output .dl-animation-name {
+  font-family: var(--dl-font-ui);
+  font-weight: 600;
+}
+.g-output .dl-not-understood {
+  margin-top: var(--dl-space-3);
+  padding: var(--dl-space-2) var(--dl-space-3);
   border-left: 4px solid var(--dl-danger);
 }
 .g-output summary {

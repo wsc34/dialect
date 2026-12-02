@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import MarkdownIt from 'markdown-it';
 import { describe, expect, it } from 'vitest';
 import { compile, type MarkdownHost } from '../src/compile.js';
+import { attr, text } from '../src/render/html.js';
 
 /** The reference host: markdown-it with raw HTML escaped (its default, D-016). */
 const markdownIt = new MarkdownIt();
@@ -163,16 +164,23 @@ describe('compile: author content is escaped everywhere (FR-06, NFR-06)', () => 
     }
   });
 
-  it('escapes author text inside attributes', () => {
-    // The animation's name= becomes its aria-label.
+  it('escapes author text in animation names', () => {
     expect(html).toContain(
-      'aria-label="&lt;img src=x onerror=alert(1)&gt;&lt;script&gt;alert(1)&lt;/script&gt;"',
+      '<p class="dl-animation-name">&lt;img src=x onerror=alert(1)&gt;&lt;script&gt;alert(1)&lt;/script&gt;</p>',
     );
     const quoted = compile(
       md('```diagram id=d', 'box A', '```', '```animation for=d name="say \\"hi\\" & \'bye\'"', '```'),
       host,
     ).html;
-    expect(quoted).toContain('aria-label="say &quot;hi&quot; &amp; &#39;bye&#39;"');
+    expect(quoted).toContain('<p class="dl-animation-name">say "hi" &amp; \'bye\'</p>');
+  });
+
+  it('escapes attribute values and replaces NUL (A1-08)', () => {
+    expect(attr(`a"b'c<&`)).toBe('a&quot;b&#39;c&lt;&amp;');
+    expect(text('a\u0000b')).toBe('a�b');
+    expect(attr('a\u0000b')).toBe('a�b');
+    const out = compile(md('```tree', 'R\u0000x', '```'), host).html;
+    expect(out).not.toContain('\u0000');
   });
 
   it('creates no landmarks in the static markup (D-057)', () => {
@@ -197,5 +205,66 @@ describe('compile: idPrefix (several documents on one page)', () => {
 
   it('rejects an invalid prefix', () => {
     expect(() => compile('x', host, { idPrefix: 'Bad_Prefix' })).toThrow(RangeError);
+  });
+});
+
+describe('compile: lines a diagram or animation could not use stay visible (A1-06, FR-18)', () => {
+  it('shows a broken diagram line as written', () => {
+    const out = compile(md('```diagram id=d', 'box A', 'wire <script>x</script>', '```'), host).html;
+    expect(out).toContain(
+      '<div class="dl-not-understood"><p>Not understood (shown as written):</p><ul><li><code>wire &lt;script&gt;x&lt;/script&gt;</code></li></ul></div>',
+    );
+  });
+
+  it('shows a broken step item as written, once per line', () => {
+    const out = compile(
+      md(
+        '```diagram id=d',
+        'box A',
+        'box B',
+        '```',
+        '```animation for=d',
+        '1: <svg onload=1> -> B; also bad',
+        '2: A -> C',
+        '```',
+      ),
+      host,
+    ).html;
+    expect(out).toContain('<li><code>1: &lt;svg onload=1&gt; -&gt; B; also bad</code></li>');
+    expect(out).toContain('<li><code>2: A -&gt; C</code></li>');
+    expect(out.match(/<li><code>1:/g)).toHaveLength(1);
+  });
+});
+
+describe('compile: one prose pass resists a spelled-out placeholder (A1-07)', () => {
+  const spoof = md(
+    '[x]',
+    '',
+    'd&#108;blockmarker0',
+    '',
+    '```tree',
+    'R',
+    '```',
+    '',
+    'd&#108;blockmarkerq0',
+    '',
+    '[x]: https://example.com',
+  );
+
+  it('keeps one pass, so reference links still resolve across blocks', () => {
+    const r = compile(spoof, host);
+    expect(r.proseFallback).toBe(false);
+    expect(r.html).toContain('<a href="https://example.com">x</a>');
+    expect(r.html).toContain('dlblockmarker0');
+    expect(r.diagnostics.map((d) => d.code)).toEqual([]);
+  });
+
+  it('reports DL0902 when it must render in pieces', () => {
+    const swallowing: MarkdownHost = {
+      renderBlocks: (s) => markdownIt.render(s.replace(/dlblockmarker\w*/g, '')),
+    };
+    const r = compile(md('a', '```tree', 'R', '```', 'b'), swallowing);
+    expect(r.proseFallback).toBe(true);
+    expect(r.diagnostics.map((d) => d.code)).toEqual(['DL0902']);
   });
 });

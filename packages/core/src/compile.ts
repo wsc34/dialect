@@ -87,6 +87,7 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     pages: new Map(links.pages.map((p) => [p.pageId, p])),
     animationNumbers,
     ids,
+    notUnderstood: droppedLines(source, doc.blocks, [...doc.diagnostics, ...links.diagnostics]),
   };
 
   // Flatten: prose chunks between pieces.
@@ -112,6 +113,18 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
   walk(doc.blocks, 0);
 
   const { chunks, fallback } = renderProse(prose, host, source);
+  if (fallback) {
+    internal.push(
+      diagnostic(
+        'DL0902',
+        'the Markdown was rendered in pieces; links to reference definitions in other pieces may not resolve',
+        START,
+        {
+          suggestion: 'check for an unclosed HTML comment or a Markdown plugin that rewrites paragraphs',
+        },
+      ),
+    );
+  }
   const closers = new Map<string, string>();
   let html = chunks[0] ?? '';
   pieces.forEach((piece, k) => {
@@ -194,7 +207,7 @@ function renderPiece(
     case 'tree':
       return renderTree(block, ctx);
     case 'diagram':
-      return renderDiagram(block, ctx.ids);
+      return renderDiagram(block, ctx);
     case 'animation': {
       const target = ctx.links.animationTargets[block.id];
       // DL0502: an animation without a diagram is shown as its source text.
@@ -221,22 +234,70 @@ function renderProse(
   source: string,
 ): { chunks: string[]; fallback: boolean } {
   if (prose.length === 1) return { chunks: [renderChunk(prose[0] as string, host)], fallback: false };
-  const token = placeholderToken(source);
-  const joined = prose.map((chunk, k) => (k === 0 ? chunk : `\n\n${token}${k - 1}\n\n${chunk}`)).join('');
-  const html = host.renderBlocks(joined);
-  const marker = new RegExp(`<p(?:\\s[^>]*)?>\\s*${token}(\\d+)\\s*</p>\\n?`, 'g');
+  // The token avoids the source. An author can still spell it with entities (`d&#108;…`), so if
+  // the split fails, retry once with a token that also avoids the first rendered output: that
+  // output contains every spelling the author wrote, whatever its length (A1-07).
+  let avoid = source.toLowerCase();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const token = placeholderToken(avoid);
+    const joined = prose.map((chunk, k) => (k === 0 ? chunk : `\n\n${token}${k - 1}\n\n${chunk}`)).join('');
+    const html = host.renderBlocks(joined);
+    const chunks = splitAt(html, token, prose.length - 1);
+    if (chunks) return { chunks, fallback: false };
+    avoid += `\n${html.toLowerCase()}`;
+  }
+  return renderEach(prose, host);
+}
+
+/** Splits at exactly `count` placeholders numbered 0, 1, …, in order; undefined otherwise. */
+function splitAt(html: string, token: string, count: number): string[] | undefined {
+  const marker = new RegExp(`<p(?:\\s[^>]*)?>\\s*${token}(\\d+)\\s*</p>\\n?`, 'gi');
   const chunks: string[] = [];
   let last = 0;
   let expected = 0;
   for (const m of html.matchAll(marker)) {
-    if (Number(m[1]) !== expected) return renderEach(prose, host);
+    if (Number(m[1]) !== expected) return undefined;
     chunks.push(html.slice(last, m.index));
     last = m.index + m[0].length;
     expected++;
   }
-  if (expected !== prose.length - 1) return renderEach(prose, host);
+  if (expected !== count) return undefined;
   chunks.push(html.slice(last));
-  return { chunks, fallback: false };
+  return chunks;
+}
+
+/** Diagnostics whose content is left out of a diagram or animation (catalogue: "without that …"). */
+const DROPS = new Set(['DL0401', 'DL0402', 'DL0414', 'DL0503', 'DL0511']);
+
+function droppedLines(
+  source: string,
+  blocks: readonly Block[],
+  diagnostics: readonly Diagnostic[],
+): Map<string, readonly string[]> {
+  const out = new Map<string, readonly string[]>();
+  const relevant = diagnostics.filter((d) => DROPS.has(d.code));
+  const visit = (list: readonly Block[]): void => {
+    for (const block of list) {
+      if (block.type === 'page') visit(block.children);
+      if (block.type !== 'diagram' && block.type !== 'animation') continue;
+      const { start, end } = block.span;
+      const lines = new Map<number, string>();
+      for (const d of relevant) {
+        const at = d.span.start.offset;
+        if (at < start.offset || at >= end.offset || lines.has(d.span.start.line)) continue;
+        const from = source.lastIndexOf('\n', at - 1) + 1;
+        const to = source.indexOf('\n', at);
+        lines.set(d.span.start.line, source.slice(from, to < 0 ? source.length : to).trim());
+      }
+      if (lines.size)
+        out.set(
+          block.id,
+          [...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, l]) => l),
+        );
+    }
+  };
+  visit(blocks);
+  return out;
 }
 
 function renderEach(prose: readonly string[], host: MarkdownHost): { chunks: string[]; fallback: boolean } {

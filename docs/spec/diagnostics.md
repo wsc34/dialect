@@ -50,7 +50,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0101 | warning | unknown attribute `{key}` for `{language}` | ` ```diagram colour=red ` | The block; the attribute is ignored |
 | DL0102 | warning | invalid value `{value}` for `{key}`: {rule}; using `{default}` | ` ```tree open=lots ` | The block, with the default |
 | DL0103 | warning | attribute `{key}` given twice; using the first | ` ```animation for=cpu for=gpu ` | The block, with the first value |
-| DL0104 | warning | front matter is malformed and was ignored, or never closed (then the `---` is treated as Markdown) | `---` with no closing `---` | The document, with no front matter |
+| DL0104 | warning | front matter is malformed and was ignored, or never closed (then the `---` is treated as Markdown); also a front-matter key with no value | `---` with no closing `---`; `theme:` | The document, with no front matter (or without that key) |
 | DL0105 | info | theme `{name}` is reserved for future presets; ignored | `theme: ocean` | The default theme |
 | DL0106 | error | `:::page` is never closed | a page with no `:::` | The page, up to the end of its container |
 | DL0107 | warning | closing fence with nothing to close | a lone `:::` | The line, as text |
@@ -100,6 +100,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0606 | info | {n} values arrive at `{to}` in step {s}; it holds `{value}` (first listed) | reference sample step 2 | The step |
 | DL0607 | info | `{action}` overrides the transfer into `{to}` in step {s} | `set MAR = 5; PC -> MAR` | The step |
 | DL0901 | error | internal error while processing this block; please report it | (a Dialect bug) | The block, as its source text |
+| DL0902 | info | the Markdown was rendered in pieces; links to reference definitions in other pieces may not resolve | an unclosed HTML comment (with `html: true`), or a plugin that rewrites paragraphs | The document; prose rendered one piece at a time (`proseFallback`) |
 
 DL0901 exists so that a bug in Dialect also falls back to source instead of crashing the build (FR-18). Every DL0901 found in testing is a defect.
 

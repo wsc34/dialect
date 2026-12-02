@@ -1,6 +1,6 @@
 # Dialect: traceability matrix
 
-Status: **draft for Gate 2** (2026-12-02). Test paths are **planned** names. Each package replaces them with the real files when it is done (Definition of Done, item 11).
+Status: **approved at Gate 2; updated at the M1 gate** (2026-12-02). Rows marked ✓ point at real test files; unmarked rows still give **planned** names, replaced when their package is done (Definition of Done, item 11).
 
 Test locations:
 

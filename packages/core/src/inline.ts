@@ -325,41 +325,58 @@ function skipSpace(source: string, i: number, to: number): number {
   return i;
 }
 
-/** CommonMark "process emphasis": removes the delimiter characters that form emphasis. */
+/**
+ * CommonMark "process emphasis": removes the delimiter characters that form emphasis.
+ *
+ * Keeps a stack of potential openers and, per kind of closer, the stack height below which no
+ * opener can match ("openers bottom"), so hostile runs such as `*a_` × 40 000 stay near-linear
+ * (A1-05). Openers between a matched pair can never match again, so they leave the stack.
+ */
 function processEmphasis(items: Item[]): void {
-  for (let c = 0; c < items.length; c++) {
-    const closer = items[c];
-    if (closer?.kind !== 'delim' || !closer.close) continue;
-    while (closer.count > 0) {
-      let o = c - 1;
-      let found: Delim | undefined;
-      for (; o >= 0; o--) {
-        const it = items[o];
-        if (it?.kind !== 'delim' || it.char !== closer.char || !it.open || it.count === 0) continue;
-        if (it.run === closer.run) continue;
-        if (
-          closer.char !== '~' &&
-          (it.close || closer.open) &&
-          (it.orig + closer.orig) % 3 === 0 &&
-          (it.orig % 3 !== 0 || closer.orig % 3 !== 0)
-        ) {
-          continue;
+  const stack: Delim[] = [];
+  const bottom = new Map<string, number>();
+  for (const closer of items) {
+    if (closer.kind !== 'delim') continue;
+    if (closer.close) {
+      const key = `${closer.char}${closer.open ? 1 : 0}${closer.orig % 3}`;
+      while (closer.count > 0) {
+        const floor = Math.min(bottom.get(key) ?? 0, stack.length);
+        let o = stack.length - 1;
+        for (; o >= floor; o--) {
+          const it = stack[o] as Delim;
+          if (it.char !== closer.char || it.run === closer.run) continue;
+          if (
+            closer.char !== '~' &&
+            (it.close || closer.open) &&
+            (it.orig + closer.orig) % 3 === 0 &&
+            (it.orig % 3 !== 0 || closer.orig % 3 !== 0)
+          ) {
+            continue;
+          }
+          break;
         }
-        found = it;
-        break;
-      }
-      if (!found) break;
-      const use = closer.char === '~' ? 2 : found.count >= 2 && closer.count >= 2 ? 2 : 1;
-      found.count -= use;
-      closer.count -= use;
-      for (let k = o + 1; k < c; k++) {
-        const between = items[k];
-        if (between?.kind === 'delim') {
+        if (o < floor) {
+          // Nothing below can match this kind of closer, except openers of its own run (which
+          // sit on top) for closers of another run.
+          let b = stack.length;
+          while (b > 0 && (stack[b - 1] as Delim).run === closer.run) b--;
+          bottom.set(key, b);
+          break;
+        }
+        const found = stack[o] as Delim;
+        const use = closer.char === '~' ? 2 : found.count >= 2 && closer.count >= 2 ? 2 : 1;
+        found.count -= use;
+        closer.count -= use;
+        for (let k = o + 1; k < stack.length; k++) {
+          const between = stack[k] as Delim;
           between.open = false;
           between.close = false;
         }
+        stack.length = found.count > 0 ? o + 1 : o;
       }
+      if (closer.count === 0) continue;
     }
+    if (closer.open && closer.count > 0) stack.push(closer);
   }
 }
 

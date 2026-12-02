@@ -6,14 +6,18 @@
 const TEXT: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const ATTR: Readonly<Record<string, string>> = { ...TEXT, '"': '&quot;', "'": '&#39;' };
 
+/** U+0000 is an HTML parse error; it becomes U+FFFD, as CommonMark does for prose (A1-08). */
+const NUL = String.fromCharCode(0);
+const REPLACEMENT = String.fromCharCode(0xfffd);
+
 /** Escapes text content. */
 export function text(value: string): string {
-  return value.replace(/[&<>]/g, (c) => TEXT[c] as string);
+  return value.replaceAll(NUL, REPLACEMENT).replace(/[&<>]/g, (c) => TEXT[c] as string);
 }
 
 /** Escapes a double-quoted attribute value. */
 export function attr(value: string): string {
-  return value.replace(/[&<>"']/g, (c) => ATTR[c] as string);
+  return value.replaceAll(NUL, REPLACEMENT).replace(/[&<>"']/g, (c) => ATTR[c] as string);
 }
 
 /** An id or slug we generated. Anything else is a bug, so it is replaced rather than trusted. */

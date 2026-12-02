@@ -1,6 +1,6 @@
 # Dialect: risk register
 
-Status: **draft for Gate 2** (2026-12-02). Reviewed and updated at every milestone gate.
+Status: **approved at Gate 2; reviewed at the M1 gate** (2026-12-02). Reviewed and updated at every milestone gate.
 
 **Scales:**
 - Likelihood (**L**) and impact (**I**) are each rated 1 (low) to 5 (high).

@@ -1,6 +1,6 @@
 /**
  * Static HTML for Dialect blocks (WBS 2.5.1, ADR 002). This is the no-JS and print form; the
- * runtime (M3+) upgrades it in place. Prose comes from the host (compile.ts).
+ * runtime (M2 trees and cards, M4–M5 diagrams and animations) upgrades it in place. Prose comes from the host (compile.ts).
  *
  * Titles render as escaped plain text for now; styled titles (emphasis, code) come with the tree
  * and card components (WBS 3.2.x, 3.3.x).
@@ -8,7 +8,8 @@
  * The static markup creates no landmarks (D-057): a document may hold many trees and pages, and
  * landmarks for each would clutter screen-reader navigation (and repeat names when several notes
  * share a page). Structure comes from headings and lists; the runtime adds `role="tree"` and
- * dialog semantics when it upgrades the markup.
+ * dialog semantics when it upgrades the markup (M2). Animations are a `div` with a visible name,
+ * not a named `section` (which would be a region landmark).
  */
 import type {
   AnimationBlock,
@@ -22,6 +23,7 @@ import type {
   TreeBlock,
   TreeNode,
 } from '../ast.js';
+import { displayText } from '../values.js';
 import { attr, ident, text, type Ids } from './html.js';
 
 export interface RenderContext {
@@ -30,6 +32,21 @@ export interface RenderContext {
   /** Animation names default to "Animation n" in document order (grammar-animation §2.7). */
   readonly animationNumbers: ReadonlyMap<string, number>;
   readonly ids: Ids;
+  /**
+   * Source lines that a diagram or animation could not use (FR-18), by block id. They are shown
+   * as written, so readers never silently lose content (diagnostics are hidden in production).
+   */
+  readonly notUnderstood: ReadonlyMap<string, readonly string[]>;
+}
+
+function notUnderstood(ctx: RenderContext, id: string): string {
+  const lines = ctx.notUnderstood.get(id);
+  if (!lines?.length) return '';
+  return (
+    `<div class="dl-not-understood"><p>Not understood (shown as written):</p><ul>` +
+    lines.map((l) => `<li><code>${text(l)}</code></li>`).join('') +
+    `</ul></div>`
+  );
 }
 
 export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
@@ -80,7 +97,7 @@ export function pageClose(page: PageBlock, ctx: RenderContext): string {
   return '</section>\n';
 }
 
-export function renderDiagram(d: DiagramBlock, ids: Ids): string {
+export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
   const top = d.elements.filter((e) => e.parent === undefined);
   const name = d.title ?? `Diagram of ${list(top.map((e) => e.name.text))}`;
   const children = new Map<string, ElementDecl[]>();
@@ -103,12 +120,13 @@ export function renderDiagram(d: DiagramBlock, ids: Ids): string {
   ];
   const dataId = d.diagramId !== undefined ? ` data-diagram-id="${ident(d.diagramId)}"` : '';
   return (
-    `<dl-diagram id="${ids.internal(d.id)}"${dataId} data-layout="${d.layout}">` +
+    `<dl-diagram id="${ctx.ids.internal(d.id)}"${dataId} data-layout="${d.layout}">` +
     `<figure class="dl-figure"><figcaption>${text(name)}</figcaption>` +
     (top.length ? `<ul class="dl-elements">${top.map(element).join('')}</ul>` : '') +
     (connections.length
       ? `<ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
       : '') +
+    notUnderstood(ctx, d.id) +
     `</figure></dl-diagram>\n`
   );
 }
@@ -116,7 +134,7 @@ export function renderDiagram(d: DiagramBlock, ids: Ids): string {
 export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: RenderContext): string {
   const name = a.name ?? `Animation ${ctx.animationNumbers.get(a.id) ?? 1}`;
   const start = a.start.length
-    ? `<p class="dl-start">Start: ${a.start.map((s) => `${text(s.target.text)} = ${text(s.value.text)}`).join(', ')}</p>`
+    ? `<p class="dl-start">Start: ${a.start.map((s) => `${text(s.target.text)} = ${text(displayText(s.value))}`).join(', ')}</p>`
     : '';
   const steps = a.steps
     .map((s) => {
@@ -127,7 +145,7 @@ export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: Rende
     .join('');
   return (
     `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}">` +
-    `<section class="dl-animation" aria-label="${attr(name)}">${start}<ol class="dl-steps">${steps}</ol></section>` +
+    `<div class="dl-animation"><p class="dl-animation-name">${text(name)}</p>${start}<ol class="dl-steps">${steps}</ol>${notUnderstood(ctx, a.id)}</div>` +
     `</dl-animation>\n`
   );
 }
@@ -146,13 +164,13 @@ function itemText(i: StepItem): string {
   switch (i.kind) {
     case 'transfer':
     case 'signal': {
-      const what = i.what ? `${text(i.what.text)}: ` : '';
+      const what = i.what ? `${text(displayText(i.what))}: ` : '';
       const via = i.via.length ? ` via ${i.via.map((v) => text(v.text)).join(', ')}` : '';
       const kind = i.kind === 'signal' ? ' (signal)' : '';
       return `${what}${text(i.from.text)} → ${text(i.to.text)}${via}${kind}`;
     }
     case 'set':
-      return `${text(i.assignment.target.text)} set to ${text(i.assignment.value.text)}`;
+      return `${text(i.assignment.target.text)} set to ${text(displayText(i.assignment.value))}`;
     case 'clear':
       return `${text(i.target.text)} cleared`;
     case 'highlight':
