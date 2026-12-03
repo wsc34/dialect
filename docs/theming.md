@@ -13,12 +13,14 @@ Load your stylesheet after Dialect's, and set tokens on `:root`, or on any eleme
 }
 ```
 
-Colours are set per scheme. To change a colour in both schemes, set it for light on `:root` and for dark in the two places where dark applies:
+Colours are set per scheme. To change a colour in both schemes, set it for light on `:root` and for dark in the two places where dark applies. Dark is for screens only (print always uses the light values, D-080), so keep the `screen` in both:
 
 ```css
 :root { --dl-accent: #0b6e4f; }
-.dl-theme-dark { --dl-accent: #6fd3ad; }
-@media (prefers-color-scheme: dark) {
+@media screen {
+  .dl-theme-dark { --dl-accent: #6fd3ad; }
+}
+@media screen and (prefers-color-scheme: dark) {
   :root:not(.dl-theme-light) { --dl-accent: #6fd3ad; }
 }
 ```
@@ -35,7 +37,7 @@ theme: dark     # or: light
 ---
 ```
 
-The compiled HTML is then wrapped in `<div class="dl-theme dl-theme-dark">`, which paints its own background, so a dark document stays readable inside a light page and the other way round. Cards opened from it take the same theme. A page can also force a scheme for everything by putting `dl-theme-light` or `dl-theme-dark` on its root element. Other values of `theme:` are reserved for future presets and give an info diagnostic (DL0105).
+The compiled HTML is then wrapped in `<div class="dl-theme dl-theme-dark">`, which paints its own background, so a dark document stays readable inside a light page and the other way round. Cards opened from it take the same theme. On paper every document prints in the light scheme. A page can also force a scheme for everything by putting `dl-theme-light` or `dl-theme-dark` on its root element. Other values of `theme:` are reserved for future presets and give an info diagnostic (DL0105).
 
 ## Fonts (FR-87)
 
