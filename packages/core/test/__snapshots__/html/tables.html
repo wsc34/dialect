@@ -1,0 +1,142 @@
+<h1>Tables</h1>
+<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.</p>
+<h2>Row headers and alignment</h2>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, Secondary storage"><table>
+<thead>
+<tr>
+<td class="dl-align-left"></td>
+<th scope="col" class="dl-align-center">Registers</th>
+<th scope="col" class="dl-align-center">Cache</th>
+<th scope="col" class="dl-align-right">Main memory</th>
+<th scope="col" class="dl-align-right">Secondary storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="dl-align-left">Speed</th>
+<td class="dl-align-center">Fastest</td>
+<td class="dl-align-center">Very fast</td>
+<td class="dl-align-right">Fast</td>
+<td class="dl-align-right">Slow</td>
+</tr>
+<tr>
+<th scope="row" class="dl-align-left">Typical size</th>
+<td class="dl-align-center">Bytes</td>
+<td class="dl-align-center">Megabytes</td>
+<td class="dl-align-right">Gigabytes</td>
+<td class="dl-align-right">Terabytes</td>
+</tr>
+<tr>
+<th scope="row" class="dl-align-left">Volatile</th>
+<td class="dl-align-center">✓</td>
+<td class="dl-align-center">✓</td>
+<td class="dl-align-right">✓</td>
+<td class="dl-align-right">✗</td>
+</tr>
+</tbody>
+</table></div>
+<h2>A wide table</h2>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, Bytes, Cycles, Flags, Mode, Group, Example, Effect, Notes, Since"><table>
+<thead>
+<tr>
+<th scope="col">Mnemonic</th>
+<th scope="col">Opcode</th>
+<th scope="col">Operands</th>
+<th scope="col" class="dl-align-right">Bytes</th>
+<th scope="col" class="dl-align-right">Cycles</th>
+<th scope="col">Flags</th>
+<th scope="col">Mode</th>
+<th scope="col">Group</th>
+<th scope="col">Example</th>
+<th scope="col">Effect</th>
+<th scope="col">Notes</th>
+<th scope="col" class="dl-align-right">Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LDR</code></td>
+<td>0001</td>
+<td>Rd, address</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">3</td>
+<td>–</td>
+<td>direct</td>
+<td>memory</td>
+<td><code>LDR R0, 100</code></td>
+<td>R0 ← [100]</td>
+<td>Loads a word</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>STR</code></td>
+<td>0010</td>
+<td>Rd, address</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">3</td>
+<td>–</td>
+<td>direct</td>
+<td>memory</td>
+<td><code>STR R0, 101</code></td>
+<td>[101] ← R0</td>
+<td>Stores a word</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>ADD</code></td>
+<td>0011</td>
+<td>Rd, Rn, operand</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">1</td>
+<td>NZCV</td>
+<td>immediate</td>
+<td>arithmetic</td>
+<td><code>ADD R1, R1, #1</code></td>
+<td>R1 ← R1 + 1</td>
+<td>Sets the flags</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>CMP</code></td>
+<td>0100</td>
+<td>Rn, operand</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">1</td>
+<td>NZCV</td>
+<td>register</td>
+<td>compare</td>
+<td><code>CMP R0, R1</code></td>
+<td>flags ← R0 − R1</td>
+<td>No result kept</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>0101</td>
+<td>label</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">2</td>
+<td>–</td>
+<td>relative</td>
+<td>branch</td>
+<td><code>B loop</code></td>
+<td>PC ← loop</td>
+<td>Unconditional</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>HALT</code></td>
+<td>1111</td>
+<td>–</td>
+<td class="dl-align-right">1</td>
+<td class="dl-align-right">1</td>
+<td>–</td>
+<td>–</td>
+<td>control</td>
+<td><code>HALT</code></td>
+<td>stop</td>
+<td>Ends the program</td>
+<td class="dl-align-right">1</td>
+</tr>
+</tbody>
+</table></div>

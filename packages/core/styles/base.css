@@ -51,18 +51,73 @@ dl-animation {
 .dl-document :where(strong) {
   font-weight: var(--dl-weight-strong);
 }
+/* Tables (WBS 4.2.1, FR-40): the host's GFM tables, in a focusable group that scrolls sideways
+   when the table is too wide. A shade at either edge shows there is more to see: the paper
+   covers scroll with the table and hide the shade once that edge is reached. */
+.dl-table {
+  max-width: 100%;
+  margin: var(--dl-space-4) 0;
+  overflow-x: auto;
+  border-radius: var(--dl-radius-md);
+  background:
+    linear-gradient(to right, var(--dl-paper) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--dl-paper) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--dl-scroll-shade), transparent) left / 0.875rem 100%
+      no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--dl-scroll-shade), transparent) right / 0.875rem 100%
+      no-repeat scroll;
+}
+.dl-card-body .dl-table {
+  background:
+    linear-gradient(to right, var(--dl-surface) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--dl-surface) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--dl-scroll-shade), transparent) left / 0.875rem 100%
+      no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--dl-scroll-shade), transparent) right / 0.875rem 100%
+      no-repeat scroll;
+}
+.dl-table:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
+.dl-table > table,
 .dl-document :where(table) {
   border-collapse: collapse;
+}
+.dl-table > table {
+  margin: 0;
+  font-family: var(--dl-font-prose);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.dl-document :where(table):not(.dl-table > table) {
   margin: var(--dl-space-4) 0;
 }
 .dl-document :where(th, td) {
   padding: var(--dl-space-2) var(--dl-space-4);
   border-bottom: 1px solid var(--dl-line);
   text-align: left;
+  vertical-align: top;
 }
-.dl-document :where(thead th) {
+.dl-document :where(thead th, thead td) {
   background: var(--dl-surface-sunk);
   font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+  font-weight: var(--dl-weight-strong);
+}
+.dl-document :where(tbody th) {
+  font-weight: var(--dl-weight-strong);
+}
+/* Column alignment from the Markdown (`:--`, `:-:`, `--:`), as classes: a strict CSP blocks the
+   style attribute the host writes (D-079). */
+.dl-document :where(th, td).dl-align-left {
+  text-align: left;
+}
+.dl-document :where(th, td).dl-align-center {
+  text-align: center;
+}
+.dl-document :where(th, td).dl-align-right {
+  text-align: right;
 }
 
 /* Focus: one visible style for every Dialect control (token is a box-shadow list). */

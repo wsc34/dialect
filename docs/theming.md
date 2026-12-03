@@ -67,6 +67,7 @@ Each colour has a light and a dark value; the light value is shown.
 | `--dl-danger` | `#b3261e` | Development diagnostics panel |
 | `--dl-shadow` | shadow list | Card elevation |
 | `--dl-scrim` | translucent ink | Backdrop behind an open card |
+| `--dl-scroll-shade` | translucent ink | Shade at the edge of a table that scrolls sideways |
 
 ### Type
 

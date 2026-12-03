@@ -39,6 +39,16 @@ test('reference sample at 768 px (NFR-12)', async ({ page }) => {
   await expect(page.locator('#g-aqa-7517 .g-output')).toHaveScreenshot('aqa-7517-768.png');
 });
 
+for (const width of [320, 1280]) {
+  test(`tables at ${width} px (FR-40)`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await openFixture(page, 'g-tables');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#g-tables .g-output')).toHaveScreenshot(`tables-${width}.png`);
+  });
+}
+
 test('forced dark theme on a light system (FR-05)', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 900 });

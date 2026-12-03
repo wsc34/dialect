@@ -43,7 +43,7 @@ Test locations:
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` (320 and 390 px: full-height sheet, top radius only, handle; Close/Back ≥ 44 px; swipe-down dismisses, short swipe springs back; axe; touch phone: tree items ≥ 44 px, chevron target 44 × 44 px, A2-02) ✓, visual `card-sheet-320` ✓ |
 | FR-34 | M | 3.3.5 | `e2e/card-layout.spec.ts` (prose ≤ 72ch, diagram wider up to 960 px, prose-only card narrow, header and Close in view after scrolling) ✓, visual `card-long-scrolled` (long-page fixture) ✓ |
 | FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |
-| FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
+| FR-40 | M | 4.2.1 | `packages/core/test/render/tables.test.ts` (alignment classes, scopes, row headers, label, raw tables untouched) ✓, `e2e/tables.spec.ts` (no style attributes, axe in both themes, 12 columns scroll inside a focusable group at 320 px) ✓, visual `tables-320`, `tables-1280` ✓ |
 | FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
 | FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `packages/core/test/link/animations.test.ts` (animation references → DL0503) ✓ |
 | FR-52 | M | 5.2.1, 5.2.2 | `core/layout/bus.test.ts`, `core/snapshots/aqa-7517.svg.test.ts`, `e2e/visual/diagram.spec.ts` |

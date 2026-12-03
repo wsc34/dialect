@@ -25,6 +25,7 @@ import {
   type RenderContext,
 } from './render/blocks.js';
 import { makeIds, type Ids } from './render/html.js';
+import { enhanceTables } from './render/tables.js';
 
 /** What the core needs from the host's Markdown engine (ADR 005, as amended by D-056). */
 export interface MarkdownHost {
@@ -112,7 +113,10 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
   };
   walk(doc.blocks, 0);
 
-  const { chunks, fallback } = renderProse(prose, host, source);
+  const rendered = renderProse(prose, host, source);
+  const fallback = rendered.fallback;
+  // The host's tables, made accessible and CSP-safe (FR-40).
+  const chunks = rendered.chunks.map(enhanceTables);
   if (fallback) {
     internal.push(
       diagnostic(
@@ -194,7 +198,7 @@ function lastResort(source: string, host: MarkdownHost, options: CompileOptions)
     diagnostics,
   };
   return {
-    html: renderChunk(source, host),
+    html: enhanceTables(renderChunk(source, host)),
     diagnostics,
     document,
     links: { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] },

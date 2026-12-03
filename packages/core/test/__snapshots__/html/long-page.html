@@ -7,13 +7,13 @@
 <p><strong>Cache</strong> is a small, fast memory between the processor and main memory. It keeps copies of the data and instructions used most recently, so that the processor rarely has to wait for main memory. Modern processors have several levels of cache: a small level 1 cache for each core, and larger, slower level 2 and level 3 caches.</p>
 <p><strong>Main memory</strong> holds the programs that are running and the data they use. It is much larger than cache but takes many clock cycles to read. When the processor asks for an address that is not in cache, it waits while a whole block of memory around that address is copied into cache.</p>
 <p><strong>Secondary storage</strong>, such as solid-state drives and hard disks, keeps programs and data when the power is off. It is far larger and far slower again. Data must be copied into main memory before the processor can use it.</p>
-<table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Level, Typical size, Typical access time, Volatile"><table>
 <thead>
 <tr>
-<th>Level</th>
-<th>Typical size</th>
-<th>Typical access time</th>
-<th>Volatile</th>
+<th scope="col">Level</th>
+<th scope="col">Typical size</th>
+<th scope="col">Typical access time</th>
+<th scope="col">Volatile</th>
 </tr>
 </thead>
 <tbody>
@@ -48,7 +48,7 @@
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <dl-diagram id="dl_diagram0" data-diagram-id="hierarchy" data-layout="bus"><figure class="dl-figure"><figcaption>Memory hierarchy</figcaption><ul class="dl-elements"><li>Processor<ul><li>Registers</li><li>Cache</li></ul></li><li>Main memory</li><li>Secondary storage</li></ul><ul class="dl-connections"><li>memory bus: Cache ↔ Main memory</li><li>storage bus: Main memory ↔ Secondary storage</li></ul></figure></dl-diagram>
 <p>The hierarchy works because programs show <strong>locality of reference</strong>. A program that has just used an address is likely to use it again soon (temporal locality), and is likely to use the addresses next to it (spatial locality). Copying whole blocks into cache takes advantage of both.</p>
 <p>When cache is full, something must be removed to make room. A common policy removes the block that has gone longest without being used. Writing to memory raises another question: whether to update main memory at once (write-through) or only when the block leaves the cache (write-back).</p>

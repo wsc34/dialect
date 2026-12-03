@@ -130,7 +130,8 @@ Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animat
 - **Header.** Header row in `--dl-surface-sunk`, UI font, 14 px, weight 600.
 - **Cells.** Body cells use the serif at 16 px, with 1 px `--dl-line` row rules and no vertical rules. A row header (first column) is weight 600.
 - **Symbols.** ✓ and ✗ use ink, never colour alone.
-- **Wide tables** scroll inside a focusable region with a fading edge, which shows there is more to see.
+- **Wide tables** scroll inside a focusable group with a shaded edge, which shows there is more to see.
+- **Markup (WBS 4.2.1, D-079).** The host's GFM table is wrapped in `<div class="dl-table" role="group" tabindex="0" aria-label="Table: <headers>">`. Header cells get `scope="col"`. **Row headers:** leave the top-left header cell empty, and the first column becomes `<th scope="row">`. Alignment from the delimiter row becomes `dl-align-left|center|right`, never a style attribute.
 
 ### Diagram (bus template)
 

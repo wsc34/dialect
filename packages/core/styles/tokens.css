@@ -55,6 +55,7 @@
   --dl-danger: #b3261e;         /* dev diagnostics panel */
   --dl-shadow: 0 1px 2px rgb(20 24 32 / 0.06), 0 12px 32px rgb(20 24 32 / 0.14);
   --dl-scrim: rgb(20 24 32 / 0.42);
+  --dl-scroll-shade: rgb(20 24 32 / 0.16); /* edge of a table that scrolls */
 }
 
 .dl-theme-dark {
@@ -77,6 +78,7 @@
   --dl-danger: #f2877f;
   --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
   --dl-scrim: rgb(0 0 0 / 0.6);
+  --dl-scroll-shade: rgb(0 0 0 / 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -101,6 +103,7 @@
     --dl-danger: #f2877f;
     --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
     --dl-scrim: rgb(0 0 0 / 0.6);
+    --dl-scroll-shade: rgb(0 0 0 / 0.55);
   }
 }
 

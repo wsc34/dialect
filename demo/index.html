@@ -26,6 +26,7 @@
 <li><a href="#g-long-page">long-page.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
 <li><a href="#g-orphan-page">orphan-page.md</a></li>
+<li><a href="#g-tables">tables.md</a></li>
 </ul></nav>
 </header>
 <main id="g-main">
@@ -102,27 +103,27 @@ start: PC = 0
 <dl-tree id="dl_aqa-7517_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_aqa-7517_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">AQA 7517</span></span><ul><li id="dl_aqa-7517_tree0.n1"><span class="dl-node"><span class="dl-label">4.1 Fundamentals of programming</span></span></li><li id="dl_aqa-7517_tree0.n2"><span class="dl-node"><span class="dl-label">4.2 Fundamentals of data structures</span></span></li><li id="dl_aqa-7517_tree0.n3"><span class="dl-node"><span class="dl-label">4.3 Fundamentals of algorithms</span></span></li><li id="dl_aqa-7517_tree0.n4"><span class="dl-node"><span class="dl-label">4.4 Theory of computation</span></span></li><li id="dl_aqa-7517_tree0.n5"><span class="dl-node"><span class="dl-label">4.5 Fundamentals of data representation</span></span></li><li id="dl_aqa-7517_tree0.n6"><span class="dl-node"><span class="dl-label">4.6 Fundamentals of computer systems</span></span></li><li id="dl_aqa-7517_tree0.n7"><a class="dl-node dl-link" href="#aqa-7517_4-7-fundamentals-of-computer-organisation-and-architecture"><span class="dl-label">4.7 Fundamentals of computer organisation and architecture</span><svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></a></li><li id="dl_aqa-7517_tree0.n8"><span class="dl-node"><span class="dl-label">4.8 Consequences of uses of computing</span></span></li><li id="dl_aqa-7517_tree0.n9"><span class="dl-node"><span class="dl-label">4.9 Fundamentals of communication and networking</span></span></li><li id="dl_aqa-7517_tree0.n10"><span class="dl-node"><span class="dl-label">4.10 Fundamentals of databases</span></span></li><li id="dl_aqa-7517_tree0.n11"><span class="dl-node"><span class="dl-label">4.11 Big Data</span></span></li><li id="dl_aqa-7517_tree0.n12"><span class="dl-node"><span class="dl-label">4.12 Fundamentals of functional programming</span></span></li><li id="dl_aqa-7517_tree0.n13"><span class="dl-node"><span class="dl-label">4.13 Systematic approach to problem solving</span></span></li><li id="dl_aqa-7517_tree0.n14"><span class="dl-node"><span class="dl-label">4.14 Non-exam assessment</span></span></li></ul></li></ul></div></dl-tree>
 <dl-page id="aqa-7517_4-7-fundamentals-of-computer-organisation-and-architecture"><section class="dl-page"><h5 id="aqa-7517_4-7-fundamentals-of-computer-organisation-and-architecture-title">4.7 Fundamentals of computer organisation and architecture</h5>
 <p>Some content inside.</p>
-<table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: VNA, HA"><table>
 <thead>
 <tr>
-<th></th>
-<th>VNA</th>
-<th>HA</th>
+<td></td>
+<th scope="col">VNA</th>
+<th scope="col">HA</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Price</td>
+<th scope="row">Price</th>
 <td>High</td>
 <td>Low</td>
 </tr>
 <tr>
-<td>Bottleneck</td>
+<th scope="row">Bottleneck</th>
 <td>✓</td>
 <td>✗</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <dl-diagram id="dl_aqa-7517_diagram0" data-diagram-id="cpu" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of CPU and Main Memory</figcaption><ul class="dl-elements"><li>CPU<ul><li>CU</li><li>PC</li><li>MAR</li><li>MDR</li><li>CIR</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>PC → MAR</li><li>MDR → CIR</li><li>address bus: MAR → Main Memory</li><li>data bus: MDR ↔ Main Memory</li><li>control bus: CU ↔ Main Memory</li></ul></figure></dl-diagram>
 <dl-animation id="dl_aqa-7517_animation0" data-for="dl_aqa-7517_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Animation 1</p><p class="dl-start">Start: PC = 0</p><ol class="dl-steps"><li>PC → MAR</li><li>MAR → Main Memory; read: CU → Main Memory</li><li>inst: Main Memory → MDR</li><li>MDR → CIR</li></ol></div></dl-animation>
 </section></dl-page>
@@ -444,12 +445,12 @@ Unsigned binary uses every bit for magnitude: eight bits hold **0** to **255**. 
 <dl-tree id="dl_forced-theme_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_forced-theme_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Data representation</span></span><ul><li id="dl_forced-theme_tree0.n1"><span class="dl-node"><span class="dl-label">4.5.1 Number systems</span></span></li><li id="dl_forced-theme_tree0.n2"><span class="dl-node"><span class="dl-label">4.5.2 Number bases</span></span></li><li id="dl_forced-theme_tree0.n3"><a class="dl-node dl-link" href="#forced-theme_4-5-4-binary-number-system"><span class="dl-label">4.5.4 Binary number system</span><svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></a></li></ul></li></ul></div></dl-tree>
 <dl-page id="forced-theme_4-5-4-binary-number-system"><section class="dl-page"><h5 id="forced-theme_4-5-4-binary-number-system-title">4.5.4 Binary number system</h5>
 <p>Unsigned binary uses every bit for magnitude: eight bits hold <strong>0</strong> to <strong>255</strong>. Two's complement gives the most significant bit a negative weight, so eight bits hold <strong>−128</strong> to <strong>127</strong>.</p>
-<table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Bits, Unsigned, Two's complement"><table>
 <thead>
 <tr>
-<th>Bits</th>
-<th>Unsigned</th>
-<th>Two's complement</th>
+<th scope="col">Bits</th>
+<th scope="col">Unsigned</th>
+<th scope="col">Two's complement</th>
 </tr>
 </thead>
 <tbody>
@@ -469,7 +470,7 @@ Unsigned binary uses every bit for magnitude: eight bits hold **0** to **255**. 
 <td>−1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </section></dl-page>
 </div>
 
@@ -604,13 +605,13 @@ Choosing the right balance between these levels is one of the main decisions in 
 <p><strong>Cache</strong> is a small, fast memory between the processor and main memory. It keeps copies of the data and instructions used most recently, so that the processor rarely has to wait for main memory. Modern processors have several levels of cache: a small level 1 cache for each core, and larger, slower level 2 and level 3 caches.</p>
 <p><strong>Main memory</strong> holds the programs that are running and the data they use. It is much larger than cache but takes many clock cycles to read. When the processor asks for an address that is not in cache, it waits while a whole block of memory around that address is copied into cache.</p>
 <p><strong>Secondary storage</strong>, such as solid-state drives and hard disks, keeps programs and data when the power is off. It is far larger and far slower again. Data must be copied into main memory before the processor can use it.</p>
-<table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Level, Typical size, Typical access time, Volatile"><table>
 <thead>
 <tr>
-<th>Level</th>
-<th>Typical size</th>
-<th>Typical access time</th>
-<th>Volatile</th>
+<th scope="col">Level</th>
+<th scope="col">Typical size</th>
+<th scope="col">Typical access time</th>
+<th scope="col">Volatile</th>
 </tr>
 </thead>
 <tbody>
@@ -645,7 +646,7 @@ Choosing the right balance between these levels is one of the main decisions in 
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <dl-diagram id="dl_long-page_diagram0" data-diagram-id="hierarchy" data-layout="bus"><figure class="dl-figure"><figcaption>Memory hierarchy</figcaption><ul class="dl-elements"><li>Processor<ul><li>Registers</li><li>Cache</li></ul></li><li>Main memory</li><li>Secondary storage</li></ul><ul class="dl-connections"><li>memory bus: Cache ↔ Main memory</li><li>storage bus: Main memory ↔ Secondary storage</li></ul></figure></dl-diagram>
 <p>The hierarchy works because programs show <strong>locality of reference</strong>. A program that has just used an address is likely to use it again soon (temporal locality), and is likely to use the addresses next to it (spatial locality). Copying whole blocks into cache takes advantage of both.</p>
 <p>When cache is full, something must be removed to make room. A common policy removes the block that has gone longest without being used. Writing to memory raises another question: whether to update main memory at once (write-through) or only when the block leaves the cache (write-back).</p>
@@ -707,11 +708,11 @@ The **processor**, **main memory**, the **address**, **data** and **control buse
 <p>The <strong>processor</strong>, <strong>main memory</strong>, the <strong>address</strong>, <strong>data</strong> and <strong>control buses</strong>, and <strong>I/O controllers</strong>.</p>
 </section></dl-page>
 <dl-page id="nested-pages_4-7-3-the-processor-and-its-components"><section class="dl-page"><h6 id="nested-pages_4-7-3-the-processor-and-its-components-title">4.7.3 The processor and its components</h6>
-<table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Register, Holds"><table>
 <thead>
 <tr>
-<th>Register</th>
-<th>Holds</th>
+<th scope="col">Register</th>
+<th scope="col">Holds</th>
 </tr>
 </thead>
 <tbody>
@@ -732,7 +733,7 @@ The **processor**, **main memory**, the **address**, **data** and **control buse
 <td>The instruction being decoded</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </section></dl-page>
 </section></dl-page>
 
@@ -771,6 +772,187 @@ Hardware and software, classification of software, system software.
 <details class="dl-page dl-orphan" id="orphan-page_4-6-fundementals-of-computer-systems"><summary>4.6 Fundementals of computer systems</summary>
 <p>Hardware and software, classification of software, system software.</p>
 </details>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-tables" aria-labelledby="g-tables-title">
+<h2 id="g-tables-title">tables.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-tables-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-tables-title g-tables-source"><code># Tables
+
+GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (`:--`, `:-:`, `--:`) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.
+
+## Row headers and alignment
+
+| | Registers | Cache | Main memory | Secondary storage |
+|:--|:-:|:-:|--:|--:|
+| Speed | Fastest | Very fast | Fast | Slow |
+| Typical size | Bytes | Megabytes | Gigabytes | Terabytes |
+| Volatile | ✓ | ✓ | ✓ | ✗ |
+
+## A wide table
+
+| Mnemonic | Opcode | Operands | Bytes | Cycles | Flags | Mode | Group | Example | Effect | Notes | Since |
+|----------|--------|----------|------:|-------:|-------|------|-------|---------|--------|-------|------:|
+| `LDR` | 0001 | Rd, address | 2 | 3 | – | direct | memory | `LDR R0, 100` | R0 ← [100] | Loads a word | 1 |
+| `STR` | 0010 | Rd, address | 2 | 3 | – | direct | memory | `STR R0, 101` | [101] ← R0 | Stores a word | 1 |
+| `ADD` | 0011 | Rd, Rn, operand | 2 | 1 | NZCV | immediate | arithmetic | `ADD R1, R1, #1` | R1 ← R1 + 1 | Sets the flags | 1 |
+| `CMP` | 0100 | Rn, operand | 2 | 1 | NZCV | register | compare | `CMP R0, R1` | flags ← R0 − R1 | No result kept | 1 |
+| `B` | 0101 | label | 2 | 2 | – | relative | branch | `B loop` | PC ← loop | Unconditional | 1 |
+| `HALT` | 1111 | – | 1 | 1 | – | – | control | `HALT` | stop | Ends the program | 1 |
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Tables</h4>
+<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.</p>
+<h5>Row headers and alignment</h5>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, Secondary storage"><table>
+<thead>
+<tr>
+<td class="dl-align-left"></td>
+<th scope="col" class="dl-align-center">Registers</th>
+<th scope="col" class="dl-align-center">Cache</th>
+<th scope="col" class="dl-align-right">Main memory</th>
+<th scope="col" class="dl-align-right">Secondary storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" class="dl-align-left">Speed</th>
+<td class="dl-align-center">Fastest</td>
+<td class="dl-align-center">Very fast</td>
+<td class="dl-align-right">Fast</td>
+<td class="dl-align-right">Slow</td>
+</tr>
+<tr>
+<th scope="row" class="dl-align-left">Typical size</th>
+<td class="dl-align-center">Bytes</td>
+<td class="dl-align-center">Megabytes</td>
+<td class="dl-align-right">Gigabytes</td>
+<td class="dl-align-right">Terabytes</td>
+</tr>
+<tr>
+<th scope="row" class="dl-align-left">Volatile</th>
+<td class="dl-align-center">✓</td>
+<td class="dl-align-center">✓</td>
+<td class="dl-align-right">✓</td>
+<td class="dl-align-right">✗</td>
+</tr>
+</tbody>
+</table></div>
+<h5>A wide table</h5>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, Bytes, Cycles, Flags, Mode, Group, Example, Effect, Notes, Since"><table>
+<thead>
+<tr>
+<th scope="col">Mnemonic</th>
+<th scope="col">Opcode</th>
+<th scope="col">Operands</th>
+<th scope="col" class="dl-align-right">Bytes</th>
+<th scope="col" class="dl-align-right">Cycles</th>
+<th scope="col">Flags</th>
+<th scope="col">Mode</th>
+<th scope="col">Group</th>
+<th scope="col">Example</th>
+<th scope="col">Effect</th>
+<th scope="col">Notes</th>
+<th scope="col" class="dl-align-right">Since</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LDR</code></td>
+<td>0001</td>
+<td>Rd, address</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">3</td>
+<td>–</td>
+<td>direct</td>
+<td>memory</td>
+<td><code>LDR R0, 100</code></td>
+<td>R0 ← [100]</td>
+<td>Loads a word</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>STR</code></td>
+<td>0010</td>
+<td>Rd, address</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">3</td>
+<td>–</td>
+<td>direct</td>
+<td>memory</td>
+<td><code>STR R0, 101</code></td>
+<td>[101] ← R0</td>
+<td>Stores a word</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>ADD</code></td>
+<td>0011</td>
+<td>Rd, Rn, operand</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">1</td>
+<td>NZCV</td>
+<td>immediate</td>
+<td>arithmetic</td>
+<td><code>ADD R1, R1, #1</code></td>
+<td>R1 ← R1 + 1</td>
+<td>Sets the flags</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>CMP</code></td>
+<td>0100</td>
+<td>Rn, operand</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">1</td>
+<td>NZCV</td>
+<td>register</td>
+<td>compare</td>
+<td><code>CMP R0, R1</code></td>
+<td>flags ← R0 − R1</td>
+<td>No result kept</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>B</code></td>
+<td>0101</td>
+<td>label</td>
+<td class="dl-align-right">2</td>
+<td class="dl-align-right">2</td>
+<td>–</td>
+<td>relative</td>
+<td>branch</td>
+<td><code>B loop</code></td>
+<td>PC ← loop</td>
+<td>Unconditional</td>
+<td class="dl-align-right">1</td>
+</tr>
+<tr>
+<td><code>HALT</code></td>
+<td>1111</td>
+<td>–</td>
+<td class="dl-align-right">1</td>
+<td class="dl-align-right">1</td>
+<td>–</td>
+<td>–</td>
+<td>control</td>
+<td><code>HALT</code></td>
+<td>stop</td>
+<td>Ends the program</td>
+<td class="dl-align-right">1</td>
+</tr>
+</tbody>
+</table></div>
 
 </div>
 </div>
