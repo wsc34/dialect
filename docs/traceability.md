@@ -79,7 +79,7 @@ Test locations:
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
 | FR-90 | M | 3.1.1, 4.1.2 | `e2e/token-override.spec.ts` (a reader's stylesheet recolours the output) ✓, `docs/theming.md` checked against `tokens.css` by `styles.test.ts` ✓, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
-| FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
+| FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` (three engines: card pages print as sections with their content and the open card does not, the tree prints expanded without chevrons, light colours on a dark system, wide tables fit; Chromium: the PDF of the gallery holds the tree and the card page's text) ✓; diagrams' start state and steps: 6.3.1 |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | trees: `e2e/tree.spec.ts` (JavaScript off) ✓; diagrams and steps: 4.3.2, 6.3.1 |
 
 ## Non-functional requirements

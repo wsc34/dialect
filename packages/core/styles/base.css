@@ -264,7 +264,9 @@ dl-page[data-dl-held] {
   dl-page[data-dl-held] {
     display: block;
   }
-  dialog.dl-card {
+  /* `html` makes this outrank the later screen rule for an open card. */
+  dialog.dl-card,
+  html dialog.dl-card[open] {
     display: none;
   }
 }
@@ -550,9 +552,56 @@ html:has(dialog.dl-card[open]) {
   font-family: var(--dl-font-mono);
 }
 
+/* Print (WBS 4.3.1, FR-92, D-035): everything expanded, controls hidden, light colours (the dark
+   tokens are screen-only). Pages print as sections where they were written; the runtime puts
+   card content back for the printout. Diagrams follow in 6.3.1. */
 @media print {
   .dl-page,
   .dl-figure {
     break-inside: avoid;
+  }
+  .dl-tree ul[hidden] {
+    display: block;
+  }
+  .dl-disclosure,
+  .dl-card-icon,
+  .dl-subpage-link .dl-icon {
+    display: none;
+  }
+  dl-tree[data-dl-ready] .dl-node[role='treeitem']:not([aria-expanded]) {
+    padding-left: var(--dl-space-2);
+  }
+  .dl-tree {
+    overflow: visible;
+  }
+  /* A table prints whole: no scrolling, no edge shading, rows kept together. */
+  .dl-table,
+  .dl-card-body .dl-table {
+    overflow: visible;
+    background: none;
+  }
+  .dl-table > table {
+    width: auto;
+  }
+  .dl-table :where(th, td) {
+    max-width: none;
+    padding: var(--dl-space-1) var(--dl-space-2);
+    /* Paper cannot scroll: a cell may break inside a word rather than run off the page. */
+    overflow-wrap: anywhere;
+  }
+  .dl-document :where(table) {
+    font-size: var(--dl-text-sm);
+  }
+  .dl-document :where(tr) {
+    break-inside: avoid;
+  }
+  .dl-document :where(thead) {
+    display: table-header-group;
+  }
+  .dl-theme {
+    padding: 0;
+  }
+  .dl-document :where(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
   }
 }

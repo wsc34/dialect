@@ -55,7 +55,14 @@ describe('runtime stylesheet (WBS 3.1.1)', () => {
   });
 
   it('follows the system unless a theme is forced (D-034)', () => {
-    expect(tokens).toMatch(/@media \(prefers-color-scheme: dark\)\s*\{[^{]*:root:not\(\.dl-theme-light\)/);
+    expect(tokens).toMatch(
+      /@media screen and \(prefers-color-scheme: dark\)\s*\{[^{]*:root:not\(\.dl-theme-light\)/,
+    );
+  });
+
+  it('prints in the light theme: dark applies on screen only (FR-92, D-080)', () => {
+    expect(tokens).toMatch(/@media screen\s*\{\s*\.dl-theme-dark\s*\{/);
+    expect(tokens).not.toMatch(/@media \(prefers-color-scheme/);
     expect(tokens).toMatch(/:root,\s*\.dl-theme-light\s*\{/);
   });
 

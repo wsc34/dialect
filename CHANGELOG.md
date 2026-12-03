@@ -9,6 +9,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- Print (WBS 4.3.1): the tree prints fully expanded without controls, card pages print as sections, tables print whole, and colours are always light on paper. An open card no longer prints over the page.
 - Tables (WBS 4.2.1): GFM tables get header scopes, row headers (leave the top-left header cell empty), column alignment that works under a strict CSP, and a focusable, labelled area that scrolls sideways with shaded edges when the table is too wide. New `tables.md` fixture.
 - Theming (WBS 4.1.2): `theme: light` or `theme: dark` in front matter now forces the scheme for that document and its cards, even inside a page of the other scheme; `docs/theming.md` documents every token. New `forced-theme.md` fixture; visual baseline at 768 px.
 - Fonts (WBS 4.1.1): the font subsets are rebuilt reproducibly by `scripts/subset-fonts.py` (99.2 KB, was 109.5 KB, same characters) and checked by a test that reads each font's character map; `pnpm build` also writes `dialect-system-fonts.css`, which loads no font files (`--system-fonts`).

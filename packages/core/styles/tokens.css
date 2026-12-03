@@ -58,30 +58,33 @@
   --dl-scroll-shade: rgb(20 24 32 / 0.16); /* edge of a table that scrolls */
 }
 
-.dl-theme-dark {
-  color-scheme: dark;
-  --dl-paper: #13151a;
-  --dl-surface: #1b1e25;
-  --dl-surface-sunk: #23272f;
-  --dl-ink: #e8e6e0;
-  --dl-ink-muted: #a6abb5;
-  --dl-line: #353a45;
-  --dl-stroke: #a9b0bd;
-  --dl-accent: #84b4f2;
-  --dl-accent-soft: #1f2b3d;
-  --dl-on-accent: #0d1420;
-  --dl-bus: #e5935f;
-  --dl-token: #e8e6e0;
-  --dl-on-token: #13151a;
-  --dl-highlight: #f0b44a;
-  --dl-highlight-soft: #3a2e17;
-  --dl-danger: #f2877f;
-  --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
-  --dl-scrim: rgb(0 0 0 / 0.6);
-  --dl-scroll-shade: rgb(0 0 0 / 0.55);
+/* Dark applies on screen only: print always uses the light tokens (FR-92, D-080). */
+@media screen {
+  .dl-theme-dark {
+    color-scheme: dark;
+    --dl-paper: #13151a;
+    --dl-surface: #1b1e25;
+    --dl-surface-sunk: #23272f;
+    --dl-ink: #e8e6e0;
+    --dl-ink-muted: #a6abb5;
+    --dl-line: #353a45;
+    --dl-stroke: #a9b0bd;
+    --dl-accent: #84b4f2;
+    --dl-accent-soft: #1f2b3d;
+    --dl-on-accent: #0d1420;
+    --dl-bus: #e5935f;
+    --dl-token: #e8e6e0;
+    --dl-on-token: #13151a;
+    --dl-highlight: #f0b44a;
+    --dl-highlight-soft: #3a2e17;
+    --dl-danger: #f2877f;
+    --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
+    --dl-scrim: rgb(0 0 0 / 0.6);
+    --dl-scroll-shade: rgb(0 0 0 / 0.55);
+  }
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   /* Follows the system unless the document forces a theme (D-034). */
   :root:not(.dl-theme-light) {
     color-scheme: dark;
