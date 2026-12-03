@@ -31,11 +31,13 @@ Everything else is ink on paper. Motion is calm. Tokens move at constant speed (
 
 | Role | Face | Licence | Subset | Size |
 |------|------|---------|--------|-----:|
-| Prose (page text, card bodies) | **Source Serif 4**: variable weight 400–600, optical size fixed at 16 | OFL 1.1 | Latin, Latin-1, punctuation, arrows | 51.5 KB |
-| Prose italic | **Source Serif 4 Italic**, 400 | OFL 1.1 | same | 24.8 KB |
-| UI and labels (tree, card titles, diagram labels, controls) | **Atkinson Hyperlegible Next**: variable weight 400–700 | OFL 1.1 | same | 18.2 KB |
-| Values (badges, tokens) | **Atkinson Hyperlegible Mono**: variable weight 400–700 | OFL 1.1 | same | 15.0 KB |
-| **Total** | | | | **109.5 KB** (budget 120 KB, NFR-02) |
+| Prose (page text, card bodies) | **Source Serif 4**: variable weight 400–600, optical size fixed at 16 | OFL 1.1 | Latin, Latin-1, punctuation, arrows | 42.0 KB |
+| Prose italic | **Source Serif 4 Italic**, 400 | OFL 1.1 | same | 24.0 KB |
+| UI and labels (tree, card titles, diagram labels, controls) | **Atkinson Hyperlegible Next**: variable weight 400–700 | OFL 1.1 | same, less what the font lacks (below) | 18.2 KB |
+| Values (badges, tokens) | **Atkinson Hyperlegible Mono**: variable weight 400–700 | OFL 1.1 | same, less what the font lacks | 15.0 KB |
+| **Total** | | | | **99.2 KB** (budget 120 KB, NFR-02) |
+
+**Subsets (WBS 4.1.1, D-077).** `scripts/subset-fonts.py` rebuilds all four files from the google/fonts sources at a pinned commit, with SHA-256 checks, and gives the same bytes for the same input. It keeps U+0020–007E, U+00A0–00FF, typographic quotes and dashes, `•`, `…`, `′ ″`, `‹ ›`, `€`, `−`, arrows `← ↑ → ↓` and `✓`, and these OpenType features: kerning, ligatures, marks, fractions, tabular / proportional / lining / old-style figures, slashed zero, superscripts and subscripts, ordinals and case forms. Alternates and small caps are dropped. **Known gaps:** the Atkinson sources have no arrows, primes, check mark, soft hyphen or micro sign, and no face has `↔` (U+2194), which the step lists use; the browser draws those few characters from a system font. `packages/core/test/fonts.test.ts` reads each file's character map and checks all of this.
 
 Why these faces:
 

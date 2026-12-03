@@ -75,7 +75,7 @@ Test locations:
 | FR-84 | M | 7.2.1 | `e2e/single-file-offline.spec.ts` |
 | FR-85 | M | 7.2.2 | `e2e/site-csp.spec.ts`, `cli/site.test.ts` |
 | FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
-| FR-87 | M | 4.1.1, 7.2.1 | `cli/fonts.test.ts` |
+| FR-87 | M | 4.1.1, 7.2.1 | `packages/core/test/fonts.test.ts` (coverage of each subset, licences beside the fonts) ✓, `e2e/fonts.spec.ts` (same-origin font requests only; `dialect-system-fonts.css` requests none) ✓, `scripts/size-budgets.json` (both stylesheets) ✓; inlining and the CLI flag: `cli/fonts.test.ts` (planned, 7.2.1) |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
 | FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts` (planned, 4.1.2), `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
@@ -87,7 +87,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/support/harness.ts` guard: every browser test blocks and fails on requests to other origins ✓ (self-test in `e2e/harness.spec.ts` ✓); CLI output in 7.2.1 |
-| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M2 gate: runtime JS 5.5 KB, CSS 3.0 KB gzipped, fonts 109 KB) |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M2 gate: runtime JS 5.5 KB, CSS 3.0 KB gzipped, fonts 109 KB; fonts 99.2 KB after 4.1.1) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | axe-core WCAG 2.2 AA in `e2e/gallery.spec.ts` (every fixture, light and dark) ✓, self-test in `e2e/harness.spec.ts` ✓; `audit:M5, M7 screen reader` |

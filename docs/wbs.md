@@ -134,7 +134,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 5.1.1 | Diagram graph model | Elements, containment, a directed connection graph (wires and buses) | CE | 1 | 2.3.3 | Graph tests for the reference sample and the network fixture |
 | 5.2.1 | Bus layout: placement | Places components inside boxes and sizes the boxes | CE | 2 | 5.1.1, 1.2.5 | Deterministic; no overlapping elements in any fixture |
 | 5.2.2 | Bus layout: rails and taps | Bus rails in declared order, taps, arrowheads, labels | CE | 2 | 5.2.1 | AC of FR-52 |
-| 5.2.3 | Label fitting | Wrapping and truncation; bounding-box overlap tests | CE | 1.5 | 5.2.2 | AC of FR-58 |
+| 5.2.3 | Label fitting | Wrapping and truncation; bounding-box overlap tests; the `--system-fonts` width table with its 15 % margin (ADR 003, D-077) | CE | 1.5 | 5.2.2 | AC of FR-58 |
 | 5.3.1 | SVG renderer and value badges | SVG output from the layout; start-state badges | FE | 1.5 | 5.2.2 | AC of FR-56; golden SVG snapshot of the reference sample |
 | 5.3.2 | Diagram text alternative | Generated accessible name and description | FE/QA | 1 | 5.3.1 | AC of FR-55 |
 | 5.3.3 | Lazy diagrams | Diagram built on visibility or card open | FE | 0.5 | 5.3.1, 3.1.2 | AC of FR-59 |

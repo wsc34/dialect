@@ -16,6 +16,13 @@
       "pendingUntil": "WBS 3.1.2"
     },
     {
+      "name": "runtime CSS, system fonts",
+      "files": ["packages/core/dist/runtime/dialect-system-fonts.css"],
+      "gzip": true,
+      "limit": 12288,
+      "pendingUntil": "WBS 4.1.1"
+    },
+    {
       "name": "fonts",
       "files": [
         "packages/core/styles/fonts/source-serif-4-roman.woff2",
