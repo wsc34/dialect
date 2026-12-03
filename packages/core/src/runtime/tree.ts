@@ -43,7 +43,7 @@ export class TreeController {
   start(open: string): void {
     const depthLimit = open === 'all' ? Infinity : Math.max(1, Number.parseInt(open, 10) || 2);
     this.tree.setAttribute('role', 'tree');
-    const rootLabel = this.tree.querySelector(':scope > li > .dl-node .dl-label')?.textContent;
+    const rootLabel = this.tree.querySelector(':scope > li > .dl-node .dl-label')?.firstChild?.textContent;
     if (rootLabel) this.tree.setAttribute('aria-label', rootLabel);
 
     const visit = (list: HTMLUListElement, level: number, parent: HTMLElement | undefined): void => {

@@ -19,7 +19,7 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
     expect(result.proseFallback).toBe(false);
     const { html } = result;
     expect(html).toContain(
-      '<a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture"><span class="dl-label">4.7 Fundamentals of computer organisation and architecture</span><svg class="dl-icon dl-card-icon"',
+      '<a class="dl-node dl-link" href="#4-7-fundamentals-of-computer-organisation-and-architecture"><span class="dl-label">4.7 Fundamentals of computer organisation and architecture<span class="dl-icon-after" aria-hidden="true">&#8288;<svg class="dl-icon dl-card-icon"',
     );
     expect(html).toContain('<dl-page id="4-7-fundamentals-of-computer-organisation-and-architecture">');
     expect(html).toMatch(/<table>[\s\S]*<\/table>/);

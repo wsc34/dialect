@@ -54,6 +54,9 @@ const CARD_ICON =
   '<svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
   '<path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg>';
 
+/** The card icon after a word joiner, hidden from assistive technology as a whole. */
+const ICON_AFTER = `<span class="dl-icon-after" aria-hidden="true">&#8288;${CARD_ICON}</span>`;
+
 /**
  * Tree (WBS 3.2.1, FR-21, FR-93): a fully expanded nested list. A node is a link only when a page
  * with its title exists; without JavaScript it is an in-page anchor to that page, and the runtime
@@ -62,11 +65,13 @@ const CARD_ICON =
 export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
   const node = (n: TreeNode): string => {
     const slug = ctx.links.nodeTargets[n.id];
-    const label = `<span class="dl-label">${text(n.title.text)}</span>`;
     const cls = n.depth === 0 ? 'dl-node dl-root' : 'dl-node';
+    // The card icon is inside the label, after a word joiner, so it always follows the last
+    // word, even when the label wraps or is shorter than its minimum width (design review,
+    // WBS 4.4.1).
     const head = slug
-      ? `<a class="${cls} dl-link" href="#${ctx.ids.slug(slug)}">${label}${CARD_ICON}</a>`
-      : `<span class="${cls}">${label}</span>`;
+      ? `<a class="${cls} dl-link" href="#${ctx.ids.slug(slug)}"><span class="dl-label">${text(n.title.text)}${ICON_AFTER}</span></a>`
+      : `<span class="${cls}"><span class="dl-label">${text(n.title.text)}</span></span>`;
     const children = n.children.length ? `<ul>${n.children.map(node).join('')}</ul>` : '';
     return `<li id="${ctx.ids.internal(n.id)}">${head}${children}</li>`;
   };

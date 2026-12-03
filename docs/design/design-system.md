@@ -113,7 +113,7 @@ Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animat
 
 - **Structure.** UI font, 14 px. Guide lines in `--dl-line` join each node to its parent. The disclosure chevron sits in a 24 px target (44 px on touch).
 - **Plain nodes** are ink text, with no hover effect: they are not interactive.
-- **Clickable nodes** are `--dl-accent` text with a small "card" icon after the title. On hover or focus they get an `--dl-accent-soft` background and an underline. Keyboard focus shows `--dl-focus-ring`.
+- **Clickable nodes** are `--dl-accent` text with a small "card" icon after the title. The icon is part of the label, joined to its last word, so it never drifts from the text or wraps alone (D-081). On hover or focus they get an `--dl-accent-soft` background and an underline. Keyboard focus shows `--dl-focus-ring`.
 - **The root** is weight 600, slightly larger.
 - **Narrow screens.** Long titles wrap with a hanging indent. Deep trees scroll horizontally inside the tree (FR-24).
 

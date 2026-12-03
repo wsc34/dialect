@@ -188,6 +188,10 @@ a.dl-link:focus-visible {
 .dl-card-icon {
   margin-top: 2px;
 }
+.dl-icon-after > .dl-card-icon {
+  margin: 0 0 0 var(--dl-space-1);
+  vertical-align: -3px;
+}
 @media (forced-colors: active) {
   a.dl-link {
     text-decoration: underline;
@@ -477,7 +481,10 @@ html:has(dialog.dl-card[open]) {
 }
 /* A page no tree node opens (FR-13): collapsed where it was written, opened from its summary. */
 .dl-orphan > summary {
-  display: list-item;
+  display: flex;
+  align-items: center;
+  gap: var(--dl-space-1);
+  list-style: none;
   min-height: var(--dl-target-min);
   margin: calc(-1 * var(--dl-space-2)) calc(-1 * var(--dl-space-3));
   padding: var(--dl-space-2) var(--dl-space-3);
@@ -485,6 +492,29 @@ html:has(dialog.dl-card[open]) {
   cursor: pointer;
   font-family: var(--dl-font-ui);
   font-weight: var(--dl-weight-strong);
+}
+/* The tree's chevron (M9 7l5 5-5 5z in a 24-unit box), drawn without markup, so it also shows
+   without JavaScript (design review, WBS 4.4.1). */
+.dl-orphan > summary::-webkit-details-marker {
+  display: none;
+}
+.dl-orphan > summary::before {
+  content: '';
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: var(--dl-ink-muted);
+  clip-path: polygon(37.5% 29.17%, 58.33% 50%, 37.5% 70.83%);
+  transition: transform var(--dl-dur-base) var(--dl-ease-out);
+}
+.dl-orphan[open] > summary::before {
+  transform: rotate(90deg);
+}
+@media (forced-colors: active) {
+  .dl-orphan > summary::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }
 .dl-orphan > summary:hover {
   background: var(--dl-surface-sunk);
@@ -565,7 +595,8 @@ html:has(dialog.dl-card[open]) {
   }
   .dl-disclosure,
   .dl-card-icon,
-  .dl-subpage-link .dl-icon {
+  .dl-subpage-link .dl-icon,
+  .dl-orphan > summary::before {
     display: none;
   }
   dl-tree[data-dl-ready] .dl-node[role='treeitem']:not([aria-expanded]) {

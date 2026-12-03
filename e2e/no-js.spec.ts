@@ -33,7 +33,8 @@ for (const fixture of FIXTURES) {
       const missing: string[] = [];
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const text = node.textContent?.trim();
+        // Format characters such as the word joiner before a card icon have no width.
+        const text = node.textContent?.replace(/\p{Cf}/gu, '').trim();
         const parent = node.parentElement;
         if (!text || !parent || parent.closest('script, style')) continue;
         const range = document.createRange();

@@ -100,7 +100,7 @@ Test locations:
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px ✓ |
 | NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
 | NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
-| NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | `audit:M3, M4, M5 screenshot review` |
+| NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | M3: `docs/design/review/M3/` (light and dark screenshots of every component, notes, fixes DR3-01 and DR3-02; made by `scripts/design-review.mjs`) ✓; M4, M5: screenshot reviews |
 
 ## Coverage check
 
