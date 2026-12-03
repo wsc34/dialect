@@ -85,6 +85,9 @@ dl-animation {
   border-collapse: collapse;
 }
 .dl-table > table {
+  /* Laid out at its natural width: once a table scrolls, squeezing its columns only makes rows
+     taller. Long text still wraps, at the cell's maximum width. */
+  width: max-content;
   margin: 0;
   font-family: var(--dl-font-prose);
   font-size: 1rem;
@@ -98,6 +101,9 @@ dl-animation {
   border-bottom: 1px solid var(--dl-line);
   text-align: left;
   vertical-align: top;
+}
+.dl-table :where(th, td) {
+  max-width: min(20rem, 75vw);
 }
 .dl-document :where(thead th, thead td) {
   background: var(--dl-surface-sunk);
