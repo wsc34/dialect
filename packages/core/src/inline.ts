@@ -373,6 +373,9 @@ function processEmphasis(items: Item[]): void {
           between.close = false;
         }
         stack.length = found.count > 0 ? o + 1 : o;
+        // Positions at or above the new top will hold new openers, which every kind of closer
+        // may try again (found by the differential test: `.*(a**,***&lt;**`).
+        for (const [k, v] of bottom) if (v > stack.length) bottom.set(k, stack.length);
       }
       if (closer.count === 0) continue;
     }

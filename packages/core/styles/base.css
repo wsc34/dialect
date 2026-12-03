@@ -128,6 +128,9 @@ a.dl-link:focus-visible {
 /* Interactive tree (runtime, WBS 3.2.x): the row is the tree item (D-066). */
 dl-tree[data-dl-ready] .dl-node {
   display: inline-flex;
+  /* The row's own box sets its line's height: no baseline gap below it, whatever the
+     chevron's padding (A2-02). */
+  vertical-align: top;
   align-items: flex-start;
   gap: var(--dl-space-1);
   cursor: default;

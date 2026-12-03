@@ -40,6 +40,9 @@ describe('inline plain text', () => {
     ['a <b>bold</b> &amp; &#65;', 'a <b>bold</b> & A'],
     ['<https://example.com>', 'https://example.com'],
     ['[unclosed link', '[unclosed link'],
+    // An opener pushed where a matched one was removed is still reachable (CI seed -1998502641).
+    ['.*(a**,***&lt;**', '.(a**,<'],
+    ['[]*(a**,***&lt;**', '[](a**,<'],
   ])('%s', (source, expected) => {
     expect(inlineText(source).text).toBe(expected);
     expect(reference(source)).toBe(expected);
