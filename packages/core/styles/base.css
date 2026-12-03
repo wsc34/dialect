@@ -25,6 +25,14 @@ dl-animation {
   font-size: var(--dl-text-base);
   line-height: var(--dl-leading-prose);
 }
+/* A theme forced in front matter (FR-05): the document's wrapper paints its own paper, so it
+   reads correctly inside a page of the other scheme. */
+.dl-theme {
+  background: var(--dl-paper);
+  color: var(--dl-ink);
+  padding: var(--dl-space-4);
+  border-radius: var(--dl-radius-md);
+}
 .dl-document > :where(p, ul, ol, blockquote, pre, table, h1, h2, h3, h4, h5, h6) {
   max-width: var(--dl-measure);
 }

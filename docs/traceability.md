@@ -19,7 +19,7 @@ Test locations:
 | FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `packages/core/test/snapshots.test.ts` (AST snapshot of every fixture) ✓ |
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
-| FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `e2e/theme-forced.spec.ts` |
+| FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `packages/core/test/compile.test.ts` (wrapper only when forced) ✓, `e2e/theme-forced.spec.ts` (dark document and its card on a light system, axe) ✓, visual `forced-theme` ✓ |
 | FR-06 | M | 2.5.1 | `packages/core/test/compile.test.ts` (escaping in prose, titles, names, captions, attributes) ✓, `e2e/raw-html-escaped.spec.ts` |
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
@@ -77,7 +77,7 @@ Test locations:
 | FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
 | FR-87 | M | 4.1.1, 7.2.1 | `packages/core/test/fonts.test.ts` (coverage of each subset, licences beside the fonts) ✓, `e2e/fonts.spec.ts` (same-origin font requests only; `dialect-system-fonts.css` requests none) ✓, `scripts/size-budgets.json` (both stylesheets) ✓; inlining and the CLI flag: `cli/fonts.test.ts` (planned, 7.2.1) |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
-| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts` (planned, 4.1.2), `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
+| FR-90 | M | 3.1.1, 4.1.2 | `e2e/token-override.spec.ts` (a reader's stylesheet recolours the output) ✓, `docs/theming.md` checked against `tokens.css` by `styles.test.ts` ✓, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | trees: `e2e/tree.spec.ts` (JavaScript off) ✓; diagrams and steps: 4.3.2, 6.3.1 |
@@ -97,7 +97,7 @@ Test locations:
 | NFR-09 | M | 2.5.1 | `packages/core/test/snapshots.test.ts` (every fixture parsed and compiled twice; AST and HTML snapshots compared again in fresh CI runs on Node 24 and 26) ✓ |
 | NFR-10 | M | 2.1.1, 2.1.2 | `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm check:exports` (`scripts/check-dead-exports.mjs`, with a self-test; in `pnpm check`) ✓ |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
-| NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320 and 1280 px ✓; 768 px planned (4.1.2) |
+| NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px ✓ |
 | NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
 | NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
 | NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | `audit:M3, M4, M5 screenshot review` |

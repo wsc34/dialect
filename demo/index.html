@@ -21,6 +21,7 @@
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
 <li><a href="#g-duplicate-pages">duplicate-pages.md</a></li>
+<li><a href="#g-forced-theme">forced-theme.md</a></li>
 <li><a href="#g-front-matter-and-attributes">front-matter-and-attributes.md</a></li>
 <li><a href="#g-long-page">long-page.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
@@ -396,6 +397,81 @@ This second page has the same title. It appears inline, as a plain section.
 <section class="dl-page dl-duplicate" id="duplicate-pages_4-5-1-number-systems-2"><h5>4.5.1 Number systems</h5>
 <p>This second page has the same title. It appears inline, as a plain section.</p>
 </section>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-forced-theme" aria-labelledby="g-forced-theme-title">
+<h2 id="g-forced-theme-title">forced-theme.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-forced-theme-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-forced-theme-title g-forced-theme-source"><code>---
+theme: dark
+---
+
+# A document that forces the dark theme
+
+Front matter `theme: dark` keeps this document dark whatever the reader&#39;s system prefers, and `theme: light` keeps it light. Without it, the document follows the system. The page&#39;s card is dark too.
+
+```tree
+Data representation
+- 4.5.1 Number systems
+- 4.5.2 Number bases
+- 4.5.4 Binary number system
+```
+
+:::page 4.5.4 Binary number system
+Unsigned binary uses every bit for magnitude: eight bits hold **0** to **255**. Two&#39;s complement gives the most significant bit a negative weight, so eight bits hold **−128** to **127**.
+
+| Bits | Unsigned | Two&#39;s complement |
+|------|----------|------------------|
+| `0111 1111` | 127 | 127 |
+| `1000 0000` | 128 | −128 |
+| `1111 1111` | 255 | −1 |
+:::
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<div class="dl-theme dl-theme-dark">
+<h4>A document that forces the dark theme</h4>
+<p>Front matter <code>theme: dark</code> keeps this document dark whatever the reader's system prefers, and <code>theme: light</code> keeps it light. Without it, the document follows the system. The page's card is dark too.</p>
+<dl-tree id="dl_forced-theme_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_forced-theme_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Data representation</span></span><ul><li id="dl_forced-theme_tree0.n1"><span class="dl-node"><span class="dl-label">4.5.1 Number systems</span></span></li><li id="dl_forced-theme_tree0.n2"><span class="dl-node"><span class="dl-label">4.5.2 Number bases</span></span></li><li id="dl_forced-theme_tree0.n3"><a class="dl-node dl-link" href="#forced-theme_4-5-4-binary-number-system"><span class="dl-label">4.5.4 Binary number system</span><svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></a></li></ul></li></ul></div></dl-tree>
+<dl-page id="forced-theme_4-5-4-binary-number-system"><section class="dl-page"><h5 id="forced-theme_4-5-4-binary-number-system-title">4.5.4 Binary number system</h5>
+<p>Unsigned binary uses every bit for magnitude: eight bits hold <strong>0</strong> to <strong>255</strong>. Two's complement gives the most significant bit a negative weight, so eight bits hold <strong>−128</strong> to <strong>127</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Unsigned</th>
+<th>Two's complement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0111 1111</code></td>
+<td>127</td>
+<td>127</td>
+</tr>
+<tr>
+<td><code>1000 0000</code></td>
+<td>128</td>
+<td>−128</td>
+</tr>
+<tr>
+<td><code>1111 1111</code></td>
+<td>255</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table>
+</section></dl-page>
+</div>
 
 </div>
 </div>

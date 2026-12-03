@@ -63,3 +63,13 @@ describe('runtime stylesheet (WBS 3.1.1)', () => {
     expect(tokens).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*--dl-dur-base: 0ms/);
   });
 });
+
+describe('theming docs (WBS 4.1.2, FR-90)', () => {
+  it('document every token, and no token that does not exist', () => {
+    const docs = readFileSync(new URL('../../../docs/theming.md', import.meta.url), 'utf8');
+    const documented = new Set([...docs.matchAll(/`(--dl-[\w-]+)`/g)].map((m) => m[1] as string));
+    const runtimeSet = new Set(['--dl-drag', '--dl-from']);
+    expect([...allDeclared].filter((t) => !documented.has(t))).toEqual([]);
+    expect([...documented].filter((t) => !allDeclared.has(t) && !runtimeSet.has(t))).toEqual([]);
+  });
+});

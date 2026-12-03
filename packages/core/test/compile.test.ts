@@ -294,3 +294,18 @@ describe('compile: tree nodes (WBS 3.2.1, FR-21)', () => {
     }
   });
 });
+
+describe('compile: forced theme (WBS 4.1.2, FR-05)', () => {
+  it('wraps the document in its theme when front matter forces one', () => {
+    for (const theme of ['light', 'dark']) {
+      const { html } = compile(`---\ntheme: ${theme}\n---\n\n# Notes\n`, host);
+      expect(html.startsWith(`<div class="dl-theme dl-theme-${theme}">\n`)).toBe(true);
+      expect(html.trimEnd().endsWith('</div>')).toBe(true);
+    }
+  });
+
+  it('adds nothing without one, or for a reserved name', () => {
+    expect(compile('# Notes\n', host).html).toBe(markdownIt.render('# Notes\n'));
+    expect(compile('---\ntheme: ocean\n---\n\n# Notes\n', host).html).not.toContain('dl-theme');
+  });
+});

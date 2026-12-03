@@ -30,6 +30,24 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+test('reference sample at 768 px (NFR-12)', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 768, height: 900 });
+  await openFixture(page, 'g-aqa-7517');
+  await scrollThrough(page);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('#g-aqa-7517 .g-output')).toHaveScreenshot('aqa-7517-768.png');
+});
+
+test('forced dark theme on a light system (FR-05)', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openFixture(page, 'g-forced-theme');
+  await scrollThrough(page);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('#g-forced-theme .g-output')).toHaveScreenshot('forced-theme.png');
+});
+
 for (const width of [320, 1280]) {
   test(`deep tree at ${width} px (FR-24)`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

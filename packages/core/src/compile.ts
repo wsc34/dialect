@@ -131,6 +131,11 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     html += guardedPiece(piece, ctx, source, closers, internal) + (chunks[k + 1] ?? '');
   });
 
+  // A theme forced in front matter (FR-05, D-034) scopes to the document: a wrapper carries it,
+  // so the output stays a fragment that embeds anywhere. Without one, nothing is added.
+  const theme = doc.frontMatter.theme;
+  if (theme !== undefined) html = `<div class="dl-theme dl-theme-${theme}">\n${html}</div>\n`;
+
   return {
     html,
     diagnostics: sortDiagnostics([...doc.diagnostics, ...links.diagnostics, ...internal]),

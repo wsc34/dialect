@@ -58,6 +58,8 @@ class CardManager {
   }
 
   private readonly pages = new Map<string, CardSource>();
+  /** The theme forced on each page's document (FR-05): the card, outside it, takes it too. */
+  private readonly themes = new Map<string, 'dl-theme-light' | 'dl-theme-dark'>();
   private readonly held: HeldSection[] = [];
   private parts: Parts | undefined;
   /** Page ids, bottom card first. */
@@ -109,10 +111,20 @@ class CardManager {
 
   hold(template: HTMLTemplateElement, section: HTMLElement, id: string): void {
     this.held.push({ template, section });
-    this.pages.set(id, { id, root: template.content });
+    const themed = section.closest('.dl-theme');
+    const theme = themed?.classList.contains('dl-theme-dark')
+      ? 'dl-theme-dark'
+      : themed?.classList.contains('dl-theme-light')
+        ? 'dl-theme-light'
+        : undefined;
+    const register = (page: string, root: ParentNode): void => {
+      this.pages.set(page, { id: page, root });
+      if (theme) this.themes.set(page, theme);
+    };
+    register(id, template.content);
     for (const nested of template.content.querySelectorAll<HTMLElement>('dl-page[id]')) {
       const inner = nested.querySelector<HTMLElement>(':scope > section.dl-page');
-      if (inner) this.pages.set(nested.id, { id: nested.id, root: inner });
+      if (inner) register(nested.id, inner);
     }
   }
 
@@ -264,6 +276,9 @@ class CardManager {
     const parts = this.parts;
     if (!source || !parts) return;
     const { dialog, head, body, back } = parts;
+    const theme = this.themes.get(id);
+    dialog.classList.toggle('dl-theme-light', theme === 'dl-theme-light');
+    dialog.classList.toggle('dl-theme-dark', theme === 'dl-theme-dark');
     // Copy inside the inert document; the copy is adopted (and upgraded) when it is inserted.
     const inert = (source.root as Node).ownerDocument ?? this.doc;
     const content = inert.createDocumentFragment();
