@@ -4,6 +4,7 @@
  */
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/harness.js';
+import { expectTargetSize } from './support/targets.js';
 
 const SAMPLE = '#g-aqa-7517';
 const SAMPLE_PAGE = 'aqa-7517_4-7-fundamentals-of-computer-organisation-and-architecture';
@@ -79,7 +80,9 @@ test.describe('with JavaScript', () => {
     });
   }
 
-  test('falls back to the in-page jump when no card takes the request', async ({ page }) => {
+  test('when no card takes the request, the in-page jump still reaches the card (A2-04)', async ({
+    page,
+  }) => {
     const t = await tree(page, SAMPLE);
     // Stop the card manager from seeing the request, as on a page without cards.
     await page.evaluate(() =>
@@ -88,7 +91,10 @@ test.describe('with JavaScript', () => {
         ?.addEventListener('dl-page-request', (e) => e.stopPropagation()),
     );
     await t.locator('.dl-has-page .dl-label').click();
-    await expect(page).toHaveURL(new RegExp(`#${SAMPLE_PAGE}$`));
+    // The tree sets `#<id>`; the card manager turns a card page's fragment into its card.
+    // (A page with no card is covered in cards.spec.ts, A2-03.)
+    await expect(page).toHaveURL(new RegExp(`#page=${SAMPLE_PAGE}$`));
+    await expect(page.getByRole('dialog')).toBeVisible();
   });
 
   test('starts expanded to depth 2 by default (FR-22)', async ({ page }) => {
@@ -174,6 +180,21 @@ test.describe('with JavaScript', () => {
     const requested = nextPageRequest(page);
     await page.keyboard.press('Enter');
     expect(await requested).toBe(DEEP_PAGE);
+  });
+
+  test('the chevron is a 24 x 24 px target (WCAG 2.5.8, A2-02)', async ({ page }) => {
+    const t = await tree(page, '#g-nested-pages');
+    const item = t.getByRole('treeitem', {
+      name: '4.7 Fundamentals of computer organisation and architecture',
+    });
+    await expectTargetSize(item.locator('.dl-disclosure'), 24);
+    // Its corner toggles the node without opening the card.
+    const box = await item.locator('.dl-disclosure').boundingBox();
+    if (!box) throw new Error('no chevron');
+    const before = await item.getAttribute('aria-expanded');
+    await page.mouse.click(box.x + 1, box.y + box.height - 1);
+    await expect(item).not.toHaveAttribute('aria-expanded', before ?? '');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
   test('collapsing a group moves focus out of it', async ({ page }) => {

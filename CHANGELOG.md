@@ -4,7 +4,11 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Fixed
+- M2 audit remediation: selecting text in a card and releasing over the backdrop no longer closes the card (A2-01); the tree chevron is a 24 px target, 44 px on touch screens (A2-02); a card page the runtime fails to take stays visible inline (A2-03); ordinary `#<page id>` links and fragments open the page's card (A2-04).
+
 ### Added
+- DL0306 (warning): invisible bidirectional control characters are removed from titles, so a title cannot display in a misleading order (A1-16).
 - M1 audit follow-ups: AST and HTML snapshots of every fixture with determinism checks (A1-10); a dead-export check in `pnpm check` (A1-13); edge-case fixtures for diagrams, animations, front matter and attributes (A1-09). The DL0501 suggestion no longer prints a stray fence.
 - Inline fallback sections (WBS 3.3.6): duplicate pages show inline as plain sections and orphan pages as collapsed sections where written, with keyboard focus styling; collapsed orphans open for printing.
 - Card sizing and transition (WBS 3.3.5): cards with a diagram or table widen to fit it while prose keeps a 72ch measure; the header stays put while the body scrolls. Cards grow from the clicked node and shrink back on close (the sheet slides up on phones); no motion under reduced motion. New `long-page.md` fixture.

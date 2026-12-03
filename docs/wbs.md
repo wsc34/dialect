@@ -156,16 +156,16 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 6.2.5 | Reduced motion | Instant step mode | FE | 0.5 | 6.2.1 | AC of FR-69 |
 | 6.2.6 | Off-screen pause | IntersectionObserver; pause on card close | FE | 0.5 | 6.2.1 | AC of FR-70 |
 | 6.2.7 | Speed control | 0.5×, 1×, 2× | FE | 0.5 | 6.2.2 | AC of FR-67 |
-| 6.3.1 | Diagram print and no-JS step list | Start-state SVG plus a numbered list of steps | FE | 0.5 | 6.1.3 | FR-92 and FR-93 (diagram parts) |
+| 6.3.1 | Diagram print and no-JS step list | Start-state SVG plus a numbered list of steps, each showing the value that moves and the state after it (A1-21) | FE | 0.5 | 6.1.3 | FR-92 and FR-93 (diagram parts) |
 | 6.3.2 | Timing accuracy tests | Browser tests of arrival times across the 3 engines | QA | 1 | 6.2.1 | Timing AC of FR-65 on Chromium, Firefox and WebKit |
 
 ### 7.0 M6: adapters, CLI and demo site
 
 | ID | Package | Deliverable | Owner | Est | Deps | Acceptance criteria |
 |----|---------|-------------|-------|----:|------|---------------------|
-| 7.1.1 | markdown-it adapter | `packages/markdown-it` | CE | 1.5 | M5 | AC of FR-81; FR-01 spec examples |
+| 7.1.1 | markdown-it adapter | `packages/markdown-it`; URL validation (`javascript:` and similar) stated in ADR 005's host contract and covered by adapter tests (A1-15) | CE | 1.5 | M5 | AC of FR-81; FR-01 spec examples |
 | 7.1.2 | remark adapter (Should) | `packages/remark` | CE | 1.5 | 7.1.1 | AC of FR-82 |
-| 7.2.1 | CLI: single file | `dialect build file.md`; inlining; CSP hash | RE | 1.5 | 7.1.1 | AC of FR-84; FR-87 (CLI part) |
+| 7.2.1 | CLI: single file | `dialect build file.md`; inlining; CSP hash; errors thrown by the host's Markdown engine give a clear message and a non-zero exit (A1-20) | RE | 1.5 | 7.1.1 | AC of FR-84; FR-87 (CLI part) |
 | 7.2.2 | CLI: site mode | `--site`; shared assets; link rewriting | RE | 1.5 | 7.2.1 | AC of FR-85 |
 | 7.2.3 | CLI options | `--strict`, `--dev` panel, `--allow-html` sanitiser | RE/FE | 1.5 | 7.2.1 | AC of FR-16, FR-17, FR-07 |
 | 7.2.4 | Watch mode (Should) | `--watch` with a preview server and auto-reload | RE | 1 | 7.2.2 | AC of FR-86 |
@@ -182,7 +182,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 8.2.1 | Security hardening | XSS corpus across every syntax position; CSP tests for both output modes | QA | 1.5 | M6 | AC of NFR-06 |
 | 8.2.2 | Accessibility and browser audit | Screen-reader pass (NVDA; VoiceOver if available); real Safari and iOS check | QA | 1.5 | M6 | AC of NFR-05, NFR-07 |
 | 8.3.1 | Documentation | Syntax guide, diagnostics reference, API, theming, CLI, CHANGELOG | TL | 2 | M6 | AC of NFR-14 |
-| 8.3.2 | Licences and packaging | `THIRD_PARTY_NOTICES`, package metadata, npm name (D-047) | RE | 0.5 | 8.3.1 | AC of NFR-13; package names confirmed |
+| 8.3.2 | Licences and packaging | `THIRD_PARTY_NOTICES`, package metadata, npm name (D-047); `exports` point at `dist` with types, not `src` (A1-19) | RE | 0.5 | 8.3.1 | AC of NFR-13; package names confirmed |
 | 8.4.1 | Release audit | Full independent audit against every requirement (brief §7) | QA | 1 | 8.1–8.3 | No open high or critical findings |
 | 8.4.2 | Release v1.0.0 | Tag, CHANGELOG, `npm publish --dry-run`, user approval to publish | RE | 0.5 | 8.4.1 | User approves publishing |
 

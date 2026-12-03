@@ -66,6 +66,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0303 | warning | no tree node titled `{title}` | `:::page 4.7 Fundementals…` | The page, inline and collapsible. Suggestion: the nearest node title |
 | DL0304 | info | `{title}` appears {n} times in this tree; all open the same page | two `- Registers` nodes | The tree |
 | DL0305 | info | link in a tree title shown as plain text | `- [4.2 Data](https://…)` | The node, with the link text |
+| DL0306 | warning | invisible bidirectional control characters in a title were removed (A1-16) | `- abc` + U+202E + `fed` | The title without them |
 | DL0401 | error | unknown keyword `{word}` | `buss data: …` | The rest of the diagram. Suggestion: `box`, `wire` or `bus` |
 | DL0402 | error | unknown element `{name}` in {wire\|bus} | `wire PC -> MAR2` | The diagram without that connection. Suggestion: the nearest name |
 | DL0403 | warning | diagram declares no elements | an empty ` ```diagram ` | Nothing |

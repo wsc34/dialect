@@ -28,6 +28,7 @@ const severities = {
   DL0303: 'warning',
   DL0304: 'info',
   DL0305: 'info',
+  DL0306: 'warning',
   // Diagram
   DL0401: 'error',
   DL0402: 'error',

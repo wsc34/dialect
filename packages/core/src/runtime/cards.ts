@@ -77,6 +77,19 @@ class CardManager {
       event.preventDefault();
       this.open(id, trigger);
     });
+    // Any link to a card page, in a card or in the prose around it, opens the card (FR-31).
+    // Without JavaScript the same `#<id>` link jumps to the page's section.
+    doc.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
+      const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
+      const id = link ? targetOf(link) : undefined;
+      if (id === undefined || !this.pages.has(id)) return;
+      event.preventDefault();
+      // From outside a card, focus returns to the link when the card closes.
+      this.open(id, link && !this.parts?.dialog.contains(link) ? link : undefined);
+    });
     // History is the source of truth (FR-32): every open card is one history entry, so the
     // browser's Back and Forward step through the stack.
     addEventListener('popstate', () => this.sync());
@@ -151,6 +164,9 @@ class CardManager {
 
   /** Makes the dialog match the URL, after Back, Forward or a typed `#page=` link. */
   private sync(): void {
+    // A plain `#<id>` for a card page (typed, or followed from elsewhere) becomes its `#page=`.
+    const plain = plainPage(location.hash, this.pages);
+    if (plain !== undefined) history.replaceState(history.state, '', pageHash(plain));
     if (this.closing) {
       // Back past the stack. After a deep-link load this lands on the load entry, whose
       // `#page=` must go too.
@@ -174,6 +190,8 @@ class CardManager {
    * itself is the card's, and closing the card removes its fragment instead.
    */
   private openFromLoad(): void {
+    const plain = plainPage(location.hash, this.pages);
+    if (plain !== undefined) history.replaceState(history.state, '', pageHash(plain));
     const id = pageFromHash(location.hash);
     if (id === undefined || !this.pages.has(id) || this.isOpen()) return;
     this.fromLoad = true;
@@ -400,14 +418,6 @@ class CardManager {
     // region it is announced as the card's content.
     body.tabIndex = 0;
     body.setAttribute('role', 'region');
-    // A link to a card page opens that page on top (FR-31).
-    body.addEventListener('click', (event) => {
-      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-      const id = link ? targetOf(link) : undefined;
-      if (id === undefined || !this.pages.has(id)) return;
-      event.preventDefault();
-      this.open(id, undefined);
-    });
     dialog.append(head, body);
 
     // Esc: close ourselves, so focus goes back to the tree item.
@@ -415,9 +425,16 @@ class CardManager {
       event.preventDefault();
       this.close();
     });
-    // A click on the backdrop (the dialog element itself, outside the card box) closes it.
+    // A click on the backdrop closes it: one that both starts and ends outside the card box.
+    // A text selection dragged out of the card ends there too, but started inside (A2-01).
+    let downOutside = false;
+    dialog.addEventListener('pointerdown', (event) => {
+      downOutside = event.target === dialog && outside(dialog, event);
+    });
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) this.close();
+      const backdrop = downOutside && event.target === dialog && outside(dialog, event);
+      downOutside = false;
+      if (backdrop) this.close();
     });
     // The browser may close a modal by itself (Chromium does on a second Esc in a row, without
     // sending `cancel`): keep the stack and history in step.
@@ -467,6 +484,26 @@ function pageFromHash(hash: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** The card page a plain `#<id>` fragment names, if it names one. */
+function plainPage(hash: string, pages: ReadonlyMap<string, unknown>): string | undefined {
+  if (hash.length < 2 || pageFromHash(hash) !== undefined) return undefined;
+  let id: string;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return undefined;
+  }
+  return pages.has(id) ? id : undefined;
+}
+
+/** True when the pointer is outside the element's box (on a modal dialog: on its backdrop). */
+function outside(el: Element, event: MouseEvent): boolean {
+  const r = el.getBoundingClientRect();
+  return (
+    event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom
+  );
 }
 
 /** The page a link points at: `#page=<id>` or a plain `#<id>`. */
@@ -520,4 +557,6 @@ export function holdCardPage(host: HTMLElement): void {
   section.replaceChildren();
   host.append(template);
   CardManager.for(host.ownerDocument).hold(template, section, host.id);
+  // Only now is the section hidden: if holding failed, the page still shows inline (A2-03).
+  host.setAttribute('data-dl-held', '');
 }

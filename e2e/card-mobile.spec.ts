@@ -4,6 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, expectAccessible, test } from './support/harness.js';
+import { expectTargetSize } from './support/targets.js';
 
 const TITLE = '4.7 Fundamentals of computer organisation and architecture';
 const INNER_TITLE = '4.7.1 Internal hardware components of a computer';
@@ -110,5 +111,24 @@ test.describe('on a touch phone', () => {
       .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().height));
     expect(heights.length).toBe(15);
     expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+  });
+
+  test('the chevron is a 44 x 44 px target (D-021, A2-02)', async ({ page, guard }) => {
+    void guard;
+    await page.goto('/demo/index.html');
+    const tree = page.locator('#g-nested-pages dl-tree');
+    await tree.scrollIntoViewIfNeeded();
+    await expect(tree).toHaveAttribute('data-dl-ready', '');
+    const item = tree.getByRole('treeitem', {
+      name: '4.7 Fundamentals of computer organisation and architecture',
+    });
+    await expectTargetSize(item.locator('.dl-disclosure'), 44);
+    await expect(item).toHaveAttribute('aria-expanded', 'true');
+    const box = await item.locator('.dl-disclosure').boundingBox();
+    if (!box) throw new Error('no chevron');
+    // A tap near the target's corner expands or collapses; it does not open the card.
+    await page.touchscreen.tap(box.x + 2, box.y + box.height - 2);
+    await expect(item).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });

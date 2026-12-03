@@ -1,6 +1,6 @@
 # Dialect: requirements
 
-Status: **draft for Gate 1** (2026-12-01)
+Status: **approved at Gate 1** (D-046, 2026-12-02); FR-21 and FR-32 amended at the M2 gate (D-074, 2026-12-03)
 Sources: `docs/project-brief.md` (locked decisions, §1) and `docs/decision-log.md` (Phase 0 answers D-001 to D-045).
 
 Once approved, this document takes precedence over the brief on detail. The brief's locked decisions still govern.
@@ -75,7 +75,7 @@ These compile into interactive web elements: collapsible trees, pop-out page car
 | ID | P | Requirement | Acceptance criteria | Source |
 |----|---|-------------|---------------------|--------|
 | FR-20 | M | In a `tree` block, the first non-blank line is the root. List items (`-`, `*` or `+`) are its children, and indented lists nest. Several trees per document are allowed. | Parser tests cover flat, nested (6 levels), mixed-marker and inconsistent-indent inputs. Inconsistent indentation gives a warning and a best-effort parse. | §1, D-007 |
-| FR-21 | M | Nodes are plain, non-interactive text by default. A node becomes a button only when a page with a matching title exists. Clickable nodes look visibly different (not by colour alone). | Reference sample: exactly 1 interactive control (4.7) among 15 nodes. Activating it with a click, Enter or Space opens the card. | §1 |
+| FR-21 | M | Nodes are plain, non-interactive text by default. A node becomes a button only when a page with a matching title exists. Clickable nodes look visibly different (not by colour alone). | Reference sample: exactly 1 interactive control (4.7) among 15 nodes. Activating it with a click, Enter or Space opens the card. Every node is a focusable tree item, as the tree pattern (FR-23) requires; "interactive control" here means an item that opens a page (D-066). | §1 |
 | FR-22 | M | Nodes with children can collapse. By default the tree is expanded to depth 2. `open=all` or `open=<n>` overrides this. | Playwright tests check the expanded state for the default, `open=1` and `open=all`. | D-014 |
 | FR-23 | M | The tree follows the WAI-ARIA tree view pattern: arrow keys move and expand or collapse, Home and End jump, and Enter or Space opens a linked page. There is a single tab stop. | A keyboard-only Playwright test visits every node in the deep-tree fixture and opens a page. axe-core reports no violations. | NFR-05 |
 | FR-24 | M | The tree stays usable at a 320 px viewport width. Long titles wrap, and deep trees (5+ levels) scroll horizontally inside the tree, never the page. | Visual regression screenshots at 320 px and 1280 px. The page itself has no horizontal scroll. | §6 |
@@ -87,7 +87,7 @@ These compile into interactive web elements: collapsible trees, pop-out page car
 |----|---|-------------|---------------------|--------|
 | FR-30 | M | A page opens as a modal card using a native `<dialog>`. Focus moves to the card title and is trapped inside. Esc and a visible close control both close it, and focus returns to the node that opened it. The card opens and closes with a transition from the clicked node. | Playwright: open, Tab cycles inside, Esc closes, focus is back on the node. The transition is skipped under reduced motion. | §1, §6, D-018 |
 | FR-31 | M | Opening a page from inside a card stacks the new card on top, with a back control. Back returns to the previous card. Close closes the whole stack. | The nested-page fixture: open A, then B; Back shows A; Close returns focus to the tree node. | D-008, D-019 |
-| FR-32 | M | `#page=<slug>` opens that card on load. Opening a card pushes a history entry, and browser Back closes the card. Slugs are deterministic, ASCII, built from the normalised title, and suffixed `-2`, `-3` … on collision. | Playwright: loading with the hash opens the card, and Back closes it. A unit test checks that slugs are stable across builds. | D-020 |
+| FR-32 | M | `#page=<slug>` opens that card on load. Opening a card pushes a history entry, and browser Back closes the card. Slugs are deterministic, ASCII, built from the normalised title, and suffixed `-2`, `-3` … on collision. | Playwright: loading with the hash opens the card; for a card the reader opened, Back closes it. A card opened by the load itself has no history entry of its own (browsers skip entries added before any user interaction), so Close and Esc remove its fragment instead (D-070). A unit test checks that slugs are stable across builds. | D-020, D-070 |
 | FR-33 | M | Below 640 px the card is a full-height bottom sheet with a close button. Touch targets are at least 44 × 44 px. Swipe-down to dismiss is **S**. | Mobile-viewport Playwright test. A target-size audit of every control. | D-021 |
 | FR-34 | M | Card prose is at most 72 ch wide, and diagrams may extend to 960 px. The card body scrolls while the header and close control stay in view. | A visual regression test with a long page shows the header still visible after scrolling. | D-022 |
 | FR-35 | M | Card content is built lazily on first open, not on page load. | Before any open, the DOM contains no built card content: it is held in an inert `<template>`. | §1 Performance |

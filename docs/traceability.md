@@ -32,15 +32,15 @@ Test locations:
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `packages/core/test/robustness/fault-injection.test.ts` (DL0901 per stage) ✓, `packages/core/test/robustness/fuzz.test.ts` ✓ |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
-| FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one item that opens a page among 15; click, Enter, Space) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
+| FR-21 | M | 3.2.1 | `e2e/tree.spec.ts` (one item that opens a page among 15; click, Enter, Space; AC amended under D-066, D-074) ✓, `packages/core/test/compile.test.ts` ✓; opening the card itself: 3.3.1 |
 | FR-22 | M | 3.2.2 | `e2e/tree.spec.ts` (default depth 2, `open=1`, `open=all`, click to toggle) ✓ |
 | FR-23 | M | 3.2.3 | `e2e/tree.spec.ts` (keyboard visits all 14 items of the deep-tree fixture, Home/End/Left/Right, typeahead, opens a page; single tab stop) ✓, axe in `e2e/gallery.spec.ts` ✓ |
 | FR-24 | M | 3.2.4 | `e2e/tree-responsive.spec.ts` (320 px: wraps, scrolls inside, no page scroll) ✓, visual `e2e/visual/gallery.spec.ts` (deep tree at 320 and 1280 px) ✓ |
 | FR-25 | M | 5.4.3 | planned (M4) |
-| FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, focus returns, axe) ✓; transition: `e2e/card-layout.spec.ts` (grows from the node, shrinks back, sheet slides up, none under reduced motion) ✓ |
-| FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` (nested-pages fixture: open A, then B from a link; Back shows A with focus on the link; Close and Esc close the stack, focus back on the tree item; axe) ✓, visual `card-stacked` ✓ |
-| FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` (load with `#page=`, unknown slug, Back/Forward after opening, Back down the stack, Close clears the link, typed fragment) ✓ |
-| FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` (320 and 390 px: full-height sheet, top radius only, handle; Close/Back ≥ 44 px; swipe-down dismisses, short swipe springs back; axe; touch phone: tree items ≥ 44 px) ✓, visual `card-sheet-320` ✓ |
+| FR-30 | M | 3.3.1, 3.3.5 | `e2e/cards.spec.ts` (modal, focus to title, Tab trapped, Esc, Close, backdrop, a selection dragged onto the backdrop keeps it open (A2-01), a page that fails to start stays inline (A2-03), axe) ✓; transition: `e2e/card-layout.spec.ts` (grows from the node, shrinks back, sheet slides up, none under reduced motion) ✓ |
+| FR-31 | M | 3.3.2 | `e2e/card-stack.spec.ts` (nested-pages fixture: open A, then B from a link; Back shows A with focus on the link; Close and Esc close the stack, focus back on the tree item; axe) ✓, `e2e/cards.spec.ts` (a prose `#<id>` link and a plain `#<id>` load open the card, A2-04) ✓, visual `card-stacked` ✓ |
+| FR-32 | M | 2.3.1, 3.3.3 | `packages/core/test/link/pages.test.ts` (slugs) ✓, `e2e/card-deeplink.spec.ts` (load with `#page=`, unknown slug, Back/Forward after opening, Back down the stack, Close clears the link, typed fragment) ✓; met with the ratified deviation D-070 (D-074) |
+| FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` (320 and 390 px: full-height sheet, top radius only, handle; Close/Back ≥ 44 px; swipe-down dismisses, short swipe springs back; axe; touch phone: tree items ≥ 44 px, chevron target 44 × 44 px, A2-02) ✓, visual `card-sheet-320` ✓ |
 | FR-34 | M | 3.3.5 | `e2e/card-layout.spec.ts` (prose ≤ 72ch, diagram wider up to 960 px, prose-only card narrow, header and Close in view after scrolling) ✓, visual `card-long-scrolled` (long-page fixture) ✓ |
 | FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |
 | FR-40 | M | 4.2.1 | `e2e/tables.spec.ts`, `e2e/visual/table.spec.ts` |
@@ -77,7 +77,7 @@ Test locations:
 | FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
 | FR-87 | M | 4.1.1, 7.2.1 | `cli/fonts.test.ts` |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
-| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts`, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
+| FR-90 | M | 3.1.1, 4.1.2 | `e2e/visual/token-override.spec.ts` (planned, 4.1.2), `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | trees: `e2e/tree.spec.ts` (JavaScript off) ✓; diagrams and steps: 4.3.2, 6.3.1 |
@@ -87,7 +87,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/support/harness.ts` guard: every browser test blocks and fails on requests to other origins ✓ (self-test in `e2e/harness.spec.ts` ✓); CLI output in 7.2.1 |
-| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (runtime JS 0.7 KB, CSS 1.8 KB gzipped, fonts 109 KB) |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M2 gate: runtime JS 5.5 KB, CSS 3.0 KB gzipped, fonts 109 KB) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | axe-core WCAG 2.2 AA in `e2e/gallery.spec.ts` (every fixture, light and dark) ✓, self-test in `e2e/harness.spec.ts` ✓; `audit:M5, M7 screen reader` |
@@ -97,7 +97,7 @@ Test locations:
 | NFR-09 | M | 2.5.1 | `packages/core/test/snapshots.test.ts` (every fixture parsed and compiled twice; AST and HTML snapshots compared again in fresh CI runs on Node 24 and 26) ✓ |
 | NFR-10 | M | 2.1.1, 2.1.2 | `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm check:exports` (`scripts/check-dead-exports.mjs`, with a self-test; in `pnpm check`) ✓ |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
-| NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px |
+| NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320 and 1280 px ✓; 768 px planned (4.1.2) |
 | NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
 | NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
 | NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | `audit:M3, M4, M5 screenshot review` |

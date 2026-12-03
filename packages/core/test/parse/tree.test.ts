@@ -142,6 +142,19 @@ describe('tree: titles (grammar §3.2)', () => {
     expect(codes(r)).toEqual(['DL0305']);
   });
 
+  it('removes bidirectional controls with DL0306, keeping right-to-left text (A1-16)', () => {
+    const r = tree([
+      'R',
+      '- abc\u202Efed \u2067\u05E9\u05DC\u05D5\u05DD\u2069',
+      '- \u05E9\u05DC\u05D5\u05DD',
+    ]);
+    const [spoofed, hebrew] = r.block?.root.children ?? [];
+    expect(spoofed?.title.source).toBe('abcfed \u05E9\u05DC\u05D5\u05DD');
+    expect(spoofed?.title.text).toBe('abcfed \u05E9\u05DC\u05D5\u05DD');
+    expect(hebrew?.title.text).toBe('\u05E9\u05DC\u05D5\u05DD');
+    expect(codes(r)).toEqual(['DL0306']);
+  });
+
   it('normalises to NFC for matching', () => {
     const r = tree(['R', '- Café', '- Café']);
     const [a, b] = r.block?.root.children ?? [];

@@ -55,3 +55,26 @@ describe('source hygiene', () => {
     expect(unsafe(0x41)).toBe(false);
   });
 });
+
+/**
+ * Page ids may start with a digit (`4-7-fundamentals…`), which a `#id` selector cannot express
+ * (M1 audit A1-18). The runtime must look ids up with `getElementById`, or `[id="…"]` and
+ * `CSS.escape`, never by building a `#` selector.
+ */
+const ID_SELECTOR = /querySelector(?:All)?(?:<[^>]*>)?\(\s*[`'"]#\$?\{?/;
+
+describe('runtime id lookups (A1-18)', () => {
+  it('never builds a #id selector', () => {
+    const dir = fileURLToPath(new URL('../src/runtime/', import.meta.url));
+    const offenders = readdirSync(dir)
+      .filter((name) => name.endsWith('.ts'))
+      .filter((name) => ID_SELECTOR.test(readFileSync(join(dir, name), 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+
+  it('detects what it should', () => {
+    expect(ID_SELECTOR.test('doc.querySelector(`#${id}`)')).toBe(true);
+    expect(ID_SELECTOR.test("el.querySelectorAll<HTMLElement>('#main')")).toBe(true);
+    expect(ID_SELECTOR.test('doc.querySelector(`[id="${CSS.escape(id)}"]`)')).toBe(false);
+  });
+});

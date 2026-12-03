@@ -166,6 +166,12 @@ dl-tree[data-dl-ready] .dl-has-page:focus-visible {
 .dl-disclosure {
   width: 20px;
   height: 20px;
+  /* The chevron is the only way to expand a node that also opens a page, so its target is
+     24 x 24 px (WCAG 2.5.8; A2-02): padding widens it, and the negative margin keeps the
+     drawn icon and the layout where they were. */
+  box-sizing: content-box;
+  padding: 2px;
+  margin: -2px;
   color: var(--dl-ink-muted);
   transition: transform var(--dl-dur-base) var(--dl-ease-out);
 }
@@ -177,12 +183,13 @@ dl-tree[data-dl-ready] .dl-has-page:focus-visible {
 }
 
 /* Cards (runtime, WBS 3.3.1): with JavaScript, card pages open as dialogs instead of showing
-   inline; print still shows them as sections (FR-92). */
-.dl-js dl-page {
+   inline; print still shows them as sections (FR-92). Only pages the runtime has taken
+   (data-dl-held) are hidden, so a page it failed to take still shows (A2-03). */
+dl-page[data-dl-held] {
   display: none;
 }
 @media print {
-  .dl-js dl-page {
+  dl-page[data-dl-held] {
     display: block;
   }
   dialog.dl-card {
@@ -325,6 +332,18 @@ html:has(dialog.dl-card[open]) {
   .dl-subpage-link {
     min-height: var(--dl-target-touch);
     align-items: center;
+  }
+  /* The chevron's target is 44 x 44 px: 12 px reaches into the row's left padding (and 4 px
+     more, kept free at the top level), and the label moves 12 px right. */
+  .dl-disclosure {
+    padding: 12px;
+    margin: -12px 0 -12px -12px;
+  }
+  dl-tree[data-dl-ready] .dl-tree > ul {
+    padding-left: 4px;
+  }
+  dl-tree[data-dl-ready] .dl-node[role='treeitem']:not([aria-expanded]) {
+    padding-left: calc(var(--dl-space-2) + 32px);
   }
 }
 /* A nested page inside its parent's card (WBS 3.3.2): a link that opens it on top. */

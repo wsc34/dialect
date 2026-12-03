@@ -96,3 +96,63 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await expectAccessible(page, 'dialog.dl-card');
   });
 }
+
+test('a text selection dragged out onto the backdrop keeps the card open (A2-01)', async ({ page }) => {
+  await openCard(page);
+  const text = page.getByRole('dialog').getByText('Some content inside.');
+  const box = await text.boundingBox();
+  if (!box) throw new Error('no paragraph box');
+  await page.mouse.move(box.x + 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(40, 40, { steps: 5 });
+  await page.mouse.move(5, 5, { steps: 2 });
+  await page.mouse.up();
+  await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
+  // A real click on the backdrop still closes it.
+  await page.mouse.click(5, 5);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('an in-page link to a card page opens the card (A2-04)', async ({ page }) => {
+  // A prose link of the kind the page would follow without JavaScript.
+  await page.locator(`${SAMPLE} .g-output`).evaluate((output, id) => {
+    const p = document.createElement('p');
+    const a = document.createElement('a');
+    a.href = `#${id}`;
+    a.textContent = 'See the computer organisation page';
+    p.append(a);
+    output.prepend(p);
+  }, PAGE_ID);
+  const link = page.getByRole('link', { name: 'See the computer organisation page' });
+  await link.click();
+  await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
+  expect(new URL(page.url()).hash).toBe(`#page=${PAGE_ID}`);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(link).toBeFocused();
+});
+
+test('loading with a plain #<page id> opens the card (A2-04)', async ({ page }) => {
+  await page.goto(`/demo/index.html#${PAGE_ID}`);
+  await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
+  expect(new URL(page.url()).hash).toBe(`#page=${PAGE_ID}`);
+});
+
+test('a page the runtime fails to take still shows inline (A2-03)', async ({ page, guard }) => {
+  guard.expectProblems();
+  await page.addInitScript(() => {
+    Document.prototype.importNode = () => {
+      throw new Error('injected fault');
+    };
+  });
+  await page.reload();
+  const host = page.locator(`[id="${PAGE_ID}"]`);
+  await host.scrollIntoViewIfNeeded();
+  await expect(host.getByText('Some content inside.')).toBeVisible();
+  await expect(host).not.toHaveAttribute('data-dl-held');
+  // The tree item falls back to the in-page jump.
+  await trigger(page).locator('.dl-label').click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  expect(new URL(page.url()).hash).toBe(`#${PAGE_ID}`);
+  expect(guard.consoleErrors.join('\n')).toContain('<dl-page> could not start');
+});
