@@ -912,6 +912,25 @@ html:has(dialog.dl-card[open]) {
 .dl-controls[hidden] {
   display: none;
 }
+.dl-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-1);
+  color: var(--dl-ink-muted);
+}
+.dl-speed select {
+  min-height: var(--dl-target-touch);
+  padding: 0 var(--dl-space-2);
+  border: 1px solid var(--dl-stroke);
+  border-radius: var(--dl-radius-md);
+  background: var(--dl-surface);
+  color: var(--dl-ink);
+  font: inherit;
+}
+.dl-speed select:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
 /* The step's caption (FR-68): under the controls, one line kept free so nothing jumps. */
 .dl-caption {
   flex-basis: 100%;

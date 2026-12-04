@@ -15,6 +15,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- Speed control (WBS 6.2.7): play an animation at 0.5×, 1× or 2×, changed at any time.
 - Off-screen pause (WBS 6.2.6): an animation pauses when its diagram scrolls out of view or its card closes, and waits for Play to continue.
 - Reduced motion (WBS 6.2.5): with `prefers-reduced-motion: reduce`, tokens do not travel; each step shows its new values at once with a static highlight, at the same pace and with the same captions.
 - Step captions (WBS 6.2.4): the caption of the step on show appears under the controls, and each step's caption is announced to screen readers as it starts; step back and reset say where they went.

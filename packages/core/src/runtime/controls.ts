@@ -1,6 +1,7 @@
 /**
  * Playback controls (WBS 6.2.2; FR-66; D-029; design system: controls). One row of 44 px buttons
- * below the diagram (play or pause, step back, step forward, reset) and then "Step 2 of 4".
+ * below the diagram (play or pause, step back, step forward, reset), the speed, and then
+ * "Step 2 of 4".
  * Clicking the drawing plays or pauses too.
  *
  * Buttons that cannot act are `aria-disabled`, not `disabled`, so focus never drops to the page
@@ -28,6 +29,7 @@ export class Controls {
   private readonly forward: HTMLButtonElement;
   private readonly reset: HTMLButtonElement;
   private readonly count: HTMLSpanElement;
+  private readonly speed: HTMLLabelElement;
   private readonly caption: HTMLParagraphElement;
   private readonly live: HTMLDivElement;
 
@@ -71,6 +73,7 @@ export class Controls {
       undefined,
       ICON.reset,
     );
+    this.speed = speedControl(doc, (rate) => player.setRate(rate));
     this.count = doc.createElement('span');
     this.count.className = 'dl-step-count';
     this.caption = doc.createElement('p');
@@ -79,7 +82,16 @@ export class Controls {
     this.live.className = 'dl-live';
     this.live.setAttribute('aria-live', 'polite');
     this.live.setAttribute('aria-atomic', 'true');
-    this.root.append(this.toggle, this.back, this.forward, this.reset, this.count, this.caption, this.live);
+    this.root.append(
+      this.toggle,
+      this.back,
+      this.forward,
+      this.reset,
+      this.speed,
+      this.count,
+      this.caption,
+      this.live,
+    );
     this.update();
   }
 
@@ -117,6 +129,25 @@ export class Controls {
         ? `${p.length} ${p.length === 1 ? 'step' : 'steps'}`
         : `Step ${p.current} of ${p.length}`;
   }
+}
+
+/** Speed (WBS 6.2.7, FR-67): a labelled select of 0.5×, 1× and 2×, 1× chosen. */
+function speedControl(doc: Document, choose: (rate: number) => void): HTMLLabelElement {
+  const label = doc.createElement('label');
+  label.className = 'dl-speed';
+  const text = doc.createElement('span');
+  text.textContent = 'Speed';
+  const select = doc.createElement('select');
+  for (const rate of [0.5, 1, 2]) {
+    const option = doc.createElement('option');
+    option.value = String(rate);
+    option.textContent = `${rate}×`;
+    option.selected = rate === 1;
+    select.append(option);
+  }
+  select.addEventListener('change', () => choose(Number(select.value)));
+  label.append(text, select);
+  return label;
 }
 
 function button(

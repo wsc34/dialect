@@ -78,6 +78,8 @@ export class Player {
   private generation = 0;
   /** Animations of the phase now running. */
   private running: Animation[] = [];
+  /** Playback rate (FR-67): 0.5, 1 or 2. */
+  private rate = 1;
   private readonly layer: SVGGElement;
   private readonly marked = new Set<Element>();
 
@@ -165,6 +167,20 @@ export class Player {
     this.paused = true;
     for (const a of this.running) if (a.playState === 'running') a.pause();
     this.changed();
+  }
+
+  /**
+   * Speed (WBS 6.2.7, FR-67): applies to the running phase at once, every animation together,
+   * and to every phase after it.
+   */
+  setRate(rate: number): void {
+    if (!(rate > 0)) return;
+    this.rate = rate;
+    for (const a of this.running) a.updatePlaybackRate(rate);
+  }
+
+  get speed(): number {
+    return this.rate;
   }
 
   /** Stops whatever runs, leaving the drawing to another animation of the diagram (FR-61). */
@@ -271,6 +287,7 @@ export class Player {
   private async phase(animations: Animation[]): Promise<void> {
     const now = document.timeline.currentTime;
     for (const a of animations) {
+      a.playbackRate = this.rate;
       if (now !== null) a.startTime = now;
       if (this.paused) a.pause();
     }
