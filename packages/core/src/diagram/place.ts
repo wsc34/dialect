@@ -20,7 +20,7 @@
  * through `Reservations`, and placement makes that room. `grids` gives routing the geometry.
  */
 import type { DiagramGraph } from './graph.js';
-import { textWidth } from './measure.js';
+import { fitLabel, type FittedLabel } from './labels.js';
 
 export const PLACE = {
   /** Label size of components and containers (design-system.md §6). */
@@ -38,6 +38,11 @@ export const PLACE = {
   topGap: 40,
   topRowGap: 40,
   maxPerRow: 6,
+  /** Label fitting (5.2.3, D-087): a component's text is at most this wide, on 2 lines (3 at the top level). */
+  maxLabel: 136,
+  lineHeight: 16,
+  /** A container's one-line label may use the content's width, and at least this. */
+  containerLabel: 240,
   /** Spacing of parallel lines: lanes, gutter lines and connection points on an edge. */
   lane: 8,
 } as const;
@@ -56,7 +61,11 @@ export interface Reservations {
 
 export interface PlacedBox {
   readonly key: string;
+  /** The full text: the accessible name, and the tooltip when cut short. */
   readonly label: string;
+  /** The text as drawn (5.2.3). */
+  readonly lines: readonly string[];
+  readonly truncated: boolean;
   readonly x: number;
   readonly y: number;
   readonly width: number;
@@ -101,7 +110,16 @@ const sum = (xs: readonly number[]): number => xs.reduce((s, x) => s + x, 0);
 /** Room for `n` parallel lines, one lane apart and a lane clear of what is on either side. */
 const room = (n: number): number => (n > 0 ? (n + 1) * PLACE.lane : 0);
 
-export function placeBus(graph: DiagramGraph, reserve: Reservations = {}): Placement {
+export interface PlaceOptions {
+  /** Measure labels for an unknown system face (`--system-fonts`, D-077). */
+  readonly systemFonts?: boolean;
+}
+
+export function placeBus(
+  graph: DiagramGraph,
+  reserve: Reservations = {},
+  { systemFonts = false }: PlaceOptions = {},
+): Placement {
   const wired = new Set<string>();
   for (const l of graph.links) {
     if (l.kind === 'wire') wired.add(`${l.from}\n${l.to}`).add(`${l.to}\n${l.from}`);
@@ -183,12 +201,12 @@ export function placeBus(graph: DiagramGraph, reserve: Reservations = {}): Place
   const size = (key: string): Sized => {
     const node = graph.nodes.get(key);
     if (!node) return { width: 0, height: 0, place: () => undefined };
-    const labelWidth = (weight: 400 | 600): number =>
-      Math.ceil(textWidth(node.label, PLACE.labelSize, weight)) + 2 * PLACE.labelPad;
     const ports = room(reserve.ports?.(key) ?? 0);
-    const box = (x: number, y: number, width: number, height: number): PlacedBox => ({
+    const box = (x: number, y: number, width: number, height: number, fit: FittedLabel): PlacedBox => ({
       key,
       label: node.label,
+      lines: fit.lines,
+      truncated: fit.truncated,
       x,
       y,
       width,
@@ -197,19 +215,31 @@ export function placeBus(graph: DiagramGraph, reserve: Reservations = {}): Place
       depth: node.depth,
     });
     if (!node.isContainer) {
-      const width = Math.max(PLACE.minWidth, labelWidth(400), ports);
-      const height = node.depth === 0 ? PLACE.topHeight : PLACE.height;
-      return { width, height, place: (x, y, out) => void out.set(key, box(x, y, width, height)) };
+      const top = node.depth === 0;
+      const fit = fitLabel(node.label, PLACE.maxLabel, top ? 3 : 2, {
+        size: PLACE.labelSize,
+        weight: 400,
+        systemFonts,
+      });
+      const width = Math.max(PLACE.minWidth, Math.ceil(fit.width) + 2 * PLACE.labelPad, ports);
+      const height = Math.max(
+        top ? PLACE.topHeight : PLACE.height,
+        fit.lines.length * PLACE.lineHeight + 2 * PLACE.labelPad,
+      );
+      return { width, height, place: (x, y, out) => void out.set(key, box(x, y, width, height, fit)) };
     }
     const inner = grid(key, node.children, PLACE.gap, PLACE.wireGap, PLACE.rowGap);
-    const width = Math.max(inner.width + 2 * PLACE.pad, labelWidth(600), ports);
+    // A container's label has one line in its band, as wide as the content or a minimum.
+    const room600 = Math.max(PLACE.containerLabel, inner.width + 2 * PLACE.pad - 2 * PLACE.labelPad);
+    const fit = fitLabel(node.label, room600, 1, { size: PLACE.labelSize, weight: 600, systemFonts });
+    const width = Math.max(inner.width + 2 * PLACE.pad, Math.ceil(fit.width) + 2 * PLACE.labelPad, ports);
     const height = PLACE.padTop + inner.height + PLACE.pad;
     return {
       width,
       height,
       place: (x, y, out, grids) => {
         // The container first, so boxes stay in declaration order.
-        out.set(key, box(x, y, width, height));
+        out.set(key, box(x, y, width, height, fit));
         inner.place(x + PLACE.pad, y + PLACE.padTop, out, grids);
       },
     };

@@ -337,8 +337,11 @@ export interface DiagramLayout {
 export interface BusLabel {
   /** The bus's name key. */
   readonly bus: string;
-  /** Display text; a two-way bus ends with " ⇄" (ADR 003). */
+  /** The text as drawn, fitted to one line; a two-way bus ends with " ⇄" (ADR 003). */
   readonly text: string;
+  /** The bus's full label, for the accessible name and a tooltip when cut short. */
+  readonly label: string;
+  readonly truncated?: true;
   /** The label's box: right-aligned, left of its rail, centred on it. */
   readonly x: number;
   readonly y: number;
@@ -347,7 +350,11 @@ export interface BusLabel {
 }
 
 export interface ElementBox {
+  /** The full text: the accessible name, and a tooltip when cut short. */
   readonly label: string;
+  /** The text as drawn, one entry per line (WBS 5.2.3). */
+  readonly lines: readonly string[];
+  readonly truncated?: true;
   readonly x: number;
   readonly y: number;
   readonly width: number;

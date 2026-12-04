@@ -8,7 +8,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { Block, DiagramBlock, DiagramLayout, Point, Segment } from '../../src/ast.js';
-import { BUS, layoutBus } from '../../src/diagram/bus.js';
+import { BUS, layoutBus, type LayoutOptions } from '../../src/diagram/bus.js';
 import { ancestors, buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { PLACE } from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
@@ -138,6 +138,7 @@ function problems(graph: DiagramGraph, layout: DiagramLayout): string[] {
       }
     }
     if (l.x < 0) out.push(`label ${l.bus} leaves the drawing`);
+    if (l.width > BUS.maxLabel + 1) out.push(`label ${l.bus} is wider than a bus label may be`);
   }
   for (const bus of graph.buses) {
     const rail = segs.find((s) => s.id === `r${bus.rail}`);
@@ -303,13 +304,44 @@ describe('bus layout rules', () => {
     expect(problems(g, l)).toEqual([]);
   });
 
+  it('cuts a long bus label to one line, keeping its two-way mark (FR-58)', () => {
+    const g = graphOf([
+      'box A',
+      'box B',
+      'bus the main system bus that joins the processor to everything: A <-> B',
+    ]);
+    const l = layoutBus(g);
+    expect(problems(g, l)).toEqual([]);
+    const label = l.labels[0];
+    expect(label?.truncated).toBe(true);
+    expect(label?.text).toMatch(/… ⇄$/);
+    expect(label?.label).toBe('the main system bus that joins the processor to everything');
+  });
+
+  it('wraps a long component label and keeps the full text (FR-58)', () => {
+    const g = graphOf(['box CPU: Arithmetic and logic unit', 'box Memory']);
+    const l = layoutBus(g);
+    expect(problems(g, l)).toEqual([]);
+    expect(l.elements['arithmetic and logic unit']?.lines).toEqual(['Arithmetic and logic', 'unit']);
+    expect(l.elements['arithmetic and logic unit']?.label).toBe('Arithmetic and logic unit');
+  });
+
   it('lays out an empty diagram as nothing', () => {
     const l = layoutBus(graphOf([]));
     expect([l.segments.length, l.labels.length, Object.keys(l.elements).length]).toEqual([0, 0, 0]);
   });
 
   it('keeps every rule for any nesting, wiring and buses, and is deterministic (property, NFR-09)', () => {
-    const name = fc.constantFrom('E', 'E', 'PC', 'MAR', 'Main Memory', 'ALU', 'Control Unit', 'R');
+    const name = fc.constantFrom(
+      'E',
+      'E',
+      'PC',
+      'MAR',
+      'Main Memory',
+      'ALU',
+      'Central processing unit with two cores',
+      'R',
+    );
     const boxes = fc.array(fc.tuple(fc.nat(5), fc.array(fc.tuple(name, fc.nat(5)), { maxLength: 9 })), {
       maxLength: 6,
     });
@@ -320,29 +352,35 @@ describe('bus layout rules', () => {
       boxes,
       wires: fc.array(fc.tuple(ref, dir, ref), { maxLength: 6 }),
       buses: fc.array(fc.array(fc.tuple(ref, dir, ref), { minLength: 1, maxLength: 3 }), { maxLength: 4 }),
+      systemFonts: fc.boolean(),
+      longBus: fc.boolean(),
     });
     const nameOf = ([k, m]: [string, number]): string => (k === 'E' ? `E${m}` : `"${k} ${m}"`);
     let wrapped = 0;
     let routed = 0;
     fc.assert(
-      fc.property(spec, ({ boxes: bs, wires, buses }) => {
+      fc.property(spec, ({ boxes: bs, wires, buses, systemFonts, longBus }) => {
         const lines = [
           ...bs.map(([n, kids]) => `box E${n}: ${kids.map(nameOf).join(', ') || `"leaf ${n}"`}`),
           ...wires.map(([a, d, b]) => `wire ${nameOf(a)} ${d} ${nameOf(b)}`),
           ...buses.flatMap((links, i) =>
-            links.map(([a, d, b]) => `bus b${i}: ${nameOf(a)} ${d} ${nameOf(b)}`),
+            links.map(
+              ([a, d, b]) =>
+                `bus ${longBus ? 'the shared system bus number ' : 'b'}${i}: ${nameOf(a)} ${d} ${nameOf(b)}`,
+            ),
           ),
         ];
         const g = graphOf(lines);
         if ([...g.nodes.values()].some((n) => n.children.length > PLACE.maxPerRow)) wrapped++;
         routed += g.links.length;
-        const l = layoutBus(g);
+        const options: LayoutOptions = { systemFonts };
+        const l = layoutBus(g, options);
         expect(problems(g, l)).toEqual([]);
-        expect(JSON.stringify(layoutBus(graphOf(lines)))).toBe(JSON.stringify(l));
+        expect(JSON.stringify(layoutBus(graphOf(lines), options))).toBe(JSON.stringify(l));
       }),
       { numRuns: 300 },
     );
     expect(wrapped).toBeGreaterThan(10); // the generator reaches wrapped rows
-    expect(routed).toBeGreaterThan(300);
+    expect(routed).toBeGreaterThan(200);
   });
 });

@@ -22,7 +22,7 @@
  */
 import type { BusLabel, DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
 import { ancestors, type DiagramGraph, type GraphLink } from './graph.js';
-import { textWidth } from './measure.js';
+import { fitLabel, measure } from './labels.js';
 import { PLACE, placeBus, type Grid, type PlacedBox, type Placement, type Reservations } from './place.js';
 
 export const BUS = {
@@ -33,6 +33,8 @@ export const BUS = {
   overhang: 16,
   labelSize: 13,
   labelHeight: 16,
+  /** Widest a bus label is drawn (5.2.3). */
+  maxLabel: 160,
   /** Between a label and its rail. */
   labelGap: 8,
   /** Around the whole drawing, for value badges and halos. */
@@ -85,7 +87,12 @@ class Channels {
 const laneKey = (side: 'above' | 'below' | 'gutter', owner: string, i: number): string =>
   `${side}\n${owner}\n${i}`;
 
-export function layoutBus(graph: DiagramGraph): DiagramLayout {
+export interface LayoutOptions {
+  /** Measure labels for an unknown system face (`--system-fonts`, D-077). */
+  readonly systemFonts?: boolean;
+}
+
+export function layoutBus(graph: DiagramGraph, options: LayoutOptions = {}): DiagramLayout {
   let reserved: Required<Counts> = { lanes: new Map(), ports: new Map() };
   for (let pass = 0; ; pass++) {
     const reserve: Reservations = {
@@ -94,8 +101,8 @@ export function layoutBus(graph: DiagramGraph): DiagramLayout {
       gutter: (o, c) => reserved.lanes.get(laneKey('gutter', o, c)) ?? 0,
       ports: (k) => reserved.ports.get(k) ?? 0,
     };
-    const place = placeBus(graph, reserve);
-    const { layout, counts } = route(graph, place);
+    const place = placeBus(graph, reserve, options);
+    const { layout, counts } = route(graph, place, options.systemFonts ?? false);
     const grown = grow(reserved, counts);
     if (!grown || pass + 1 >= BUS.maxPasses) return layout;
     reserved = grown;
@@ -127,7 +134,11 @@ function grow(reserved: Counts, needed: Counts): Counts | undefined {
   return changed ? { lanes, ports } : undefined;
 }
 
-function route(graph: DiagramGraph, place: Placement): { layout: DiagramLayout; counts: Counts } {
+function route(
+  graph: DiagramGraph,
+  place: Placement,
+  systemFonts: boolean,
+): { layout: DiagramLayout; counts: Counts } {
   const box = (k: string): PlacedBox => place.boxes.get(k) as PlacedBox;
   const parentOf = (k: string): string => graph.nodes.get(k)?.parent ?? '';
   const gridOf = (owner: string): Grid => place.grids.get(owner) as Grid;
@@ -430,8 +441,12 @@ function route(graph: DiagramGraph, place: Placement): { layout: DiagramLayout; 
     const y = railY(bus.rail);
     let x0 = Math.min(...xs) - BUS.overhang;
     const x1 = Math.max(...xs) + BUS.overhang;
-    const text = bus.label + (twoWay ? TWO_WAY : '');
-    const width = Math.ceil(textWidth(text, BUS.labelSize, 600));
+    // Fitted to one line; a two-way mark is kept even when the name is cut.
+    const m = { size: BUS.labelSize, weight: 600, systemFonts } as const;
+    const suffix = twoWay ? TWO_WAY : '';
+    const fit = fitLabel(bus.label, BUS.maxLabel - (suffix ? measure(suffix, m) : 0), 1, m);
+    const text = (fit.lines[0] ?? '') + suffix;
+    const width = Math.ceil(measure(text, m));
     // Taps of later rails pass this rail's height; the label must not sit on one.
     const later = graph.buses
       .filter((b) => b.rail > bus.rail)
@@ -445,6 +460,8 @@ function route(graph: DiagramGraph, place: Placement): { layout: DiagramLayout; 
     labels.push({
       bus: bus.key,
       text,
+      label: bus.label,
+      ...(fit.truncated ? { truncated: true as const } : {}),
       x: x0 - BUS.labelGap - width,
       y: y - BUS.labelHeight / 2,
       width,
@@ -486,6 +503,8 @@ function route(graph: DiagramGraph, place: Placement): { layout: DiagramLayout; 
   for (const b of boxes) {
     elements[b.key] = {
       label: b.label,
+      lines: b.lines,
+      ...(b.truncated ? { truncated: true as const } : {}),
       x: b.x + dx,
       y: b.y + dy,
       width: b.width,

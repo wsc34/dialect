@@ -9,7 +9,13 @@ import { describe, expect, it } from 'vitest';
 import type { Block, DiagramBlock } from '../../src/ast.js';
 import { ancestors, buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { textWidth } from '../../src/diagram/measure.js';
-import { PLACE, placeBus, type PlacedBox, type Placement } from '../../src/diagram/place.js';
+import {
+  PLACE,
+  placeBus,
+  type PlaceOptions,
+  type PlacedBox,
+  type Placement,
+} from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
 import { parse } from '../../src/parse/document.js';
 import { scan, type FenceNode } from '../../src/scan.js';
@@ -42,8 +48,16 @@ function problems(graph: DiagramGraph, p: Placement): string[] {
       out.push(`${b.key} outside the diagram`);
     }
     const weight = b.isContainer ? 600 : 400;
-    if (textWidth(b.label, PLACE.labelSize, weight) + 2 * PLACE.labelPad > b.width + 1) {
-      out.push(`${b.key}: label does not fit`);
+    // Every drawn line fits across the box, and the lines fit down it (5.2.3, FR-58).
+    for (const line of b.lines) {
+      if (textWidth(line, PLACE.labelSize, weight) + 2 * PLACE.labelPad > b.width + 1) {
+        out.push(`${b.key}: label does not fit`);
+      }
+    }
+    const tall = b.isContainer ? PLACE.padTop : b.lines.length * PLACE.lineHeight + 2 * PLACE.labelPad;
+    if (b.isContainer ? b.lines.length !== 1 : tall > b.height) out.push(`${b.key}: label lines do not fit`);
+    if (b.truncated !== (b.lines.join(' ') !== b.label.split(/\s+/).filter(Boolean).join(' '))) {
+      out.push(`${b.key}: truncated is wrong`);
     }
     const parent = graph.nodes.get(b.key)?.parent;
     const pb = parent === undefined ? undefined : p.boxes.get(parent);
@@ -137,11 +151,27 @@ describe('placement rules', () => {
     expect((p.boxes.get('r')?.x ?? 0) - right('q')).toBe(PLACE.wireGap);
   });
 
-  it('makes a container at least as wide as its label', () => {
-    const g = graphOf(['box A very long container label that is wider than its child: X']);
+  it('makes a container as wide as its label, up to a limit; then the label is cut (FR-58)', () => {
+    const g = graphOf([
+      'box Central processing unit: X',
+      'box A very long container label that is far wider than anything inside it: Y',
+    ]);
     const p = placeBus(g);
     expect(problems(g, p)).toEqual([]);
-    expect(p.boxes.get('x')?.x).toBe(PLACE.pad);
+    expect(p.boxes.get('central processing unit')?.lines).toEqual(['Central processing unit']);
+    const long = p.boxes.get('a very long container label that is far wider than anything inside it');
+    expect(long?.truncated).toBe(true);
+    expect(long?.lines[0]).toMatch(/…$/);
+    expect(long?.width).toBeLessThanOrEqual(PLACE.containerLabel + 2 * PLACE.labelPad);
+  });
+
+  it('makes room for wider system fonts (--system-fonts, D-077)', () => {
+    const g = graphOf(['box Processor: Level 1 instruction cache, Main Memory Controller']);
+    const system: PlaceOptions = { systemFonts: true };
+    const own = placeBus(g);
+    const sys = placeBus(g, {}, system);
+    expect(problems(g, own)).toEqual([]);
+    expect((sys.boxes.get('processor')?.width ?? 0) > (own.boxes.get('processor')?.width ?? 0)).toBe(true);
   });
 
   it('places nothing for an empty diagram', () => {

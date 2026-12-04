@@ -52,7 +52,7 @@ Test locations:
 | FR-55 | M | 5.3.2 | `core/render/diagram-alt.test.ts`, `e2e/diagram-a11y.spec.ts` |
 | FR-56 | M | 5.3.1 | `e2e/diagram-badges.spec.ts` |
 | FR-57 | M | 1.2.2, 2.2.4, 5.4.2 | `packages/core/test/parse/diagram.test.ts` (`name[index]`: DL0410) ✓ |
-| FR-58 | M | 5.2.3 | `core/layout/labels.test.ts`, `e2e/visual/long-labels.spec.ts` |
+| FR-58 | M | 5.2.3 | `packages/core/test/diagram/labels.test.ts` (wrap, break, cut with "…", system-font margin; property: every line fits, text is lost only when marked) ✓; `place.test.ts` and `bus.test.ts` (drawn lines fit every box in every fixture and random diagram, with and without `--system-fonts`; long container and bus labels cut, full text kept) ✓; visual: `e2e/visual/diagram.spec.ts` on `diagram-edge-cases.md` (5.3.1) |
 | FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` |
 | FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `packages/core/test/parse/animation.test.ts` (parsing) ✓, `core/timeline/empty-step.test.ts` |
 | FR-61 | M | 6.2.3 | `e2e/multi-animation.spec.ts` |
