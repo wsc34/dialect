@@ -70,7 +70,7 @@ Test locations:
 | FR-73 | M | 6.2.1 | `e2e/visual/gallery.spec.ts` ("animation mid-step": token pills and the highlight ring, light and dark) ✓, `pnpm contrast` (`--dl-on-token` on `--dl-token` 15.9:1 light, 14.6:1 dark; ring 3.8:1 or more) ✓, `e2e/animation-player.spec.ts` (the arrival ring lasts the hold, pills above every stroke) ✓ |
 | FR-80 | M | 2.1.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓ |
 | FR-81 | M | 7.1.1 | `packages/markdown-it/test/markdown-it.test.ts` (every gallery fixture through `md.use(dialect)` equals the core's HTML snapshot byte for byte; the author's plugins and options apply to the prose; one env, so reference links cross Dialect blocks; `md.parse` and `md.renderInline` unchanged; diagnostics in `env` and `onDiagnostics`; URL corpus, A1-15) ✓ |
-| FR-82 | S | 7.1.2 | `remark/parity.test.ts` |
+| FR-82 | S | 7.1.2 | `packages/remark/test/remark.test.ts` (every gallery fixture: the tree, diagram and animation elements equal markdown-it's byte for byte, the prose is one pass with no fallback, and the output is stable and snapshotted; GFM tables, strikethrough, task lists and autolinks; remark and rehype plugins apply; raw HTML dropped unless allowed; the A1-15 URL corpus, including a URL added by a rehype plugin) ✓ |
 | FR-83 | W | — | — |
 | FR-84 | M | 7.2.1 | `e2e/single-file-offline.spec.ts` |
 | FR-85 | M | 7.2.2 | `e2e/site-csp.spec.ts`, `cli/site.test.ts` |

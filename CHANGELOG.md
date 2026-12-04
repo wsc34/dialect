@@ -21,6 +21,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- `@dialect-md/remark` (WBS 7.1.2): `dialect(source, { remarkPlugins, rehypePlugins })` compiles a document with unified/remark rendering the prose, GFM included; unsafe URLs are removed after every plugin.
 - `@dialect-md/markdown-it` (WBS 7.1.1): `md.use(dialect)` renders trees, page cards, diagrams and animations in `md.render`, with the author's other plugins applied to the prose; diagnostics in `env.dialect` or an `onDiagnostics` callback. It refuses a `validateLink` that lets `javascript:` URLs through.
 - Static step lists (WBS 6.3.1): printed and without JavaScript, an animation's steps say which values move and what each step leaves; printing shows the diagram's start state, without controls.
 - Speed control (WBS 6.2.7): play an animation at 0.5×, 1× or 2×, changed at any time.

@@ -1,0 +1,57 @@
+<h1>A long page</h1>
+<p>A card whose content is longer than the screen. The card's header and close button stay in view while its body scrolls. Prose keeps a readable line length, and the diagram may be wider than the prose.</p>
+<dl-tree id="dl_tree0" data-layout="chart" data-open="2"><div class="dl-tree"><ul><li id="dl_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Memory</span></span><ul><li id="dl_tree0.n1"><span class="dl-node"><span class="dl-label">Registers</span></span></li><li id="dl_tree0.n2"><span class="dl-node"><span class="dl-label">Cache</span></span></li><li id="dl_tree0.n3"><a class="dl-node dl-link" href="#the-memory-hierarchy"><span class="dl-label">The memory hierarchy<span class="dl-icon-after" aria-hidden="true">&#8288;<svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></span></span></a></li><li id="dl_tree0.n4"><span class="dl-node"><span class="dl-label">Secondary storage</span></span></li></ul></li></ul></div></dl-tree>
+<dl-page id="the-memory-hierarchy"><section class="dl-page"><h2 id="the-memory-hierarchy-title">The memory hierarchy</h2>
+<p>A computer keeps data in several kinds of memory. Each is a trade-off between speed, size and cost: the fastest memory is small and expensive, and the largest is slow and cheap.</p>
+<p><strong>Registers</strong> sit inside the processor. They hold the values the processor is working on right now, such as the address of the next instruction and the instruction being decoded. Reading a register takes a fraction of a clock cycle.</p>
+<p><strong>Cache</strong> is a small, fast memory between the processor and main memory. It keeps copies of the data and instructions used most recently, so that the processor rarely has to wait for main memory. Modern processors have several levels of cache: a small level 1 cache for each core, and larger, slower level 2 and level 3 caches.</p>
+<p><strong>Main memory</strong> holds the programs that are running and the data they use. It is much larger than cache but takes many clock cycles to read. When the processor asks for an address that is not in cache, it waits while a whole block of memory around that address is copied into cache.</p>
+<p><strong>Secondary storage</strong>, such as solid-state drives and hard disks, keeps programs and data when the power is off. It is far larger and far slower again. Data must be copied into main memory before the processor can use it.</p>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Level, Typical size, Typical access time, …"><table>
+<thead>
+<tr>
+<th scope="col">Level</th>
+<th scope="col">Typical size</th>
+<th scope="col">Typical access time</th>
+<th scope="col">Volatile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registers</td>
+<td>under 1 KB</td>
+<td>under 1 ns</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Level 1 cache</td>
+<td>32–64 KB per core</td>
+<td>about 1 ns</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Level 3 cache</td>
+<td>8–64 MB</td>
+<td>about 10 ns</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Main memory</td>
+<td>8–64 GB</td>
+<td>about 80 ns</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Solid-state drive</td>
+<td>0.5–4 TB</td>
+<td>about 0.1 ms</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<dl-diagram id="dl_diagram0" data-diagram-id="hierarchy" data-layout="bus"><figure class="dl-figure dl-figure-drawn"><figcaption id="dl_diagram0-name">Memory hierarchy</figcaption><div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="dl_diagram0-name"><svg class="dl-diagram-svg" viewBox="0 0 532 200" width="532" height="200" role="img" aria-label="Memory hierarchy" aria-describedby="dl_diagram0-text" focusable="false"><defs><marker id="dl_diagram0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead" d="M0 0L10 5L0 10z"/></marker><marker id="dl_diagram0-arrow-bus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead-bus" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dl-diagram-bg" width="532" height="200"/><g class="dl-container" data-element="processor"><rect x="16" y="16" width="186" height="92" rx="14"/><text x="28" y="34">Processor</text></g><g class="dl-element" data-element="registers"><rect x="32" y="52" width="78" height="40" rx="8"/><text><tspan x="71" y="72">Registers</tspan></text></g><g class="dl-element" data-element="cache"><rect x="126" y="52" width="60" height="40" rx="8"/><text><tspan x="156" y="72">Cache</tspan></text></g><g class="dl-element" data-element="main memory"><rect x="242" y="36" width="103" height="72" rx="8"/><text><tspan x="293.5" y="72">Main memory</tspan></text></g><g class="dl-element" data-element="secondary storage"><rect x="385" y="36" width="131" height="72" rx="8"/><text><tspan x="450.5" y="72">Secondary storage</tspan></text></g><path class="dl-halo" d="M140 148L292 148"/><path class="dl-bus-rail" data-segment="r0" d="M140 148L292 148"/><path class="dl-halo" d="M295 176L467 176"/><path class="dl-bus-rail" data-segment="r1" d="M295 176L467 176"/><path class="dl-halo" d="M156 92L156 148"/><path class="dl-bus-tap" data-segment="t0.0" d="M156 92L156 148"/><path class="dl-halo" d="M276 108L276 148"/><path class="dl-bus-tap" data-segment="t0.1" d="M276 108L276 148"/><path class="dl-halo" d="M311 108L311 176"/><path class="dl-bus-tap" data-segment="t1.0" d="M311 108L311 176"/><path class="dl-halo" d="M451 108L451 176"/><path class="dl-bus-tap" data-segment="t1.1" d="M451 108L451 176"/><circle class="dl-junction" cx="156" cy="148" r="3.5"/><circle class="dl-junction" cx="276" cy="148" r="3.5"/><circle class="dl-junction" cx="311" cy="176" r="3.5"/><circle class="dl-junction" cx="451" cy="176" r="3.5"/><text class="dl-bus-label" data-bus="memory" x="118" y="148">memory</text><path class="dl-bus-mark" aria-hidden="true" d="M122 145.5h10l-3.5-3M132 150.5h-10l3.5 3"/><text class="dl-bus-label" data-bus="storage" x="273" y="176">storage</text><path class="dl-bus-mark" aria-hidden="true" d="M277 173.5h10l-3.5-3M287 178.5h-10l3.5 3"/></svg></div><p class="dl-diagram-text" id="dl_diagram0-text" aria-hidden="true">Elements: Processor, containing Registers and Cache; Main memory; Secondary storage. Connections: memory bus between Cache and Main memory; storage bus between Main memory and Secondary storage.</p></figure></dl-diagram>
+<p>The hierarchy works because programs show <strong>locality of reference</strong>. A program that has just used an address is likely to use it again soon (temporal locality), and is likely to use the addresses next to it (spatial locality). Copying whole blocks into cache takes advantage of both.</p>
+<p>When cache is full, something must be removed to make room. A common policy removes the block that has gone longest without being used. Writing to memory raises another question: whether to update main memory at once (write-through) or only when the block leaves the cache (write-back).</p>
+<p>Virtual memory extends the same idea to secondary storage. When main memory is full, pages that have not been used recently are written out to disk, and read back when they are needed. If this happens too often the computer spends most of its time moving pages instead of running programs, which is called thrashing.</p>
+<p>Choosing the right balance between these levels is one of the main decisions in designing a computer. More cache makes a processor faster but larger and more expensive; more main memory lets more programs run at once without using virtual memory.</p>
+</section></dl-page>

@@ -1,0 +1,22 @@
+{
+  "name": "@dialect-md/remark",
+  "version": "0.0.0",
+  "description": "Dialect for unified/remark: trees, page cards, diagrams and animations, with remark plugins for the prose.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dialect-md/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "rehype-stringify": "^10.0.0",
+    "remark-gfm": "^4.0.0",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.0.0",
+    "unified": "^11.0.0"
+  }
+}

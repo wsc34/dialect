@@ -51,6 +51,8 @@ These are development tools that are never distributed with Dialect, so they put
 
 **Amendment (WBS 3.1.2, D-063):** `esbuild` is installed with its install script denied (`allowBuilds` in `pnpm-workspace.yaml`); it runs from its platform binary package without it. Every dependency's install script stays denied unless reviewed and recorded here.
 
+**Amendment (WBS 7.1.2, D-109):** `unified`, `remark-parse`, `remark-gfm`, `remark-rehype` and `rehype-stringify` are peer dependencies of `@dialect-md/remark`, as listed above, and also workspace dev dependencies so the adapter's tests can run. All are MIT; `pnpm audit` reports no vulnerabilities, and none has an install script.
+
 ## Consequences
 
 - An install for authors (CLI) is small: markdown-it, sanitize-html and our own packages.

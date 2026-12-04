@@ -63,6 +63,10 @@ Styled titles (emphasis, code) will be rendered by the core in WBS 3.2.x.
 
 The adapter is `md.use(dialect, options)`: `options` are the core's `CompileOptions` plus `onDiagnostics`; each render also leaves `{ diagnostics, proseFallback }` in the `env` object passed to `md.render`.
 
+## Amendment (WBS 7.1.2, D-109): the remark adapter
+
+`@dialect-md/remark` exports `dialect(source, options)` and `remarkHost(options)`. A unified processor cannot be wrapped the way `md.render` can, so the adapter builds the host processor itself: remark-parse, remark-gfm, the author's `remarkPlugins`, remark-rehype, the author's `rehypePlugins`, a URL filter, rehype-stringify. remark does not filter URLs, so the filter (the adapter's own code, no dependency) removes the same schemes as markdown-it's `validateLink` from every element, after every author plugin. Raw HTML is dropped unless `allowDangerousHtml` is set (D-016).
+
 ## Consequences
 
 - One scanner, one renderer, and the same output from every host. The shared fixture suite compares the adapters (FR-81, FR-82).
