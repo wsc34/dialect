@@ -143,6 +143,7 @@ Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animat
   - Taps are 2 units, with 3.5-unit junction dots where they meet a rail.
   - One-way buses show the arrowhead where the tap meets the **destination** element. Two-way buses show "⇄" after the label (ADR 003).
 - **Crossings** get a 6-unit halo in the background colour. Only junctions get dots.
+- **Placement (WBS 5.2.1, D-085).** A component is at least 56 × 40 px and as wide as its label plus 12 px each side; a top-level component is 72 px high. A container has a 36 px label band at the top and 16 px padding on the other sides, and is at least as wide as its label. Children sit left to right in declaration order, bottom-aligned, 16 px apart, or 24 px where a wire joins them; more than six wrap into rows 24 px apart, with columns aligned. Top-level elements are 40 px apart. Labels are measured at build time from the UI face's advance widths (`scripts/font-metrics.py`).
 - **Value badge.** A mono 12 px pill at the element's top-right corner: `--dl-surface`, a 1 px `--dl-stroke` outline, and ink text. Hidden when the element is empty (D-026).
 
 ### Animation

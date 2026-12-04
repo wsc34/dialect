@@ -9,6 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { brotliDecompressSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { ADVANCES_400, ADVANCES_600 } from '../src/diagram/font-metrics.js';
 
 const FONTS = new URL('../styles/fonts/', import.meta.url);
 
@@ -170,6 +171,20 @@ describe('font subsets (FR-87)', () => {
     const serif = woff2Coverage(readFileSync(new URL('source-serif-4-roman.woff2', FONTS)));
     const covered = TABLE_SYMBOLS.filter((cp) => serif.has(cp));
     expect(covered).toEqual(TABLE_SYMBOLS.filter((cp) => !NO_FACE.has(cp)));
+  });
+
+  it('has a diagram width table for exactly the characters of the UI face (WBS 5.2.1)', () => {
+    // Rebuilding the subsets without rerunning scripts/font-metrics.py fails here.
+    const ui = woff2Coverage(readFileSync(new URL('atkinson-hyperlegible-next.woff2', FONTS)));
+    for (const table of [ADVANCES_400, ADVANCES_600]) {
+      const covered = new Set<number>();
+      for (const run of table.split(';')) {
+        const [start, advances] = run.split(':') as [string, string];
+        const first = parseInt(start, 16);
+        advances.split(',').forEach((_, k) => covered.add(first + k));
+      }
+      expect([...covered].sort((a, b) => a - b)).toEqual([...ui].sort((a, b) => a - b));
+    }
   });
 
   it('reads coverage correctly (self-test)', () => {
