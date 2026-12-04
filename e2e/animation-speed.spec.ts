@@ -63,6 +63,9 @@ test('a change mid-step applies to every token at once, so they still arrive tog
   const group = await controls(page);
   await group.getByRole('button', { name: 'Play' }).click();
   await expect(page.locator(`${SWAP} .dl-token`)).toHaveCount(2);
+  // Paused mid-travel, so a slow machine cannot reach the hold before the change lands.
+  await group.getByRole('button', { name: 'Pause' }).click();
+  await expect(page.locator(`${SWAP} .dl-token`)).toHaveCount(2);
   await group.getByLabel('Speed').selectOption('2');
   await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.ready)));
   const clock = await page.evaluate(() =>
@@ -74,6 +77,7 @@ test('a change mid-step applies to every token at once, so they still arrive tog
   );
   expect(clock.map((c) => c.rate)).toEqual([2, 2]);
   expect(Math.abs((clock[0]?.time ?? 0) - (clock[1]?.time ?? 0))).toBeLessThan(1); // in step
+  await group.getByRole('button', { name: 'Play' }).click();
   await expect(group.locator('.dl-step-count')).toHaveText('Step 2 of 5', { timeout: 3000 });
   // The next step runs at the chosen speed too, in whichever phase it has reached.
   const rates = await page.evaluate(() => document.getAnimations().map((a) => a.playbackRate));
