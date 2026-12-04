@@ -32,4 +32,16 @@ The processor fetches an instruction from memory, decodes it and executes it, th
 
 :::page Software
 The programs a computer runs: **system software** looks after the computer, and **application software** does a job for the user.
+
+A tree inside a page is a chart too:
+
+```tree
+Kinds of software
+- System software
+  - Operating systems
+  - Utility programs
+- Application software
+  - General purpose
+  - Special purpose
+```
 :::

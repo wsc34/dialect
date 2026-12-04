@@ -100,6 +100,20 @@ export class ChartController {
     this.show(this.root, undefined, false);
   }
 
+  /**
+   * Shows the node that opens page `id` (A4-01): the node itself in focus if it has children,
+   * otherwise its parent, so the node is a shown child. Returns its button, if any.
+   */
+  reveal(id: string): HTMLElement | undefined {
+    const find = (n: ChartNode): ChartNode | undefined =>
+      n.page === id ? n : n.children.map(find).find((m) => m !== undefined);
+    const node = find(this.root);
+    if (!node) return undefined;
+    const at = node.children.length > 0 ? node : (node.parent ?? node);
+    if (at !== this.focus) this.show(at, undefined, false);
+    return this.view.querySelector<HTMLElement>(`[data-dl-target="${CSS.escape(id)}"]`) ?? undefined;
+  }
+
   /** Shows `node` in focus. `from` is the element that moves into its place, for the glide. */
   private show(node: ChartNode, from: Element | undefined, announce: boolean): void {
     const before = from?.getBoundingClientRect();

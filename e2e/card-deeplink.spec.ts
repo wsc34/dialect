@@ -36,6 +36,27 @@ test('loading with #page= opens the card; closing it clears the link (FR-32, D-0
   await expect(treeItem(page, '#g-aqa-7517', TITLE)).toBeFocused();
 });
 
+// A4-01: the page's node is in a chart that has not started (off-screen), or is not shown until
+// the chart moves to it (two levels down; a node with children and a page).
+for (const [id, name] of [
+  ['tree-chart_registers', 'Registers'],
+  ['tree-chart_software', 'Software'],
+  [INNER, INNER_TITLE],
+] as const) {
+  test(`after a deep link to ${id}, closing the card returns focus to its node in the chart`, async ({
+    page,
+  }) => {
+    await page.goto(`${GALLERY}#page=${id}`);
+    await expect(page.getByRole('dialog', { name })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const focused = page.locator(':focus');
+    await expect(focused).toHaveClass(/dl-chart-node/);
+    await expect(focused).toHaveAttribute('data-dl-target', id);
+    await expect(focused).toBeInViewport();
+  });
+}
+
 test('after a deep-link load, a card opened on top is one Back away', async ({ page }) => {
   await page.goto(`${GALLERY}#page=${OUTER}`);
   const dialog = page.getByRole('dialog');

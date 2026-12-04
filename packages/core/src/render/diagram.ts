@@ -33,6 +33,19 @@ const n = (v: number): string => String(Math.round(v * 100) / 100);
 const d = (points: readonly Point[]): string =>
   points.map((p, i) => `${i === 0 ? 'M' : 'L'}${n(p.x)} ${n(p.y)}`).join('');
 
+/**
+ * `value` as drawn in a badge on an element `width` wide: cut with "…" so the badge is no wider
+ * than the element (A4-02). The full value is the badge's `<title>`.
+ */
+export function badgeText(value: string, width: number): string {
+  const chars = [...value];
+  const fits = Math.max(
+    1,
+    Math.floor(((width - 2 * BADGE.pad) * UNITS_PER_EM) / (MONO_ADVANCE * BADGE.size)),
+  );
+  return chars.length <= fits ? value : `${chars.slice(0, Math.max(1, fits - 1)).join('')}…`;
+}
+
 export function badgeWidth(value: string): number {
   const chars = [...value].length;
   return Math.max(
@@ -139,11 +152,13 @@ function line(seg: Segment, arrowId: string): string {
 }
 
 function badge(key: string, e: ElementBox, value: string): string {
-  const w = badgeWidth(value);
+  const shown = badgeText(value, e.width);
+  const w = badgeWidth(shown);
   const right = e.x + e.width + BADGE.overhang;
+  const title = shown === value ? '' : `<title>${text(value)}</title>`;
   return (
-    `<g class="dl-badge" data-badge="${attr(key)}">` +
+    `<g class="dl-badge" data-badge="${attr(key)}">${title}` +
     `<rect x="${n(right - w)}" y="${n(e.y - BADGE.height / 2)}" width="${n(w)}" height="${BADGE.height}" rx="4"/>` +
-    `<text x="${n(right - w / 2)}" y="${n(e.y)}">${text(value)}</text></g>`
+    `<text x="${n(right - w / 2)}" y="${n(e.y)}">${text(shown)}</text></g>`
   );
 }

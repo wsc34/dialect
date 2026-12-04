@@ -796,7 +796,7 @@
       "children": [
         {
           "type": "markdown",
-          "source": "The programs a computer runs: **system software** looks after the computer, and **application software** does a job for the user.\n",
+          "source": "The programs a computer runs: **system software** looks after the computer, and **application software** does a job for the user.\n\nA tree inside a page is a chart too:\n\n",
           "span": {
             "start": {
               "line": 34,
@@ -804,9 +804,268 @@
               "offset": 1056
             },
             "end": {
-              "line": 35,
+              "line": 38,
               "column": 1,
-              "offset": 1186
+              "offset": 1225
+            }
+          }
+        },
+        {
+          "type": "tree",
+          "id": "tree1",
+          "layout": "chart",
+          "open": 2,
+          "root": {
+            "id": "tree1.n0",
+            "title": {
+              "source": "Kinds of software",
+              "text": "Kinds of software",
+              "key": "kinds of software",
+              "span": {
+                "start": {
+                  "line": 39,
+                  "column": 1,
+                  "offset": 1233
+                },
+                "end": {
+                  "line": 39,
+                  "column": 18,
+                  "offset": 1250
+                }
+              }
+            },
+            "depth": 0,
+            "children": [
+              {
+                "id": "tree1.n1",
+                "title": {
+                  "source": "System software",
+                  "text": "System software",
+                  "key": "system software",
+                  "span": {
+                    "start": {
+                      "line": 40,
+                      "column": 3,
+                      "offset": 1253
+                    },
+                    "end": {
+                      "line": 40,
+                      "column": 18,
+                      "offset": 1268
+                    }
+                  }
+                },
+                "depth": 1,
+                "children": [
+                  {
+                    "id": "tree1.n2",
+                    "title": {
+                      "source": "Operating systems",
+                      "text": "Operating systems",
+                      "key": "operating systems",
+                      "span": {
+                        "start": {
+                          "line": 41,
+                          "column": 5,
+                          "offset": 1273
+                        },
+                        "end": {
+                          "line": 41,
+                          "column": 22,
+                          "offset": 1290
+                        }
+                      }
+                    },
+                    "depth": 2,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 41,
+                        "column": 3,
+                        "offset": 1271
+                      },
+                      "end": {
+                        "line": 41,
+                        "column": 22,
+                        "offset": 1290
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree1.n3",
+                    "title": {
+                      "source": "Utility programs",
+                      "text": "Utility programs",
+                      "key": "utility programs",
+                      "span": {
+                        "start": {
+                          "line": 42,
+                          "column": 5,
+                          "offset": 1295
+                        },
+                        "end": {
+                          "line": 42,
+                          "column": 21,
+                          "offset": 1311
+                        }
+                      }
+                    },
+                    "depth": 2,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 42,
+                        "column": 3,
+                        "offset": 1293
+                      },
+                      "end": {
+                        "line": 42,
+                        "column": 21,
+                        "offset": 1311
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 40,
+                    "column": 1,
+                    "offset": 1251
+                  },
+                  "end": {
+                    "line": 40,
+                    "column": 18,
+                    "offset": 1268
+                  }
+                }
+              },
+              {
+                "id": "tree1.n4",
+                "title": {
+                  "source": "Application software",
+                  "text": "Application software",
+                  "key": "application software",
+                  "span": {
+                    "start": {
+                      "line": 43,
+                      "column": 3,
+                      "offset": 1314
+                    },
+                    "end": {
+                      "line": 43,
+                      "column": 23,
+                      "offset": 1334
+                    }
+                  }
+                },
+                "depth": 1,
+                "children": [
+                  {
+                    "id": "tree1.n5",
+                    "title": {
+                      "source": "General purpose",
+                      "text": "General purpose",
+                      "key": "general purpose",
+                      "span": {
+                        "start": {
+                          "line": 44,
+                          "column": 5,
+                          "offset": 1339
+                        },
+                        "end": {
+                          "line": 44,
+                          "column": 20,
+                          "offset": 1354
+                        }
+                      }
+                    },
+                    "depth": 2,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 44,
+                        "column": 3,
+                        "offset": 1337
+                      },
+                      "end": {
+                        "line": 44,
+                        "column": 20,
+                        "offset": 1354
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree1.n6",
+                    "title": {
+                      "source": "Special purpose",
+                      "text": "Special purpose",
+                      "key": "special purpose",
+                      "span": {
+                        "start": {
+                          "line": 45,
+                          "column": 5,
+                          "offset": 1359
+                        },
+                        "end": {
+                          "line": 45,
+                          "column": 20,
+                          "offset": 1374
+                        }
+                      }
+                    },
+                    "depth": 2,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 45,
+                        "column": 3,
+                        "offset": 1357
+                      },
+                      "end": {
+                        "line": 45,
+                        "column": 20,
+                        "offset": 1374
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 1,
+                    "offset": 1312
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 23,
+                    "offset": 1334
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 39,
+                "column": 1,
+                "offset": 1233
+              },
+              "end": {
+                "line": 39,
+                "column": 18,
+                "offset": 1250
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 38,
+              "column": 1,
+              "offset": 1225
+            },
+            "end": {
+              "line": 47,
+              "column": 1,
+              "offset": 1379
             }
           }
         }
@@ -818,9 +1077,9 @@
           "offset": 1039
         },
         "end": {
-          "line": 36,
+          "line": 48,
           "column": 1,
-          "offset": 1190
+          "offset": 1383
         }
       }
     }

@@ -159,3 +159,26 @@ test('prints as the full nested list (FR-92)', async ({ page }) => {
   await expect(host.locator('> .dl-tree')).toBeVisible();
   await expect(host.locator('> .dl-tree li')).toHaveCount(17);
 });
+
+test('a chart inside a card is one tab stop (A4-03)', async ({ page }) => {
+  const host = await chart(page, CHART);
+  await node(host, 'Software, 2 inside').click();
+  await host.locator('.dl-chart-current').click();
+  const dialog = page.getByRole('dialog', { name: 'Software' });
+  await expect(dialog).toBeVisible();
+  const inner = dialog.locator('dl-tree');
+  await expect(inner).toHaveAttribute('data-dl-ready', '');
+  await expect(inner.locator('.dl-chart-view button')).toHaveCount(2);
+  // Tab from the title: Close, the card body, then the chart's single stop, then round again.
+  const stops: string[] = [];
+  for (let k = 0; k < 4; k++) {
+    await page.keyboard.press('Tab');
+    stops.push(
+      await page.evaluate(
+        () => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.className ?? '',
+      ),
+    );
+  }
+  expect(stops.filter((s) => s.includes('inside'))).toEqual(['System software, 2 inside']);
+  await expectAccessible(page, 'dialog.dl-card');
+});

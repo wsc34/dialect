@@ -30,6 +30,14 @@ const isSheet = (): boolean => (sheetQuery ??= matchMedia('(max-width: 639.98px)
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
+/** A tree that has not started: its static list will be replaced or restyled when it does. */
+const UNSTARTED = 'dl-tree:not([data-dl-ready])';
+
+/** A tree host that can start and show its node for a page (elements.ts, A4-01). */
+interface Revealer {
+  reveal(id: string): HTMLElement | undefined;
+}
+
 /** Where a card page's content is held: a template's fragment, or a section inside one. */
 interface CardSource {
   readonly id: string;
@@ -251,6 +259,21 @@ class CardManager {
     return all.find((el) => el.checkVisibility()) ?? all[0];
   }
 
+  /**
+   * A shown node for page `id`, to return focus to (A4-01). A tree that has not started yet, or
+   * a chart whose node is not in view, is asked to start and show it; failing that, the first
+   * node or link for the page.
+   */
+  private reveal(id: string): HTMLElement | undefined {
+    const shown = this.nodeFor(id);
+    if (shown?.checkVisibility() && !shown.closest(UNSTARTED)) return shown;
+    for (const host of this.doc.querySelectorAll<HTMLElement & Partial<Revealer>>('dl-tree')) {
+      const node = host.reveal?.(id);
+      if (node) return node;
+    }
+    return shown;
+  }
+
   /** Shows page `id` as the top card: opening, stacking or going back as needed. */
   private apply(id: string): void {
     const { dialog } = this.build();
@@ -303,13 +326,13 @@ class CardManager {
     parts.head.querySelector('.dl-card-title')?.remove();
     let trigger = this.trigger;
     this.trigger = undefined;
-    // The node may have been rebuilt or hidden while the card was open (a chart that started
-    // after a deep-link load): return focus to the one now shown for the same page.
+    // The node may have been rebuilt or hidden while the card was open, or belong to a tree that
+    // has not started (a deep-link load): return focus to the one shown for the page (A4-01).
     const target =
       trigger?.dataset['dlTarget'] ??
       (trigger instanceof HTMLAnchorElement ? decodeFragment(trigger.hash.slice(1)) : undefined);
-    if (target !== undefined && !(trigger?.isConnected && trigger.checkVisibility()))
-      trigger = this.nodeFor(target);
+    const settled = trigger?.isConnected && trigger.checkVisibility() && !trigger.closest(UNSTARTED);
+    if (target !== undefined && !settled) trigger = this.reveal(target);
     if (trigger?.isConnected) trigger.focus();
   }
 
@@ -506,8 +529,9 @@ class CardManager {
     // never escapes (WebKit's Option+Tab did) and links are reachable in every engine.
     dialog.addEventListener('keydown', (event) => {
       if (event.key !== 'Tab' || event.ctrlKey || event.metaKey) return;
+      // A control taken out of the tab order (a tree chart's roving tab stop) is skipped (A4-03).
       const items = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-        (el) => el.getClientRects().length > 0 && !el.closest('[inert], [hidden]'),
+        (el) => el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.closest('[inert], [hidden]'),
       );
       if (items.length === 0) return;
       event.preventDefault();

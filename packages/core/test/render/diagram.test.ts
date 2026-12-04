@@ -104,6 +104,28 @@ describe('diagram SVG', () => {
     expect(new Set(ids).size).toBe(4);
   });
 
+  it("cuts a long value to its element's width, keeping the full value as a title (A4-02)", () => {
+    const src = [
+      '```diagram id=x',
+      'box CPU: PC',
+      '```',
+      '```animation for=x',
+      'start: PC = "a very long value that is wider than its box"',
+      '1: PC -> CPU',
+      '```',
+    ].join('\n');
+    const s = svgOf(compile(src, host).html).join('');
+    const badge =
+      /<g class="dl-badge"[^>]*><title>([^<]*)<\/title><rect x="([\d.-]+)"[^>]*width="([\d.]+)"[\s\S]*?<text[^>]*>([^<]*)<\/text>/.exec(
+        s,
+      );
+    expect(badge?.[1]).toBe('a very long value that is wider than its box');
+    expect(badge?.[4]).toMatch(/…$/);
+    expect(Number(badge?.[2])).toBeGreaterThanOrEqual(0);
+    const pc = /<g class="dl-element[^"]*" data-element="pc"><rect x="([\d.]+)"[^>]*width="([\d.]+)"/.exec(s);
+    expect(Number(badge?.[3])).toBeLessThanOrEqual(Number(pc?.[2]));
+  });
+
   it('sizes a badge to its value in the mono face, with a minimum', () => {
     expect(badgeWidth('0')).toBe(BADGE.minWidth);
     expect(badgeWidth('LDA 25')).toBe(Math.ceil(6 * 0.632 * 12) + 2 * BADGE.pad);

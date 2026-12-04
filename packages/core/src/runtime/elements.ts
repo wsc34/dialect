@@ -58,12 +58,27 @@ abstract class DialectElement extends HTMLElement implements Upgradable {
  * (3.2.x, tree.ts). Without JavaScript the static list is fully expanded (FR-93).
  */
 class DlTree extends DialectElement {
+  private chart: ChartController | undefined;
+
   protected enhance(): void {
     const list = this.querySelector<HTMLUListElement>(':scope > .dl-tree > ul');
     if (!list) return;
     if (this.dataset['layout'] === 'outline')
       new TreeController(this, list).start(this.dataset['open'] ?? '2');
-    else new ChartController(this, list).start();
+    else (this.chart = new ChartController(this, list)).start();
+  }
+
+  /**
+   * Starts the tree if it has not, and returns its shown node that opens page `id`: a chart
+   * moves to show it (A4-01). Used by cards to return focus after a deep-linked card closes.
+   */
+  reveal(id: string): HTMLElement | undefined {
+    if (!this.querySelector(`[data-dl-target="${CSS.escape(id)}"], a[href="#${CSS.escape(id)}"]`))
+      return undefined;
+    this.upgradeNow();
+    if (this.chart) return this.chart.reveal(id);
+    const row = this.querySelector<HTMLElement>(`[data-dl-target="${CSS.escape(id)}"]`);
+    return row?.checkVisibility() ? row : undefined;
   }
 }
 

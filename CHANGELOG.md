@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- M4 remediation: closing a card opened from a `#page=` link returns focus to the page's node in the tree chart, starting the chart or moving it to the node if needed (A4-01); a tree chart inside a card is one tab stop (A4-03); wires that go over the top run clear of value badges, and a long value is cut with "…" at its element's width, with the full value as a tooltip (A4-02).
 - M3 remediation: tables keep their alignment and styles when embedded without the `.dl-document` wrapper; the focus ring and the prose line length follow a forced theme; printing with a card open no longer duplicates an id; a table is a tab stop only while it scrolls; empty table cells never become headers, and table labels are capped; a malformed link fragment cannot stop a tree from upgrading.
 - The card icon after a short tree label no longer sits apart from the text, and a collapsed page section uses the tree's chevron instead of the browser's marker (design review, WBS 4.4.1).
 - M2 audit remediation: selecting text in a card and releasing over the backdrop no longer closes the card (A2-01); the tree chevron is a 24 px target, 44 px on touch screens (A2-02); a card page the runtime fails to take stays visible inline (A2-03); ordinary `#<page id>` links and fragments open the page's card (A2-04). Tree rows lose a stray 2 px gap below each row.

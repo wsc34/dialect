@@ -45,6 +45,11 @@ export const BUS = {
 } as const;
 
 const L = PLACE.lane;
+/**
+ * Lanes left free between an element's top and the first over-the-top lane, so a value badge
+ * (which overhangs the top by 8.5 px) never covers a wire (A4-02): the first lane is 16 px up.
+ */
+const OVER_CLEAR = 1;
 const TWO_WAY = ' ⇄';
 
 type Edge = 'top' | 'bottom';
@@ -347,7 +352,7 @@ function route(
       const xa = portX.get(`${link.from}\n${link.id}`) as number;
       const xb = portX.get(`${link.to}\n${link.id}`) as number;
       const k = channels.take(laneKey('above', plan.owner, plan.row), Math.min(xa, xb), Math.max(xa, xb));
-      const y = (grid.rowTop[plan.row] as number) - L * (k + 1);
+      const y = (grid.rowTop[plan.row] as number) - L * (k + 1 + OVER_CLEAR);
       addWire(link, [
         { x: xa, y: A.y },
         { x: xa, y },
@@ -516,7 +521,9 @@ function route(
   }
 
   const counts: Counts = { lanes: new Map(), ports: new Map() };
-  for (const k of channels.keys()) counts.lanes.set(k, channels.count(k));
+  for (const k of channels.keys()) {
+    counts.lanes.set(k, channels.count(k) + (k.startsWith('above\n') ? OVER_CLEAR : 0));
+  }
   for (const [k, n] of portCount) if (n > 0) counts.ports.set(k, n);
 
   return {
