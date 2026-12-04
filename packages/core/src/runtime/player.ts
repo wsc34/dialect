@@ -14,7 +14,8 @@
  * 4. **Hold.** An empty animation keeps the step's clock running for the hold, so pausing and
  *    the playback rate apply to it like the travel. Then the rings go.
  *
- * An empty step (no tokens) holds for travel plus hold (FR-60). Pausing pauses whichever phase
+ * An empty step (no tokens) holds for travel plus hold (FR-60). Under reduced motion every step
+ * does that, showing its new state at once (FR-69, WBS 6.2.5). Pausing pauses whichever phase
  * is running; `reset` cancels it and writes the start state at once (D-029).
  *
  * CSP-safe: elements are built with `createElementNS` and `textContent`; positions are
@@ -237,6 +238,19 @@ export class Player {
     this.events.onStep?.(index, step.caption);
     this.mark(step.highlights, HIGHLIGHTED);
 
+    // Reduced motion (FR-69): nothing travels. The new state and the rings show at once, and
+    // the step still lasts travel plus hold, so captions keep their rhythm.
+    if (reducedMotion()) {
+      this.write(step.after);
+      this.mark(
+        step.tokens.map((t) => t.to),
+        ARRIVED,
+      );
+      await this.phase([this.wait(this.timing.travel + this.timing.hold)]);
+      this.unmark();
+      return;
+    }
+
     // Travel: one clock for every token (FR-65).
     const travel = step.tokens.filter((t) => t.points.length >= 2).map((t) => this.move(this.pill(t), t));
     await this.phase(travel.length ? travel : [this.wait(this.timing.travel)]);
@@ -338,6 +352,11 @@ export class Player {
     for (const el of this.marked) el.classList.remove(HIGHLIGHTED, ARRIVED);
     this.marked.clear();
   }
+}
+
+/** Read at each step, so a change of the setting applies from the next step. */
+function reducedMotion(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /** A value badge, as the renderer draws it (render/diagram.ts). */
