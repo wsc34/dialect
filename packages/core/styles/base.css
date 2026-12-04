@@ -57,6 +57,9 @@ dl-animation {
    when the table is too wide. A shade at either edge shows there is more to see: the paper
    covers scroll with the table and hide the shade once that edge is reached. */
 .dl-table {
+  /* As wide as its table, up to the column: a group wider than a table that fits would show the
+     right edge's scroll shade with nothing to scroll. */
+  width: fit-content;
   max-width: 100%;
   margin: var(--dl-space-4) 0;
   overflow-x: auto;

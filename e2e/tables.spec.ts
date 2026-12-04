@@ -92,3 +92,22 @@ test('a table embedded without the .dl-document wrapper keeps its alignment and 
   );
   await expectAccessible(page);
 });
+
+test('a table that fits has no scroll shade: its group is no wider than the table', async ({
+  page,
+  guard,
+}) => {
+  void guard;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/demo/index.html');
+  const sizes = await page.locator('.dl-table').evaluateAll((groups) =>
+    groups.map((g) => ({
+      group: g.clientWidth,
+      table: Math.round(g.querySelector('table')?.getBoundingClientRect().width ?? 0),
+      overflows: g.scrollWidth > g.clientWidth + 1,
+    })),
+  );
+  for (const s of sizes.filter((x) => !x.overflows))
+    expect(Math.abs(s.group - s.table)).toBeLessThanOrEqual(1);
+  expect(sizes.some((x) => !x.overflows)).toBe(true);
+});
