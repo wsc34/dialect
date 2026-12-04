@@ -11,6 +11,7 @@
 import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
 import { ChartController } from './chart.js';
+import { DiagramAnimations } from './animations.js';
 import { Controls } from './controls.js';
 import { Player, readTimeline } from './player.js';
 import { TreeController } from './tree.js';
@@ -142,13 +143,8 @@ class DlAnimation extends DialectElement {
     const name = this.querySelector('.dl-animation-name')?.textContent ?? 'Animation';
     const controls = new Controls(this.ownerDocument, name, player);
     hooks.update = () => controls.update();
-    figure.append(controls.root);
-    // Clicking the drawing plays or pauses (FR-66): the first animation bound to it.
-    const scroll = figure.querySelector<HTMLElement>('.dl-diagram-scroll');
-    if (scroll && !scroll.hasAttribute('data-dl-plays')) {
-      scroll.setAttribute('data-dl-plays', '');
-      scroll.addEventListener('click', () => controls.playOrPause());
-    }
+    // Under the drawing, with a tab per animation when there are several (FR-61).
+    DiagramAnimations.of(figure as HTMLElement).add({ host: this, name, player, controls });
     this.player = player;
     // The static step list gives way to the controls on screen (print keeps it, 6.3.1); the
     // whole block too, unless it holds more (the not-understood lines, FR-18).

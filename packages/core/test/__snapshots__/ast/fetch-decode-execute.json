@@ -1,0 +1,1562 @@
+{
+  "file": "fetch-decode-execute.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Fetch, decode and execute\n\nOne diagram can have several animations. Each gets its own tab with its own controls, and each starts from its own `start:` state. Here the same CPU shows the fetch of an instruction, and then its execution.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 238
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "fde",
+      "layout": "bus",
+      "title": "CPU and main memory",
+      "elements": [
+        {
+          "name": {
+            "text": "CPU",
+            "key": "cpu",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 288
+              },
+              "end": {
+                "line": 6,
+                "column": 8,
+                "offset": 291
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "CU",
+            "key": "cu",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 10,
+                "offset": 293
+              },
+              "end": {
+                "line": 6,
+                "column": 12,
+                "offset": 295
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 14,
+                "offset": 297
+              },
+              "end": {
+                "line": 6,
+                "column": 16,
+                "offset": 299
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 18,
+                "offset": 301
+              },
+              "end": {
+                "line": 6,
+                "column": 21,
+                "offset": 304
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 23,
+                "offset": 306
+              },
+              "end": {
+                "line": 6,
+                "column": 26,
+                "offset": 309
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 28,
+                "offset": 311
+              },
+              "end": {
+                "line": 6,
+                "column": 31,
+                "offset": 314
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 33,
+                "offset": 316
+              },
+              "end": {
+                "line": 6,
+                "column": 36,
+                "offset": 319
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "Main Memory",
+            "key": "main memory",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 324
+              },
+              "end": {
+                "line": 7,
+                "column": 16,
+                "offset": 335
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 6,
+                "offset": 341
+              },
+              "end": {
+                "line": 8,
+                "column": 8,
+                "offset": 343
+              }
+            }
+          },
+          "to": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 12,
+                "offset": 347
+              },
+              "end": {
+                "line": 8,
+                "column": 15,
+                "offset": 350
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 8,
+              "column": 6,
+              "offset": 341
+            },
+            "end": {
+              "line": 8,
+              "column": 15,
+              "offset": 350
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 6,
+                "offset": 356
+              },
+              "end": {
+                "line": 9,
+                "column": 9,
+                "offset": 359
+              }
+            }
+          },
+          "to": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 13,
+                "offset": 363
+              },
+              "end": {
+                "line": 9,
+                "column": 16,
+                "offset": 366
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 9,
+              "column": 6,
+              "offset": 356
+            },
+            "end": {
+              "line": 9,
+              "column": 16,
+              "offset": 366
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 6,
+                "offset": 372
+              },
+              "end": {
+                "line": 10,
+                "column": 9,
+                "offset": 375
+              }
+            }
+          },
+          "to": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 13,
+                "offset": 379
+              },
+              "end": {
+                "line": 10,
+                "column": 16,
+                "offset": 382
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 6,
+              "offset": 372
+            },
+            "end": {
+              "line": 10,
+              "column": 16,
+              "offset": 382
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 6,
+                "offset": 388
+              },
+              "end": {
+                "line": 11,
+                "column": 9,
+                "offset": 391
+              }
+            }
+          },
+          "to": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 13,
+                "offset": 395
+              },
+              "end": {
+                "line": 11,
+                "column": 16,
+                "offset": 398
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 6,
+              "offset": 388
+            },
+            "end": {
+              "line": 11,
+              "column": 16,
+              "offset": 398
+            }
+          }
+        }
+      ],
+      "buses": [
+        {
+          "label": {
+            "text": "address",
+            "key": "address",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 5,
+                "offset": 403
+              },
+              "end": {
+                "line": 12,
+                "column": 12,
+                "offset": 410
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 12,
+                    "column": 14,
+                    "offset": 412
+                  },
+                  "end": {
+                    "line": 12,
+                    "column": 17,
+                    "offset": 415
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 12,
+                    "column": 21,
+                    "offset": 419
+                  },
+                  "end": {
+                    "line": 12,
+                    "column": 32,
+                    "offset": 430
+                  }
+                }
+              },
+              "direction": "->",
+              "span": {
+                "start": {
+                  "line": 12,
+                  "column": 14,
+                  "offset": 412
+                },
+                "end": {
+                  "line": 12,
+                  "column": 32,
+                  "offset": 430
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "text": "data",
+            "key": "data",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 5,
+                "offset": 435
+              },
+              "end": {
+                "line": 13,
+                "column": 9,
+                "offset": 439
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 13,
+                    "column": 11,
+                    "offset": 441
+                  },
+                  "end": {
+                    "line": 13,
+                    "column": 14,
+                    "offset": 444
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 13,
+                    "column": 19,
+                    "offset": 449
+                  },
+                  "end": {
+                    "line": 13,
+                    "column": 30,
+                    "offset": 460
+                  }
+                }
+              },
+              "direction": "<->",
+              "span": {
+                "start": {
+                  "line": 13,
+                  "column": 11,
+                  "offset": 441
+                },
+                "end": {
+                  "line": 13,
+                  "column": 30,
+                  "offset": 460
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "text": "control",
+            "key": "control",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 5,
+                "offset": 465
+              },
+              "end": {
+                "line": 14,
+                "column": 12,
+                "offset": 472
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "CU",
+                "key": "cu",
+                "span": {
+                  "start": {
+                    "line": 14,
+                    "column": 14,
+                    "offset": 474
+                  },
+                  "end": {
+                    "line": 14,
+                    "column": 16,
+                    "offset": 476
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 14,
+                    "column": 21,
+                    "offset": 481
+                  },
+                  "end": {
+                    "line": 14,
+                    "column": 32,
+                    "offset": 492
+                  }
+                }
+              },
+              "direction": "<->",
+              "span": {
+                "start": {
+                  "line": 14,
+                  "column": 14,
+                  "offset": 474
+                },
+                "end": {
+                  "line": 14,
+                  "column": 32,
+                  "offset": 492
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 238
+        },
+        "end": {
+          "line": 16,
+          "column": 1,
+          "offset": 497
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nThe control signal `read` is written with `~>`: it travels with the address but does not compete with it for a value.\n\n",
+      "span": {
+        "start": {
+          "line": 16,
+          "column": 1,
+          "offset": 497
+        },
+        "end": {
+          "line": 19,
+          "column": 1,
+          "offset": 617
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "fde",
+      "name": "Fetch",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 8,
+                "offset": 658
+              },
+              "end": {
+                "line": 20,
+                "column": 10,
+                "offset": 660
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "0",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 13,
+                "offset": 663
+              },
+              "end": {
+                "line": 20,
+                "column": 14,
+                "offset": 664
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 8,
+              "offset": 658
+            },
+            "end": {
+              "line": 20,
+              "column": 14,
+              "offset": 664
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "PC",
+                "key": "pc",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 4,
+                    "offset": 668
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 6,
+                    "offset": 670
+                  }
+                }
+              },
+              "to": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 10,
+                    "offset": 674
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 13,
+                    "offset": 677
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 4,
+                  "offset": 668
+                },
+                "end": {
+                  "line": 21,
+                  "column": 13,
+                  "offset": 677
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 21,
+              "column": 1,
+              "offset": 665
+            },
+            "end": {
+              "line": 21,
+              "column": 13,
+              "offset": 677
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 4,
+                    "offset": 681
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 7,
+                    "offset": 684
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 11,
+                    "offset": 688
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 22,
+                    "offset": 699
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 22,
+                  "column": 4,
+                  "offset": 681
+                },
+                "end": {
+                  "line": 22,
+                  "column": 22,
+                  "offset": 699
+                }
+              }
+            },
+            {
+              "kind": "signal",
+              "what": {
+                "kind": "label",
+                "text": "read",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 24,
+                    "offset": 701
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 30,
+                    "offset": 707
+                  }
+                }
+              },
+              "from": {
+                "text": "CU",
+                "key": "cu",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 32,
+                    "offset": 709
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 34,
+                    "offset": 711
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 38,
+                    "offset": 715
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 49,
+                    "offset": 726
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 22,
+                  "column": 24,
+                  "offset": 701
+                },
+                "end": {
+                  "line": 22,
+                  "column": 49,
+                  "offset": 726
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 22,
+              "column": 1,
+              "offset": 678
+            },
+            "end": {
+              "line": 22,
+              "column": 49,
+              "offset": 726
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "LDA 5",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 4,
+                    "offset": 730
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 11,
+                    "offset": 737
+                  }
+                }
+              },
+              "from": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 13,
+                    "offset": 739
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 24,
+                    "offset": 750
+                  }
+                }
+              },
+              "to": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 28,
+                    "offset": 754
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 31,
+                    "offset": 757
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 23,
+                  "column": 4,
+                  "offset": 730
+                },
+                "end": {
+                  "line": 23,
+                  "column": 31,
+                  "offset": 757
+                }
+              }
+            },
+            {
+              "kind": "set",
+              "assignment": {
+                "target": {
+                  "text": "PC",
+                  "key": "pc",
+                  "span": {
+                    "start": {
+                      "line": 23,
+                      "column": 37,
+                      "offset": 763
+                    },
+                    "end": {
+                      "line": 23,
+                      "column": 39,
+                      "offset": 765
+                    }
+                  }
+                },
+                "value": {
+                  "kind": "label",
+                  "text": "1",
+                  "span": {
+                    "start": {
+                      "line": 23,
+                      "column": 42,
+                      "offset": 768
+                    },
+                    "end": {
+                      "line": 23,
+                      "column": 43,
+                      "offset": 769
+                    }
+                  }
+                },
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 37,
+                    "offset": 763
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 43,
+                    "offset": 769
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 23,
+                  "column": 33,
+                  "offset": 759
+                },
+                "end": {
+                  "line": 23,
+                  "column": 43,
+                  "offset": 769
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 23,
+              "column": 1,
+              "offset": 727
+            },
+            "end": {
+              "line": 23,
+              "column": 43,
+              "offset": 769
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 4,
+                    "offset": 773
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 7,
+                    "offset": 776
+                  }
+                }
+              },
+              "to": {
+                "text": "CIR",
+                "key": "cir",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 11,
+                    "offset": 780
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 14,
+                    "offset": 783
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 24,
+                  "column": 4,
+                  "offset": 773
+                },
+                "end": {
+                  "line": 24,
+                  "column": 14,
+                  "offset": 783
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 24,
+              "column": 1,
+              "offset": 770
+            },
+            "end": {
+              "line": 24,
+              "column": 14,
+              "offset": 783
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 1,
+          "offset": 617
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 788
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 26,
+          "column": 1,
+          "offset": 788
+        },
+        "end": {
+          "line": 27,
+          "column": 1,
+          "offset": 789
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation1",
+      "target": "fde",
+      "name": "Execute LDA 5",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 28,
+                "column": 8,
+                "offset": 838
+              },
+              "end": {
+                "line": 28,
+                "column": 10,
+                "offset": 840
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "1",
+            "span": {
+              "start": {
+                "line": 28,
+                "column": 13,
+                "offset": 843
+              },
+              "end": {
+                "line": 28,
+                "column": 14,
+                "offset": 844
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 28,
+              "column": 8,
+              "offset": 838
+            },
+            "end": {
+              "line": 28,
+              "column": 14,
+              "offset": 844
+            }
+          }
+        },
+        {
+          "target": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 28,
+                "column": 16,
+                "offset": 846
+              },
+              "end": {
+                "line": 28,
+                "column": 19,
+                "offset": 849
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "LDA 5",
+            "span": {
+              "start": {
+                "line": 28,
+                "column": 22,
+                "offset": 852
+              },
+              "end": {
+                "line": 28,
+                "column": 29,
+                "offset": 859
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 28,
+              "column": 16,
+              "offset": 846
+            },
+            "end": {
+              "line": 28,
+              "column": 29,
+              "offset": 859
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "5",
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 4,
+                    "offset": 863
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 7,
+                    "offset": 866
+                  }
+                }
+              },
+              "from": {
+                "text": "CIR",
+                "key": "cir",
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 9,
+                    "offset": 868
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 12,
+                    "offset": 871
+                  }
+                }
+              },
+              "to": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 29,
+                    "column": 16,
+                    "offset": 875
+                  },
+                  "end": {
+                    "line": 29,
+                    "column": 19,
+                    "offset": 878
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 29,
+                  "column": 4,
+                  "offset": 863
+                },
+                "end": {
+                  "line": 29,
+                  "column": 19,
+                  "offset": 878
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 29,
+              "column": 1,
+              "offset": 860
+            },
+            "end": {
+              "line": 29,
+              "column": 19,
+              "offset": 878
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 4,
+                    "offset": 882
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 7,
+                    "offset": 885
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 11,
+                    "offset": 889
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 22,
+                    "offset": 900
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 30,
+                  "column": 4,
+                  "offset": 882
+                },
+                "end": {
+                  "line": 30,
+                  "column": 22,
+                  "offset": 900
+                }
+              }
+            },
+            {
+              "kind": "signal",
+              "what": {
+                "kind": "label",
+                "text": "read",
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 24,
+                    "offset": 902
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 30,
+                    "offset": 908
+                  }
+                }
+              },
+              "from": {
+                "text": "CU",
+                "key": "cu",
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 32,
+                    "offset": 910
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 34,
+                    "offset": 912
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 30,
+                    "column": 38,
+                    "offset": 916
+                  },
+                  "end": {
+                    "line": 30,
+                    "column": 49,
+                    "offset": 927
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 30,
+                  "column": 24,
+                  "offset": 902
+                },
+                "end": {
+                  "line": 30,
+                  "column": 49,
+                  "offset": 927
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 30,
+              "column": 1,
+              "offset": 879
+            },
+            "end": {
+              "line": 30,
+              "column": 49,
+              "offset": 927
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "7",
+                "span": {
+                  "start": {
+                    "line": 31,
+                    "column": 4,
+                    "offset": 931
+                  },
+                  "end": {
+                    "line": 31,
+                    "column": 7,
+                    "offset": 934
+                  }
+                }
+              },
+              "from": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 31,
+                    "column": 9,
+                    "offset": 936
+                  },
+                  "end": {
+                    "line": 31,
+                    "column": 20,
+                    "offset": 947
+                  }
+                }
+              },
+              "to": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 31,
+                    "column": 24,
+                    "offset": 951
+                  },
+                  "end": {
+                    "line": 31,
+                    "column": 27,
+                    "offset": 954
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 31,
+                  "column": 4,
+                  "offset": 931
+                },
+                "end": {
+                  "line": 31,
+                  "column": 27,
+                  "offset": 954
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 31,
+              "column": 1,
+              "offset": 928
+            },
+            "end": {
+              "line": 31,
+              "column": 27,
+              "offset": 954
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 32,
+                    "column": 4,
+                    "offset": 958
+                  },
+                  "end": {
+                    "line": 32,
+                    "column": 7,
+                    "offset": 961
+                  }
+                }
+              },
+              "to": {
+                "text": "ACC",
+                "key": "acc",
+                "span": {
+                  "start": {
+                    "line": 32,
+                    "column": 11,
+                    "offset": 965
+                  },
+                  "end": {
+                    "line": 32,
+                    "column": 14,
+                    "offset": 968
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 32,
+                  "column": 4,
+                  "offset": 958
+                },
+                "end": {
+                  "line": 32,
+                  "column": 14,
+                  "offset": 968
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 1,
+              "offset": 955
+            },
+            "end": {
+              "line": 32,
+              "column": 14,
+              "offset": 968
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 27,
+          "column": 1,
+          "offset": 789
+        },
+        "end": {
+          "line": 34,
+          "column": 1,
+          "offset": 973
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

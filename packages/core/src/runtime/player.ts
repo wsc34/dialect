@@ -161,6 +161,12 @@ export class Player {
     this.changed();
   }
 
+  /** Stops whatever runs, leaving the drawing to another animation of the diagram (FR-61). */
+  halt(): void {
+    this.stop();
+    this.changed();
+  }
+
   /** Back to the start state at once, without playing (D-029). */
   reset(): void {
     this.stop();
