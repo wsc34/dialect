@@ -10,6 +10,8 @@ const SWAP = '#g-animation-state';
 /** Current times of every animation, read twice a moment apart. */
 async function advancing(page: Page): Promise<boolean> {
   const times = () => page.evaluate(() => document.getAnimations().map((a) => Number(a.currentTime)));
+  // A pause lands on the next frame (Chromium): wait for any pending one first.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.ready)));
   const before = await times();
   await page.waitForTimeout(300);
   const after = await times();
@@ -24,17 +26,20 @@ test('scrolling the diagram away pauses it; scrolling back does not resume it (F
   await page.goto('/demo/index.html');
   await page.locator(`${SWAP} dl-diagram`).scrollIntoViewIfNeeded();
   const group = page.locator(SWAP).getByRole('group', { name: 'Swap and conflicts' });
+  // Half speed gives a slow machine time to scroll away while the step still runs.
+  await group.getByLabel('Speed').selectOption('0.5');
   await group.getByRole('button', { name: 'Play' }).click();
   await expect(page.locator(`${SWAP} .dl-token`)).toHaveCount(2);
   expect(await advancing(page)).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0)); // the gallery's top: the swap is far below
   await expect(group.getByRole('button', { name: 'Play' })).toHaveCount(1, { timeout: 3000 });
   expect(await advancing(page)).toBe(false);
+  const held = await group.locator('.dl-step-count').textContent();
   await page.locator(`${SWAP} dl-diagram`).scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   expect(await advancing(page)).toBe(false);
   await expect(group.getByRole('button', { name: 'Play' })).toBeVisible();
-  await expect(page.locator(`${SWAP} .dl-token`)).toHaveCount(2); // held mid-step
+  await expect(group.locator('.dl-step-count')).toHaveText(held ?? ''); // held where it was
   await group.getByRole('button', { name: 'Play' }).click(); // resumes when asked
   expect(await advancing(page)).toBe(true);
 });

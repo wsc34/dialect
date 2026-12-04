@@ -42,6 +42,14 @@ test('under reduced motion a step changes at once, rings, and still lasts the st
   await page.goto('/demo/index.html');
   await page.locator(`${SWAP} dl-diagram`).scrollIntoViewIfNeeded();
   const group = page.locator(SWAP).getByRole('group', { name: 'Swap and conflicts' });
+  // When each step starts, by the page's clock (not the test's, which a slow machine stretches).
+  await group.locator('.dl-step-count').evaluate((count) => {
+    const starts: Record<string, number> = {};
+    (window as unknown as { starts: Record<string, number> }).starts = starts;
+    new MutationObserver(() => {
+      starts[count.textContent ?? ''] ??= performance.now();
+    }).observe(count, { childList: true, characterData: true, subtree: true });
+  });
   await group.getByRole('button', { name: 'Play' }).click();
   // At once: the swapped values and the static ring, with no pill and nothing moving.
   await expect(page.locator(`${SWAP} .dl-arrived`)).toHaveCount(2);
@@ -49,13 +57,14 @@ test('under reduced motion a step changes at once, rings, and still lasts the st
   await expect(page.locator(`${SWAP} .dl-token`)).toHaveCount(0);
   expect(await moving(page)).toBe(0);
   await expect(group.locator('.dl-live')).toHaveText('Step 1: 3 moves R1 → R2; 8 moves R2 → R1');
-  // The step still takes its time (900 + 300 ms): half a second on, it is still step 1.
-  await page.waitForTimeout(500);
-  await expect(group.locator('.dl-step-count')).toHaveText('Step 1 of 5');
-  await expect(page.locator(`${SWAP} .dl-arrived`)).toHaveCount(2);
-  // And it keeps going, step by step, with nothing moving.
-  await expect(group.locator('.dl-step-count')).toHaveText('Step 2 of 5', { timeout: 3000 });
+  // And it keeps going, step by step, with nothing moving, each step taking its time (900 + 300 ms).
+  await expect(group.locator('.dl-step-count')).toHaveText('Step 2 of 5', { timeout: 5000 });
   expect(await moving(page)).toBe(0);
+  const step1 = await page.evaluate(() => {
+    const s = (window as unknown as { starts: Record<string, number> }).starts;
+    return (s['Step 2 of 5'] ?? 0) - (s['Step 1 of 5'] ?? 0);
+  });
+  expect(step1).toBeGreaterThanOrEqual(1140);
   await finishAll(page);
   expect(await badges(page)).toEqual({ r1: '8', r2: '0' }); // the same end as with motion
   await expect(group.getByRole('button', { name: 'Replay' })).toBeVisible();
