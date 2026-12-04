@@ -329,8 +329,8 @@ dl-tree[data-layout='chart'][data-dl-ready] > .dl-tree {
 .dl-chart-tap,
 .dl-chart-rail {
   fill: none;
-  /* The outline's guide colour: lines are structure, not content. */
-  stroke: var(--dl-line);
+  /* 3:1, like diagram wires (DR4-02, D-107): low-vision readers follow these lines too. */
+  stroke: var(--dl-stroke);
   stroke-width: var(--dl-stroke-wire);
 }
 .dl-chart-rail {
@@ -796,6 +796,14 @@ html:has(dialog.dl-card[open]) {
   text-anchor: end;
   fill: var(--dl-bus);
 }
+/* The two-way mark after a bus label (D-107): drawn, so no font is needed. */
+.dl-bus-mark {
+  fill: none;
+  stroke: var(--dl-bus);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .dl-badge > rect {
   fill: var(--dl-surface);
   stroke: var(--dl-stroke);
@@ -849,7 +857,8 @@ html:has(dialog.dl-card[open]) {
   .dl-badge > rect,
   .dl-wire,
   .dl-bus-rail,
-  .dl-bus-tap {
+  .dl-bus-tap,
+  .dl-bus-mark {
     stroke: CanvasText;
   }
   .dl-diagram-svg text,

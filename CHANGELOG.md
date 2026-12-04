@@ -16,6 +16,8 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Changed
+- Two-way buses show a drawn two-way mark after their label instead of the ⇄ character, which no bundled font has (D-107).
+- Tree chart connector lines are darker, at 3:1 contrast like diagram wires (DR4-02, D-107).
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added

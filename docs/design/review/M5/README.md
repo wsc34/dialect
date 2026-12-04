@@ -17,7 +17,7 @@ New in M5: the animation player, its controls, tabs for several animations on on
 | Without JavaScript | [animation-no-js](animation-no-js.png) | | The start-state drawing, then the animation's name, start values and numbered steps, each with the values that move and what the step leaves (D-105). |
 | Print | [animation-print](animation-print.png) | | The first animation's start state (D-106), the step list, no controls. |
 
-The M3 and M4 components are regenerated alongside and are unchanged, apart from the reference card, which now shows the playback controls under its diagram.
+The M3 and M4 components are regenerated alongside. Changed since M4: the reference card shows the playback controls under its diagram; the two-way mark on bus labels is drawn (see `bus-layout-*`, D-107); tree chart connectors are darker, at 3:1 (`tree-chart-*`, DR4-02).
 
 ## Observations
 

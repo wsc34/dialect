@@ -5,7 +5,7 @@
  * - **Buses** are horizontal rails below everything, in declared order. Each element on a bus
  *   drops a vertical tap onto its rail, from a point on its bottom edge; taps are spread along
  *   the edge in rail order. A one-way bus has an arrowhead where a tap meets a destination; a
- *   two-way bus has none, and " ⇄" after its label. The label sits at the rail's left end. If a
+ *   two-way bus has none, and a drawn two-way mark after its label (D-107). The label sits at the rail's left end. If a
  *   later rail's tap would run through it, the rail is extended past that tap.
  * - **Wires** between neighbours in a row are straight. Other wires between siblings in a row
  *   go over the top in lanes, assigned greedily by span. Any other wire leaves both ends from
@@ -51,7 +51,11 @@ const L = PLACE.lane;
  * (which overhangs the top by 8.5 px) never covers a wire (A4-02): the first lane is 16 px up.
  */
 const OVER_CLEAR = 1;
-const TWO_WAY = ' ⇄';
+/**
+ * Room for the two-way mark after a bus label: a 4 px gap and a 10 px drawn mark (D-107). It is
+ * drawn, not typed, because no bundled face has U+21C4.
+ */
+export const TWO_WAY_MARK = 14;
 
 type Edge = 'top' | 'bottom';
 
@@ -458,10 +462,10 @@ function route(
     const x1 = Math.max(...xs) + BUS.overhang;
     // Fitted to one line; a two-way mark is kept even when the name is cut.
     const m = { size: BUS.labelSize, weight: 600, systemFonts } as const;
-    const suffix = twoWay ? TWO_WAY : '';
-    const fit = fitLabel(bus.label, BUS.maxLabel - (suffix ? measure(suffix, m) : 0), 1, m);
-    const text = (fit.lines[0] ?? '') + suffix;
-    const width = Math.ceil(measure(text, m));
+    const mark = twoWay ? TWO_WAY_MARK : 0;
+    const fit = fitLabel(bus.label, BUS.maxLabel - mark, 1, m);
+    const text = fit.lines[0] ?? '';
+    const width = Math.ceil(measure(text, m)) + mark;
     // Taps of later rails pass this rail's height; the label must not sit on one.
     const later = graph.buses
       .filter((b) => b.rail > bus.rail)
@@ -477,6 +481,7 @@ function route(
       text,
       label: bus.label,
       ...(fit.truncated ? { truncated: true as const } : {}),
+      ...(twoWay ? { twoWay: true as const } : {}),
       x: x0 - BUS.labelGap - width,
       y: y - BUS.labelHeight / 2,
       width,

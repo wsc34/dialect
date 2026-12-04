@@ -207,7 +207,8 @@ describe('bus layout: reference sample', () => {
       floor + BUS.railGap + BUS.railStep,
       floor + BUS.railGap + 2 * BUS.railStep,
     ]);
-    expect(layout.labels.map((l) => l.text)).toEqual(['address', 'data ⇄', 'control ⇄']);
+    expect(layout.labels.map((l) => l.text)).toEqual(['address', 'data', 'control']);
+    expect(layout.labels.map((l) => l.twoWay ?? false)).toEqual([false, true, true]); // drawn (D-107)
   });
 
   it('spreads Main Memory’s taps along its bottom in rail order, with one arrowhead into it', () => {
@@ -327,7 +328,8 @@ describe('bus layout rules', () => {
     expect(problems(g, l)).toEqual([]);
     const label = l.labels[0];
     expect(label?.truncated).toBe(true);
-    expect(label?.text).toMatch(/… ⇄$/);
+    expect(label?.text).toMatch(/…$/);
+    expect(label?.twoWay).toBe(true); // the mark is kept, drawn after the text (D-107)
     expect(label?.label).toBe('the main system bus that joins the processor to everything');
   });
 

@@ -13,6 +13,7 @@
  *   one page never share a marker.
  */
 import type { DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
+import { TWO_WAY_MARK } from '../diagram/bus.js';
 import { BADGE, badgeText, badgeWidth } from '../runtime/badge.js';
 import { attr, text } from './html.js';
 
@@ -65,9 +66,20 @@ export function renderDiagramSvg(layout: DiagramLayout, o: DiagramSvgOptions): s
   }
   for (const l of layout.labels) {
     const title = l.truncated ? `<title>${text(l.label)}</title>` : '';
+    const right = l.x + l.width - (l.twoWay ? TWO_WAY_MARK : 0);
+    const cy = l.y + l.height / 2;
     s +=
-      `<text class="dl-bus-label" data-bus="${attr(l.bus)}" x="${n(l.x + l.width)}" y="${n(l.y + l.height / 2)}">` +
+      `<text class="dl-bus-label" data-bus="${attr(l.bus)}" x="${n(right)}" y="${n(cy)}">` +
       `${title}${text(l.text)}</text>`;
+    // Two half-arrows, one each way, in the bus colour (D-107). The text alternative says
+    // "between … and …", so the mark is not read.
+    if (l.twoWay) {
+      const x = right + TWO_WAY_MARK - 10;
+      s +=
+        `<path class="dl-bus-mark" aria-hidden="true" d="` +
+        `M${n(x)} ${n(cy - 2.5)}h10l-3.5-3` +
+        `M${n(x + 10)} ${n(cy + 2.5)}h-10l3.5 3"/>`;
+    }
   }
   for (const [key, e] of boxes) {
     const value = o.values.get(key);

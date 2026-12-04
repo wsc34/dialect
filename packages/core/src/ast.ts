@@ -343,11 +343,13 @@ export interface DiagramLayout {
 export interface BusLabel {
   /** The bus's name key. */
   readonly bus: string;
-  /** The text as drawn, fitted to one line; a two-way bus ends with " ⇄" (ADR 003). */
+  /** The text as drawn, fitted to one line (ADR 003). */
   readonly text: string;
   /** The bus's full label, for the accessible name and a tooltip when cut short. */
   readonly label: string;
   readonly truncated?: true;
+  /** A two-way bus: a drawn mark follows the text, inside `width` (D-107). */
+  readonly twoWay?: true;
   /** The label's box: right-aligned, left of its rail, centred on it. */
   readonly x: number;
   readonly y: number;
