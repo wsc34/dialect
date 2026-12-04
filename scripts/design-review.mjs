@@ -1,13 +1,13 @@
 // Design review screenshots (WBS 4.4.1, NFR-15): every component built so far, in light and
 // dark, at desktop and phone widths, plus print. Chromium only; the output is for people to look
 // at, not a regression baseline (those are e2e/__screenshots__/). Needs `pnpm gallery` first.
-//   node scripts/design-review.mjs [outDir]    (default docs/design/review/M4)
+//   node scripts/design-review.mjs [outDir]    (default docs/design/review/M5)
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const out = process.argv[2] ?? 'docs/design/review/M4';
+const out = process.argv[2] ?? 'docs/design/review/M5';
 mkdirSync(out, { recursive: true });
 const PORT = 4179;
 const server = spawn(process.execPath, ['e2e/support/server.mjs', String(PORT)], { stdio: 'ignore' });
@@ -20,12 +20,12 @@ try {
   /** A page with only one fixture in the gallery, upgraded and with fonts loaded. */
   async function open(
     fixture,
-    { width = 1280, height = 900, colorScheme = 'light', javaScript = true } = {},
+    { width = 1280, height = 900, colorScheme = 'light', javaScript = true, motion = false } = {},
   ) {
     const page = await browser.newPage({
       viewport: { width, height },
       colorScheme,
-      reducedMotion: 'reduce',
+      reducedMotion: motion ? 'no-preference' : 'reduce',
       javaScriptEnabled: javaScript,
       deviceScaleFactor: 1,
     });
@@ -128,6 +128,47 @@ try {
     await shot(output, `tree-outline-${scheme}`);
     await page.close();
 
+    // M5: animations. Mid-step (paused early in step 1's travel), the controls and tabs at both
+    // widths, and the arrival state under reduced motion.
+    for (const width of [1280, 320]) {
+      const suffix = width === 320 ? '-320' : '';
+      ({ page } = await open('animation-state', {
+        width,
+        height: width === 320 ? 640 : 900,
+        colorScheme: scheme,
+        motion: true,
+      }));
+      let figure = page.locator('#g-animation-state figure.dl-figure-drawn');
+      await figure.scrollIntoViewIfNeeded();
+      await figure.getByRole('button', { name: 'Play' }).click();
+      await page.waitForTimeout(200);
+      await figure.getByRole('button', { name: 'Pause' }).click();
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(150);
+      await shot(figure, `animation-mid-step${suffix}-${scheme}`);
+      await page.close();
+
+      ({ page } = await open('fetch-decode-execute', {
+        width,
+        height: width === 320 ? 640 : 900,
+        colorScheme: scheme,
+      }));
+      figure = page.locator('#g-fetch-decode-execute figure.dl-figure-drawn');
+      await figure.scrollIntoViewIfNeeded();
+      await figure.getByRole('tab', { name: 'Execute LDA 5' }).click();
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(150);
+      await shot(figure, `animation-tabs${suffix}-${scheme}`);
+      await page.close();
+    }
+    ({ page } = await open('animation-state', { colorScheme: scheme }));
+    const still = page.locator('#g-animation-state figure.dl-figure-drawn');
+    await still.scrollIntoViewIfNeeded();
+    await still.getByRole('button', { name: 'Next step' }).click();
+    await page.waitForTimeout(150);
+    await shot(still, `animation-reduced-motion-${scheme}`);
+    await page.close();
+
     for (const fixture of ['orphan-page', 'duplicate-pages', 'diagram-edge-cases']) {
       ({ page, output } = await open(fixture, { colorScheme: scheme }));
       for (const s of await output.locator('details:not([open]) > summary').all()) await s.click();
@@ -154,6 +195,31 @@ try {
 
   ({ page, output } = await open('aqa-7517', { colorScheme: 'light', javaScript: false }));
   await shot(output, 'no-js');
+  await page.close();
+
+  // M5: an animation in forced colours, mid-step; and without JavaScript and in print.
+  ({ page } = await open('animation-state', { colorScheme: 'light', motion: true }));
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = page.locator('#g-animation-state figure.dl-figure-drawn');
+  await forced.scrollIntoViewIfNeeded();
+  await forced.getByRole('button', { name: 'Play' }).click();
+  await page.waitForTimeout(200);
+  await forced.getByRole('button', { name: 'Pause' }).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(150);
+  await shot(forced, 'animation-forced-colours');
+  await page.close();
+
+  ({ page, output } = await open('animation-state', { colorScheme: 'light', javaScript: false }));
+  await shot(output, 'animation-no-js');
+  await page.close();
+
+  ({ page, output } = await open('animation-state', { colorScheme: 'light' }));
+  await page.locator('#g-animation-state dl-diagram').scrollIntoViewIfNeeded();
+  await page.evaluate(() => dispatchEvent(new Event('beforeprint')));
+  await page.emulateMedia({ media: 'print' });
+  await page.waitForTimeout(150);
+  await shot(output, 'animation-print');
   await page.close();
 
   ({ page, output } = await open('aqa-7517', { colorScheme: 'dark' }));

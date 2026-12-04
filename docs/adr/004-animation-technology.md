@@ -51,9 +51,10 @@ These are headless engine results. A real Safari and iOS check is still planned 
   - each corner's offset (distance so far ÷ total length);
   - the label and the destination.
 - **Runtime, one step:**
-  1. Create one animation per token with linear easing, `duration` = the travel time, `endDelay` = the hold, and `fill: 'forwards'`.
-  2. Give all of them the **same `startTime`** on `document.timeline`.
-  3. The step ends when every `finished` promise resolves. Then the destination values from the step's `after` snapshot are written.
+  1. **Travel:** create one animation per token with linear easing, `duration` = the travel time, and `fill: 'forwards'`, and give all of them the **same `startTime`** on `document.timeline`.
+  2. When every `finished` promise resolves, the destination values from the step's `after` snapshot are written and the destinations ring (FR-63).
+  3. **Hold:** an animation with no keyframes, lasting the hold, on the same clock. The step ends when it finishes.
+  4. Each phase starts at the exact end of the one before (its start time plus its length at the rate it ran), so no frame is lost per phase (A5-02); a phase more than two frames late starts afresh rather than jump ahead. (See the amendments below.)
 - **Pause and resume** call `pause()` and `play()` on the step's animations. Off-screen pausing uses an IntersectionObserver (FR-70).
 - **Step back and reset** cancel the running animations and write a stored snapshot, so they are instant (D-029).
 - **Speed control** (FR-67) uses `updatePlaybackRate()` on every animation in the step at once.
@@ -68,3 +69,8 @@ These are headless engine results. A real Safari and iOS check is still planned 
 ## Amendment (WBS 6.2.1, D-098)
 
 The hold is not an `endDelay` on the token animations. A step has two phases on the shared clock: **travel** (the token animations, with one `startTime`), then **hold** (an animation with no keyframes, lasting the hold). The `after` state and the arrival ring are written between them, so a destination shows its new value when the token arrives (FR-63), not when the hold ends. Pause, resume, reset and the playback rate act on whichever phase is running, so nothing else changes. An empty step runs a travel-length wait and then the hold (FR-60).
+
+## Amendment (M5 gate, D-106)
+
+- **Chaining (A5-02).** Phases chain on the shared clock as in step 4 of the Decision.
+- **Routes through an element (A5-09).** Where a route passes through an element on its way, the token goes straight from the port it enters by to the port it leaves by, which can cross the box diagonally. Accepted for v1: routes stay orthogonal along wires, and the pill is above every line. The crossing is not counted in the length that ties compare.

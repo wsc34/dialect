@@ -1,6 +1,6 @@
 # Grammar: `animation`
 
-Status: **draft for Gate 3** (WBS 1.2.3). Covers FR-60 to FR-68 and FR-72, and resolves OQ-1 with a recommendation (section 4).
+Status: **approved at Gate 3; implemented in M5** (WBS 1.2.3, 6.1.x; updated at the M5 gate). Covers FR-60 to FR-68 and FR-72, and resolves OQ-1 with a recommendation (section 4).
 Notation and shared terminals: see `grammar-tree-page.md`. Element names: see `grammar-diagram.md` §1.
 
 An animation is a sequence of **steps** that change the **state** of a diagram. The state is the value each element holds.

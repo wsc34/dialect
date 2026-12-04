@@ -1,6 +1,6 @@
 # Dialect: traceability matrix
 
-Status: **approved at Gate 2; updated at the M4 gate** (2026-12-04). Rows marked ✓ point at real test files; unmarked rows still give **planned** names, replaced when their package is done (Definition of Done, item 11).
+Status: **approved at Gate 2; updated at the M5 gate** (2026-12-04). Rows marked ✓ point at real test files; unmarked rows still give **planned** names, replaced when their package is done (Definition of Done, item 11).
 
 Test locations:
 
@@ -87,7 +87,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/support/harness.ts` guard: every browser test blocks and fails on requests to other origins ✓ (self-test in `e2e/harness.spec.ts` ✓); CLI output in 7.2.1 |
-| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M4 gate: runtime JS 7.9 KB of 30 KB, CSS 4.5 KB of 12 KB gzipped, fonts 99.2 KB of 120 KB) |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M5 gate: runtime JS 12.3 KB of 30 KB, CSS 4.9 KB of 12 KB gzipped, fonts 99.2 KB of 120 KB; `pnpm check:size` prints the current figures) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | axe-core WCAG 2.2 AA in `e2e/gallery.spec.ts` (every fixture, light and dark) ✓, self-test in `e2e/harness.spec.ts` ✓; `audit:M5, M7 screen reader` |
