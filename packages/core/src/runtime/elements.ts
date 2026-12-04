@@ -11,6 +11,7 @@
 import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
 import { ChartController } from './chart.js';
+import { Controls } from './controls.js';
 import { Player, readTimeline } from './player.js';
 import { TreeController } from './tree.js';
 
@@ -106,7 +107,12 @@ class DlPage extends DialectElement {
 }
 
 class DlDiagram extends DialectElement {
-  protected enhance(): void {}
+  protected enhance(): void {
+    // Its animations' controls go under the drawing, even when an animation block is far away
+    // in the document and not yet near the viewport (WBS 6.2.2).
+    const selector = `dl-animation[data-for="${CSS.escape(this.id)}"]`;
+    for (const a of this.ownerDocument.querySelectorAll<DialectElement>(selector)) a.upgradeNow();
+  }
 }
 
 /**
@@ -117,22 +123,40 @@ class DlAnimation extends DialectElement {
   private player: Player | undefined;
 
   protected enhance(): void {
-    const figure = this.ownerDocument.getElementById(this.dataset['for'] ?? '');
+    const host = this.ownerDocument.getElementById(this.dataset['for'] ?? '');
+    const figure = host?.querySelector('figure.dl-figure-drawn');
     const svg = figure?.querySelector('svg.dl-diagram-svg');
-    if (!figure || !(svg instanceof SVGSVGElement)) return; // not drawn: nothing to animate
+    if (!host || !figure || !(svg instanceof SVGSVGElement)) return; // not drawn: nothing to animate
     const ms = (v: string | undefined, fallback: number): number => {
       const n = Number(v);
       return Number.isFinite(n) && n >= 0 ? n : fallback;
     };
-    this.player = new Player(
+    const hooks: { update?: () => void } = {};
+    const player = new Player(
       svg,
-      figure.querySelector('.dl-diagram-text'),
+      host.querySelector('.dl-diagram-text'),
       readTimeline(this.dataset['timeline']),
-      {
-        travel: ms(this.dataset['duration'], 900),
-        hold: ms(this.dataset['hold'], 300),
-      },
+      { travel: ms(this.dataset['duration'], 900), hold: ms(this.dataset['hold'], 300) },
+      { onChange: () => hooks.update?.() },
     );
+    const name = this.querySelector('.dl-animation-name')?.textContent ?? 'Animation';
+    const controls = new Controls(this.ownerDocument, name, player);
+    hooks.update = () => controls.update();
+    figure.append(controls.root);
+    // Clicking the drawing plays or pauses (FR-66): the first animation bound to it.
+    const scroll = figure.querySelector<HTMLElement>('.dl-diagram-scroll');
+    if (scroll && !scroll.hasAttribute('data-dl-plays')) {
+      scroll.setAttribute('data-dl-plays', '');
+      scroll.addEventListener('click', () => controls.playOrPause());
+    }
+    this.player = player;
+    // The static step list gives way to the controls on screen (print keeps it, 6.3.1); the
+    // whole block too, unless it holds more (the not-understood lines, FR-18).
+    const block = this.querySelector('.dl-animation');
+    const replaced = [...(block?.children ?? [])].every((c) =>
+      c.matches('.dl-animation-name, .dl-start, .dl-steps'),
+    );
+    this.setAttribute('data-dl-player', replaced ? 'all' : '');
   }
 
   /** Plays the remaining steps, resumes, or replays from the start once finished (FR-66). */
@@ -143,6 +167,17 @@ class DlAnimation extends DialectElement {
 
   pause(): void {
     this.player?.pause();
+  }
+
+  /** Plays the next step only. */
+  stepForward(): Promise<void> {
+    this.upgradeNow();
+    return this.player?.stepForward() ?? Promise.resolve();
+  }
+
+  /** The previous state, at once (D-029). */
+  stepBack(): void {
+    this.player?.stepBack();
   }
 
   /** Back to the start state at once (D-029). */

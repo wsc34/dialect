@@ -43,8 +43,8 @@ interface Timing {
 interface PlayerEvents {
   /** A step starts: its index (0-based) and caption. */
   readonly onStep?: (index: number, caption: string) => void;
-  /** The last step has ended. */
-  readonly onEnd?: () => void;
+  /** Anything a control shows has changed: position, playing or paused. */
+  readonly onChange?: () => void;
 }
 
 /** Thrown out of a step when `reset` cancels it; never escapes the player. */
@@ -67,8 +67,12 @@ export function readTimeline(json: string | undefined): TimelineData {
 export class Player {
   /** Steps completed. */
   private done = 0;
+  /** Steps to have completed when the loop stops: the end for play, one more for step. */
+  private target = 0;
   private looping = false;
   private paused = false;
+  /** A step has started and not ended. */
+  private inStep = false;
   /** Bumped by `stop`, so a cancelled loop cannot clear the state of the next one. */
   private generation = 0;
   /** Animations of the phase now running. */
@@ -99,43 +103,62 @@ export class Player {
     return this.data.steps.length;
   }
 
+  /** The step on show: the one running, else the last completed (0 before the first). */
+  get current(): number {
+    return this.inStep ? this.done + 1 : this.done;
+  }
+
+  /** Running now: not paused, not stopped between steps. */
   get isPlaying(): boolean {
     return this.looping && !this.paused;
   }
 
+  /** Stopped partway through a step, which play or step forward will finish. */
+  get isPaused(): boolean {
+    return this.looping && this.paused;
+  }
+
   /**
    * Plays the remaining steps, or resumes a paused step. After the last step, plays again from
-   * the start (FR-66). Resolves when playback ends, is paused or is reset.
+   * the start (D-029). Resolves when playback ends, is paused or is reset.
    */
-  async play(): Promise<void> {
-    if (this.paused) {
-      this.paused = false;
-      // Only what pause() stopped: play() on a finished animation would rewind it.
-      for (const a of this.running) if (a.playState === 'paused') a.play();
-      return;
-    }
-    if (this.looping) return;
+  play(): Promise<void> {
+    this.target = this.length;
+    if (this.resume()) return Promise.resolve();
+    if (this.looping) return Promise.resolve();
     if (this.done >= this.length) this.reset();
-    this.looping = true;
-    const generation = this.generation;
-    try {
-      while (this.done < this.length) {
-        await this.runStep(this.done);
-        this.done++;
-      }
-      this.events.onEnd?.();
-    } catch (error) {
-      if (!(error instanceof Stopped)) throw error;
-    } finally {
-      if (generation === this.generation) this.looping = false;
+    this.target = this.length;
+    return this.loop();
+  }
+
+  /** Plays the next step only: finishes a paused step, or the running one, then stops. */
+  stepForward(): Promise<void> {
+    if (this.looping) {
+      this.target = this.done + 1;
+      this.resume();
+      this.changed();
+      return Promise.resolve();
     }
+    if (this.done >= this.length) return Promise.resolve();
+    this.target = this.done + 1;
+    return this.loop();
+  }
+
+  /** Back to the state before the current step, or before the last one, at once (D-029). */
+  stepBack(): void {
+    const to = this.inStep ? this.done : Math.max(0, this.done - 1);
+    this.stop();
+    this.done = to;
+    this.write(to === 0 ? this.data.start : (this.data.steps[to - 1]?.after ?? this.data.start));
+    this.changed();
   }
 
   /** Pauses the running step where it is. */
   pause(): void {
-    if (!this.looping) return;
+    if (!this.looping || this.paused) return;
     this.paused = true;
     for (const a of this.running) if (a.playState === 'running') a.pause();
+    this.changed();
   }
 
   /** Back to the start state at once, without playing (D-029). */
@@ -143,6 +166,45 @@ export class Player {
     this.stop();
     this.done = 0;
     this.write(this.data.start);
+    this.changed();
+  }
+
+  private resume(): boolean {
+    if (!this.paused) return false;
+    this.paused = false;
+    // Only what pause() stopped: play() on a finished animation would rewind it.
+    for (const a of this.running) if (a.playState === 'paused') a.play();
+    this.changed();
+    return true;
+  }
+
+  private async loop(): Promise<void> {
+    this.looping = true;
+    const generation = this.generation;
+    this.changed();
+    try {
+      while (this.done < this.target) {
+        this.inStep = true;
+        this.changed();
+        await this.runStep(this.done);
+        this.inStep = false;
+        this.done++;
+        this.changed();
+      }
+    } catch (error) {
+      if (!(error instanceof Stopped)) throw error;
+    } finally {
+      if (generation === this.generation) {
+        this.looping = false;
+        this.paused = false;
+        this.inStep = false;
+        this.changed();
+      }
+    }
+  }
+
+  private changed(): void {
+    this.events.onChange?.();
   }
 
   /** Cancels whatever runs: pills and rings go; the state stays as last written. */
@@ -152,6 +214,7 @@ export class Player {
     this.generation++;
     this.looping = false;
     this.paused = false;
+    this.inStep = false;
     for (const a of running) a.cancel();
     this.layer.replaceChildren();
     this.unmark();

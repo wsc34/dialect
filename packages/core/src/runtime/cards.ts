@@ -17,8 +17,8 @@
 import { decodeFragment } from './hash.js';
 import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 import { watchTables } from './tables.js';
+import { icon } from './icon.js';
 
-const SVG = 'http://www.w3.org/2000/svg';
 const CLOSE_ICON =
   'M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z';
 const BACK_ICON = 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z';
@@ -27,8 +27,24 @@ const CARD_ICON = 'M4 6h11v12H4zM17 8h3v12H9v-2h11z';
 let sheetQuery: MediaQueryList | undefined;
 /** Whether the card is a bottom sheet now; the query is made on first use, not at import (A2-10). */
 const isSheet = (): boolean => (sheetQuery ??= matchMedia('(max-width: 639.98px)')).matches;
-const FOCUSABLE =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+/**
+ * What Tab can reach in a card (A2-11): natively focusable elements, any `tabindex` (those set to
+ * -1 are filtered out by `tabIndex`), and only a `details`'s first `summary`.
+ */
+const FOCUSABLE = [
+  'a[href]',
+  'area[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  'iframe',
+  'audio[controls]',
+  'video[controls]',
+  '[contenteditable]:not([contenteditable="false"])',
+  'details > summary:first-of-type',
+  '[tabindex]',
+].join(', ');
 
 /** A tree that has not started: its static list will be replaced or restyled when it does. */
 const UNSTARTED = 'dl-tree:not([data-dl-ready])';
@@ -607,19 +623,6 @@ function button(doc: Document, cls: string, label: string, d: string): HTMLButto
   b.setAttribute('aria-label', label);
   b.append(icon(doc, d, 'dl-icon'));
   return b;
-}
-
-function icon(doc: Document, d: string, cls: string): SVGSVGElement {
-  const svg = doc.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', cls);
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('focusable', 'false');
-  const path = doc.createElementNS(SVG, 'path');
-  path.setAttribute('d', d);
-  path.setAttribute('fill-rule', 'evenodd');
-  svg.append(path);
-  return svg;
 }
 
 /** True when `id` is a card page (top-level or nested). */

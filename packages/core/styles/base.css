@@ -883,6 +883,53 @@ html:has(dialog.dl-card[open]) {
   margin: 0 0 var(--dl-space-2);
   color: var(--dl-ink-muted);
 }
+/* Playback controls (WBS 6.2.2; design system: controls): one row of 44 px buttons under the
+   drawing, then the step count. On screen they replace the static step list, which prints. */
+.dl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dl-space-1) var(--dl-space-2);
+  margin-top: var(--dl-space-2);
+  font-size: var(--dl-text-sm);
+}
+.dl-btn.dl-control {
+  display: inline-flex;
+  gap: var(--dl-space-1);
+  padding: 0 var(--dl-space-3) 0 var(--dl-space-2);
+  border-color: var(--dl-stroke);
+  background: var(--dl-surface);
+}
+.dl-btn.dl-control[aria-disabled='true'] {
+  color: var(--dl-ink-muted);
+  border-color: var(--dl-line);
+  cursor: default;
+}
+.dl-btn.dl-control[aria-disabled='true']:hover {
+  background: var(--dl-surface);
+}
+.dl-step-count {
+  color: var(--dl-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.dl-figure-drawn:has(.dl-controls) .dl-diagram-scroll {
+  cursor: pointer;
+}
+@media screen {
+  dl-animation[data-dl-player] > .dl-animation > :is(.dl-animation-name, .dl-start, .dl-steps),
+  dl-animation[data-dl-player='all'] > .dl-animation {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .dl-btn.dl-control {
+    border-color: ButtonText;
+  }
+  .dl-btn.dl-control[aria-disabled='true'] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
 
 /* Broken blocks and lines: shown as written (FR-18) */
 .dl-source,
