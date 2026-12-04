@@ -5,6 +5,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/harness.js';
+import { openFromTree, treeNode } from './support/tree.js';
 
 const GALLERY = '/demo/index.html';
 const TITLE = '4.7 Fundamentals of computer organisation and architecture';
@@ -15,7 +16,7 @@ const INNER = 'nested-pages_4-7-1-internal-hardware-components-of-a-computer';
 
 const hash = (page: Page) => page.evaluate(() => location.hash);
 const treeItem = (page: Page, sample: string, name: string) =>
-  page.locator(`${sample} dl-tree`).getByRole('treeitem', { name, exact: true });
+  treeNode(page.locator(`${sample} dl-tree`), name);
 
 test.beforeEach(({ guard }) => {
   void guard;
@@ -82,8 +83,7 @@ test('browser Back steps down the card stack, and Close leaves no card entries',
   const tree = page.locator('#g-nested-pages dl-tree');
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  const item = treeItem(page, '#g-nested-pages', TITLE);
-  await item.locator('.dl-label').click();
+  const item = await openFromTree(tree, TITLE);
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('link', { name: INNER_TITLE }).click();
   await expect(page.getByRole('dialog', { name: INNER_TITLE })).toBeVisible();

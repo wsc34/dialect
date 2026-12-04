@@ -23,6 +23,7 @@
     {
       "type": "tree",
       "id": "tree0",
+      "layout": "chart",
       "open": 2,
       "root": {
         "id": "tree0.n0",

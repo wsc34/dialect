@@ -1,13 +1,14 @@
 /**
- * The tree (WBS 3.2.1–3.2.3): FR-21 linked nodes, FR-22 collapse, FR-23 the WAI-ARIA tree
- * pattern, and FR-93 for trees (without JavaScript: fully expanded, anchors to the pages).
+ * The outline layout of the tree (WBS 3.2.1–3.2.3, `layout=outline` since 5.4.3): FR-21 linked
+ * nodes, FR-22 collapse, FR-23 the WAI-ARIA tree pattern, and FR-93 for trees (without
+ * JavaScript: fully expanded, anchors to the pages). The chart layout is in tree-chart.spec.ts.
  */
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/harness.js';
 import { expectTargetSize } from './support/targets.js';
 
-const SAMPLE = '#g-aqa-7517';
-const SAMPLE_PAGE = 'aqa-7517_4-7-fundamentals-of-computer-organisation-and-architecture';
+const SAMPLE = '#g-outline';
+const SAMPLE_PAGE = 'outline_4-7-fundamentals-of-computer-organisation-and-architecture';
 const DEEP = '#g-deep-tree';
 const DEEP_PAGE = 'deep-tree_finite-state-machines';
 
@@ -87,7 +88,7 @@ test.describe('with JavaScript', () => {
     // Stop the card manager from seeing the request, as on a page without cards.
     await page.evaluate(() =>
       document
-        .querySelector('#g-aqa-7517 dl-tree')
+        .querySelector('#g-outline dl-tree')
         ?.addEventListener('dl-page-request', (e) => e.stopPropagation()),
     );
     await t.locator('.dl-has-page .dl-label').click();
@@ -131,6 +132,9 @@ test.describe('with JavaScript', () => {
   });
 
   test('the keyboard reaches every item and opens a page (FR-23)', async ({ page }) => {
+    // The typeahead buffer's timeout runs on the page clock (A2-16).
+    await page.clock.install();
+    await page.reload();
     const t = await tree(page, DEEP, 0);
     const total = await t.locator('[role="treeitem"]').count(); // hidden ones too
     await item(t, 'Computer science').focus();
@@ -174,7 +178,7 @@ test.describe('with JavaScript', () => {
     await page.keyboard.type('fu'); // several letters match a prefix
     await expect(item(t, 'Fundamentals of programming')).toBeFocused();
     await page.keyboard.press('Home');
-    await page.waitForTimeout(600); // let the typeahead buffer expire
+    await page.clock.fastForward(600); // let the typeahead buffer expire
     await page.keyboard.type('fi');
     await expect(item(t, 'Finite state machines')).toBeFocused();
     const requested = nextPageRequest(page);
@@ -183,7 +187,7 @@ test.describe('with JavaScript', () => {
   });
 
   test('the chevron is a 24 x 24 px target (WCAG 2.5.8, A2-02)', async ({ page }) => {
-    const t = await tree(page, '#g-nested-pages');
+    const t = await tree(page, SAMPLE, 1);
     const item = t.getByRole('treeitem', {
       name: '4.7 Fundamentals of computer organisation and architecture',
     });
@@ -215,7 +219,7 @@ test.describe('without JavaScript (FR-93)', () => {
   test('shows every tree fully expanded, with linked nodes as anchors', async ({ page }) => {
     await page.goto('/demo/index.html');
     for (const node of await page.locator(`${DEEP} .dl-node`).all()) await expect(node).toBeVisible();
-    const sample = page.locator(`${SAMPLE} dl-tree`);
+    const sample = page.locator(`${SAMPLE} dl-tree`).first();
     await expect(sample.locator('.dl-node')).toHaveCount(15);
     const link = sample.getByRole('link');
     await expect(link).toHaveCount(1);

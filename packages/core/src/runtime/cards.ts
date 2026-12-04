@@ -234,11 +234,21 @@ class CardManager {
     if (id === undefined || !this.pages.has(id) || this.isOpen()) return;
     this.fromLoad = true;
     // Focus returns to the tree item for this page, if there is one.
-    this.trigger =
-      this.doc.querySelector<HTMLElement>(
-        `[data-dl-target="${CSS.escape(id)}"], a[href="#${CSS.escape(id)}"]`,
-      ) ?? undefined;
+    this.trigger = this.nodeFor(id);
     this.apply(id);
+  }
+
+  /**
+   * The shown tree node or link that opens page `id`, if any: a tree chart keeps its nested list
+   * hidden, so the first match in the document may not be the one on screen (WBS 5.4.3).
+   */
+  private nodeFor(id: string): HTMLElement | undefined {
+    const all = [
+      ...this.doc.querySelectorAll<HTMLElement>(
+        `[data-dl-target="${CSS.escape(id)}"], a[href="#${CSS.escape(id)}"]`,
+      ),
+    ];
+    return all.find((el) => el.checkVisibility()) ?? all[0];
   }
 
   /** Shows page `id` as the top card: opening, stacking or going back as needed. */
@@ -291,8 +301,15 @@ class CardManager {
     }
     parts.body.replaceChildren();
     parts.head.querySelector('.dl-card-title')?.remove();
-    const trigger = this.trigger;
+    let trigger = this.trigger;
     this.trigger = undefined;
+    // The node may have been rebuilt or hidden while the card was open (a chart that started
+    // after a deep-link load): return focus to the one now shown for the same page.
+    const target =
+      trigger?.dataset['dlTarget'] ??
+      (trigger instanceof HTMLAnchorElement ? decodeFragment(trigger.hash.slice(1)) : undefined);
+    if (target !== undefined && !(trigger?.isConnected && trigger.checkVisibility()))
+      trigger = this.nodeFor(target);
     if (trigger?.isConnected) trigger.focus();
   }
 

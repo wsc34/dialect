@@ -137,10 +137,14 @@ export interface SourceFallbackBlock {
 
 // --- Tree ------------------------------------------------------------------
 
+/** `chart` (default): one focused node with its parent and children (FR-25, D-069); `outline`: the collapsible list (FR-22–FR-24). */
+export type TreeLayout = 'chart' | 'outline';
+
 export interface TreeBlock {
   readonly type: 'tree';
   readonly id: NodeId;
-  /** Levels expanded by default (D-014). */
+  readonly layout: TreeLayout;
+  /** Levels expanded by default in the outline (D-014). */
   readonly open: number | 'all';
   readonly root: TreeNode;
   readonly span: SourceSpan;

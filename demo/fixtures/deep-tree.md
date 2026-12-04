@@ -2,9 +2,9 @@
 
 Three trees that test collapse (FR-22), the keyboard (FR-23) and narrow screens (FR-24).
 
-The first uses the default depth: the root and its children start expanded.
+The trees here use the collapsible outline (`layout=outline`); the chart is the default (see the tree chart sample). The first uses the default depth: the root and its children start expanded.
 
-```tree
+```tree layout=outline
 Computer science
 - Theory of computation
   - Abstraction and automation
@@ -23,7 +23,7 @@ Computer science
 
 The second starts with only the root expanded.
 
-```tree open=1
+```tree layout=outline open=1
 Networks
 - Communication
   - Serial and parallel
@@ -34,7 +34,7 @@ Networks
 
 The third starts fully expanded.
 
-```tree open=all
+```tree layout=outline open=all
 Databases
 - Relational databases
   - Normalisation

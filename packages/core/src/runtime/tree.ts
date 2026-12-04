@@ -20,6 +20,7 @@
 import { decodeFragment } from './hash.js';
 import { isCardPage } from './cards.js';
 import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
+import { Typeahead } from './typeahead.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const CHEVRON = 'M9 7l5 5-5 5z';
@@ -32,12 +33,11 @@ export class TreeController {
   private readonly groupOfRow = new Map<HTMLElement, HTMLUListElement>();
   private readonly parentOf = new Map<HTMLElement, HTMLElement>();
   private active: HTMLElement | undefined;
-  private typed = '';
-  private typedAt = 0;
 
   constructor(
     private readonly host: HTMLElement,
     private readonly tree: HTMLUListElement,
+    private readonly typeahead = new Typeahead(),
   ) {}
 
   /** Builds the tree semantics. `open` is the `data-open` value: `all` or a whole number. */
@@ -197,30 +197,17 @@ export class TreeController {
         break;
       default:
         if (event.key.length === 1 && /\S/.test(event.key)) {
-          this.typeahead(event.key, visible, at);
+          const i = this.typeahead.next(
+            event.key,
+            visible.map((r) => r.textContent ?? ''),
+            at,
+          );
+          if (i !== undefined) move(visible[i]);
           break;
         }
         return;
     }
     event.preventDefault();
-  }
-
-  /** Moves to the next visible row whose label starts with the typed characters. */
-  private typeahead(key: string, visible: HTMLElement[], at: number): void {
-    const now = Date.now();
-    this.typed = now - this.typedAt > 500 ? key.toLowerCase() : this.typed + key.toLowerCase();
-    this.typedAt = now;
-    // Pressing one letter repeatedly cycles through the items that start with it.
-    const repeated = [...this.typed].every((c) => c === this.typed[0]);
-    if (repeated) this.typed = this.typed[0] ?? '';
-    const start = this.typed.length === 1 ? at + 1 : at;
-    for (let k = 0; k < visible.length; k++) {
-      const row = visible[(start + k) % visible.length] as HTMLElement;
-      if ((row.textContent ?? '').trim().toLowerCase().startsWith(this.typed)) {
-        this.setActive(row, true);
-        return;
-      }
-    }
   }
 }
 

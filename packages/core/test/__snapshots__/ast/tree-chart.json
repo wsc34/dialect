@@ -1,0 +1,829 @@
+{
+  "file": "tree-chart.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Tree chart\n\nA tree is drawn as a chart (FR-25): one topic in focus, the topic above it, and the topics inside it hanging from a rail. Choose a topic with a number to see inside it; the trail above the chart goes back up any number of levels. A topic with a card icon opens its page; one that also has topics inside opens after it is in focus.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 346
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "layout": "chart",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer systems",
+          "text": "Computer systems",
+          "key": "computer systems",
+          "span": {
+            "start": {
+              "line": 6,
+              "column": 1,
+              "offset": 354
+            },
+            "end": {
+              "line": 6,
+              "column": 17,
+              "offset": 370
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "Hardware",
+              "text": "Hardware",
+              "key": "hardware",
+              "span": {
+                "start": {
+                  "line": 7,
+                  "column": 3,
+                  "offset": 373
+                },
+                "end": {
+                  "line": 7,
+                  "column": 11,
+                  "offset": 381
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n2",
+                "title": {
+                  "source": "The processor",
+                  "text": "The processor",
+                  "key": "the processor",
+                  "span": {
+                    "start": {
+                      "line": 8,
+                      "column": 5,
+                      "offset": 386
+                    },
+                    "end": {
+                      "line": 8,
+                      "column": 18,
+                      "offset": 399
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n3",
+                    "title": {
+                      "source": "Registers",
+                      "text": "Registers",
+                      "key": "registers",
+                      "span": {
+                        "start": {
+                          "line": 9,
+                          "column": 7,
+                          "offset": 406
+                        },
+                        "end": {
+                          "line": 9,
+                          "column": 16,
+                          "offset": 415
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 9,
+                        "column": 5,
+                        "offset": 404
+                      },
+                      "end": {
+                        "line": 9,
+                        "column": 16,
+                        "offset": 415
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree0.n4",
+                    "title": {
+                      "source": "The fetch-execute cycle",
+                      "text": "The fetch-execute cycle",
+                      "key": "the fetch-execute cycle",
+                      "span": {
+                        "start": {
+                          "line": 10,
+                          "column": 7,
+                          "offset": 422
+                        },
+                        "end": {
+                          "line": 10,
+                          "column": 30,
+                          "offset": 445
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 10,
+                        "column": 5,
+                        "offset": 420
+                      },
+                      "end": {
+                        "line": 10,
+                        "column": 30,
+                        "offset": 445
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree0.n5",
+                    "title": {
+                      "source": "The arithmetic logic unit",
+                      "text": "The arithmetic logic unit",
+                      "key": "the arithmetic logic unit",
+                      "span": {
+                        "start": {
+                          "line": 11,
+                          "column": 7,
+                          "offset": 452
+                        },
+                        "end": {
+                          "line": 11,
+                          "column": 32,
+                          "offset": 477
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 11,
+                        "column": 5,
+                        "offset": 450
+                      },
+                      "end": {
+                        "line": 11,
+                        "column": 32,
+                        "offset": 477
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 8,
+                    "column": 3,
+                    "offset": 384
+                  },
+                  "end": {
+                    "line": 8,
+                    "column": 18,
+                    "offset": 399
+                  }
+                }
+              },
+              {
+                "id": "tree0.n6",
+                "title": {
+                  "source": "Memory",
+                  "text": "Memory",
+                  "key": "memory",
+                  "span": {
+                    "start": {
+                      "line": 12,
+                      "column": 5,
+                      "offset": 482
+                    },
+                    "end": {
+                      "line": 12,
+                      "column": 11,
+                      "offset": 488
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n7",
+                    "title": {
+                      "source": "Main memory",
+                      "text": "Main memory",
+                      "key": "main memory",
+                      "span": {
+                        "start": {
+                          "line": 13,
+                          "column": 7,
+                          "offset": 495
+                        },
+                        "end": {
+                          "line": 13,
+                          "column": 18,
+                          "offset": 506
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 13,
+                        "column": 5,
+                        "offset": 493
+                      },
+                      "end": {
+                        "line": 13,
+                        "column": 18,
+                        "offset": 506
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree0.n8",
+                    "title": {
+                      "source": "Cache",
+                      "text": "Cache",
+                      "key": "cache",
+                      "span": {
+                        "start": {
+                          "line": 14,
+                          "column": 7,
+                          "offset": 513
+                        },
+                        "end": {
+                          "line": 14,
+                          "column": 12,
+                          "offset": 518
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 14,
+                        "column": 5,
+                        "offset": 511
+                      },
+                      "end": {
+                        "line": 14,
+                        "column": 12,
+                        "offset": 518
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 12,
+                    "column": 3,
+                    "offset": 480
+                  },
+                  "end": {
+                    "line": 12,
+                    "column": 11,
+                    "offset": 488
+                  }
+                }
+              },
+              {
+                "id": "tree0.n9",
+                "title": {
+                  "source": "Input and output devices",
+                  "text": "Input and output devices",
+                  "key": "input and output devices",
+                  "span": {
+                    "start": {
+                      "line": 15,
+                      "column": 5,
+                      "offset": 523
+                    },
+                    "end": {
+                      "line": 15,
+                      "column": 29,
+                      "offset": 547
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 15,
+                    "column": 3,
+                    "offset": 521
+                  },
+                  "end": {
+                    "line": 15,
+                    "column": 29,
+                    "offset": 547
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 1,
+                "offset": 371
+              },
+              "end": {
+                "line": 7,
+                "column": 11,
+                "offset": 381
+              }
+            }
+          },
+          {
+            "id": "tree0.n10",
+            "title": {
+              "source": "Software",
+              "text": "Software",
+              "key": "software",
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 3,
+                  "offset": 550
+                },
+                "end": {
+                  "line": 16,
+                  "column": 11,
+                  "offset": 558
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n11",
+                "title": {
+                  "source": "System software",
+                  "text": "System software",
+                  "key": "system software",
+                  "span": {
+                    "start": {
+                      "line": 17,
+                      "column": 5,
+                      "offset": 563
+                    },
+                    "end": {
+                      "line": 17,
+                      "column": 20,
+                      "offset": 578
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [
+                  {
+                    "id": "tree0.n12",
+                    "title": {
+                      "source": "Operating systems",
+                      "text": "Operating systems",
+                      "key": "operating systems",
+                      "span": {
+                        "start": {
+                          "line": 18,
+                          "column": 7,
+                          "offset": 585
+                        },
+                        "end": {
+                          "line": 18,
+                          "column": 24,
+                          "offset": 602
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 18,
+                        "column": 5,
+                        "offset": 583
+                      },
+                      "end": {
+                        "line": 18,
+                        "column": 24,
+                        "offset": 602
+                      }
+                    }
+                  },
+                  {
+                    "id": "tree0.n13",
+                    "title": {
+                      "source": "Utility programs",
+                      "text": "Utility programs",
+                      "key": "utility programs",
+                      "span": {
+                        "start": {
+                          "line": 19,
+                          "column": 7,
+                          "offset": 609
+                        },
+                        "end": {
+                          "line": 19,
+                          "column": 23,
+                          "offset": 625
+                        }
+                      }
+                    },
+                    "depth": 3,
+                    "children": [],
+                    "span": {
+                      "start": {
+                        "line": 19,
+                        "column": 5,
+                        "offset": 607
+                      },
+                      "end": {
+                        "line": 19,
+                        "column": 23,
+                        "offset": 625
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 3,
+                    "offset": 561
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 20,
+                    "offset": 578
+                  }
+                }
+              },
+              {
+                "id": "tree0.n14",
+                "title": {
+                  "source": "Application software",
+                  "text": "Application software",
+                  "key": "application software",
+                  "span": {
+                    "start": {
+                      "line": 20,
+                      "column": 5,
+                      "offset": 630
+                    },
+                    "end": {
+                      "line": 20,
+                      "column": 25,
+                      "offset": 650
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 3,
+                    "offset": 628
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 25,
+                    "offset": 650
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 1,
+                "offset": 548
+              },
+              "end": {
+                "line": 16,
+                "column": 11,
+                "offset": 558
+              }
+            }
+          },
+          {
+            "id": "tree0.n15",
+            "title": {
+              "source": "Networks",
+              "text": "Networks",
+              "key": "networks",
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 3,
+                  "offset": 653
+                },
+                "end": {
+                  "line": 21,
+                  "column": 11,
+                  "offset": 661
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 21,
+                "column": 1,
+                "offset": 651
+              },
+              "end": {
+                "line": 21,
+                "column": 11,
+                "offset": 661
+              }
+            }
+          },
+          {
+            "id": "tree0.n16",
+            "title": {
+              "source": "A very long topic title that keeps going, so that it has to wrap inside its box on a narrow screen",
+              "text": "A very long topic title that keeps going, so that it has to wrap inside its box on a narrow screen",
+              "key": "a very long topic title that keeps going, so that it has to wrap inside its box on a narrow screen",
+              "span": {
+                "start": {
+                  "line": 22,
+                  "column": 3,
+                  "offset": 664
+                },
+                "end": {
+                  "line": 22,
+                  "column": 101,
+                  "offset": 762
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 22,
+                "column": 1,
+                "offset": 662
+              },
+              "end": {
+                "line": 22,
+                "column": 101,
+                "offset": 762
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 6,
+            "column": 1,
+            "offset": 354
+          },
+          "end": {
+            "line": 6,
+            "column": 17,
+            "offset": 370
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 346
+        },
+        "end": {
+          "line": 24,
+          "column": 1,
+          "offset": 767
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 24,
+          "column": 1,
+          "offset": 767
+        },
+        "end": {
+          "line": 25,
+          "column": 1,
+          "offset": 768
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "Registers",
+        "text": "Registers",
+        "key": "registers",
+        "span": {
+          "start": {
+            "line": 25,
+            "column": 9,
+            "offset": 776
+          },
+          "end": {
+            "line": 25,
+            "column": 18,
+            "offset": 785
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "Small, fast stores inside the processor, such as the **program counter** and the **memory address register**.\n",
+          "span": {
+            "start": {
+              "line": 26,
+              "column": 1,
+              "offset": 786
+            },
+            "end": {
+              "line": 27,
+              "column": 1,
+              "offset": 896
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 25,
+          "column": 1,
+          "offset": 768
+        },
+        "end": {
+          "line": 28,
+          "column": 1,
+          "offset": 900
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 28,
+          "column": 1,
+          "offset": 900
+        },
+        "end": {
+          "line": 29,
+          "column": 1,
+          "offset": 901
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page1",
+      "title": {
+        "source": "The fetch-execute cycle",
+        "text": "The fetch-execute cycle",
+        "key": "the fetch-execute cycle",
+        "span": {
+          "start": {
+            "line": 29,
+            "column": 9,
+            "offset": 909
+          },
+          "end": {
+            "line": 29,
+            "column": 32,
+            "offset": 932
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "The processor fetches an instruction from memory, decodes it and executes it, then fetches the next.\n",
+          "span": {
+            "start": {
+              "line": 30,
+              "column": 1,
+              "offset": 933
+            },
+            "end": {
+              "line": 31,
+              "column": 1,
+              "offset": 1034
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 29,
+          "column": 1,
+          "offset": 901
+        },
+        "end": {
+          "line": 32,
+          "column": 1,
+          "offset": 1038
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 32,
+          "column": 1,
+          "offset": 1038
+        },
+        "end": {
+          "line": 33,
+          "column": 1,
+          "offset": 1039
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page2",
+      "title": {
+        "source": "Software",
+        "text": "Software",
+        "key": "software",
+        "span": {
+          "start": {
+            "line": 33,
+            "column": 9,
+            "offset": 1047
+          },
+          "end": {
+            "line": 33,
+            "column": 17,
+            "offset": 1055
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "The programs a computer runs: **system software** looks after the computer, and **application software** does a job for the user.\n",
+          "span": {
+            "start": {
+              "line": 34,
+              "column": 1,
+              "offset": 1056
+            },
+            "end": {
+              "line": 35,
+              "column": 1,
+              "offset": 1186
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 33,
+          "column": 1,
+          "offset": 1039
+        },
+        "end": {
+          "line": 36,
+          "column": 1,
+          "offset": 1190
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

@@ -86,7 +86,7 @@ export function renderTree(tree: TreeBlock, ctx: RenderContext): string {
   };
   const open = tree.open === 'all' ? 'all' : String(tree.open);
   return (
-    `<dl-tree id="${ctx.ids.internal(tree.id)}" data-open="${open}">` +
+    `<dl-tree id="${ctx.ids.internal(tree.id)}" data-layout="${tree.layout}" data-open="${open}">` +
     `<div class="dl-tree"><ul>${node(tree.root)}</ul></div>` +
     `</dl-tree>\n`
   );

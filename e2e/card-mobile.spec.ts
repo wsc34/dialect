@@ -4,6 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, expectAccessible, test } from './support/harness.js';
+import { openFromTree, treeNode } from './support/tree.js';
 import { expectTargetSize } from './support/targets.js';
 
 const TITLE = '4.7 Fundamentals of computer organisation and architecture';
@@ -13,7 +14,7 @@ async function openSheet(page: Page, sample = '#g-aqa-7517'): Promise<void> {
   const tree = page.locator(`${sample} dl-tree`);
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  await tree.getByRole('treeitem', { name: TITLE, exact: true }).locator('.dl-label').click();
+  await openFromTree(tree, TITLE);
   await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
 }
 
@@ -84,9 +85,7 @@ for (const width of [320, 390]) {
       await page.mouse.move(x, y + 300, { steps: 8 });
       await page.mouse.up();
       await expect(page.getByRole('dialog')).toHaveCount(0);
-      await expect(
-        page.locator('#g-aqa-7517 dl-tree').getByRole('treeitem', { name: TITLE, exact: true }),
-      ).toBeFocused();
+      await expect(treeNode(page.locator('#g-aqa-7517 dl-tree'), TITLE)).toBeFocused();
     });
 
     test('the sheet meets WCAG 2.2 AA', async ({ page }) => {
@@ -100,10 +99,10 @@ test.describe('on a touch phone', () => {
   test.skip(({ browserName }) => browserName === 'firefox', 'Firefox has no mobile emulation');
   test.use({ viewport: { width: 390, height: 740 }, hasTouch: true, isMobile: true });
 
-  test('tree items are at least 44 px tall (D-021)', async ({ page, guard }) => {
+  test('outline items are at least 44 px tall (D-021)', async ({ page, guard }) => {
     void guard;
     await page.goto('/demo/index.html');
-    const tree = page.locator('#g-aqa-7517 dl-tree');
+    const tree = page.locator('#g-outline dl-tree').first();
     await tree.scrollIntoViewIfNeeded();
     await expect(tree).toHaveAttribute('data-dl-ready', '');
     const heights = await tree
@@ -113,10 +112,24 @@ test.describe('on a touch phone', () => {
     expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
   });
 
-  test('the chevron is a 44 x 44 px target (D-021, A2-02)', async ({ page, guard }) => {
+  test('chart nodes and trail buttons are at least 44 px tall (D-021, FR-25)', async ({ page, guard }) => {
     void guard;
     await page.goto('/demo/index.html');
-    const tree = page.locator('#g-nested-pages dl-tree');
+    const tree = page.locator('#g-tree-chart dl-tree');
+    await tree.scrollIntoViewIfNeeded();
+    await expect(tree).toHaveAttribute('data-dl-ready', '');
+    await tree.getByRole('button', { name: 'Hardware, 3 inside' }).tap();
+    const heights = await tree
+      .locator('.dl-chart-node, .dl-chart-trail button')
+      .evaluateAll((items) => items.map((el) => el.getBoundingClientRect().height));
+    expect(heights.length).toBe(6);
+    expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
+  });
+
+  test('the outline chevron is a 44 x 44 px target (D-021, A2-02)', async ({ page, guard }) => {
+    void guard;
+    await page.goto('/demo/index.html');
+    const tree = page.locator('#g-outline dl-tree').nth(1);
     await tree.scrollIntoViewIfNeeded();
     await expect(tree).toHaveAttribute('data-dl-ready', '');
     const item = tree.getByRole('treeitem', {

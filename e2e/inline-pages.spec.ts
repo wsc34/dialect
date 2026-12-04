@@ -3,6 +3,7 @@
  * (FR-12); an orphan page renders inline, collapsed, where it was written (FR-13).
  */
 import { expect, test } from './support/harness.js';
+import { openFromTree } from './support/tree.js';
 
 const DUP = '#g-duplicate-pages .g-output';
 const ORPHAN = '#g-orphan-page .g-output';
@@ -48,7 +49,7 @@ test('with JavaScript, the first page opens as a card and the duplicate stays in
   const tree = page.locator('#g-duplicate-pages dl-tree');
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  await tree.getByRole('treeitem', { name: '4.5.1 Number systems' }).locator('.dl-label').click();
+  await openFromTree(tree, '4.5.1 Number systems');
   const card = page.getByRole('dialog', { name: '4.5.1 Number systems' });
   await expect(card.getByText('Natural numbers, integers')).toBeVisible();
   await expect(card.getByText('This second page')).toHaveCount(0);

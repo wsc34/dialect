@@ -47,7 +47,7 @@ Rules:
 
   | Language | Keys |
   |----------|------|
-  | `tree` | `open` |
+  | `tree` | `layout`, `open` |
   | `diagram` | `id`, `layout`, `title` |
   | `animation` | `for`, `name`, `duration`, `hold` |
 
@@ -134,9 +134,11 @@ Numbering is part of the title: `4.7 Foo` and `Foo` do not match (D-012).
 
 **Reference-style links** (`[text][ref]`) in a title are only recognised once the document's link definitions are known. Until WBS 2.5.1 (risk R-18), the parser keeps them as literal text in the key.
 
-### 3.3 Fence attribute `open`
+### 3.3 Fence attributes `layout` and `open`
 
-`open` takes `all` or an integer n ≥ 1 (the number of levels shown expanded). The default is `open=2` (D-014). Without JS, and in print, the tree is always fully expanded (FR-92, FR-93).
+`layout` takes `chart` (the default) or `outline` (D-069, D-092). A chart shows one focused node with its parent above and its children below, and a breadcrumb trail; an outline is the collapsible list. Any other value gives **DL0102** and the chart is used.
+
+`open` takes `all` or an integer n ≥ 1 (the number of levels shown expanded in an outline; a chart ignores it). The default is `open=2` (D-014). Without JS, and in print, every tree is the fully expanded list (FR-92, FR-93).
 
 ### 3.4 Examples
 

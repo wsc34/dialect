@@ -44,6 +44,23 @@ describe('tree: reference sample', () => {
   it('defaults to open=2 (D-014)', () => {
     expect(r.block?.open).toBe(2);
   });
+
+  it('defaults to the chart layout (FR-25, D-069)', () => {
+    expect(r.block?.layout).toBe('chart');
+  });
+});
+
+describe('tree: layout attribute (WBS 5.4.3, D-092)', () => {
+  it('takes chart or outline', () => {
+    expect(tree(['Root', '- A'], 'layout=outline').block?.layout).toBe('outline');
+    expect(tree(['Root', '- A'], 'layout=chart').block?.layout).toBe('chart');
+  });
+
+  it('warns about any other value and uses the chart (DL0102)', () => {
+    const r = tree(['Root', '- A'], 'layout=grid');
+    expect(codes(r)).toEqual(['DL0102']);
+    expect(r.block?.layout).toBe('chart');
+  });
 });
 
 describe('tree: structure (grammar §3.1)', () => {

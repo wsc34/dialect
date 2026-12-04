@@ -4,6 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, scrollThrough, test } from '../support/harness.js';
+import { openFromTree } from '../support/tree.js';
 
 test.skip(process.platform !== 'linux', 'visual baselines are Linux-only');
 
@@ -95,6 +96,22 @@ for (const width of [320, 1280]) {
   });
 }
 
+for (const width of [320, 1280]) {
+  test(`tree chart, two levels down, at ${width} px (FR-25)`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await openFixture(page, 'g-tree-chart');
+    const host = page.locator('#g-tree-chart dl-tree');
+    await host.scrollIntoViewIfNeeded();
+    await expect(host).toHaveAttribute('data-dl-ready', '');
+    await host.getByRole('button', { name: 'Hardware, 3 inside' }).click();
+    await host.getByRole('button', { name: 'The processor, 3 inside' }).click();
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(host).toHaveScreenshot(`tree-chart-${width}.png`);
+  });
+}
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`open card, ${colorScheme} (FR-30)`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
@@ -116,10 +133,7 @@ test('stacked card with Back (FR-31)', async ({ page }) => {
   const host = page.locator('#g-nested-pages dl-tree');
   await host.scrollIntoViewIfNeeded();
   await expect(host).toHaveAttribute('data-dl-ready', '');
-  await host
-    .getByRole('treeitem', { name: '4.7 Fundamentals of computer organisation and architecture' })
-    .locator('.dl-label')
-    .click();
+  await openFromTree(host, '4.7 Fundamentals of computer organisation and architecture');
   await page
     .getByRole('dialog')
     .getByRole('link', { name: '4.7.3 The processor and its components' })
@@ -147,10 +161,7 @@ test('long card scrolled to the end (FR-34)', async ({ page }) => {
   const host = page.locator('#g-long-page dl-tree');
   await host.scrollIntoViewIfNeeded();
   await expect(host).toHaveAttribute('data-dl-ready', '');
-  await host
-    .getByRole('treeitem', { name: 'The memory hierarchy', exact: true })
-    .locator('.dl-label')
-    .click();
+  await openFromTree(host, 'The memory hierarchy');
   await page.locator('.dl-card-body').evaluate((b) => (b.scrollTop = b.scrollHeight));
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot('card-long-scrolled.png');

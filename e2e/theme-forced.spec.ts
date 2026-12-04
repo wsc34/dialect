@@ -6,6 +6,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, expectAccessible, test } from './support/harness.js';
+import { openFromTree } from './support/tree.js';
 
 const DARK_PAPER = 'rgb(19, 21, 26)';
 const DARK_SURFACE = 'rgb(27, 30, 37)';
@@ -36,7 +37,7 @@ test('its card is dark too', async ({ page }) => {
   const tree = page.locator(`${SAMPLE} dl-tree`);
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  await tree.getByRole('treeitem', { name: TITLE }).locator('.dl-label').click();
+  await openFromTree(tree, TITLE);
   await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
   expect(await background(page, 'dialog.dl-card')).toBe(DARK_SURFACE);
   await expectAccessible(page, 'dialog.dl-card');
@@ -49,12 +50,12 @@ test('its card is dark too', async ({ page }) => {
   expect(await background(page, 'dialog.dl-card')).toBe('rgb(255, 255, 255)');
 });
 
-/** The focus ring of the first tree item in `section`, focused from the keyboard. */
+/** The focus ring of the tree's node in `section` that takes focus, focused from the keyboard. */
 async function focusRing(page: Page, section: string): Promise<string> {
   const tree = page.locator(`${section} dl-tree`);
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  const row = tree.getByRole('treeitem').first();
+  const row = tree.locator('.dl-chart-view [tabindex="0"]');
   await row.focus();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowUp');
@@ -96,10 +97,7 @@ test.describe('forced light on a dark system (A3-09)', () => {
     expect(measure).not.toBe('none');
     await expectAccessible(page, `${LIGHT} .dl-theme-light`);
     const tree = page.locator(`${LIGHT} dl-tree`);
-    await tree
-      .getByRole('treeitem', { name: '4.6.2 Classification of programming languages' })
-      .locator('.dl-label')
-      .click();
+    await openFromTree(tree, '4.6.2 Classification of programming languages');
     await expect(page.getByRole('dialog')).toBeVisible();
     expect(await background(page, 'dialog.dl-card')).toBe('rgb(255, 255, 255)');
     const close = page.getByRole('dialog').getByRole('button', { name: /close/i });

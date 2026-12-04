@@ -4,7 +4,7 @@
  * The first non-blank line is the root; list items below it form the tree by indentation.
  * Never throws: every problem is a diagnostic, and as much of the tree as possible is kept.
  */
-import type { Diagnostic, NodeId, SourceSpan, Title, TreeBlock } from '../ast.js';
+import type { Diagnostic, NodeId, SourceSpan, Title, TreeBlock, TreeLayout } from '../ast.js';
 import { readAttributes, type AttributeSpec } from '../attributes.js';
 import { diagnostic } from '../diagnostics.js';
 import type { ContentLine, FenceNode } from '../scan.js';
@@ -18,7 +18,11 @@ const openValue: AttributeSpec<number | 'all'> = {
   parse: (raw) => (raw === 'all' ? 'all' : /^[1-9]\d{0,2}$/.test(raw) ? Number(raw) : undefined),
   rule: '`all` or a whole number from 1 to 999',
 };
-const treeAttributes = { open: openValue } as const;
+const layoutValue: AttributeSpec<TreeLayout> = {
+  parse: (raw) => (raw === 'chart' || raw === 'outline' ? raw : undefined),
+  rule: '`chart` or `outline`',
+};
+const treeAttributes = { open: openValue, layout: layoutValue } as const;
 
 const ITEM = /^([-*+])(?:([ \t]+)(.*))?$/;
 
@@ -146,7 +150,14 @@ export function parseTree(fence: FenceNode, index: number): TreeResult {
     return { diagnostics };
   }
   return {
-    block: { type: 'tree', id, open: attrs.values.open ?? DEFAULT_OPEN, root, span: fence.span },
+    block: {
+      type: 'tree',
+      id,
+      layout: attrs.values.layout ?? 'chart',
+      open: attrs.values.open ?? DEFAULT_OPEN,
+      root,
+      span: fence.span,
+    },
     diagnostics,
   };
 }

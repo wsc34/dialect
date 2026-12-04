@@ -4,6 +4,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, expectAccessible, test } from './support/harness.js';
+import { openFromTree, treeNode } from './support/tree.js';
 
 const SAMPLE = '#g-aqa-7517';
 const TITLE = '4.7 Fundamentals of computer organisation and architecture';
@@ -13,11 +14,11 @@ async function openCard(page: Page): Promise<void> {
   const host = page.locator(`${SAMPLE} dl-tree`);
   await host.scrollIntoViewIfNeeded();
   await expect(host).toHaveAttribute('data-dl-ready', '');
-  await host.getByRole('treeitem', { name: TITLE }).locator('.dl-label').click();
+  await openFromTree(host, TITLE);
   await expect(page.getByRole('dialog', { name: TITLE })).toBeVisible();
 }
 
-const trigger = (page: Page) => page.locator(`${SAMPLE} dl-tree`).getByRole('treeitem', { name: TITLE });
+const trigger = (page: Page) => treeNode(page.locator(`${SAMPLE} dl-tree`), TITLE);
 
 test.beforeEach(async ({ page, guard }) => {
   void guard;

@@ -5,6 +5,7 @@
  */
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/harness.js';
+import { openFromTree, treeNode } from './support/tree.js';
 
 const LONG = 'The memory hierarchy';
 const OUTER = '4.7 Fundamentals of computer organisation and architecture';
@@ -20,7 +21,7 @@ async function open(page: Page, sample: string, name: string): Promise<void> {
   const tree = page.locator(`${sample} dl-tree`);
   await tree.scrollIntoViewIfNeeded();
   await expect(tree).toHaveAttribute('data-dl-ready', '');
-  await tree.getByRole('treeitem', { name, exact: true }).locator('.dl-label').click();
+  await openFromTree(tree, name);
   await expect(page.getByRole('dialog', { name })).toBeVisible();
 }
 
@@ -129,9 +130,7 @@ test.describe('transition (FR-30)', () => {
     // Chromium keeps the closed card on screen while it shrinks; Firefox and WebKit drop it at
     // once (no exit transitions out of the top layer yet), which is an acceptable fallback.
     if (browserName === 'chromium') expect(state.display).not.toBe('none');
-    await expect(
-      page.locator('#g-aqa-7517 dl-tree').getByRole('treeitem', { name: OUTER, exact: true }),
-    ).toBeFocused();
+    await expect(treeNode(page.locator('#g-aqa-7517 dl-tree'), OUTER)).toBeFocused();
     await expect(page.locator('dialog.dl-card')).toBeHidden();
   });
 

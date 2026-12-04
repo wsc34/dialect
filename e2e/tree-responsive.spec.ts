@@ -3,6 +3,7 @@
  * never the page.
  */
 import { expect, test } from './support/harness.js';
+import { treeNode } from './support/tree.js';
 
 const LONG =
   'A very long topic title that keeps going so that it has to wrap onto a second line on a narrow screen';
@@ -65,7 +66,7 @@ for (const width of [320, 1280]) {
     const host = page.locator('#g-duplicate-pages dl-tree');
     await host.scrollIntoViewIfNeeded();
     await expect(host).toHaveAttribute('data-dl-ready', '');
-    const item = host.getByRole('treeitem', { name: '4.5.1 Number systems' });
+    const item = treeNode(host, '4.5.1 Number systems');
     // The gap between the end of the text (not the label's box) and the icon.
     const gap = await item.evaluate((row) => {
       const words = row.querySelector('.dl-label')?.firstChild;

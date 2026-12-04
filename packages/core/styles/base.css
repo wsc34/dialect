@@ -139,7 +139,7 @@ dl-animation {
 }
 
 /* Focus: one visible style for every Dialect control (token is a box-shadow list). */
-:where(.dl-tree, .dl-page, .dl-figure, .dl-animation) :focus-visible {
+:where(.dl-tree, .dl-chart, .dl-page, .dl-figure, .dl-animation) :focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
   box-shadow: var(--dl-focus-ring);
@@ -268,6 +268,172 @@ dl-tree[data-dl-ready] .dl-has-page:focus-visible {
 }
 .dl-tree ul[hidden] {
   display: none;
+}
+
+/* Tree chart (runtime, WBS 5.4.3, FR-25, D-092): one node in focus, its parent above and its
+   children below, hanging from a rail. The static list stays for no-JS and print. */
+dl-tree[data-layout='chart'][data-dl-ready] > .dl-tree {
+  display: none;
+}
+.dl-chart {
+  container-type: inline-size;
+  margin: var(--dl-space-4) 0;
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+  line-height: var(--dl-leading-ui);
+}
+.dl-chart-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dl-space-1) var(--dl-space-2);
+  margin: 0 0 var(--dl-space-3);
+  padding: 0;
+  list-style: none;
+  color: var(--dl-ink-muted);
+}
+.dl-chart-trail li + li::before {
+  content: '›' / '';
+  margin-right: var(--dl-space-2);
+}
+.dl-chart-trail button {
+  min-height: var(--dl-target-min);
+  padding: 0 var(--dl-space-1);
+  border: 0;
+  border-radius: var(--dl-radius-sm);
+  background: none;
+  color: var(--dl-accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.dl-chart-trail [aria-current] {
+  color: var(--dl-ink);
+  font-weight: var(--dl-weight-strong);
+}
+.dl-chart-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--dl-space-2) 0;
+}
+.dl-chart-lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.dl-chart-stem,
+.dl-chart-tap,
+.dl-chart-rail {
+  fill: none;
+  /* The outline's guide colour: lines are structure, not content. */
+  stroke: var(--dl-line);
+  stroke-width: var(--dl-stroke-wire);
+}
+.dl-chart-rail {
+  stroke-width: var(--dl-stroke-tap);
+  stroke-linecap: square;
+}
+.dl-chart-up {
+  margin-bottom: var(--dl-space-8);
+}
+.dl-chart-children {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--dl-space-8) var(--dl-space-4);
+  margin: var(--dl-space-8) 0 0;
+  padding: 0 var(--dl-space-6);
+  list-style: none;
+}
+.dl-chart-node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dl-space-2);
+  max-width: 16rem;
+  min-height: var(--dl-target-min);
+  padding: var(--dl-space-2) var(--dl-space-3);
+  /* The stroke tokens are SVG widths (unitless). */
+  border: calc(var(--dl-stroke-element) * 1px) solid var(--dl-stroke);
+  border-radius: var(--dl-radius-md);
+  background: var(--dl-surface);
+  color: var(--dl-ink);
+  font: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+button.dl-chart-node {
+  cursor: pointer;
+}
+button.dl-chart-node:hover {
+  background: var(--dl-accent-soft);
+}
+.dl-chart-node .dl-label {
+  min-width: 0;
+}
+.dl-chart-current {
+  font-size: var(--dl-text-base);
+  font-weight: var(--dl-weight-strong);
+  box-shadow: var(--dl-shadow);
+}
+.dl-chart-node:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
+.dl-chart-node.dl-has-page {
+  color: var(--dl-accent);
+  font-weight: var(--dl-weight-strong);
+}
+.dl-chart-node.dl-has-page:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dl-chart-node[data-count]::after {
+  content: attr(data-count) / '';
+  flex: none;
+  min-width: 1.5em;
+  padding: 0 var(--dl-space-1);
+  border-radius: var(--dl-radius-pill);
+  background: var(--dl-surface-sunk);
+  color: var(--dl-ink-muted);
+  font-family: var(--dl-font-mono);
+  font-size: var(--dl-text-xs);
+  font-weight: var(--dl-weight-regular);
+}
+.dl-chart-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A narrow chart (FR-25, 320 px): the children stack in a column, hanging from a spine. */
+@container (max-width: 30rem) {
+  .dl-chart-children {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    align-self: stretch;
+  }
+  .dl-chart-node {
+    max-width: none;
+  }
+  .dl-chart-children .dl-chart-node {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (forced-colors: active) {
+  .dl-chart-stem,
+  .dl-chart-tap,
+  .dl-chart-rail {
+    stroke: CanvasText;
+  }
 }
 
 /* Cards (runtime, WBS 3.3.1): with JavaScript, card pages open as dialogs instead of showing
@@ -419,6 +585,8 @@ html:has(dialog.dl-card[open]) {
 /* Touch screens: every control is at least 44 x 44 px (D-021). */
 @media (pointer: coarse) {
   dl-tree[data-dl-ready] .dl-node,
+  .dl-chart-node,
+  .dl-chart-trail button,
   .dl-subpage-link {
     min-height: var(--dl-target-touch);
     align-items: center;
@@ -723,6 +891,13 @@ html:has(dialog.dl-card[open]) {
     break-inside: avoid;
   }
   .dl-tree ul[hidden] {
+    display: block;
+  }
+  /* A chart prints as its full list (FR-92). */
+  .dl-chart {
+    display: none;
+  }
+  dl-tree[data-layout='chart'][data-dl-ready] > .dl-tree {
     display: block;
   }
   .dl-disclosure,

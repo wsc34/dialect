@@ -21,6 +21,7 @@
     {
       "type": "tree",
       "id": "tree0",
+      "layout": "chart",
       "open": 2,
       "root": {
         "id": "tree0.n0",
@@ -261,7 +262,7 @@
           "offset": 509
         }
       },
-      "suggestion": "known attributes: `open`"
+      "suggestion": "known attributes: `open`, `layout`"
     },
     {
       "code": "DL0103",

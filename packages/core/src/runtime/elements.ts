@@ -10,6 +10,7 @@
  */
 import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
+import { ChartController } from './chart.js';
 import { TreeController } from './tree.js';
 
 const READY = 'data-dl-ready';
@@ -52,11 +53,17 @@ abstract class DialectElement extends HTMLElement implements Upgradable {
   protected abstract enhance(): void;
 }
 
-/** Tree (WBS 3.2.x): see tree.ts. Without JavaScript the static list is fully expanded (FR-93). */
+/**
+ * Tree: a chart by default (5.4.3, chart.ts), or the collapsible outline with `layout=outline`
+ * (3.2.x, tree.ts). Without JavaScript the static list is fully expanded (FR-93).
+ */
 class DlTree extends DialectElement {
   protected enhance(): void {
     const list = this.querySelector<HTMLUListElement>(':scope > .dl-tree > ul');
-    if (list) new TreeController(this, list).start(this.dataset['open'] ?? '2');
+    if (!list) return;
+    if (this.dataset['layout'] === 'outline')
+      new TreeController(this, list).start(this.dataset['open'] ?? '2');
+    else new ChartController(this, list).start();
   }
 }
 
