@@ -86,8 +86,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const x of document.getAnimations()) x.currentTime = 450;
     });
     await expect(page.locator('#g-animation-state .dl-token')).toHaveCount(2);
-    await expect(page.locator('#g-animation-state .dl-figure-drawn')).toHaveScreenshot(
+    // The drawing only, and as paused: by default the screenshot would finish the animations.
+    await expect(page.locator('#g-animation-state .dl-diagram-svg')).toHaveScreenshot(
       `animation-mid-step-${colorScheme}.png`,
+      { animations: 'allow' },
     );
   });
 }
