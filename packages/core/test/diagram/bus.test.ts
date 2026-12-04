@@ -12,7 +12,7 @@ import { BUS, layoutBus, type LayoutOptions } from '../../src/diagram/bus.js';
 import { ancestors, buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { PLACE } from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
-import { BADGE, badgeText, badgeWidth } from '../../src/render/diagram.js';
+import { BADGE, badgeText, badgeWidth } from '../../src/diagram/badge.js';
 import { parse } from '../../src/parse/document.js';
 import { scan, type FenceNode } from '../../src/scan.js';
 
@@ -98,16 +98,15 @@ function problems(graph: DiagramGraph, layout: DiagramLayout): string[] {
       }
     }
   }
-  // A value badge at its widest (A4-02): inside the drawing, no wider than its element, and on
-  // no line but one that ends at the element itself (its own ports; a design-review question).
+  // A value badge at its widest (A4-02, D-097): inside the drawing, no wider than its element or
+  // the cap, and on no line at all, its own element's included.
   for (const [k, r] of boxes) {
     const w = badgeWidth(badgeText('x'.repeat(80), r.width));
     const right = r.x + r.width + BADGE.overhang;
     const pill = { x: right - w, y: r.y - BADGE.height / 2, width: w, height: BADGE.height };
     if (pill.x < 0 || pill.y < 0 || right > layout.width) out.push(`badge of ${k} leaves the drawing`);
-    if (w > r.width) out.push(`badge of ${k} is wider than it`);
+    if (w > r.width || w > BADGE.maxWidth) out.push(`badge of ${k} is too wide`);
     for (const s of layout.segments) {
-      if (ends(s).includes(k)) continue;
       if (pieces(s).some((p) => touches(p, pill, 1))) out.push(`badge of ${k} covers ${s.id}`);
     }
   }

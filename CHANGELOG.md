@@ -11,6 +11,9 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - M2 audit remediation: selecting text in a card and releasing over the backdrop no longer closes the card (A2-01); the tree chevron is a 24 px target, 44 px on touch screens (A2-02); a card page the runtime fails to take stays visible inline (A2-03); ordinary `#<page id>` links and fragments open the page's card (A2-04). Tree rows lose a stray 2 px gap below each row.
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
+### Changed
+- Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
+
 ### Added
 - Timeline precompute (WBS 6.1.3): each animation's steps, captions, states and token routes (corner points with keyframe offsets) are worked out at build time and stored in the page as a `data-timeline` attribute, so the browser only replays them.
 - Routing (WBS 6.1.2): each transfer's route through the diagram is found at build time, as the shortest along the drawing that respects one-way connections, through any `via` elements in order. Equally short routes, routes only against a one-way connection, no route, and a `via` off every route are reported (DL0601–DL0604). A new demo sample shows each case.

@@ -21,6 +21,7 @@
  * that is not one of their ends' containers. Deterministic (NFR-09).
  */
 import type { BusLabel, DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
+import { BADGE_CORNER } from './badge.js';
 import { ancestors, type DiagramGraph, type GraphLink } from './graph.js';
 import { fitLabel, measure } from './labels.js';
 import { PLACE, placeBus, type Grid, type PlacedBox, type Placement, type Reservations } from './place.js';
@@ -227,12 +228,15 @@ function route(
   const portCount = new Map<string, number>();
 
   /** Free points on an edge: nearest to even spacing, a lane from each other and the corners. */
-  const choose = (b: PlacedBox, n: number, taken: readonly number[]): number[] => {
+  const choose = (b: PlacedBox, edge: Edge, n: number, taken: readonly number[]): number[] => {
     const out: number[] = [];
     const lo = b.x + L;
-    const hi = b.x + b.width - L;
+    // The top edge's right-hand corner belongs to the value badge (D-097).
+    const end = edge === 'top' ? b.x + b.width - BADGE_CORNER : b.x + b.width;
+    const hi = Math.max(lo, end - L);
+    const span = Math.max(L, end - b.x);
     for (let i = 0; i < n; i++) {
-      const ideal = Math.round(b.x + (b.width * (i + 1)) / (n + 1));
+      const ideal = Math.round(b.x + (span * (i + 1)) / (n + 1));
       const used = [...taken, ...out];
       let x = ideal;
       for (let d = 0; d <= b.width; d++) {
@@ -299,10 +303,15 @@ function route(
         (p, q) => p.order[0] - q.order[0] || p.order[1] - q.order[1],
       );
       const taken = crossings.get(`${node.key}\n${edge}`) ?? [];
-      // Room for every point, and two lanes for each line that crosses the edge.
-      portCount.set(node.key, Math.max(portCount.get(node.key) ?? 0, reqs.length + 2 * taken.length));
+      // Room for every point, two lanes for each line that crosses the edge and, on a top edge
+      // with points, the badge's corner (D-097).
+      const corner = edge === 'top' && reqs.length > 0 ? Math.ceil(BADGE_CORNER / L) : 0;
+      portCount.set(
+        node.key,
+        Math.max(portCount.get(node.key) ?? 0, reqs.length + 2 * taken.length + corner),
+      );
       if (reqs.length === 0) continue;
-      const xs = choose(b, reqs.length, taken);
+      const xs = choose(b, edge, reqs.length, taken);
       reqs.forEach((req, i) => portX.set(`${node.key}\n${req.owner}`, xs[i] as number));
     }
     for (const req of byEdge?.get('bottom') ?? []) {

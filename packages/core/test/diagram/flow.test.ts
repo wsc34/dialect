@@ -11,7 +11,7 @@ import { FLOW, flowDrawable, layoutFlow, type FlowOptions } from '../../src/diag
 import { buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { PLACE } from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
-import { BADGE, badgeText, badgeWidth } from '../../src/render/diagram.js';
+import { BADGE, badgeText, badgeWidth } from '../../src/diagram/badge.js';
 import { scan, type FenceNode } from '../../src/scan.js';
 
 const EPS = 0.5;
@@ -63,15 +63,13 @@ function problems(graph: DiagramGraph, layout: DiagramLayout): string[] {
     for (const [b, rb] of boxes.slice(i + 1)) if (overlaps(ra, rb)) out.push(`${a} overlaps ${b}`);
   });
   const all = layout.segments.flatMap((s) => pieces(s).map((p) => ({ s, p })));
-  // A value badge at its widest (A4-02): inside the drawing, and on no line but its element's own.
+  // A value badge at its widest (A4-02, D-097): inside the drawing, and on no line at all.
   for (const [k, r] of boxes) {
     const w = badgeWidth(badgeText('x'.repeat(80), r.width));
     const right = r.x + r.width + BADGE.overhang;
     const [top, bottom] = [r.y - BADGE.height / 2, r.y + BADGE.height / 2];
     if (right - w < 0 || top < 0 || right > layout.width) out.push(`badge of ${k} leaves the drawing`);
     for (const { s, p } of all) {
-      const link = graph.links.find((l) => l.id === s.link);
-      if (link && (link.from === k || link.to === k)) continue;
       const [a, c] = p;
       const hit =
         Math.max(a.x, c.x) >= right - w - 1 &&

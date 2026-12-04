@@ -13,18 +13,8 @@
  *   one page never share a marker.
  */
 import type { DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
-import { MONO_ADVANCE, UNITS_PER_EM } from '../diagram/font-metrics.js';
+import { BADGE, badgeText, badgeWidth } from '../diagram/badge.js';
 import { attr, text } from './html.js';
-
-export const BADGE = {
-  size: 12,
-  height: 17,
-  /** Text padding inside the pill. */
-  pad: 5,
-  minWidth: 18,
-  /** The pill overhangs the element's top-right corner by this much. */
-  overhang: 6,
-} as const;
 
 const LINE_HEIGHT = 16;
 
@@ -32,27 +22,6 @@ const LINE_HEIGHT = 16;
 const n = (v: number): string => String(Math.round(v * 100) / 100);
 const d = (points: readonly Point[]): string =>
   points.map((p, i) => `${i === 0 ? 'M' : 'L'}${n(p.x)} ${n(p.y)}`).join('');
-
-/**
- * `value` as drawn in a badge on an element `width` wide: cut with "…" so the badge is no wider
- * than the element (A4-02). The full value is the badge's `<title>`.
- */
-export function badgeText(value: string, width: number): string {
-  const chars = [...value];
-  const fits = Math.max(
-    1,
-    Math.floor(((width - 2 * BADGE.pad) * UNITS_PER_EM) / (MONO_ADVANCE * BADGE.size)),
-  );
-  return chars.length <= fits ? value : `${chars.slice(0, Math.max(1, fits - 1)).join('')}…`;
-}
-
-export function badgeWidth(value: string): number {
-  const chars = [...value].length;
-  return Math.max(
-    BADGE.minWidth,
-    Math.ceil((chars * MONO_ADVANCE * BADGE.size) / UNITS_PER_EM) + 2 * BADGE.pad,
-  );
-}
 
 interface DiagramSvgOptions {
   /** The diagram's internal id: prefix for marker ids. */

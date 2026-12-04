@@ -10,7 +10,8 @@ import { compile, type MarkdownHost } from '../../src/compile.js';
 import { layoutBus } from '../../src/diagram/bus.js';
 import { buildGraph } from '../../src/diagram/graph.js';
 import { parse } from '../../src/parse/document.js';
-import { BADGE, badgeWidth, renderDiagramSvg } from '../../src/render/diagram.js';
+import { BADGE, badgeWidth } from '../../src/diagram/badge.js';
+import { renderDiagramSvg } from '../../src/render/diagram.js';
 
 const markdownIt = new MarkdownIt();
 const host: MarkdownHost = { renderBlocks: (md) => markdownIt.render(md) };
