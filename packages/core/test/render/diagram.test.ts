@@ -57,7 +57,7 @@ describe('diagram SVG: reference sample', () => {
     );
     const id = /aria-describedby="([^"]+)-text"/.exec(s)?.[1] ?? '';
     expect(html).toContain(`<figcaption id="${id}-name">`);
-    expect(html).toContain(`<div class="dl-diagram-text" id="${id}-text">`);
+    expect(html).toContain(`<p class="dl-diagram-text" id="${id}-text" aria-hidden="true">`);
   });
 
   it('is CSP-safe: no inline styles, scripts, event handlers or foreign objects (D-041)', () => {
@@ -121,5 +121,40 @@ describe('diagram SVG', () => {
     });
     expect(svg.match(/class="dl-badge"/g)).toHaveLength(1);
     expect(svg).not.toContain('aria-describedby');
+  });
+});
+
+describe('diagram text alternative (WBS 5.3.2, FR-55)', () => {
+  const REFERENCE =
+    'Elements: CPU, containing CU, PC (value 0), MAR, MDR and CIR; Main Memory. Connections: wire from PC to MAR; wire from MDR to CIR; address bus from MAR to Main Memory; data bus between MDR and Main Memory; control bus between CU and Main Memory.';
+
+  it('describes the reference sample in sentences, with its start values', () => {
+    const html = compile(fixture('aqa-7517.md'), host).html;
+    const p = /<p class="dl-diagram-text" id="([^"]+)" aria-hidden="true">([\s\S]*?)<\/p>/.exec(html);
+    expect(p?.[2]?.replace(/<[^>]+>/g, '')).toBe(REFERENCE);
+    expect(html).toContain(`aria-describedby="${p?.[1] ?? ''}"`);
+  });
+
+  it('nests containment in brackets and puts values where the player can update them', () => {
+    const src = [
+      '```diagram',
+      'box CPU: Regs, ALU',
+      'box Regs: R0, R1',
+      'wire R0 <- ALU',
+      '```',
+      '```animation',
+      'start: R1 = 7',
+      '1: R1 -> ALU',
+      '```',
+    ].join('\n');
+    const html = compile(
+      src.replace('```animation', '```animation for=x').replace('```diagram', '```diagram id=x'),
+      host,
+    ).html;
+    const p = /<p class="dl-diagram-text"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? '';
+    expect(p.replace(/<[^>]+>/g, '')).toBe(
+      'Elements: CPU, containing Regs (containing R0 and R1 (value 7)) and ALU. Connections: wire from ALU to R0.',
+    );
+    expect(p).toContain('<span class="dl-value" data-element="r1">7</span>');
   });
 });

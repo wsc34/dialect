@@ -128,25 +128,36 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
     if (e.parent === undefined) continue;
     children.set(e.parent, [...(children.get(e.parent) ?? []), e]);
   }
+  // The text alternative (WBS 5.3.2, FR-55): elements with their containment and current values,
+  // then connections in words, since an arrow character is read out as "right arrow".
+  const values = ctx.diagramStart.get(d.id) ?? new Map<string, string>();
   const element = (e: ElementDecl): string => {
     const inner = children.get(e.name.key);
-    return `<li>${text(e.name.text)}${inner ? `<ul>${inner.map(element).join('')}</ul>` : ''}</li>`;
+    const value = values.get(e.name.key);
+    const shown =
+      value !== undefined && value !== ''
+        ? `, value <span class="dl-value" data-element="${attr(e.name.key)}">${text(value)}</span>`
+        : '';
+    return `<li>${text(e.name.text)}${shown}${inner ? `<ul>${inner.map(element).join('')}</ul>` : ''}</li>`;
   };
-  const arrow = (direction: string): string => (direction === '<->' ? '↔' : '→');
+  const words = (what: string, from: string, to: string, direction: string): string =>
+    direction === '<->'
+      ? `${what} between ${text(from)} and ${text(to)}`
+      : `${what} from ${text(from)} to ${text(to)}`;
   const connections = [
-    ...d.wires.map((w) => `${text(w.from.text)} ${arrow(w.direction)} ${text(w.to.text)}`),
+    ...d.wires.map((w) => words('wire', w.from.text, w.to.text, w.direction)),
     ...d.buses.flatMap((b) =>
-      b.links.map(
-        (l) => `${text(b.label.text)} bus: ${text(l.from.text)} ${arrow(l.direction)} ${text(l.to.text)}`,
-      ),
+      b.links.map((l) => words(`${text(b.label.text)} bus`, l.from.text, l.to.text, l.direction)),
     ),
   ];
   const dataId = d.diagramId !== undefined ? ` data-diagram-id="${ident(d.diagramId)}"` : '';
   const id = ctx.ids.internal(d.id);
   const lists =
-    (top.length ? `<ul class="dl-elements">${top.map(element).join('')}</ul>` : '') +
+    (top.length
+      ? `<p class="dl-diagram-heading">Elements</p><ul class="dl-elements">${top.map(element).join('')}</ul>`
+      : '') +
     (connections.length
-      ? `<ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
+      ? `<p class="dl-diagram-heading">Connections</p><ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
       : '');
   // The bus template is drawn (5.3.1), and the lists become its text alternative (5.3.2).
   // Other layouts keep the lists until they are drawn (5.4.x).
@@ -154,7 +165,10 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
   const body =
     svg === undefined
       ? lists
-      : `<div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="${id}-name">${svg}</div><div class="dl-diagram-text" id="${id}-text">${lists}</div>`;
+      : `<div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="${id}-name">${svg}</div>` +
+        // Read only as the image's description (a referenced node is read even when hidden), so
+        // browse mode does not read it a second time.
+        `<p class="dl-diagram-text" id="${id}-text" aria-hidden="true">${describe(d, children, values, connections)}</p>`;
   return (
     `<dl-diagram id="${id}"${dataId} data-layout="${d.layout}">` +
     `<figure class="dl-figure${svg === undefined ? '' : ' dl-figure-drawn'}"><figcaption id="${id}-name">${text(name)}</figcaption>` +
@@ -162,6 +176,35 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
     notUnderstood(ctx, d.id) +
     `</figure></dl-diagram>\n`
   );
+}
+
+/**
+ * The diagram's description in sentences (WBS 5.3.2, FR-55): "Elements: CPU, containing CU,
+ * PC (value 0) and MAR; Main Memory. Connections: wire from PC to MAR; …." Containment nests in
+ * brackets below the top level. Values are in `.dl-value` spans, which the player updates.
+ */
+function describe(
+  d: DiagramBlock,
+  children: ReadonlyMap<string, readonly ElementDecl[]>,
+  values: ReadonlyMap<string, string>,
+  connections: readonly string[],
+): string {
+  const one = (e: ElementDecl, nested: boolean): string => {
+    const value = values.get(e.name.key);
+    const shown =
+      value !== undefined && value !== ''
+        ? ` (value <span class="dl-value" data-element="${attr(e.name.key)}">${text(value)}</span>)`
+        : '';
+    const inner = children.get(e.name.key);
+    if (!inner?.length) return `${text(e.name.text)}${shown}`;
+    const contents = `containing ${list(inner.map((c) => one(c, true)))}`;
+    return nested
+      ? `${text(e.name.text)}${shown} (${contents})`
+      : `${text(e.name.text)}${shown}, ${contents}`;
+  };
+  const top = d.elements.filter((e) => e.parent === undefined);
+  const elements = `Elements: ${top.map((e) => one(e, false)).join('; ')}.`;
+  return connections.length ? `${elements} Connections: ${connections.join('; ')}.` : elements;
 }
 
 /** The diagram's SVG, or undefined if it cannot be laid out (the lists are shown instead). */

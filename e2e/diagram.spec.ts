@@ -79,3 +79,19 @@ test('a wide diagram scrolls in a group that is a tab stop only while it overflo
   await expect.poll(() => wide.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   await expectAccessible(page, BUS);
 });
+
+// The screen-reader text of the reference diagram (FR-55 acceptance): its name and description as
+// each engine computes them. No accessibility checker runs after this in the same page (D-088).
+test('the reference diagram reads as a named image with a description (FR-55)', async ({ page, guard }) => {
+  void guard;
+  await page.goto('/demo/index.html');
+  const tree = page.locator('#g-aqa-7517 dl-tree');
+  await tree.scrollIntoViewIfNeeded();
+  await tree.locator('.dl-has-page .dl-label').first().click();
+  const img = page.getByRole('dialog').getByRole('img', { name: 'Diagram of CPU and Main Memory' });
+  await expect(img).toHaveAccessibleDescription(
+    'Elements: CPU, containing CU, PC (value 0), MAR, MDR and CIR; Main Memory. Connections: wire from PC to MAR; wire from MDR to CIR; address bus from MAR to Main Memory; data bus between MDR and Main Memory; control bus between CU and Main Memory.',
+  );
+  // Read once, as the description: the text itself is hidden from browse mode.
+  await expect(page.getByRole('dialog').locator('.dl-diagram-text')).toHaveAttribute('aria-hidden', 'true');
+});
