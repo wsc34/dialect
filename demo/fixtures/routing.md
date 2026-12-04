@@ -17,9 +17,9 @@ wire Router C <-> Server
 wire Server -> Logger
 ```
 
-Step 1 chooses its route with `via`. Step 2 does not, so it gives an error that lists both routes; the first is used, so the animation still plays. Step 3 goes against the one-way link to the logger, and step 4 names a `via` that is not between its ends, so the `via` is ignored.
+Step 1 chooses its route with `via`. Step 2 does not, so it gives an error that lists both routes; the first is used, so the animation still plays. Step 3 goes against the one-way link to the logger, and step 4 names a `via` that is not between its ends, so the `via` is ignored. The animation sets its own pace: 600 ms of travel and a 200 ms hold per step.
 
-```animation for=routes name="Routing"
+```animation for=routes name="Routing" duration=600ms hold=200ms
 1: "request": Client -> Server via Router B
 2: "reply": Server -> Client
 3: "log": Logger -> Server
