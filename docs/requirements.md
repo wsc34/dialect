@@ -111,7 +111,7 @@ These compile into interactive web elements: collapsible trees, pop-out page car
 | FR-56 | M | Each element that holds a value shows it as a monospace badge. Empty elements show no badge. A badge flashes briefly when a value arrives (not under reduced motion). | The start state of the reference sample shows a badge `0` on PC only. | D-026 |
 | FR-57 | M | `name[index]` (memory with addresses) is reserved. It parses, and gives an info diagnostic saying it is not yet supported. The feature itself is **C**. | A grammar test and a diagnostic snapshot. | D-015 |
 | FR-58 | M | Long labels wrap or truncate inside their element. Truncated text stays available as the accessible name and in a tooltip. | The long-label fixture shows no overflow outside its element in the visual regression test. | §8 |
-| FR-59 | M | Diagrams are laid out and drawn lazily, when they scroll into view or their card opens. | A Playwright test on the stress document shows that diagram SVG count = 0 before scrolling and increases as diagrams come into view. | §1 Performance |
+| FR-59 | M | Diagrams are laid out at build time and painted lazily: the browser skips drawing one until it comes near the viewport, and its runtime starts only then, or when its card opens. Every diagram is in the page as inline SVG in its start state, so it works without JavaScript and in print (amended by D-090). | A Playwright test on a long document of 30 diagrams shows that only those near the viewport are painted and started at first, that each is painted and started as it scrolls into view, that nothing moves as they appear, and that every diagram is drawn, whole, in print. The full stress document follows in 8.1.1. | §1 Performance |
 
 ### 2.7 Animation
 

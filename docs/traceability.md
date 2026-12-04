@@ -53,7 +53,7 @@ Test locations:
 | FR-56 | M | 5.3.1 | start-state badges: `packages/core/test/render/diagram.test.ts` (reference sample: a badge `0` on PC only; empty values draw no badge) ✓, `e2e/diagram.spec.ts` (the same in the card, all engines, both themes) ✓; flash on arrival: 6.2.x |
 | FR-57 | M | 1.2.2, 2.2.4, 5.4.2 | `packages/core/test/parse/diagram.test.ts` (`name[index]`: DL0410) ✓ |
 | FR-58 | M | 5.2.3 | `packages/core/test/diagram/labels.test.ts` (wrap, break, cut with "…", system-font margin; property: every line fits, text is lost only when marked) ✓; `place.test.ts` and `bus.test.ts` (drawn lines fit every box in every fixture and random diagram, with and without `--system-fonts`; long container and bus labels cut, full text kept) ✓; `e2e/diagram.spec.ts` (every drawn line inside its box in all engines) ✓; visual baselines `diagram-edge-cases-{light,dark}` ✓ |
-| FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` |
+| FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` (30 diagrams: painted and upgraded only near the viewport, each as it arrives, no layout movement, all drawn and scaled to the page in print; all engines) ✓; stress document: 8.1.1 |
 | FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `packages/core/test/parse/animation.test.ts` (parsing) ✓, `core/timeline/empty-step.test.ts` |
 | FR-61 | M | 6.2.3 | `e2e/multi-animation.spec.ts` |
 | FR-62 | M | 6.1.2 | `core/route/routing.test.ts` |

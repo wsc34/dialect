@@ -567,6 +567,9 @@ html:has(dialog.dl-card[open]) {
   display: block;
   font-family: var(--dl-font-ui);
   font-size: var(--dl-text-xs);
+  /* Lazy drawing (WBS 5.3.3, FR-59, D-090): the browser skips painting a diagram until it
+     comes near the viewport. Its width and height attributes keep its box, so nothing moves. */
+  content-visibility: auto;
 }
 .dl-diagram-svg text {
   dominant-baseline: central;
@@ -733,6 +736,15 @@ html:has(dialog.dl-card[open]) {
   }
   .dl-tree {
     overflow: visible;
+  }
+  /* A diagram prints whole, scaled to the page width (paper cannot scroll), and always drawn. */
+  .dl-diagram-scroll {
+    overflow: visible;
+  }
+  .dl-diagram-svg {
+    content-visibility: visible;
+    max-width: 100%;
+    height: auto;
   }
   /* A table prints whole: no scrolling, no edge shading, rows kept together. */
   .dl-table,
