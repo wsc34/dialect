@@ -14,7 +14,9 @@
  *
  * No HTML strings and no inline styles (D-041): elements are created through the DOM.
  */
+import { decodeFragment } from './hash.js';
 import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
+import { watchTables } from './tables.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const CLOSE_ICON =
@@ -22,7 +24,9 @@ const CLOSE_ICON =
 const BACK_ICON = 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z';
 const CARD_ICON = 'M4 6h11v12H4zM17 8h3v12H9v-2h11z';
 /** Below 640 px the card is a bottom sheet (FR-33). */
-const SHEET = matchMedia('(max-width: 639.98px)');
+let sheetQuery: MediaQueryList | undefined;
+/** Whether the card is a bottom sheet now; the query is made on first use, not at import (A2-10). */
+const isSheet = (): boolean => (sheetQuery ??= matchMedia('(max-width: 639.98px)')).matches;
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
@@ -95,14 +99,36 @@ class CardManager {
     // History is the source of truth (FR-32): every open card is one history entry, so the
     // browser's Back and Forward step through the stack.
     addEventListener('popstate', () => this.sync());
-    // Printing shows every page as a section after the tree (FR-92).
+    // Printing shows every page as a section after the tree (FR-92). An open card's content is
+    // set aside meanwhile, so each id exists once (A2-13); it comes back where it was.
+    let aside:
+      { readonly content: DocumentFragment; readonly scroll: number; readonly titleId: string } | undefined;
     addEventListener('beforeprint', () => {
       for (const { section, template } of this.held) {
         if (!section.hasChildNodes()) section.append(template.content.cloneNode(true));
       }
+      const body = this.parts?.body;
+      if (body?.hasChildNodes() && !aside) {
+        const content = doc.createDocumentFragment();
+        const scroll = body.scrollTop;
+        content.append(...body.childNodes);
+        // The title is the page's own heading, so it carries the page's title id.
+        const title = this.parts?.head.querySelector('.dl-card-title');
+        const titleId = title?.id ?? '';
+        title?.removeAttribute('id');
+        aside = { content, scroll, titleId };
+      }
     });
     addEventListener('afterprint', () => {
       for (const { section } of this.held) section.replaceChildren();
+      const body = this.parts?.body;
+      if (body && aside) {
+        body.replaceChildren(aside.content);
+        body.scrollTop = aside.scroll;
+        const title = this.parts?.head.querySelector('.dl-card-title');
+        if (title && aside.titleId) title.id = aside.titleId;
+      }
+      aside = undefined;
     });
     // A `#page=` link opens its card once every page has been held (they are held as the
     // runtime starts, before this task runs).
@@ -299,6 +325,7 @@ class CardManager {
     }
     body.replaceChildren(content);
     body.scrollTop = 0;
+    watchTables(body);
     // Prose stays at 72ch; a card with a diagram or table may widen to fit it (FR-34).
     dialog.classList.toggle('dl-card-wide', body.querySelector('dl-diagram, dl-animation, table') !== null);
     const below = this.stack.at(-2);
@@ -320,7 +347,7 @@ class CardManager {
    * there is no visible node. The sheet slides from the bottom instead.
    */
   private offsetToTrigger(dialog: HTMLElement): string | undefined {
-    if (SHEET.matches) return undefined;
+    if (isSheet()) return undefined;
     const from = this.trigger?.isConnected ? this.trigger.getBoundingClientRect() : undefined;
     const to = dialog.getBoundingClientRect();
     if (!from || from.width === 0 || to.width === 0 || to.height === 0) return undefined;
@@ -335,11 +362,11 @@ class CardManager {
   private animateOpen(dialog: HTMLDialogElement): void {
     const { ms, easing } = this.motion(dialog);
     if (ms <= 0 || typeof dialog.animate !== 'function') return;
-    const from = SHEET.matches ? 'translateY(100%)' : (this.offsetToTrigger(dialog) ?? 'scale(0.96)');
-    const to = SHEET.matches ? 'translateY(0)' : 'none';
+    const from = isSheet() ? 'translateY(100%)' : (this.offsetToTrigger(dialog) ?? 'scale(0.96)');
+    const to = isSheet() ? 'translateY(0)' : 'none';
     dialog.animate(
       [
-        { opacity: SHEET.matches ? 1 : 0, transform: from },
+        { opacity: isSheet() ? 1 : 0, transform: from },
         { opacity: 1, transform: to },
       ],
       { duration: ms, easing },
@@ -388,7 +415,7 @@ class CardManager {
       else dialog.style.removeProperty('--dl-drag');
     };
     head.addEventListener('pointerdown', (event) => {
-      if (!SHEET.matches || event.button !== 0 || (event.target as Element).closest('button')) return;
+      if (!isSheet() || event.button !== 0 || (event.target as Element).closest('button')) return;
       // No text selection: a later press on selected text would start a native drag, which
       // swallows the pointer events (WebKit, found in CI).
       event.preventDefault();
@@ -495,7 +522,7 @@ function pageHash(id: string): string {
 function pageFromHash(hash: string): string | undefined {
   if (!hash.startsWith('#page=')) return undefined;
   try {
-    return decodeURIComponent(hash.slice('#page='.length));
+    return decodeFragment(hash.slice('#page='.length));
   } catch {
     return undefined;
   }
@@ -506,7 +533,7 @@ function plainPage(hash: string, pages: ReadonlyMap<string, unknown>): string | 
   if (hash.length < 2 || pageFromHash(hash) !== undefined) return undefined;
   let id: string;
   try {
-    id = decodeURIComponent(hash.slice(1));
+    id = decodeFragment(hash.slice(1));
   } catch {
     return undefined;
   }
@@ -526,7 +553,7 @@ function targetOf(link: HTMLAnchorElement): string {
   const page = pageFromHash(link.hash);
   if (page !== undefined) return page;
   try {
-    return decodeURIComponent(link.hash.slice(1));
+    return decodeFragment(link.hash.slice(1));
   } catch {
     return '';
   }

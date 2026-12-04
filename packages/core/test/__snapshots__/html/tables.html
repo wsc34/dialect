@@ -1,7 +1,7 @@
 <h1>Tables</h1>
-<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.</p>
+<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own area, which takes keyboard focus only while it scrolls.</p>
 <h2>Row headers and alignment</h2>
-<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, Secondary storage"><table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, …"><table>
 <thead>
 <tr>
 <td class="dl-align-left"></td>
@@ -35,8 +35,27 @@
 </tr>
 </tbody>
 </table></div>
+<h2>A narrow table</h2>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Register, Holds"><table>
+<thead>
+<tr>
+<th scope="col">Register</th>
+<th scope="col">Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC</td>
+<td>Address of the next instruction</td>
+</tr>
+<tr>
+<td>ACC</td>
+<td>Result of the last calculation</td>
+</tr>
+</tbody>
+</table></div>
 <h2>A wide table</h2>
-<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, Bytes, Cycles, Flags, Mode, Group, Example, Effect, Notes, Since"><table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, …"><table>
 <thead>
 <tr>
 <th scope="col">Mnemonic</th>

@@ -56,6 +56,9 @@
   --dl-shadow: 0 1px 2px rgb(20 24 32 / 0.06), 0 12px 32px rgb(20 24 32 / 0.14);
   --dl-scrim: rgb(20 24 32 / 0.42);
   --dl-scroll-shade: rgb(20 24 32 / 0.16); /* edge of a table that scrolls */
+  /* Focus indicator. Declared with each scheme so that its var()s resolve inside a forced theme
+     or a local override, not once at the root (A3-02). */
+  --dl-focus-ring: 0 0 0 2px var(--dl-paper), 0 0 0 4px var(--dl-accent);
 }
 
 /* Dark applies on screen only: print always uses the light tokens (FR-92, D-080). */
@@ -81,6 +84,7 @@
     --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
     --dl-scrim: rgb(0 0 0 / 0.6);
     --dl-scroll-shade: rgb(0 0 0 / 0.55);
+    --dl-focus-ring: 0 0 0 2px var(--dl-paper), 0 0 0 4px var(--dl-accent);
   }
 }
 
@@ -107,6 +111,7 @@
     --dl-shadow: 0 0 0 1px #2b303a, 0 16px 40px rgb(0 0 0 / 0.5);
     --dl-scrim: rgb(0 0 0 / 0.6);
     --dl-scroll-shade: rgb(0 0 0 / 0.55);
+    --dl-focus-ring: 0 0 0 2px var(--dl-paper), 0 0 0 4px var(--dl-accent);
   }
 }
 
@@ -163,7 +168,6 @@
   /* Targets */
   --dl-target-min: 24px;     /* WCAG 2.2 AA */
   --dl-target-touch: 44px;   /* D-021 */
-  --dl-focus-ring: 0 0 0 2px var(--dl-paper), 0 0 0 4px var(--dl-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -109,6 +109,10 @@ try {
   await shot(output, 'forced-dark-on-light');
   await page.close();
 
+  ({ page, output } = await open('forced-light', { colorScheme: 'dark' }));
+  await shot(output, 'forced-light-on-dark');
+  await page.close();
+
   ({ page, output } = await open('aqa-7517', { colorScheme: 'light', javaScript: false }));
   await shot(output, 'no-js');
   await page.close();

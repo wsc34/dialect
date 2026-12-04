@@ -139,7 +139,7 @@ All durations except `--dl-dur-flash` become 0 under `prefers-reduced-motion: re
 |-------|---------|-----|
 | `--dl-target-min` | 24 px | Smallest pointer target (WCAG 2.5.8) |
 | `--dl-target-touch` | 44 px | Smallest target on touch screens (D-021) |
-| `--dl-focus-ring` | 2 px paper, 2 px accent | Focus indicator (a `box-shadow` list) |
+| `--dl-focus-ring` | 2 px paper, 2 px accent | Focus indicator (a `box-shadow` list). It is built from `--dl-paper` and `--dl-accent` where each scheme is declared, so it follows the light and dark schemes and a forced theme. If you change those two colours on an element other than `:root`, set `--dl-focus-ring` there too. |
 
 ### Set by the runtime
 

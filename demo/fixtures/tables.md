@@ -1,6 +1,6 @@
 # Tables
 
-GFM tables are styled by Dialect. Header cells get `scope="col"`. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (`:--`, `:-:`, `--:`) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.
+GFM tables are styled by Dialect. Header cells get `scope="col"`. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (`:--`, `:-:`, `--:`) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own area, which takes keyboard focus only while it scrolls.
 
 ## Row headers and alignment
 
@@ -9,6 +9,13 @@ GFM tables are styled by Dialect. Header cells get `scope="col"`. When the top-l
 | Speed | Fastest | Very fast | Fast | Slow |
 | Typical size | Bytes | Megabytes | Gigabytes | Terabytes |
 | Volatile | ✓ | ✓ | ✓ | ✗ |
+
+## A narrow table
+
+| Register | Holds |
+|----------|-------|
+| PC | Address of the next instruction |
+| ACC | Result of the last calculation |
 
 ## A wide table
 

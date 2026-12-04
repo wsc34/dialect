@@ -17,6 +17,7 @@
  * No HTML strings and no inline styles (D-041): elements are created through the DOM.
  */
 
+import { decodeFragment } from './hash.js';
 import { isCardPage } from './cards.js';
 import { PAGE_REQUEST, type PageRequestDetail } from './events.js';
 
@@ -87,7 +88,7 @@ export class TreeController {
     // A linked node: the anchor stops being a link (the tree item is the control) but keeps
     // its target, and is marked as opening a page.
     if (row instanceof HTMLAnchorElement) {
-      const id = decodeURIComponent(row.hash.slice(1));
+      const id = decodeFragment(row.hash.slice(1));
       this.pageOf.set(row, id);
       row.removeAttribute('href');
       row.dataset['dlTarget'] = id;

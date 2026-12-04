@@ -1,0 +1,213 @@
+{
+  "file": "forced-light.md",
+  "frontMatter": {
+    "theme": "light"
+  },
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "\n# A document that forces the light theme\n\nFront matter `theme: light` keeps this document light on a dark system. Its card is light too, and so is the focus ring of every control in it. Prose inside a forced theme keeps the same comfortable line length as prose anywhere else on the page, so a long paragraph like this one never runs the full width of a wide window.\n\n",
+      "span": {
+        "start": {
+          "line": 4,
+          "column": 1,
+          "offset": 21
+        },
+        "end": {
+          "line": 9,
+          "column": 1,
+          "offset": 390
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer systems",
+          "text": "Computer systems",
+          "key": "computer systems",
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 1,
+              "offset": 398
+            },
+            "end": {
+              "line": 10,
+              "column": 17,
+              "offset": 414
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "4.6.1 Hardware and software",
+              "text": "4.6.1 Hardware and software",
+              "key": "4.6.1 hardware and software",
+              "span": {
+                "start": {
+                  "line": 11,
+                  "column": 3,
+                  "offset": 417
+                },
+                "end": {
+                  "line": 11,
+                  "column": 30,
+                  "offset": 444
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 1,
+                "offset": 415
+              },
+              "end": {
+                "line": 11,
+                "column": 30,
+                "offset": 444
+              }
+            }
+          },
+          {
+            "id": "tree0.n2",
+            "title": {
+              "source": "4.6.2 Classification of programming languages",
+              "text": "4.6.2 Classification of programming languages",
+              "key": "4.6.2 classification of programming languages",
+              "span": {
+                "start": {
+                  "line": 12,
+                  "column": 3,
+                  "offset": 447
+                },
+                "end": {
+                  "line": 12,
+                  "column": 48,
+                  "offset": 492
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 1,
+                "offset": 445
+              },
+              "end": {
+                "line": 12,
+                "column": 48,
+                "offset": 492
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 398
+          },
+          "end": {
+            "line": 10,
+            "column": 17,
+            "offset": 414
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 1,
+          "offset": 390
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "offset": 497
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 1,
+          "offset": 497
+        },
+        "end": {
+          "line": 15,
+          "column": 1,
+          "offset": 498
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "4.6.2 Classification of programming languages",
+        "text": "4.6.2 Classification of programming languages",
+        "key": "4.6.2 classification of programming languages",
+        "span": {
+          "start": {
+            "line": 15,
+            "column": 9,
+            "offset": 506
+          },
+          "end": {
+            "line": 15,
+            "column": 54,
+            "offset": 551
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "Low-level languages (machine code and assembly) map closely to the processor's instruction set. High-level languages are translated by a compiler or an interpreter.\n",
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 1,
+              "offset": 552
+            },
+            "end": {
+              "line": 17,
+              "column": 1,
+              "offset": 717
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 15,
+          "column": 1,
+          "offset": 498
+        },
+        "end": {
+          "line": 18,
+          "column": 1,
+          "offset": 721
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

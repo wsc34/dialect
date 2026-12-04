@@ -1,6 +1,6 @@
 # Dialect: traceability matrix
 
-Status: **approved at Gate 2; updated at the M1 gate** (2026-12-02). Rows marked ✓ point at real test files; unmarked rows still give **planned** names, replaced when their package is done (Definition of Done, item 11).
+Status: **approved at Gate 2; updated at the M3 gate** (2026-12-04). Rows marked ✓ point at real test files; unmarked rows still give **planned** names, replaced when their package is done (Definition of Done, item 11).
 
 Test locations:
 
@@ -19,7 +19,7 @@ Test locations:
 | FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `packages/core/test/snapshots.test.ts` (AST snapshot of every fixture) ✓ |
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
-| FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `packages/core/test/compile.test.ts` (wrapper only when forced) ✓, `e2e/theme-forced.spec.ts` (dark document and its card on a light system, axe) ✓, visual `forced-theme` ✓ |
+| FR-05 | S | 2.2.6, 4.1.2 | `packages/core/test/attributes.test.ts` (front matter) ✓, `packages/core/test/compile.test.ts` (wrapper only when forced) ✓, `e2e/theme-forced.spec.ts` (dark document and its card on a light system; light document and its card on a dark system; the focus ring and the prose measure follow the theme; axe) ✓, visual `forced-theme`, `forced-light` ✓ |
 | FR-06 | M | 2.5.1 | `packages/core/test/compile.test.ts` (escaping in prose, titles, names, captions, attributes) ✓, `e2e/raw-html-escaped.spec.ts` |
 | FR-07 | S | 7.2.3 | `cli/allow-html-xss.test.ts` |
 | FR-10 | M | 2.3.1 | `packages/core/test/link/pages.test.ts` (matching) ✓ |
@@ -43,7 +43,7 @@ Test locations:
 | FR-33 | M | 3.3.4 | `e2e/card-mobile.spec.ts` (320 and 390 px: full-height sheet, top radius only, handle; Close/Back ≥ 44 px; swipe-down dismisses, short swipe springs back; axe; touch phone: tree items ≥ 44 px, chevron target 44 × 44 px, A2-02) ✓, visual `card-sheet-320` ✓ |
 | FR-34 | M | 3.3.5 | `e2e/card-layout.spec.ts` (prose ≤ 72ch, diagram wider up to 960 px, prose-only card narrow, header and Close in view after scrolling) ✓, visual `card-long-scrolled` (long-page fixture) ✓ |
 | FR-35 | M | 3.3.1 | `e2e/cards.spec.ts` (content only in an inert `<template>` before the first open) ✓ |
-| FR-40 | M | 4.2.1 | `packages/core/test/render/tables.test.ts` (alignment classes, scopes, row headers, label, raw tables untouched) ✓, `e2e/tables.spec.ts` (no style attributes, axe in both themes, 12 columns scroll inside a focusable group at 320 px) ✓, visual `tables-320`, `tables-1280` ✓ |
+| FR-40 | M | 4.2.1 | `packages/core/test/render/tables.test.ts` (alignment classes, scopes, row headers, label, raw tables untouched) ✓, `e2e/tables.spec.ts` (no style attributes, axe in both themes, 12 columns scroll inside a focusable group at 320 px, a tab stop only while it overflows, alignment and styles without the `.dl-document` wrapper) ✓, `packages/core/test/fonts.test.ts` (✓ in the prose face; ✗ a known gap) ✓, visual `tables-320`, `tables-1280` ✓ |
 | FR-50 | M | 1.2.2, 2.2.4 | `packages/core/test/parse/diagram.test.ts` ✓ |
 | FR-51 | M | 2.2.4, 2.3.3 | `packages/core/test/parse/diagram.test.ts` (names, long label, typo → DL0402) ✓, `packages/core/test/link/animations.test.ts` (animation references → DL0503) ✓ |
 | FR-52 | M | 5.2.1, 5.2.2 | `core/layout/bus.test.ts`, `core/snapshots/aqa-7517.svg.test.ts`, `e2e/visual/diagram.spec.ts` |
@@ -87,7 +87,7 @@ Test locations:
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
 | NFR-01 | M | 3.1.3, 7.2.1 | `e2e/support/harness.ts` guard: every browser test blocks and fails on requests to other origins ✓ (self-test in `e2e/harness.spec.ts` ✓); CLI output in 7.2.1 |
-| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (at the M2 gate: runtime JS 5.5 KB, CSS 3.0 KB gzipped, fonts 109 KB; fonts 99.2 KB after 4.1.1) |
+| NFR-02 | M | 2.1.2, 3.1.2, 4.1.1, 8.1.2 | `scripts/check-size.mjs` in CI ✓ (after the M3 remediation: runtime JS 5.9 KB of 30 KB, CSS 3.6 KB of 12 KB gzipped, fonts 99.2 KB of 120 KB) |
 | NFR-03 | M | 1.2.5, 3.1.2 | `scripts/build-runtime.mjs` (bundle may only contain `src/runtime/`; no eval, HTML strings or inline styles) with `packages/core/test/runtime/bundle.test.ts` ✓, ADR 006 |
 | NFR-04 | M | 5.3.3, 8.1.1, 8.1.2 | `e2e/perf/stress.spec.ts` (smoke version from M4) |
 | NFR-05 | M | 3.1.3, every UI package, 8.2.2 | axe-core WCAG 2.2 AA in `e2e/gallery.spec.ts` (every fixture, light and dark) ✓, self-test in `e2e/harness.spec.ts` ✓; `audit:M5, M7 screen reader` |

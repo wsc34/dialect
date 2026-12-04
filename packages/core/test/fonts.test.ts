@@ -108,8 +108,13 @@ const parse = (ranges: string): number[] =>
 const ALL = parse('20-7E,A0-AC,AE-B4,B6-FF,2013-2014,2018-201A,201C-201E,2022,2026,2039-203A,20AC,2212');
 /** What only the serif covers: the Atkinson sources have no arrows, primes, check mark, soft hyphen or micro sign. */
 const SERIF_ONLY = parse('AD,B5,2032-2033,2190-2193,2713');
-/** Characters the renderer writes that no face has: the browser draws them from a system font. */
-const NO_FACE = new Set(parse('2194'));
+/**
+ * Characters Dialect writes or promises that no face has: the browser draws them from a system
+ * font. U+2194 is in step lists; U+2717 (ballot x) is a table symbol (FR-40, A3-04).
+ */
+const NO_FACE = new Set(parse('2194,2717'));
+/** Table symbols the design promises (design-system.md §6, FR-40): check mark and ballot x. */
+const TABLE_SYMBOLS = parse('2713,2717');
 
 const FACES: Record<string, { licence: string; serif: boolean }> = {
   'source-serif-4-roman.woff2': { licence: 'OFL-source-serif-4.txt', serif: true },
@@ -159,6 +164,12 @@ describe('font subsets (FR-87)', () => {
         [...written].filter((cp) => !NO_FACE.has(cp)),
       ),
     ).toEqual([]);
+  });
+
+  it('draws the table symbols in the prose face, except the known gaps (FR-40, A3-04)', () => {
+    const serif = woff2Coverage(readFileSync(new URL('source-serif-4-roman.woff2', FONTS)));
+    const covered = TABLE_SYMBOLS.filter((cp) => serif.has(cp));
+    expect(covered).toEqual(TABLE_SYMBOLS.filter((cp) => !NO_FACE.has(cp)));
   });
 
   it('reads coverage correctly (self-test)', () => {

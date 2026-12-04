@@ -139,7 +139,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 5.3.2 | Diagram text alternative | Generated accessible name and description | FE/QA | 1 | 5.3.1 | AC of FR-55 |
 | 5.3.3 | Lazy diagrams | Diagram built on visibility or card open | FE | 0.5 | 5.3.1, 3.1.2 | AC of FR-59 |
 | 5.4.1 | Flow template | `layout=flow` | CE | 1.5 | 5.2.3 | AC of FR-53 |
-| 5.4.3 | Tree chart view | `layout=chart` (default) tree: focus, parent and children on the diagram renderer's rails, label fitting and SVG; breadcrumb; drill-down runtime with keyboard and live region; `layout=outline` option | CE/FE | 2.5 | 5.2.3, 5.3.1, 3.2.4, 3.3.2 | AC of FR-25 |
+| 5.4.3 | Tree chart view | `layout=chart` (default) tree: focus, parent and children on the diagram renderer's rails, label fitting and SVG; breadcrumb; drill-down runtime with keyboard and live region; `layout=outline` option. When the default changes, rewrite the FR-21 to FR-24 tests to name `layout=outline` fixtures, so they keep their subject (A2-17); make the typeahead's 500 ms buffer injectable, so its test does not depend on the wall clock (A2-16) | CE/FE | 2.5 | 5.2.3, 5.3.1, 3.2.4, 3.3.2 | AC of FR-25 |
 | 5.4.2 | Reserved-syntax diagnostics | "Not yet supported" info diagnostics | CE | 0.5 | 2.2.4 | AC of FR-54, FR-57 |
 
 ### 6.0 M5: animation engine
@@ -150,7 +150,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 6.1.2 | Routing | Shortest directed path, `via`, ambiguity and wrong-direction errors | CE | 2 | 5.2.2, 6.1.1 | AC of FR-62 |
 | 6.1.3 | Timeline precompute | Route geometry, lengths, per-step states, generated captions, serialised timeline | CE | 2 | 6.1.2 | AC of FR-71; FR-68 caption text; FR-60 (empty step) |
 | 6.2.1 | Player | Token motion (per the ADR), shared start time, arrive together, hold, arrival highlight | FE | 2 | 6.1.3, 5.3.1 | AC of FR-65, FR-73 |
-| 6.2.2 | Playback controls | Click to play and pause; buttons for play/pause, step forward/back, reset; replay | FE/QA | 1.5 | 6.2.1 | AC of FR-66 |
+| 6.2.2 | Playback controls | Click to play and pause; buttons for play/pause, step forward/back, reset; replay. Before controls go into cards, widen the card's focus list (`FOCUSABLE` in `cards.ts`): `iframe`, `[contenteditable]`, `audio`/`video[controls]`, only a `details`'s first `summary`, and skip natively focusable elements with `tabindex="-1"` (A2-11) | FE/QA | 1.5 | 6.2.1 | AC of FR-66 |
 | 6.2.3 | Multiple animations | Named control groups per diagram | FE | 1 | 6.2.2 | AC of FR-61 |
 | 6.2.4 | Live-region captions | Caption display and announcement | FE/QA | 0.5 | 6.2.2 | AC of FR-68 |
 | 6.2.5 | Reduced motion | Instant step mode | FE | 0.5 | 6.2.1 | AC of FR-69 |
@@ -177,10 +177,10 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 
 | ID | Package | Deliverable | Owner | Est | Deps | Acceptance criteria |
 |----|---------|-------------|-------|----:|------|---------------------|
-| 8.1.1 | Stress and performance suite | Stress-document generator; automated measurements | QA | 1.5 | M6 | Measures every NFR-04 figure and records it in the audit |
+| 8.1.1 | Stress and performance suite | Stress-document generator; automated measurements; CLS and TBT of a long document while the deferred runtime holds its card pages, also in M4's smoke test (A2-15) | QA | 1.5 | M6 | Measures every NFR-04 figure and records it in the audit |
 | 8.1.2 | Performance fixes | Fixes for any missed budget (time-boxed) | FE/CE | 2 | 8.1.1 | AC of NFR-04, NFR-02 |
 | 8.2.1 | Security hardening | XSS corpus across every syntax position; CSP tests for both output modes | QA | 1.5 | M6 | AC of NFR-06 |
-| 8.2.2 | Accessibility and browser audit | Screen-reader pass (NVDA; VoiceOver if available); real Safari and iOS check | QA | 1.5 | M6 | AC of NFR-05, NFR-07 |
+| 8.2.2 | Accessibility and browser audit | Screen-reader pass (NVDA; VoiceOver if available), including the tree's `aria-owns` structure (D-066); real Safari and iOS check, including swipe-to-dismiss with real touch input (A2-09) | QA | 1.5 | M6 | AC of NFR-05, NFR-07 |
 | 8.3.1 | Documentation | Syntax guide, diagnostics reference, API, theming, CLI, CHANGELOG | TL | 2 | M6 | AC of NFR-14 |
 | 8.3.2 | Licences and packaging | `THIRD_PARTY_NOTICES`, package metadata, npm name (D-047); `exports` point at `dist` with types, not `src` (A1-19) | RE | 0.5 | 8.3.1 | AC of NFR-13; package names confirmed |
 | 8.4.1 | Release audit | Full independent audit against every requirement (brief §7) | QA | 1 | 8.1–8.3 | No open high or critical findings |

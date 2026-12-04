@@ -58,6 +58,31 @@ describe('tables (FR-40)', () => {
     expect(html).toContain(['<td>$`</td>', "<td>$'</td>"].join('\n'));
   });
 
+  it('treats an image as content: an image-only corner is a column header (A3-07)', () => {
+    const html = table('| ![CPU](cpu.png) | Speed |\n|---|---|\n| PC | Fast |\n');
+    expect(html).toContain('<th scope="col"><img src="cpu.png" alt="CPU"></th>');
+    expect(html).not.toContain('scope="row"');
+  });
+
+  it('never makes an empty cell a header (A3-07)', () => {
+    const emptyHead = table('|  |  |\n|---|---|\n| 1 | 2 |\n');
+    expect(emptyHead).not.toMatch(/<th[ >]/);
+    expect(emptyHead).toContain('aria-label="Table"');
+    const html = table('| | A |\n|---|--:|\n|  | 1 |\n| B | 2 |\n');
+    expect(html).toContain('<tr>\n<td></td>\n<td class="dl-align-right">1</td>');
+    expect(html).toContain('<th scope="row">B</th>');
+  });
+
+  it('names at most three headers in the label, each cut to six words (A3-07)', () => {
+    const long = Array.from({ length: 200 }, () => 'word').join(' ');
+    expect(table(`| ${long} | B |\n|---|---|\n| 1 | 2 |\n`)).toContain(
+      'aria-label="Table: word word word word word word …, B"',
+    );
+    expect(table('| A | B | C | D |\n|---|---|---|---|\n| 1 | 2 | 3 | 4 |\n')).toContain(
+      'aria-label="Table: A, B, C, …"',
+    );
+  });
+
   it('leaves raw HTML tables and other markup alone', () => {
     const raw = '<table class="mine"><tr><td style="text-align:right">1</td></tr></table>';
     expect(enhanceTables(raw)).toBe(raw);

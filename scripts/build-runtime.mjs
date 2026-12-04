@@ -12,7 +12,11 @@ const RUNTIME_DIR = 'packages/core/src/runtime/';
 const BANNED = [
   [/\beval\s*\(/, 'eval'],
   [/\bnew Function\b/, 'new Function'],
-  [/\.innerHTML\s*=|insertAdjacentHTML|document\.write/, 'HTML strings'],
+  // Every way to turn a string into markup (A2-14).
+  [
+    /\.(?:inner|outer)HTML\s*=|insertAdjacentHTML|document\.write|createContextualFragment|(?:set|parse)HTMLUnsafe|\bDOMParser\b|\bsrcdoc\b/,
+    'HTML strings',
+  ],
   [/\.style\.cssText|setAttribute\(\s*["']style["']/, 'inline styles'],
 ];
 

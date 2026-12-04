@@ -8,9 +8,11 @@
  */
 import { defineElements } from './elements.js';
 import { printOrphansOpen } from './print.js';
+import { watchTables } from './tables.js';
 
 if (typeof document !== 'undefined' && typeof customElements !== 'undefined') {
   document.documentElement.classList.add('dl-js');
   defineElements();
   printOrphansOpen(document);
+  watchTables(document);
 }

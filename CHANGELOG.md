@@ -5,11 +5,14 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- M3 remediation: tables keep their alignment and styles when embedded without the `.dl-document` wrapper; the focus ring and the prose line length follow a forced theme; printing with a card open no longer duplicates an id; a table is a tab stop only while it scrolls; empty table cells never become headers, and table labels are capped; a malformed link fragment cannot stop a tree from upgrading.
 - The card icon after a short tree label no longer sits apart from the text, and a collapsed page section uses the tree's chevron instead of the browser's marker (design review, WBS 4.4.1).
 - M2 audit remediation: selecting text in a card and releasing over the backdrop no longer closes the card (A2-01); the tree chevron is a 24 px target, 44 px on touch screens (A2-02); a card page the runtime fails to take stays visible inline (A2-03); ordinary `#<page id>` links and fragments open the page's card (A2-04). Tree rows lose a stray 2 px gap below each row.
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- No-JS check (WBS 4.3.2): every gallery fixture is tested with JavaScript off in three engines.
+- `demo/fixtures/forced-light.md`: a document that forces the light theme.
 - Print (WBS 4.3.1): the tree prints fully expanded without controls, card pages print as sections, tables print whole, and colours are always light on paper. An open card no longer prints over the page.
 - Tables (WBS 4.2.1): GFM tables get header scopes, row headers (leave the top-left header cell empty), column alignment that works under a strict CSP, and a focusable, labelled area that scrolls sideways with shaded edges when the table is too wide. New `tables.md` fixture.
 - Theming (WBS 4.1.2): `theme: light` or `theme: dark` in front matter now forces the scheme for that document and its cards, even inside a page of the other scheme; `docs/theming.md` documents every token. New `forced-theme.md` fixture; visual baseline at 768 px.

@@ -58,6 +58,15 @@ test('forced dark theme on a light system (FR-05)', async ({ page }) => {
   await expect(page.locator('#g-forced-theme .g-output')).toHaveScreenshot('forced-theme.png');
 });
 
+test('forced light theme on a dark system (FR-05, A3-09)', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await openFixture(page, 'g-forced-light');
+  await scrollThrough(page);
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('#g-forced-light .g-output')).toHaveScreenshot('forced-light.png');
+});
+
 for (const width of [320, 1280]) {
   test(`deep tree at ${width} px (FR-24)`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -26,4 +26,11 @@ describe('runtime bundle guard', () => {
     const result = await run(`${fixtures}uses-eval.ts`, fixtures);
     expect(result.problems).toContain('contains eval (blocked by CSP or banned, D-041)');
   });
+
+  for (const sink of ['outer', 'fragment', 'parser', 'srcdoc', 'unsafe']) {
+    it(`rejects every HTML string sink: ${sink} (A2-14)`, async () => {
+      const result = await run(`${fixtures}html-${sink}.ts`, fixtures);
+      expect(result.problems.some((p) => p.includes('HTML strings'))).toBe(true);
+    });
+  }
 });

@@ -37,7 +37,7 @@ Everything else is ink on paper. Motion is calm. Tokens move at constant speed (
 | Values (badges, tokens) | **Atkinson Hyperlegible Mono**: variable weight 400–700 | OFL 1.1 | same, less what the font lacks | 15.0 KB |
 | **Total** | | | | **99.2 KB** (budget 120 KB, NFR-02) |
 
-**Subsets (WBS 4.1.1, D-077).** `scripts/subset-fonts.py` rebuilds all four files from the google/fonts sources at a pinned commit, with SHA-256 checks, and gives the same bytes for the same input. It keeps U+0020–007E, U+00A0–00FF, typographic quotes and dashes, `•`, `…`, `′ ″`, `‹ ›`, `€`, `−`, arrows `← ↑ → ↓` and `✓`, and these OpenType features: kerning, ligatures, marks, fractions, tabular / proportional / lining / old-style figures, slashed zero, superscripts and subscripts, ordinals and case forms. Alternates and small caps are dropped. **Known gaps:** the Atkinson sources have no arrows, primes, check mark, soft hyphen or micro sign, and no face has `↔` (U+2194), which the step lists use; the browser draws those few characters from a system font. `packages/core/test/fonts.test.ts` reads each file's character map and checks all of this.
+**Subsets (WBS 4.1.1, D-077).** `scripts/subset-fonts.py` rebuilds all four files from the google/fonts sources at a pinned commit, with SHA-256 checks, and gives the same bytes for the same input. It keeps U+0020–007E, U+00A0–00FF, typographic quotes and dashes, `•`, `…`, `′ ″`, `‹ ›`, `€`, `−`, arrows `← ↑ → ↓` and `✓`, and these OpenType features: kerning, ligatures, marks, fractions, tabular / proportional / lining / old-style figures, slashed zero, superscripts and subscripts, ordinals and case forms. Alternates and small caps are dropped. **Known gaps:** the Atkinson sources have no arrows, primes, check mark, soft hyphen or micro sign, and no face has `↔` (U+2194), which the step lists use, or the table symbol `✗` (U+2717); the browser draws those few characters from a system font. Source Serif's `✓` is a tall, narrow check mark, so beside a system `✗` the pair does not quite match (A3-04). `packages/core/test/fonts.test.ts` reads each file's character map and checks all of this.
 
 Why these faces:
 
@@ -130,7 +130,7 @@ Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animat
 - **Header.** Header row in `--dl-surface-sunk`, UI font, 14 px, weight 600.
 - **Cells.** Body cells use the serif at 16 px, with 1 px `--dl-line` row rules and no vertical rules. A row header (first column) is weight 600.
 - **Symbols.** ✓ and ✗ use ink, never colour alone.
-- **Wide tables** scroll inside a focusable group with a shaded edge, which shows there is more to see.
+- **Wide tables** scroll inside a group with a shaded edge, which shows there is more to see. The group is a tab stop only while it overflows (with JavaScript; D-084).
 - **Markup (WBS 4.2.1, D-079).** The host's GFM table is wrapped in `<div class="dl-table" role="group" tabindex="0" aria-label="Table: <headers>">`. Header cells get `scope="col"`. **Row headers:** leave the top-left header cell empty, and the first column becomes `<th scope="row">`. Alignment from the delimiter row becomes `dl-align-left|center|right`, never a style attribute.
 
 ### Diagram (bus template)

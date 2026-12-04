@@ -32,10 +32,18 @@ test('pages print as sections with their content, and the open card does not', a
   await expect(section).toBeVisible();
   await expect(section.getByText('Some content inside.')).toBeVisible();
   await expect(section.locator('.dl-table')).toBeVisible();
-  // After printing, the content goes back into its template.
+  // Each id exists once while printing: the open card's copy is set aside (A2-13).
+  const duplicates = await page.evaluate(() => {
+    const seen = new Map<string, number>();
+    for (const el of document.querySelectorAll('[id]')) seen.set(el.id, (seen.get(el.id) ?? 0) + 1);
+    return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+  });
+  expect(duplicates).toEqual([]);
+  // After printing, the content goes back into its template, and the card gets its content back.
   await page.emulateMedia({ media: 'screen' });
   await page.evaluate(() => dispatchEvent(new Event('afterprint')));
   expect(await section.evaluate((s) => s.childNodes.length)).toBe(0);
+  await expect(page.getByRole('dialog').getByText('Some content inside.')).toBeVisible();
 });
 
 test('the tree prints fully expanded, without chevrons', async ({ page }) => {

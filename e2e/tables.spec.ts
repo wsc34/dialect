@@ -46,3 +46,49 @@ test.describe('at 320 px (FR-40)', () => {
     await expect.poll(() => group.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   });
 });
+
+test('a table is a tab stop only while it scrolls (A3-08)', async ({ page, guard }) => {
+  void guard;
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/demo/index.html');
+  /** Each table group's [is a tab stop, overflows]. */
+  const states = () =>
+    page
+      .locator('.dl-table')
+      .evaluateAll((groups) =>
+        groups.map((g) => [g.getAttribute('tabindex') === '0', g.scrollWidth > g.clientWidth + 1]),
+      );
+  const agree = async () => {
+    const all = await states();
+    expect(all.length).toBeGreaterThanOrEqual(3);
+    for (const [stop, overflows] of all) expect(stop).toBe(overflows);
+  };
+  await expect.poll(async () => (await states()).some(([stop]) => !stop)).toBe(true);
+  await agree();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expect.poll(async () => (await states()).every(([stop, over]) => stop === over)).toBe(true);
+  await agree();
+  // In a card: the reference card's small table fits, so it is not a stop.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const host = page.locator('#g-aqa-7517 dl-tree');
+  await host.scrollIntoViewIfNeeded();
+  await host.locator('.dl-has-page .dl-label').click();
+  await expect(page.getByRole('dialog').locator('.dl-table')).not.toHaveAttribute('tabindex');
+});
+
+test('a table embedded without the .dl-document wrapper keeps its alignment and styles (A3-01)', async ({
+  page,
+  guard,
+}) => {
+  void guard;
+  await page.goto('/e2e/fixtures/embedded-table.html');
+  const group = page.getByRole('group', { name: 'Table: Register, Width' });
+  await expect(group.getByRole('cell', { name: '16' })).toHaveCSS('text-align', 'right');
+  await expect(group.getByRole('columnheader', { name: 'Width' })).toHaveCSS('text-align', 'right');
+  await expect(group.getByRole('cell', { name: 'PC' })).toHaveCSS('padding-left', '16px');
+  await expect(group.getByRole('columnheader', { name: 'Register' })).toHaveCSS(
+    'background-color',
+    'rgb(241, 239, 232)',
+  );
+  await expectAccessible(page);
+});

@@ -20,6 +20,7 @@ Diagrams and animations are still their static form (element, connection and ste
 | Second page with a title | [duplicate-pages-light](duplicate-pages-light.png) | [duplicate-pages-dark](duplicate-pages-dark.png) | Shown inline as a plain section. |
 | Diagram (static form) | [diagram-edge-cases-light](diagram-edge-cases-light.png) | [diagram-edge-cases-dark](diagram-edge-cases-dark.png) | Sunk panel; "not understood" lines keep a danger rule and mono type. |
 | Forced dark theme on a light system | [forced-dark-on-light](forced-dark-on-light.png) | | The document paints its own paper, with rounded corners. |
+| Forced light theme on a dark system | [forced-light-on-dark](forced-light-on-dark.png) | | Added in the M3 remediation (A3-09). Its focus ring and prose measure follow the theme (A3-02, A3-03). |
 | No JavaScript | [no-js](no-js.png) | | The tree is fully expanded; the page is a section below it. |
 | Print, from a dark system | [print-from-dark](print-from-dark.png) | | Always light; no chevrons or icons; the page prints in place. |
 

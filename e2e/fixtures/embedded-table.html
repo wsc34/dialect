@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>A Dialect table embedded in a host page (A3-01)</title>
+    <link rel="stylesheet" href="../../packages/core/dist/runtime/dialect.css" />
+    <script src="../../packages/core/dist/runtime/dialect.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Host page</h1>
+      <p>Compiled output placed in a host page without the optional <code>.dl-document</code> wrapper.</p>
+      <!-- enhanceTables(markdown-it('| Register | Width |\n|:--|--:|\n| PC | 16 |\n| ACC | 8 |')) -->
+      <div class="dl-table" role="group" tabindex="0" aria-label="Table: Register, Width">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="dl-align-left">Register</th>
+              <th scope="col" class="dl-align-right">Width</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dl-align-left">PC</td>
+              <td class="dl-align-right">16</td>
+            </tr>
+            <tr>
+              <td class="dl-align-left">ACC</td>
+              <td class="dl-align-right">8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

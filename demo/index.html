@@ -21,6 +21,7 @@
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
 <li><a href="#g-duplicate-pages">duplicate-pages.md</a></li>
+<li><a href="#g-forced-light">forced-light.md</a></li>
 <li><a href="#g-forced-theme">forced-theme.md</a></li>
 <li><a href="#g-front-matter-and-attributes">front-matter-and-attributes.md</a></li>
 <li><a href="#g-long-page">long-page.md</a></li>
@@ -403,6 +404,48 @@ This second page has the same title. It appears inline, as a plain section.
 </div>
 </div>
 </section>
+<section class="g-fixture" id="g-forced-light" aria-labelledby="g-forced-light-title">
+<h2 id="g-forced-light-title">forced-light.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-forced-light-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-forced-light-title g-forced-light-source"><code>---
+theme: light
+---
+
+# A document that forces the light theme
+
+Front matter `theme: light` keeps this document light on a dark system. Its card is light too, and so is the focus ring of every control in it. Prose inside a forced theme keeps the same comfortable line length as prose anywhere else on the page, so a long paragraph like this one never runs the full width of a wide window.
+
+```tree
+Computer systems
+- 4.6.1 Hardware and software
+- 4.6.2 Classification of programming languages
+```
+
+:::page 4.6.2 Classification of programming languages
+Low-level languages (machine code and assembly) map closely to the processor&#39;s instruction set. High-level languages are translated by a compiler or an interpreter.
+:::
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<div class="dl-theme dl-theme-light">
+<h4>A document that forces the light theme</h4>
+<p>Front matter <code>theme: light</code> keeps this document light on a dark system. Its card is light too, and so is the focus ring of every control in it. Prose inside a forced theme keeps the same comfortable line length as prose anywhere else on the page, so a long paragraph like this one never runs the full width of a wide window.</p>
+<dl-tree id="dl_forced-light_tree0" data-open="2"><div class="dl-tree"><ul><li id="dl_forced-light_tree0.n0"><span class="dl-node dl-root"><span class="dl-label">Computer systems</span></span><ul><li id="dl_forced-light_tree0.n1"><span class="dl-node"><span class="dl-label">4.6.1 Hardware and software</span></span></li><li id="dl_forced-light_tree0.n2"><a class="dl-node dl-link" href="#forced-light_4-6-2-classification-of-programming-languages"><span class="dl-label">4.6.2 Classification of programming languages<span class="dl-icon-after" aria-hidden="true">&#8288;<svg class="dl-icon dl-card-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h11v12H4zM17 8h3v12H9v-2h11z" fill-rule="evenodd"/></svg></span></span></a></li></ul></li></ul></div></dl-tree>
+<dl-page id="forced-light_4-6-2-classification-of-programming-languages"><section class="dl-page"><h5 id="forced-light_4-6-2-classification-of-programming-languages-title">4.6.2 Classification of programming languages</h5>
+<p>Low-level languages (machine code and assembly) map closely to the processor's instruction set. High-level languages are translated by a compiler or an interpreter.</p>
+</section></dl-page>
+</div>
+
+</div>
+</div>
+</div>
+</section>
 <section class="g-fixture" id="g-forced-theme" aria-labelledby="g-forced-theme-title">
 <h2 id="g-forced-theme-title">forced-theme.md</h2>
 <p class="g-summary">No diagnostics</p>
@@ -605,7 +648,7 @@ Choosing the right balance between these levels is one of the main decisions in 
 <p><strong>Cache</strong> is a small, fast memory between the processor and main memory. It keeps copies of the data and instructions used most recently, so that the processor rarely has to wait for main memory. Modern processors have several levels of cache: a small level 1 cache for each core, and larger, slower level 2 and level 3 caches.</p>
 <p><strong>Main memory</strong> holds the programs that are running and the data they use. It is much larger than cache but takes many clock cycles to read. When the processor asks for an address that is not in cache, it waits while a whole block of memory around that address is copied into cache.</p>
 <p><strong>Secondary storage</strong>, such as solid-state drives and hard disks, keeps programs and data when the power is off. It is far larger and far slower again. Data must be copied into main memory before the processor can use it.</p>
-<div class="dl-table" role="group" tabindex="0" aria-label="Table: Level, Typical size, Typical access time, Volatile"><table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Level, Typical size, Typical access time, …"><table>
 <thead>
 <tr>
 <th scope="col">Level</th>
@@ -786,7 +829,7 @@ Hardware and software, classification of software, system software.
 <h3 id="g-tables-source">Source</h3>
 <pre class="g-source" tabindex="0" aria-labelledby="g-tables-title g-tables-source"><code># Tables
 
-GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (`:--`, `:-:`, `--:`) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.
+GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (`:--`, `:-:`, `--:`) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own area, which takes keyboard focus only while it scrolls.
 
 ## Row headers and alignment
 
@@ -795,6 +838,13 @@ GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When
 | Speed | Fastest | Very fast | Fast | Slow |
 | Typical size | Bytes | Megabytes | Gigabytes | Terabytes |
 | Volatile | ✓ | ✓ | ✓ | ✗ |
+
+## A narrow table
+
+| Register | Holds |
+|----------|-------|
+| PC | Address of the next instruction |
+| ACC | Result of the last calculation |
 
 ## A wide table
 
@@ -812,9 +862,9 @@ GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When
 <h3>Output (static, no JavaScript)</h3>
 <div class="g-output dl-document">
 <h4>Tables</h4>
-<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own focusable area.</p>
+<p>GFM tables are styled by Dialect. Header cells get <code>scope=&quot;col&quot;</code>. When the top-left header cell is empty, the first column holds row headers. Alignment from the delimiter row (<code>:--</code>, <code>:-:</code>, <code>--:</code>) is kept, as classes, so the output still works under a strict Content Security Policy. A table wider than the screen scrolls inside its own area, which takes keyboard focus only while it scrolls.</p>
 <h5>Row headers and alignment</h5>
-<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, Secondary storage"><table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Registers, Cache, Main memory, …"><table>
 <thead>
 <tr>
 <td class="dl-align-left"></td>
@@ -848,8 +898,27 @@ GFM tables are styled by Dialect. Header cells get `scope=&quot;col&quot;`. When
 </tr>
 </tbody>
 </table></div>
+<h5>A narrow table</h5>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Register, Holds"><table>
+<thead>
+<tr>
+<th scope="col">Register</th>
+<th scope="col">Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC</td>
+<td>Address of the next instruction</td>
+</tr>
+<tr>
+<td>ACC</td>
+<td>Result of the last calculation</td>
+</tr>
+</tbody>
+</table></div>
 <h5>A wide table</h5>
-<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, Bytes, Cycles, Flags, Mode, Group, Example, Effect, Notes, Since"><table>
+<div class="dl-table" role="group" tabindex="0" aria-label="Table: Mnemonic, Opcode, Operands, …"><table>
 <thead>
 <tr>
 <th scope="col">Mnemonic</th>
