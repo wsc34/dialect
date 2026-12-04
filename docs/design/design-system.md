@@ -119,7 +119,7 @@ Under `prefers-reduced-motion: reduce`, every duration becomes 0, and the animat
 
 These describe the outline (`layout=outline`). The default is the chart:
 
-- **Tree chart (WBS 5.4.3, D-069, D-092).** One node in focus, centred, weight 600 in a raised box; its parent above it in a plain box; its children below in a wrapping row, 8 px apart (4 px between rows). Every node is a bordered box in the UI font. Clickable nodes keep the accent text and card icon. A child with children shows a count in a small pill. Lines are `--dl-line`: a stem from the parent, a rail above each row of children, and a tap down to each child; when the row wraps, a spine on the left joins the rails.
+- **Tree chart (WBS 5.4.3, D-069, D-092).** One node in focus, centred, weight 600 in a raised box; its parent above it in a plain box; its children below in a wrapping row, 16 px apart (32 px between rows, `--dl-space-4` and `--dl-space-8`). Every node is a bordered box in the UI font. Clickable nodes keep the accent text and card icon. A child with children shows a count in a small pill. Lines are `--dl-line`: a stem from the parent, a rail above each row of children, and a tap down to each child; when the row wraps, a spine on the left joins the rails.
 - **Trail.** Above the chart, ancestors as accent buttons separated by "›", ending in the focused node as plain text. Hidden at the root.
 - **Motion.** Moving to a node glides the nodes to their new places (260 ms, `cubic-bezier(0.2, 0, 0, 1)`; new nodes fade in); instant under reduced motion.
 - **Narrow containers.** Below 30rem the children stack in a column, with a spine on the left and a tap to each child.

@@ -1,6 +1,6 @@
 # Dialect: requirements
 
-Status: **approved at Gate 1** (D-046, 2026-12-02); FR-21 and FR-32 amended at the M2 gate (D-074, 2026-12-03)
+Status: **approved at Gate 1** (D-046, 2026-12-02); FR-21 and FR-32 amended at the M2 gate (D-074, 2026-12-03); FR-25 added (D-069, 2026-12-02), FR-59 amended (D-090) and FR-21–FR-24 narrowed to the outline layout (D-092) in M4, confirmed at the M4 gate (D-093, 2026-12-04)
 Sources: `docs/project-brief.md` (locked decisions, §1) and `docs/decision-log.md` (Phase 0 answers D-001 to D-045).
 
 Once approved, this document takes precedence over the brief on detail. The brief's locked decisions still govern.

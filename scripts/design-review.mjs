@@ -1,13 +1,13 @@
 // Design review screenshots (WBS 4.4.1, NFR-15): every component built so far, in light and
 // dark, at desktop and phone widths, plus print. Chromium only; the output is for people to look
 // at, not a regression baseline (those are e2e/__screenshots__/). Needs `pnpm gallery` first.
-//   node scripts/design-review.mjs [outDir]    (default docs/design/review/M3)
+//   node scripts/design-review.mjs [outDir]    (default docs/design/review/M4)
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const out = process.argv[2] ?? 'docs/design/review/M3';
+const out = process.argv[2] ?? 'docs/design/review/M4';
 mkdirSync(out, { recursive: true });
 const PORT = 4179;
 const server = spawn(process.execPath, ['e2e/support/server.mjs', String(PORT)], { stdio: 'ignore' });
@@ -47,13 +47,18 @@ try {
     await target.screenshot({ path: join(out, `${name}.png`) });
     console.log(name);
   };
+  /** Opens a page from a tree chart: `name`'s node, focused first if it has children. */
   const openCard = async (page, fixture, name) => {
     const host = page.locator(`#g-${fixture} dl-tree`).first();
     await host.scrollIntoViewIfNeeded();
-    await host.locator('[data-dl-ready]').count();
+    await page.locator(`#g-${fixture} dl-tree[data-dl-ready]`).first().waitFor();
+    if (name) {
+      const branch = host.locator('.dl-chart-child[data-count]').filter({ hasText: name });
+      if (await branch.count()) await branch.first().click();
+    }
     const item = name
-      ? host.getByRole('treeitem', { name, exact: true }).locator('.dl-label')
-      : host.locator('.dl-has-page .dl-label').first();
+      ? host.locator('.dl-chart-view .dl-has-page').filter({ hasText: name }).first()
+      : host.locator('.dl-chart-view .dl-has-page').first();
     await item.click();
     await page.getByRole('dialog').waitFor();
     await page.waitForTimeout(350);
@@ -97,6 +102,32 @@ try {
     await shot(output, `tables-320-${scheme}`);
     await page.close();
 
+    // M4: diagrams (bus, flow), and the tree chart.
+    for (const fixture of ['bus-layout', 'network', 'pipeline']) {
+      ({ page, output } = await open(fixture, { colorScheme: scheme }));
+      await shot(output, `${fixture}-${scheme}`);
+      await page.close();
+    }
+    for (const width of [1280, 320]) {
+      ({ page } = await open('tree-chart', {
+        width,
+        height: width === 320 ? 640 : 900,
+        colorScheme: scheme,
+      }));
+      const host = page.locator('#g-tree-chart dl-tree');
+      const suffix = width === 320 ? '-320' : '';
+      await shot(host, `tree-chart-root${suffix}-${scheme}`);
+      await host.getByRole('button', { name: 'Hardware, 3 inside' }).click();
+      await host.getByRole('button', { name: 'The processor, 3 inside' }).click();
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(150);
+      await shot(host, `tree-chart-deep${suffix}-${scheme}`);
+      await page.close();
+    }
+    ({ page, output } = await open('outline', { colorScheme: scheme }));
+    await shot(output, `tree-outline-${scheme}`);
+    await page.close();
+
     for (const fixture of ['orphan-page', 'duplicate-pages', 'diagram-edge-cases']) {
       ({ page, output } = await open(fixture, { colorScheme: scheme }));
       for (const s of await output.locator('details:not([open]) > summary').all()) await s.click();
@@ -111,6 +142,14 @@ try {
 
   ({ page, output } = await open('forced-light', { colorScheme: 'dark' }));
   await shot(output, 'forced-light-on-dark');
+  await page.close();
+
+  ({ page } = await open('tree-chart', { colorScheme: 'light' }));
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
+  await page.locator('#g-tree-chart dl-tree').getByRole('button', { name: 'Hardware, 3 inside' }).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(150);
+  await shot(page.locator('#g-tree-chart dl-tree'), 'tree-chart-forced-colours');
   await page.close();
 
   ({ page, output } = await open('aqa-7517', { colorScheme: 'light', javaScript: false }));

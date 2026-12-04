@@ -139,7 +139,7 @@ Columns: **Est** = estimate in days; **Deps** = packages that must be done first
 | 5.3.2 | Diagram text alternative | Generated accessible name and description | FE/QA | 1 | 5.3.1 | AC of FR-55 |
 | 5.3.3 | Lazy diagrams | Diagram built on visibility or card open | FE | 0.5 | 5.3.1, 3.1.2 | AC of FR-59 |
 | 5.4.1 | Flow template | `layout=flow` | CE | 1.5 | 5.2.3 | AC of FR-53 |
-| 5.4.3 | Tree chart view | `layout=chart` (default) tree: focus, parent and children on the diagram renderer's rails, label fitting and SVG; breadcrumb; drill-down runtime with keyboard and live region; `layout=outline` option. When the default changes, rewrite the FR-21 to FR-24 tests to name `layout=outline` fixtures, so they keep their subject (A2-17); make the typeahead's 500 ms buffer injectable, so its test does not depend on the wall clock (A2-16) | CE/FE | 2.5 | 5.2.3, 5.3.1, 3.2.4, 3.3.2 | AC of FR-25 |
+| 5.4.3 | Tree chart view | `layout=chart` (default) tree: focus, parent and children as HTML buttons laid out by CSS, with connector lines drawn by the runtime in an SVG behind them (D-092); breadcrumb; drill-down runtime with keyboard and live region; `layout=outline` option. When the default changes, rewrite the FR-21 to FR-24 tests to name `layout=outline` fixtures, so they keep their subject (A2-17); make the typeahead's 500 ms buffer injectable, so its test does not depend on the wall clock (A2-16) | CE/FE | 2.5 | 5.2.3, 5.3.1, 3.2.4, 3.3.2 | AC of FR-25 |
 | 5.4.2 | Reserved-syntax diagnostics | "Not yet supported" info diagnostics | CE | 0.5 | 2.2.4 | AC of FR-54, FR-57 |
 
 ### 6.0 M5: animation engine
@@ -252,7 +252,7 @@ One entry per package: its scope, and what it leaves out.
 - **5.3.3** Lazy diagram building.
 - **5.4.1** The flow (pipeline) template.
 - **5.4.2** Diagnostics for reserved syntax that is not implemented yet.
-- **5.4.3** The tree chart view (D-069): the brief's planned "tree" template, reusing the bus layout's rails and taps for the parent-to-children connectors, label fitting for node titles and the SVG renderer. The layout is recomputed per width (rows of children, or a column at narrow widths).
+- **5.4.3** The tree chart view (D-069, D-092): the brief's planned "tree" template. Nodes are HTML buttons laid out by CSS, so titles wrap at any width without build-time measurement; the runtime draws the parent-to-children connectors (stem, rails, spine, taps) in an SVG behind them and redraws them on resize. Children sit in wrapping rows, or a column at narrow widths.
 
 **6.0 M5: animation**
 - **6.1.1** The pure state machine that steps apply to. No timing.

@@ -67,3 +67,11 @@ Results:
 - No layout dependency. Precomputed geometry also makes routing and timelines precomputable (ADR 004).
 - The bus template is intentionally opinionated, and manual placement (`at:`) remains the reserved escape hatch (FR-54).
 - If 5.2.x overruns by 50 % (R-01 trigger), the fallback is a fixed component grid.
+
+## Amendment (M4: WBS 5.2.1–5.4.1; D-085 to D-087, D-091)
+
+- **Placement and routing** are as decided, with the sizes and lane rules in D-085 and D-086. Over-the-top lanes start one lane higher, so value badges never cover them (A4-02).
+- **Text measurement** (D-085 amended, D-087): build-time widths can be narrower than a browser draws, because Chromium on Linux rounds each glyph's advance. The check is now a pixel bound within the label padding: 6 px for component labels, 12 px for container labels. macOS and iOS Safari are not yet measured (R-20).
+- **The flow template** (D-091) is a second layout in the same engine: longest-path layers, one barycentre pass, and one turn per connection in its own lane. It draws flat diagrams; containers in flow are shown as lists (DL0415).
+- R-01 did not trigger: no fixture or random diagram overlaps, and 5.2.x stayed within its estimate.
+

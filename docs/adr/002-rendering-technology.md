@@ -39,3 +39,10 @@ The output must:
 - Author CSS can theme everything through `--dl-*` tokens and ordinary selectors.
 - We must keep our component code small and audited. The size check runs in CI from WBS 3.1.2.
 - Duplicated card content (the template plus the no-JS section) costs page weight. The stress test (NFR-04) checks that this is acceptable. If it is not, the no-JS section can become the template's source, at the cost of one DOM move per open.
+
+## Amendment (M4: WBS 5.3.1, 5.3.3, 5.4.3; D-088, D-090, D-092)
+
+- **Diagrams** are inline SVG in their start state, as decided. They are named with `aria-label`, not `aria-labelledby` (D-088), and described by generated sentences (D-089).
+- **Lazy diagrams** (D-090): every diagram ships as inline SVG, so no-JS and print keep working; off-screen diagrams are not painted (`content-visibility: auto`, with the SVG's `width` and `height` keeping its box). FR-59's "no SVG before scrolling" was amended to match.
+- **The tree chart** (D-092) is built by the runtime from the static nested list, which stays the no-JS and print form. Its nodes are HTML; only its connector lines are SVG, drawn at run time behind them.
+
