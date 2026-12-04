@@ -1,8 +1,10 @@
 /**
  * Build-time text measurement (WBS 5.2.1, ADR 003, D-085): the advance-width table matches what
- * each engine draws with the bundled UI face. Engines that hint text (Chromium on Linux) draw up
- * to about 2 % wider, so the table may be at most 3 % narrower than what is drawn; the label
- * padding absorbs that. It stays close the other way too, or boxes would look loose.
+ * each engine draws with the bundled UI face. Engines that hint text (Chromium on Linux) round each
+ * glyph's advance, so long labels are drawn 2 to 3.5 % wider. The table may be up to 5 % narrower
+ * than what is drawn: for the widest one-line label (a 240 px container) that is the 12 px label
+ * padding, so text never reaches the box edge (D-085; `e2e/diagram.spec.ts` checks drawn labels
+ * inside their boxes). It stays close the other way too, or boxes would look loose.
  */
 import { textWidth, type Weight } from '../packages/core/src/diagram/measure.js';
 import { expect, test } from './support/harness.js';
@@ -20,7 +22,7 @@ const LABELS = [
   'Router A ↔ “quoted” — €12.50',
 ];
 
-test('build-time label widths match each engine within 4 % wider or 3 % narrower', async ({
+test('build-time label widths match each engine within 4 % wider or 5 % narrower', async ({
   page,
   guard,
 }) => {
@@ -40,7 +42,7 @@ test('build-time label widths match each engine within 4 % wider or 3 % narrower
     LABELS.forEach((label, i) => {
       const built = textWidth(label, 13, weight);
       const real = drawn[i] as number;
-      expect(built * 1.03, `${label} at ${weight}`).toBeGreaterThanOrEqual(real);
+      expect(built * 1.05, `${label} at ${weight}`).toBeGreaterThanOrEqual(real);
       // Characters outside the subset use a generous estimate; skip the closeness check there.
       if (!/[↔]/.test(label)) expect(built / real, `${label} at ${weight}`).toBeLessThan(1.04);
     });
