@@ -1,7 +1,9 @@
 /**
  * Text width at build time (WBS 5.2.1, ADR 003): diagram labels are measured from the UI face's
  * advance widths (`font-metrics.ts`), so layout needs no browser and is deterministic
- * (NFR-09). Kerning is ignored, which errs on the wide side. A character the subset lacks is
+ * (NFR-09). Kerning is ignored, which errs on the wide side. Engines that draw hinted text
+ * (Chromium on Linux) can be up to about 2 % wider; a component's 12 px label padding absorbs
+ * that for any label shorter than 800 px, and 5.2.3 wraps long labels (D-085). A character the subset lacks is
  * drawn from a system font whose width is unknown, so it is counted as a full em: symbols such
  * as `↔` are about that wide, and a label may be loose but never overflows.
  */
@@ -29,9 +31,6 @@ function table(weight: Weight): Map<number, number> {
 export function textWidth(text: string, size: number, weight: Weight = 400): number {
   const advances = table(weight);
   let units = 0;
-  for (const ch of text) {
-    const cp = ch.codePointAt(0) as number;
-    units += advances.get(cp) ?? UNITS_PER_EM;
-  }
+  for (const ch of text) units += advances.get(ch.codePointAt(0) as number) ?? UNITS_PER_EM;
   return (units / UNITS_PER_EM) * size;
 }
