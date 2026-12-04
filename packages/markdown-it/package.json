@@ -1,0 +1,18 @@
+{
+  "name": "@dialect-md/markdown-it",
+  "version": "0.0.0",
+  "description": "Dialect for markdown-it: trees, page cards, diagrams and animations in md.render().",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dialect-md/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "markdown-it": ">=14 <16"
+  }
+}

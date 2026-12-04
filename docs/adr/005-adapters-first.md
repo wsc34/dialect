@@ -53,6 +53,16 @@ interface MarkdownHost {
 
 Styled titles (emphasis, code) will be rendered by the core in WBS 3.2.x.
 
+## Amendment (WBS 7.1.1, D-108): the host's safety contract
+
+`renderBlocks` renders author prose, so the host is responsible for it (A1-15):
+
+- **URLs.** Links and images must never carry `javascript:`, `vbscript:`, `file:` or non-image `data:` URLs, however they are spelled (case, entities, control characters). markdown-it's default `validateLink` does this; the markdown-it adapter checks at `use` time that `md.validateLink` refuses a `javascript:` URL and throws otherwise. Its tests run a corpus of spellings through inline links, images, autolinks and reference definitions, in prose and inside pages.
+- **Raw HTML** is escaped unless the author opted in (`html: true` in markdown-it, D-016). Sanitising opted-in HTML is the CLI's `--allow-html` (FR-07, WBS 7.2.3).
+- **The core's own output** never takes a URL from author text: links in tree titles are shown as text (DL0305), and every link the core writes points at an id it made.
+
+The adapter is `md.use(dialect, options)`: `options` are the core's `CompileOptions` plus `onDiagnostics`; each render also leaves `{ diagnostics, proseFallback }` in the `env` object passed to `md.render`.
+
 ## Consequences
 
 - One scanner, one renderer, and the same output from every host. The shared fixture suite compares the adapters (FR-81, FR-82).

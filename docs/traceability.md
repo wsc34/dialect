@@ -15,7 +15,7 @@ Test locations:
 
 | Req | P | Work packages | Tests |
 |-----|---|---------------|-------|
-| FR-01 | M | 7.1.1 | `mdit/commonmark-gfm.test.ts` |
+| FR-01 | M | 7.1.1 | `packages/markdown-it/test/markdown-it.test.ts` (own examples of each base feature, and 500 generated documents without Dialect blocks: the plugin's output is markdown-it's, in the default and `commonmark` presets; a GFM table differs only by the FR-40 enhancement; the CommonMark/GFM spec text is CC-BY-SA and is not copied, D-108) ✓ |
 | FR-02 | M | 1.2.1, 2.2.1, 2.2.3 | `packages/core/test/scan/scan.test.ts` (page containers, nesting) ✓, `packages/core/test/parse/document.test.ts` (reference sample; `demo/fixtures/nested-pages.md`) ✓, `packages/core/test/snapshots.test.ts` (AST snapshot of every fixture) ✓ |
 | FR-03 | M | 1.2.1, 2.2.6 | `packages/core/test/attributes.test.ts` ✓ (reader; `open`), `id`/`layout`/`for` with 2.2.4 and 2.2.5 |
 | FR-04 | M | 1.2.1–1.2.3, 7.3.2 | `cli/degradation.test.ts`, `audit:M6 GitHub/Obsidian check` |
@@ -69,7 +69,7 @@ Test locations:
 | FR-72 | M | 1.2.4, 2.2.5, 6.1.1 | `packages/core/test/types/value-extensibility.test-d.ts` ✓, `packages/core/test/parse/animation.test.ts` (`{ … }` parses as a reserved label, DL0510) ✓; the state machine reads values only through `displayText` (`packages/core/src/animation/state.ts`) ✓ |
 | FR-73 | M | 6.2.1 | `e2e/visual/gallery.spec.ts` ("animation mid-step": token pills and the highlight ring, light and dark) ✓, `pnpm contrast` (`--dl-on-token` on `--dl-token` 15.9:1 light, 14.6:1 dark; ring 3.8:1 or more) ✓, `e2e/animation-player.spec.ts` (the arrival ring lasts the hold, pills above every stroke) ✓ |
 | FR-80 | M | 2.1.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓ |
-| FR-81 | M | 7.1.1 | `mdit/parity.test.ts` |
+| FR-81 | M | 7.1.1 | `packages/markdown-it/test/markdown-it.test.ts` (every gallery fixture through `md.use(dialect)` equals the core's HTML snapshot byte for byte; the author's plugins and options apply to the prose; one env, so reference links cross Dialect blocks; `md.parse` and `md.renderInline` unchanged; diagnostics in `env` and `onDiagnostics`; URL corpus, A1-15) ✓ |
 | FR-82 | S | 7.1.2 | `remark/parity.test.ts` |
 | FR-83 | W | — | — |
 | FR-84 | M | 7.2.1 | `e2e/single-file-offline.spec.ts` |
