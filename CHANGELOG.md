@@ -11,6 +11,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- Bus template routing (WBS 5.2.2): rails in declared order with labels, taps with junctions and arrowheads, and wires that run straight, over the top or under the row, never through an element or a label. A demo sample with wrapped rows (`bus-layout.md`).
 - Bus template placement (WBS 5.2.1): components and containers are sized from their labels and placed in aligned rows; labels are measured at build time from the UI font's advance widths.
 - Diagram graph model (WBS 5.1.1): elements with containment, directed links and arcs, and buses with taps, shared by layout and routing. `demo/fixtures/network.md`: the two-route network sample.
 - No-JS check (WBS 4.3.2): every gallery fixture is tested with JavaScript off in three engines.

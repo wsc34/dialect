@@ -328,6 +328,22 @@ export interface DiagramLayout {
   readonly elements: Readonly<Record<string, ElementBox>>;
   /** Drawable segments, referenced by token routes. */
   readonly segments: readonly Segment[];
+  /** Bus labels, one per rail, in rail order. */
+  readonly labels: readonly BusLabel[];
+  /** Where each tap meets its rail (drawn as a dot). */
+  readonly junctions: readonly Point[];
+}
+
+export interface BusLabel {
+  /** The bus's name key. */
+  readonly bus: string;
+  /** Display text; a two-way bus ends with " ⇄" (ADR 003). */
+  readonly text: string;
+  /** The label's box: right-aligned, left of its rail, centred on it. */
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
 }
 
 export interface ElementBox {
@@ -344,9 +360,14 @@ export interface ElementBox {
 export interface Segment {
   readonly id: string;
   readonly kind: 'wire' | 'bus-rail' | 'bus-tap';
-  /** Polyline in layout units. */
+  /** The wire's link id, or the bus's name key, that this segment draws. */
+  readonly link: string;
+  /** Polyline in layout units. A wire runs from its `from` end to its `to` end; a tap from its element to its rail. */
   readonly points: readonly Point[];
   readonly length: number;
+  /** Arrowheads at the first or last point, pointing out of the line. */
+  readonly arrowStart?: boolean;
+  readonly arrowEnd?: boolean;
 }
 
 /** Resolved display text per element name key. Absent key = empty element. */

@@ -18,6 +18,7 @@
 <li><a href="#g-aqa-7517">aqa-7517.md</a></li>
 <li><a href="#g-animation-binding">animation-binding.md</a></li>
 <li><a href="#g-animation-edge-cases">animation-edge-cases.md</a></li>
+<li><a href="#g-bus-layout">bus-layout.md</a></li>
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
 <li><a href="#g-duplicate-pages">duplicate-pages.md</a></li>
@@ -238,6 +239,44 @@ start: PC = 0
 <p>Step 3 is empty, so the animation pauses for one step (DL0508). Step 2 sends a signal (<code>~&gt;</code>): it travels like a transfer, but the destination keeps its value. Step 4 writes its transfer right to left, which works with a warning (DL0504). There is no step 6 (DL0505). Step 7 sets a computed value, shown as its text for now (DL0510).</p>
 <dl-diagram id="dl_animation-edge-cases_diagram0" data-diagram-id="cpu" data-layout="bus"><figure class="dl-figure"><figcaption>Diagram of CPU and Main Memory</figcaption><ul class="dl-elements"><li>CPU<ul><li>CU</li><li>PC</li><li>MAR</li><li>MDR</li><li>CIR</li></ul></li><li>Main Memory</li></ul><ul class="dl-connections"><li>PC → MAR</li><li>MDR → CIR</li><li>address bus: MAR → Main Memory</li><li>data bus: MDR ↔ Main Memory</li><li>control bus: CU ↔ Main Memory</li></ul></figure></dl-diagram>
 <dl-animation id="dl_animation-edge-cases_animation0" data-for="dl_animation-edge-cases_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Fetch, with edge cases</p><p class="dl-start">Start: PC = 0</p><ol class="dl-steps"><li>Copy the address</li><li>MAR → Main Memory; read: CU → Main Memory (signal)</li><li>pause</li><li>Main Memory → MDR</li><li>MDR → CIR</li><li>PC set to PC + 1</li></ol></div></dl-animation>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-bus-layout" aria-labelledby="g-bus-layout-title">
+<h2 id="g-bus-layout-title">bus-layout.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-bus-layout-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-bus-layout-title g-bus-layout-source"><code># Bus layout: a larger processor
+
+A processor with eight general-purpose registers. More than six children wrap onto a second row, and the columns line up, so a register in the top row sends its connections down the gap beside its column. Wires between neighbours are straight; the wire from R1 to the ALU leaves the register file from below, so it never crosses a label. Each bus is a rail along the bottom, in the order the buses are first named, and each element on a bus drops a tap onto its rail.
+
+```diagram id=processor title=&quot;A processor with eight registers, memory and I/O&quot;
+box CPU: Registers, ALU, Control Unit
+box Registers: R0, R1, R2, R3, R4, R5, R6, R7
+box Main Memory
+box I/O Controller
+wire ALU &lt;-&gt; Control Unit
+wire R1 -&gt; ALU
+wire R6 -&gt; Control Unit
+bus data: R1 &lt;-&gt; Main Memory
+bus data: R6 &lt;-&gt; Main Memory
+bus data: I/O Controller &lt;-&gt; Main Memory
+bus address: Control Unit -&gt; Main Memory
+bus control: Control Unit -&gt; I/O Controller
+```
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Bus layout: a larger processor</h4>
+<p>A processor with eight general-purpose registers. More than six children wrap onto a second row, and the columns line up, so a register in the top row sends its connections down the gap beside its column. Wires between neighbours are straight; the wire from R1 to the ALU leaves the register file from below, so it never crosses a label. Each bus is a rail along the bottom, in the order the buses are first named, and each element on a bus drops a tap onto its rail.</p>
+<dl-diagram id="dl_bus-layout_diagram0" data-diagram-id="processor" data-layout="bus"><figure class="dl-figure"><figcaption>A processor with eight registers, memory and I/O</figcaption><ul class="dl-elements"><li>CPU<ul><li>Registers<ul><li>R0</li><li>R1</li><li>R2</li><li>R3</li><li>R4</li><li>R5</li><li>R6</li><li>R7</li></ul></li><li>ALU</li><li>Control Unit</li></ul></li><li>Main Memory</li><li>I/O Controller</li></ul><ul class="dl-connections"><li>ALU ↔ Control Unit</li><li>R1 → ALU</li><li>R6 → Control Unit</li><li>data bus: R1 ↔ Main Memory</li><li>data bus: R6 ↔ Main Memory</li><li>data bus: I/O Controller ↔ Main Memory</li><li>address bus: Control Unit → Main Memory</li><li>control bus: Control Unit → I/O Controller</li></ul></figure></dl-diagram>
 
 </div>
 </div>
