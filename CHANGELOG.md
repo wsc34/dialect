@@ -11,6 +11,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- Flow diagrams (WBS 5.4.1): `layout=flow` draws a left-to-right pipeline, with stages in columns and connections that turn once between them. A new demo sample shows the stages of compilation. Containers in a flow diagram are shown as lists, with an info diagnostic (DL0415).
 - Lazy diagrams (WBS 5.3.3): off-screen diagrams are not painted until they come near the viewport, without moving the page; printed diagrams are always drawn and scaled to the page width.
 - Diagram text alternative (WBS 5.3.2): each drawn diagram is an image named by its caption and described in sentences listing its elements, values and connections.
 - Diagrams are drawn as inline SVG in their start state (WBS 5.3.1): containers, components, wires, bus rails and taps with halos and junctions, and value badges from the first bound animation's `start:`. Wide diagrams scroll inside a keyboard-reachable group.

@@ -81,6 +81,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0412 | error | duplicate diagram id `{id}` (first at {line}) | two `id=cpu` | Both diagrams; animations attach to the first |
 | DL0413 | warning | buses are drawn as wires in `layout=flow` | `bus data: …` with `layout=flow` | The diagram |
 | DL0414 | error | line not understood: expected {what} | `wire PC MAR` | The rest of the diagram (the line is ignored) |
+| DL0415 | info | containers are not drawn in `layout=flow`; the diagram is shown as a list | `box CPU: PC, MAR` with `layout=flow` | The diagram, as its element and connection lists (D-091) |
 | DL0501 | error | animation has no `for=` | ` ```animation ` | The block, as its source text |
 | DL0502 | error | no diagram with id `{id}` | ` ```animation for=cpus ` | The block, as its source text. Suggestion: the nearest id |
 | DL0503 | error | unknown element `{name}` | `1: PC -> MRA` | The step without that item. Suggestion: the nearest name |

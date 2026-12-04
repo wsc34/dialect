@@ -118,6 +118,7 @@ These parse now, so adding them later is not a breaking change (FR-54, FR-57).
 | DL0411 | warning | More than 40 elements; the layout may be crowded |
 | DL0413 | warning | A bus in a `layout=flow` diagram; it is drawn as a wire |
 | DL0414 | error | A line starts with a keyword but does not follow its grammar (e.g. `wire PC MAR`, an unterminated quote); the line is ignored |
+| DL0415 | info | A `layout=flow` diagram with containers; the flow template draws flat diagrams, so it is shown as its lists (D-091) |
 
 A broken line never stops the rest of the diagram from rendering (FR-18).
 

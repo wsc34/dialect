@@ -324,7 +324,21 @@ export function parseDiagram(fence: FenceNode, index: number): DiagramResult {
         suggestion: 'add `box <name>` lines',
       }),
     );
-  } else if (elementList.length > CROWDED) {
+  } else if (layout === 'flow' && elementList.some((e) => e.parent !== undefined)) {
+    // The flow template draws flat diagrams (D-091); the lists stay as the diagram.
+    const child = elementList.find((e) => e.parent !== undefined) as ElementDecl;
+    diagnostics.push(
+      diagnostic(
+        'DL0415',
+        'containers are not drawn in `layout=flow`; the diagram is shown as a list',
+        child.name.span,
+        {
+          suggestion: 'use `layout=bus`, or declare the elements without `box X: …`',
+        },
+      ),
+    );
+  }
+  if (elementList.length > CROWDED) {
     diagnostics.push(
       diagnostic(
         'DL0411',

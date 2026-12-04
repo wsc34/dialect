@@ -24,6 +24,7 @@ import type {
   TreeNode,
 } from '../ast.js';
 import { layoutBus } from '../diagram/bus.js';
+import { flowDrawable, layoutFlow } from '../diagram/flow.js';
 import { buildGraph } from '../diagram/graph.js';
 import { displayText } from '../values.js';
 import { renderDiagramSvg } from './diagram.js';
@@ -159,9 +160,9 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
     (connections.length
       ? `<p class="dl-diagram-heading">Connections</p><ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
       : '');
-  // The bus template is drawn (5.3.1), and the lists become its text alternative (5.3.2).
-  // Other layouts keep the lists until they are drawn (5.4.x).
-  const svg = d.layout === 'bus' && top.length > 0 ? drawn(d, id, name, ctx) : undefined;
+  // A drawn diagram's lists become its text alternative (5.3.2). A diagram that cannot be drawn
+  // (none of its elements, or containers in a flow, D-091) keeps them visible.
+  const svg = top.length > 0 ? drawn(d, id, name, ctx) : undefined;
   const body =
     svg === undefined
       ? lists
@@ -210,7 +211,12 @@ function describe(
 /** The diagram's SVG, or undefined if it cannot be laid out (the lists are shown instead). */
 function drawn(d: DiagramBlock, id: string, name: string, ctx: RenderContext): string | undefined {
   try {
-    return renderDiagramSvg(layoutBus(buildGraph(d)), {
+    const graph = buildGraph(d);
+    let layout;
+    if (d.layout === 'bus') layout = layoutBus(graph);
+    else if (d.layout === 'flow' && flowDrawable(graph)) layout = layoutFlow(graph);
+    else return undefined;
+    return renderDiagramSvg(layout, {
       id,
       label: name,
       describedBy: `${id}-text`,

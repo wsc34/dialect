@@ -44,6 +44,7 @@ const severities = {
   DL0412: 'error',
   DL0413: 'warning',
   DL0414: 'error',
+  DL0415: 'info',
   // Animation
   DL0501: 'error',
   DL0502: 'error',

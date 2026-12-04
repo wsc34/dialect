@@ -1,0 +1,630 @@
+{
+  "file": "pipeline.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Pipeline: stages of compilation\n\nA compiler turns source code into object code in stages. Each stage hands its output to the next, and the symbol table, built during lexical and syntax analysis, is read again when code is generated. The diagram is drawn left to right (`layout=flow`): each stage sits one step to the right of the stages it depends on, and stages that share a step stack in a column.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 403
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "compiler",
+      "layout": "flow",
+      "title": "Stages of compilation, from source code to object code",
+      "elements": [
+        {
+          "name": {
+            "text": "Source code",
+            "key": "source code",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 505
+              },
+              "end": {
+                "line": 6,
+                "column": 16,
+                "offset": 516
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Lexical analysis",
+            "key": "lexical analysis",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 521
+              },
+              "end": {
+                "line": 7,
+                "column": 21,
+                "offset": 537
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Syntax analysis",
+            "key": "syntax analysis",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 5,
+                "offset": 542
+              },
+              "end": {
+                "line": 8,
+                "column": 20,
+                "offset": 557
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Semantic analysis",
+            "key": "semantic analysis",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 5,
+                "offset": 562
+              },
+              "end": {
+                "line": 9,
+                "column": 22,
+                "offset": 579
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Symbol table",
+            "key": "symbol table",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 5,
+                "offset": 584
+              },
+              "end": {
+                "line": 10,
+                "column": 17,
+                "offset": 596
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Code generation",
+            "key": "code generation",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 5,
+                "offset": 601
+              },
+              "end": {
+                "line": 11,
+                "column": 20,
+                "offset": 616
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Optimisation",
+            "key": "optimisation",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 5,
+                "offset": 621
+              },
+              "end": {
+                "line": 12,
+                "column": 17,
+                "offset": 633
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Object code",
+            "key": "object code",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 5,
+                "offset": 638
+              },
+              "end": {
+                "line": 13,
+                "column": 16,
+                "offset": 649
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "Source code",
+            "key": "source code",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 6,
+                "offset": 655
+              },
+              "end": {
+                "line": 14,
+                "column": 17,
+                "offset": 666
+              }
+            }
+          },
+          "to": {
+            "text": "Lexical analysis",
+            "key": "lexical analysis",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 21,
+                "offset": 670
+              },
+              "end": {
+                "line": 14,
+                "column": 37,
+                "offset": 686
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 6,
+              "offset": 655
+            },
+            "end": {
+              "line": 14,
+              "column": 37,
+              "offset": 686
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Lexical analysis",
+            "key": "lexical analysis",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 6,
+                "offset": 692
+              },
+              "end": {
+                "line": 15,
+                "column": 22,
+                "offset": 708
+              }
+            }
+          },
+          "to": {
+            "text": "Syntax analysis",
+            "key": "syntax analysis",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 26,
+                "offset": 712
+              },
+              "end": {
+                "line": 15,
+                "column": 41,
+                "offset": 727
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 6,
+              "offset": 692
+            },
+            "end": {
+              "line": 15,
+              "column": 41,
+              "offset": 727
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Syntax analysis",
+            "key": "syntax analysis",
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 6,
+                "offset": 733
+              },
+              "end": {
+                "line": 16,
+                "column": 21,
+                "offset": 748
+              }
+            }
+          },
+          "to": {
+            "text": "Semantic analysis",
+            "key": "semantic analysis",
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 25,
+                "offset": 752
+              },
+              "end": {
+                "line": 16,
+                "column": 42,
+                "offset": 769
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 6,
+              "offset": 733
+            },
+            "end": {
+              "line": 16,
+              "column": 42,
+              "offset": 769
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Semantic analysis",
+            "key": "semantic analysis",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 6,
+                "offset": 775
+              },
+              "end": {
+                "line": 17,
+                "column": 23,
+                "offset": 792
+              }
+            }
+          },
+          "to": {
+            "text": "Code generation",
+            "key": "code generation",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 27,
+                "offset": 796
+              },
+              "end": {
+                "line": 17,
+                "column": 42,
+                "offset": 811
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 17,
+              "column": 6,
+              "offset": 775
+            },
+            "end": {
+              "line": 17,
+              "column": 42,
+              "offset": 811
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Code generation",
+            "key": "code generation",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 6,
+                "offset": 817
+              },
+              "end": {
+                "line": 18,
+                "column": 21,
+                "offset": 832
+              }
+            }
+          },
+          "to": {
+            "text": "Optimisation",
+            "key": "optimisation",
+            "span": {
+              "start": {
+                "line": 18,
+                "column": 25,
+                "offset": 836
+              },
+              "end": {
+                "line": 18,
+                "column": 37,
+                "offset": 848
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 18,
+              "column": 6,
+              "offset": 817
+            },
+            "end": {
+              "line": 18,
+              "column": 37,
+              "offset": 848
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Optimisation",
+            "key": "optimisation",
+            "span": {
+              "start": {
+                "line": 19,
+                "column": 6,
+                "offset": 854
+              },
+              "end": {
+                "line": 19,
+                "column": 18,
+                "offset": 866
+              }
+            }
+          },
+          "to": {
+            "text": "Object code",
+            "key": "object code",
+            "span": {
+              "start": {
+                "line": 19,
+                "column": 22,
+                "offset": 870
+              },
+              "end": {
+                "line": 19,
+                "column": 33,
+                "offset": 881
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 6,
+              "offset": 854
+            },
+            "end": {
+              "line": 19,
+              "column": 33,
+              "offset": 881
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Lexical analysis",
+            "key": "lexical analysis",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 6,
+                "offset": 887
+              },
+              "end": {
+                "line": 20,
+                "column": 22,
+                "offset": 903
+              }
+            }
+          },
+          "to": {
+            "text": "Symbol table",
+            "key": "symbol table",
+            "span": {
+              "start": {
+                "line": 20,
+                "column": 26,
+                "offset": 907
+              },
+              "end": {
+                "line": 20,
+                "column": 38,
+                "offset": 919
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 6,
+              "offset": 887
+            },
+            "end": {
+              "line": 20,
+              "column": 38,
+              "offset": 919
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Syntax analysis",
+            "key": "syntax analysis",
+            "span": {
+              "start": {
+                "line": 21,
+                "column": 6,
+                "offset": 925
+              },
+              "end": {
+                "line": 21,
+                "column": 21,
+                "offset": 940
+              }
+            }
+          },
+          "to": {
+            "text": "Symbol table",
+            "key": "symbol table",
+            "span": {
+              "start": {
+                "line": 21,
+                "column": 25,
+                "offset": 944
+              },
+              "end": {
+                "line": 21,
+                "column": 37,
+                "offset": 956
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 21,
+              "column": 6,
+              "offset": 925
+            },
+            "end": {
+              "line": 21,
+              "column": 37,
+              "offset": 956
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Symbol table",
+            "key": "symbol table",
+            "span": {
+              "start": {
+                "line": 22,
+                "column": 6,
+                "offset": 962
+              },
+              "end": {
+                "line": 22,
+                "column": 18,
+                "offset": 974
+              }
+            }
+          },
+          "to": {
+            "text": "Code generation",
+            "key": "code generation",
+            "span": {
+              "start": {
+                "line": 22,
+                "column": 22,
+                "offset": 978
+              },
+              "end": {
+                "line": 22,
+                "column": 37,
+                "offset": 993
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 22,
+              "column": 6,
+              "offset": 962
+            },
+            "end": {
+              "line": 22,
+              "column": 37,
+              "offset": 993
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 403
+        },
+        "end": {
+          "line": 24,
+          "column": 1,
+          "offset": 998
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nRead without the library, the same block is still a plain list of the stages and the order data moves between them.\n",
+      "span": {
+        "start": {
+          "line": 24,
+          "column": 1,
+          "offset": 998
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 1115
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

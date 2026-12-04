@@ -34,7 +34,7 @@ test('every label line stays inside its box as drawn (FR-58)', async ({ page, gu
   void guard;
   await page.goto('/demo/index.html');
   await page.evaluate(() => document.fonts.ready);
-  for (const section of ['#g-diagram-edge-cases', BUS, '#g-long-page']) {
+  for (const section of ['#g-diagram-edge-cases', BUS, '#g-long-page', '#g-network', '#g-pipeline']) {
     const outside = await page.locator(`${section} .dl-diagram-svg`).evaluateAll((svgs) =>
       svgs.flatMap((svg) =>
         [...svg.querySelectorAll('.dl-element, .dl-container')].flatMap((g) => {
@@ -95,3 +95,22 @@ test('the reference diagram reads as a named image with a description (FR-55)', 
   // Read once, as the description: the text itself is hidden from browse mode.
   await expect(page.getByRole('dialog').locator('.dl-diagram-text')).toHaveAttribute('aria-hidden', 'true');
 });
+
+// The flow template (WBS 5.4.1, FR-53): drawn, named, accessible in both themes.
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`flow diagrams are drawn and accessible (${colorScheme})`, async ({ page, guard }) => {
+    void guard;
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/demo/index.html');
+    for (const [section, name] of [
+      ['#g-network', 'Client and server joined by three routers'],
+      ['#g-pipeline', 'Stages of compilation, from source code to object code'],
+    ] as const) {
+      const figure = page.locator(`${section} dl-diagram`);
+      await figure.scrollIntoViewIfNeeded();
+      await expect(figure.getByRole('img', { name })).toBeVisible();
+      await expect(figure.locator('.dl-wire')).not.toHaveCount(0);
+      await expectAccessible(page, section);
+    }
+  });
+}

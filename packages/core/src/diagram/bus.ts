@@ -24,6 +24,7 @@ import type { BusLabel, DiagramLayout, ElementBox, Point, Segment } from '../ast
 import { ancestors, type DiagramGraph, type GraphLink } from './graph.js';
 import { fitLabel, measure } from './labels.js';
 import { PLACE, placeBus, type Grid, type PlacedBox, type Placement, type Reservations } from './place.js';
+import { segment } from './segment.js';
 
 export const BUS = {
   /** First rail below the elements, then each rail below the last. */
@@ -529,40 +530,5 @@ function route(
       labels: labels.map((l) => ({ ...l, x: l.x + dx, y: l.y + dy })),
       junctions: junctions.map(at),
     },
-  };
-}
-
-/** A segment with its corners only (repeated and straight-through points removed). */
-function segment(
-  id: string,
-  kind: Segment['kind'],
-  link: string,
-  raw: readonly Point[],
-  arrowStart: boolean,
-  arrowEnd: boolean,
-): Segment {
-  const pts: Point[] = [];
-  for (const p of raw) {
-    const last = pts.at(-1);
-    if (last && last.x === p.x && last.y === p.y) continue;
-    const prev = pts.at(-2);
-    if (prev && last && ((prev.x === last.x && last.x === p.x) || (prev.y === last.y && last.y === p.y)))
-      pts.pop();
-    pts.push(p);
-  }
-  let length = 0;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1] as Point;
-    const b = pts[i] as Point;
-    length += Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-  }
-  return {
-    id,
-    kind,
-    link,
-    points: pts,
-    length,
-    ...(arrowStart ? { arrowStart: true } : {}),
-    ...(arrowEnd ? { arrowEnd: true } : {}),
   };
 }

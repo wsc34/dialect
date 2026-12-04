@@ -50,10 +50,12 @@ for (const width of [320, 1280]) {
 }
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`diagrams: long labels and wrapped rows, ${colorScheme} (FR-52, FR-58)`, async ({ page }) => {
+  test(`diagrams: long labels, wrapped rows and flows, ${colorScheme} (FR-52, FR-53, FR-58)`, async ({
+    page,
+  }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 900 });
-    for (const id of ['g-diagram-edge-cases', 'g-bus-layout']) {
+    for (const id of ['g-diagram-edge-cases', 'g-bus-layout', 'g-network', 'g-pipeline']) {
       await openFixture(page, id);
       await page.evaluate(() => document.fonts.ready);
       const figure = page.locator(`#${id} .dl-figure-drawn`).first();
