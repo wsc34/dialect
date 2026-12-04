@@ -90,7 +90,7 @@ Notes on reading:
 - **Copy, not move.** On arrival, To holds the value, and From keeps its own (copy semantics, D-023).
 - **Empty source.** If From is empty and there is no `what`, **DL0605** (warning) is given. The token is labelled `?`, and To is unchanged.
 - **Reversed arrows.** `To <- From` is accepted as `From -> To`, with **DL0504** (warning: write transfers left to right).
-- **Routing.** The route is the shortest path through the diagram's wires and bus links that respects their directions. `via X, Y` makes the route pass through X, then Y, in that order. Route length is the drawn path length (AS-4). Routing errors are reported by the link pass:
+- **Routing.** The route is the shortest path through the diagram's wires and bus links that respects their directions. `via X, Y` makes the route pass through X, then Y, in that order. Route length is the drawn path length (AS-4); routes within 8 px of each other count as equally short, so port spacing never decides the way (D-095). A diagram shown as lists, not drawn, counts hops. Routing errors are reported by the link pass:
 
   | Code | Severity | When |
   |------|----------|------|

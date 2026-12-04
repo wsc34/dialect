@@ -56,7 +56,7 @@ Test locations:
 | FR-59 | M | 5.3.3 | `e2e/lazy-diagrams.spec.ts` (30 diagrams: painted and upgraded only near the viewport, each as it arrives, no layout movement, all drawn and scaled to the page in print; all engines) ✓; stress document: 8.1.1 |
 | FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `packages/core/test/parse/animation.test.ts` (parsing) ✓, `core/timeline/empty-step.test.ts` |
 | FR-61 | M | 6.2.3 | `e2e/multi-animation.spec.ts` |
-| FR-62 | M | 6.1.2 | `core/route/routing.test.ts` |
+| FR-62 | M | 6.1.2 | `packages/core/test/animation/route.test.ts` (reference sample: wire and bus routes from source to destination along the drawing, length = drawn length; network sample needs `via` (DL0602 lists both routes) and routes correctly with it; one-way links (DL0603 names the wire or bus); no route (DL0601); `via` order and an ignored `via` (DL0604); drawn length beats hop count; undrawn diagrams count hops; dense mesh under 1 s; 200-run property: every hop follows an allowed arc, simple, deterministic) ✓, diagnostic snapshot `routing.txt` ✓ |
 | FR-63 | M | 6.1.1 | `packages/core/test/animation/state.test.ts` (copy semantics; reference sample: PC = 0 and MAR = 0 after step 1; swap in one step; empty source DL0605; set, clear, highlight; 300-run property: pure, deterministic, signals change nothing) ✓ |
 | FR-64 | M | 6.1.1 | `packages/core/test/animation/state.test.ts` (reference step 2: Main Memory holds `0`, both tokens arrive, one DL0606; signals do not compete; set/clear override with DL0607) ✓, diagnostic snapshots `aqa-7517.txt`, `animation-state.txt` ✓ |
 | FR-65 | M | 6.1.3, 6.2.1, 6.3.2 | `core/timeline/timing.test.ts`, `e2e/animation-timing.spec.ts` |

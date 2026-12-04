@@ -23,8 +23,7 @@ import type {
   TreeBlock,
   TreeNode,
 } from '../ast.js';
-import { layoutBus } from '../diagram/bus.js';
-import { flowDrawable, layoutFlow } from '../diagram/flow.js';
+import { layoutOf } from '../diagram/layout.js';
 import { buildGraph } from '../diagram/graph.js';
 import { displayText } from '../values.js';
 import { renderDiagramSvg } from './diagram.js';
@@ -211,11 +210,8 @@ function describe(
 /** The diagram's SVG, or undefined if it cannot be laid out (the lists are shown instead). */
 function drawn(d: DiagramBlock, id: string, name: string, ctx: RenderContext): string | undefined {
   try {
-    const graph = buildGraph(d);
-    let layout;
-    if (d.layout === 'bus') layout = layoutBus(graph);
-    else if (d.layout === 'flow' && flowDrawable(graph)) layout = layoutFlow(graph);
-    else return undefined;
+    const layout = layoutOf(buildGraph(d));
+    if (!layout) return undefined;
     return renderDiagramSvg(layout, {
       id,
       label: name,

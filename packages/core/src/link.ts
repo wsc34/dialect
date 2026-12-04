@@ -23,7 +23,10 @@ import type {
 } from './ast.js';
 import { diagnostic } from './diagnostics.js';
 import { nearest, SuggestionBudget } from './suggest.js';
+import { Router } from './animation/route.js';
 import { runSteps } from './animation/state.js';
+import { buildGraph } from './diagram/graph.js';
+import { layoutOf } from './diagram/layout.js';
 
 const MAX_SLUG_LENGTH = 64;
 
@@ -149,6 +152,7 @@ function bindAnimations(
   }
 
   const targets: Record<NodeId, NodeId> = {};
+  const routers = new Map<NodeId, Router>();
   for (const animation of animations) {
     if (animation.target === undefined) continue; // DL0501, already a source fallback
     const diagram = byId.get(animation.target);
@@ -181,6 +185,19 @@ function bindAnimations(
     for (const step of animation.steps) for (const item of step.items) itemNames(item).forEach(check);
     // State rules (WBS 6.1.1): empty sources, values competing for one element, overrides.
     diagnostics.push(...runSteps(animation.start, animation.steps, (key) => known.has(key)).diagnostics);
+    // Routes (WBS 6.1.2), measured on the diagram's drawing (AS-4); one router per diagram.
+    let router = routers.get(diagram.id);
+    if (!router) {
+      const graph = buildGraph(diagram);
+      router = new Router(graph, layoutOf(graph));
+      routers.set(diagram.id, router);
+    }
+    for (const step of animation.steps) {
+      for (const item of step.items) {
+        if (item.kind === 'transfer' || item.kind === 'signal')
+          diagnostics.push(...router.route(item).diagnostics);
+      }
+    }
   }
   return targets;
 }

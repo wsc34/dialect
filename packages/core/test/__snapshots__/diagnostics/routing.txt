@@ -1,0 +1,6 @@
+routing.md:24:4 error DL0602 2 equally short routes from "Server" to "Client": Server → Router B → Router A → Client; Server → Router C → Router A → Client; add "via"
+  suggestion: add "via Router B" to choose; the first route is used
+routing.md:25:4 error DL0603 "wire" only goes "Server → Logger"
+  suggestion: make it two-way with "<->", or send the value the way the connection goes
+routing.md:26:35 error DL0604 "Logger" is not on any route from "Client" to "Router B"; "via" ignored
+  suggestion: name an element between "Client" and "Router B"

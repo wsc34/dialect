@@ -1,0 +1,834 @@
+{
+  "file": "routing.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Routing\n\nA token follows the shortest route through the diagram's connections, measured along the drawing, and only in the directions the connections allow. When two routes are equally short, the animation must choose one with `via`.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 237
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "routes",
+      "layout": "flow",
+      "title": "Two routes to the server, and a one-way link",
+      "elements": [
+        {
+          "name": {
+            "text": "Client",
+            "key": "client",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 327
+              },
+              "end": {
+                "line": 6,
+                "column": 11,
+                "offset": 333
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 338
+              },
+              "end": {
+                "line": 7,
+                "column": 13,
+                "offset": 346
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 5,
+                "offset": 351
+              },
+              "end": {
+                "line": 8,
+                "column": 13,
+                "offset": 359
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 5,
+                "offset": 364
+              },
+              "end": {
+                "line": 9,
+                "column": 13,
+                "offset": 372
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 5,
+                "offset": 377
+              },
+              "end": {
+                "line": 10,
+                "column": 11,
+                "offset": 383
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Logger",
+            "key": "logger",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 5,
+                "offset": 388
+              },
+              "end": {
+                "line": 11,
+                "column": 11,
+                "offset": 394
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "Client",
+            "key": "client",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 6,
+                "offset": 400
+              },
+              "end": {
+                "line": 12,
+                "column": 12,
+                "offset": 406
+              }
+            }
+          },
+          "to": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 17,
+                "offset": 411
+              },
+              "end": {
+                "line": 12,
+                "column": 25,
+                "offset": 419
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 12,
+              "column": 6,
+              "offset": 400
+            },
+            "end": {
+              "line": 12,
+              "column": 25,
+              "offset": 419
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 6,
+                "offset": 425
+              },
+              "end": {
+                "line": 13,
+                "column": 14,
+                "offset": 433
+              }
+            }
+          },
+          "to": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 19,
+                "offset": 438
+              },
+              "end": {
+                "line": 13,
+                "column": 27,
+                "offset": 446
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 13,
+              "column": 6,
+              "offset": 425
+            },
+            "end": {
+              "line": 13,
+              "column": 27,
+              "offset": 446
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 6,
+                "offset": 452
+              },
+              "end": {
+                "line": 14,
+                "column": 14,
+                "offset": 460
+              }
+            }
+          },
+          "to": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 19,
+                "offset": 465
+              },
+              "end": {
+                "line": 14,
+                "column": 27,
+                "offset": 473
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 6,
+              "offset": 452
+            },
+            "end": {
+              "line": 14,
+              "column": 27,
+              "offset": 473
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 6,
+                "offset": 479
+              },
+              "end": {
+                "line": 15,
+                "column": 14,
+                "offset": 487
+              }
+            }
+          },
+          "to": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 19,
+                "offset": 492
+              },
+              "end": {
+                "line": 15,
+                "column": 25,
+                "offset": 498
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 6,
+              "offset": 479
+            },
+            "end": {
+              "line": 15,
+              "column": 25,
+              "offset": 498
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 6,
+                "offset": 504
+              },
+              "end": {
+                "line": 16,
+                "column": 14,
+                "offset": 512
+              }
+            }
+          },
+          "to": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 19,
+                "offset": 517
+              },
+              "end": {
+                "line": 16,
+                "column": 25,
+                "offset": 523
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 6,
+              "offset": 504
+            },
+            "end": {
+              "line": 16,
+              "column": 25,
+              "offset": 523
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 6,
+                "offset": 529
+              },
+              "end": {
+                "line": 17,
+                "column": 12,
+                "offset": 535
+              }
+            }
+          },
+          "to": {
+            "text": "Logger",
+            "key": "logger",
+            "span": {
+              "start": {
+                "line": 17,
+                "column": 16,
+                "offset": 539
+              },
+              "end": {
+                "line": 17,
+                "column": 22,
+                "offset": 545
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 17,
+              "column": 6,
+              "offset": 529
+            },
+            "end": {
+              "line": 17,
+              "column": 22,
+              "offset": 545
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 237
+        },
+        "end": {
+          "line": 19,
+          "column": 1,
+          "offset": 550
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nStep 1 chooses its route with `via`. Step 2 does not, so it gives an error that lists both routes; the first is used, so the animation still plays. Step 3 goes against the one-way link to the logger, and step 4 names a `via` that is not between its ends, so the `via` is ignored.\n\n",
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 1,
+          "offset": 550
+        },
+        "end": {
+          "line": 22,
+          "column": 1,
+          "offset": 832
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "routes",
+      "name": "Routing",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "request",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 4,
+                    "offset": 874
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 13,
+                    "offset": 883
+                  }
+                }
+              },
+              "from": {
+                "text": "Client",
+                "key": "client",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 15,
+                    "offset": 885
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 21,
+                    "offset": 891
+                  }
+                }
+              },
+              "to": {
+                "text": "Server",
+                "key": "server",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 25,
+                    "offset": 895
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 31,
+                    "offset": 901
+                  }
+                }
+              },
+              "via": [
+                {
+                  "text": "Router B",
+                  "key": "router b",
+                  "span": {
+                    "start": {
+                      "line": 23,
+                      "column": 36,
+                      "offset": 906
+                    },
+                    "end": {
+                      "line": 23,
+                      "column": 44,
+                      "offset": 914
+                    }
+                  }
+                }
+              ],
+              "span": {
+                "start": {
+                  "line": 23,
+                  "column": 4,
+                  "offset": 874
+                },
+                "end": {
+                  "line": 23,
+                  "column": 44,
+                  "offset": 914
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 23,
+              "column": 1,
+              "offset": 871
+            },
+            "end": {
+              "line": 23,
+              "column": 44,
+              "offset": 914
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "reply",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 4,
+                    "offset": 918
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 11,
+                    "offset": 925
+                  }
+                }
+              },
+              "from": {
+                "text": "Server",
+                "key": "server",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 13,
+                    "offset": 927
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 19,
+                    "offset": 933
+                  }
+                }
+              },
+              "to": {
+                "text": "Client",
+                "key": "client",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 23,
+                    "offset": 937
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 29,
+                    "offset": 943
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 24,
+                  "column": 4,
+                  "offset": 918
+                },
+                "end": {
+                  "line": 24,
+                  "column": 29,
+                  "offset": 943
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 24,
+              "column": 1,
+              "offset": 915
+            },
+            "end": {
+              "line": 24,
+              "column": 29,
+              "offset": 943
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "log",
+                "span": {
+                  "start": {
+                    "line": 25,
+                    "column": 4,
+                    "offset": 947
+                  },
+                  "end": {
+                    "line": 25,
+                    "column": 9,
+                    "offset": 952
+                  }
+                }
+              },
+              "from": {
+                "text": "Logger",
+                "key": "logger",
+                "span": {
+                  "start": {
+                    "line": 25,
+                    "column": 11,
+                    "offset": 954
+                  },
+                  "end": {
+                    "line": 25,
+                    "column": 17,
+                    "offset": 960
+                  }
+                }
+              },
+              "to": {
+                "text": "Server",
+                "key": "server",
+                "span": {
+                  "start": {
+                    "line": 25,
+                    "column": 21,
+                    "offset": 964
+                  },
+                  "end": {
+                    "line": 25,
+                    "column": 27,
+                    "offset": 970
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 25,
+                  "column": 4,
+                  "offset": 947
+                },
+                "end": {
+                  "line": 25,
+                  "column": 27,
+                  "offset": 970
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 25,
+              "column": 1,
+              "offset": 944
+            },
+            "end": {
+              "line": 25,
+              "column": 27,
+              "offset": 970
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "ping",
+                "span": {
+                  "start": {
+                    "line": 26,
+                    "column": 4,
+                    "offset": 974
+                  },
+                  "end": {
+                    "line": 26,
+                    "column": 10,
+                    "offset": 980
+                  }
+                }
+              },
+              "from": {
+                "text": "Client",
+                "key": "client",
+                "span": {
+                  "start": {
+                    "line": 26,
+                    "column": 12,
+                    "offset": 982
+                  },
+                  "end": {
+                    "line": 26,
+                    "column": 18,
+                    "offset": 988
+                  }
+                }
+              },
+              "to": {
+                "text": "Router B",
+                "key": "router b",
+                "span": {
+                  "start": {
+                    "line": 26,
+                    "column": 22,
+                    "offset": 992
+                  },
+                  "end": {
+                    "line": 26,
+                    "column": 30,
+                    "offset": 1000
+                  }
+                }
+              },
+              "via": [
+                {
+                  "text": "Logger",
+                  "key": "logger",
+                  "span": {
+                    "start": {
+                      "line": 26,
+                      "column": 35,
+                      "offset": 1005
+                    },
+                    "end": {
+                      "line": 26,
+                      "column": 41,
+                      "offset": 1011
+                    }
+                  }
+                }
+              ],
+              "span": {
+                "start": {
+                  "line": 26,
+                  "column": 4,
+                  "offset": 974
+                },
+                "end": {
+                  "line": 26,
+                  "column": 41,
+                  "offset": 1011
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 26,
+              "column": 1,
+              "offset": 971
+            },
+            "end": {
+              "line": 26,
+              "column": 41,
+              "offset": 1011
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 1,
+          "offset": 832
+        },
+        "end": {
+          "line": 28,
+          "column": 1,
+          "offset": 1016
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

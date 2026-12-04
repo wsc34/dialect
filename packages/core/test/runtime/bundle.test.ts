@@ -15,6 +15,8 @@ describe('runtime bundle guard', () => {
     const result = await run('packages/core/src/runtime/index.ts');
     expect(result.problems).toEqual([]);
     expect(result.code).toContain('dl-tree');
+    // Routes are found at build time (FR-71): no routing code or messages in the runtime.
+    expect(result.code).not.toMatch(/equally short|no route from|distancesTo/);
   });
 
   it('rejects code from outside the runtime folder (e.g. the compiler)', async () => {
