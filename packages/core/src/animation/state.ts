@@ -72,12 +72,17 @@ export function startState(start: readonly Assignment[], knows: Knows = () => tr
   return Object.fromEntries(state);
 }
 
-/** Applies `step` to `before`. Items naming an element the diagram lacks are skipped. */
+/**
+ * Applies `step` to `before`. Items naming an element the diagram lacks are skipped. A generated
+ * caption is numbered by `position` in the list, as the controls count (A5-03); diagnostics keep
+ * the number as written, which is where to look in the source.
+ */
 export function applyStep(
   before: StateSnapshot,
   step: Step,
   knows: Knows = () => true,
   travels: Travels = () => true,
+  position: number = step.number,
 ): StepResult {
   const diagnostics: Diagnostic[] = [];
   const tokens: StepToken[] = [];
@@ -189,7 +194,7 @@ export function applyStep(
   return {
     tokens,
     highlights,
-    caption: caption ?? `Step ${step.number}: ${summary}`,
+    caption: caption ?? `Step ${position}: ${summary}`,
     summary,
     after: Object.fromEntries(after),
     diagnostics,
@@ -210,8 +215,8 @@ export function runSteps(
   const first = startState(start, knows);
   const results: StepResult[] = [];
   let state = first;
-  for (const step of steps) {
-    const r = applyStep(state, step, knows, travels);
+  for (const [i, step] of steps.entries()) {
+    const r = applyStep(state, step, knows, travels, i + 1);
     results.push(r);
     state = r.after;
   }

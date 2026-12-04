@@ -87,6 +87,7 @@ export class TimelineBuilder {
         holdMs: animation.holdMs,
         start: run.start,
         steps,
+        playable: true,
       },
       diagnostics,
     };

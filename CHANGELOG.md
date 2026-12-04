@@ -5,6 +5,9 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- An animation in a page bound to a diagram outside it (or the reverse) added another set of controls each time the card opened; it now gives the warning DL0513 and shows its step list (M5 audit A5-01).
+- Generated step captions are numbered by position, so they match the step counter after a gap in the written numbers (A5-03).
+- Printing shows a diagram's first animation at its start, whichever animation tab was open (A5-06); the static "Start:" line leaves out elements the diagram lacks (A5-07).
 - M4 remediation: closing a card opened from a `#page=` link returns focus to the page's node in the tree chart, starting the chart or moving it to the node if needed (A4-01); a tree chart inside a card is one tab stop (A4-03); wires that go over the top run clear of value badges, and a long value is cut with "…" at its element's width, with the full value as a tooltip (A4-02).
 - M3 remediation: tables keep their alignment and styles when embedded without the `.dl-document` wrapper; the focus ring and the prose line length follow a forced theme; printing with a card open no longer duplicates an id; a table is a tab stop only while it scrolls; empty table cells never become headers, and table labels are capped; a malformed link fragment cannot stop a tree from upgrading.
 - The card icon after a short tree label no longer sits apart from the text, and a collapsed page section uses the tree's chevron instead of the browser's marker (design review, WBS 4.4.1).

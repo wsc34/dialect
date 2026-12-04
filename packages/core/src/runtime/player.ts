@@ -78,6 +78,8 @@ export class Player {
   private generation = 0;
   /** Animations of the phase now running. */
   private running: Animation[] = [];
+  /** Callers of `play()` waiting for playback to end, pause or reset (A5-08). */
+  private waiting: (() => void)[] = [];
   /** Playback rate (FR-67): 0.5, 1 or 2. */
   private rate = 1;
   private readonly layer: SVGGElement;
@@ -132,11 +134,23 @@ export class Player {
    */
   play(): Promise<void> {
     this.target = this.length;
-    if (this.resume()) return Promise.resolve();
-    if (this.looping) return Promise.resolve();
+    if (this.resume() || this.looping) return this.settled();
     if (this.done >= this.length) this.reset();
     this.target = this.length;
-    return this.loop();
+    const settled = this.settled();
+    void this.loop();
+    return settled;
+  }
+
+  /** Resolves at the next end, pause or reset of playback. */
+  private settled(): Promise<void> {
+    return new Promise((resolve) => this.waiting.push(resolve));
+  }
+
+  private settle(): void {
+    const waiting = this.waiting;
+    this.waiting = [];
+    for (const resolve of waiting) resolve();
   }
 
   /** Plays the next step only: finishes a paused step, or the running one, then stops. */
@@ -167,6 +181,7 @@ export class Player {
     this.paused = true;
     for (const a of this.running) if (a.playState === 'running') a.pause();
     this.changed();
+    this.settle();
   }
 
   /**
@@ -228,6 +243,7 @@ export class Player {
         this.inStep = false;
         this.changed();
       }
+      this.settle();
     }
   }
 

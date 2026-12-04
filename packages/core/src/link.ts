@@ -31,7 +31,7 @@ const MAX_SLUG_LENGTH = 64;
 export function link(doc: DialectDocument): LinkResult {
   const budget = new SuggestionBudget();
   const diagnostics: Diagnostic[] = [];
-  const { pages, trees, diagrams, animations } = collect(doc.blocks);
+  const { pages, trees, diagrams, animations, pageOf } = collect(doc.blocks);
 
   // Pages, in document order. The first page with a key owns it.
   const slugs = new Slugger();
@@ -108,7 +108,7 @@ export function link(doc: DialectDocument): LinkResult {
       owner.get(l.key)?.page.id !== l.pageId ? 'duplicate' : matchedKeys.has(l.key) ? 'card' : 'orphan',
   }));
 
-  const bound = bindAnimations(diagrams, animations, diagnostics, budget);
+  const bound = bindAnimations(diagrams, animations, pageOf, diagnostics, budget);
   return {
     pages: result,
     nodeTargets,
@@ -127,6 +127,7 @@ export function link(doc: DialectDocument): LinkResult {
 function bindAnimations(
   diagrams: readonly DiagramBlock[],
   animations: readonly AnimationBlock[],
+  pageOf: ReadonlyMap<NodeId, NodeId | undefined>,
   diagnostics: Diagnostic[],
   budget: SuggestionBudget,
 ): { targets: Record<NodeId, NodeId>; timelines: Record<NodeId, Timeline> } {
@@ -186,7 +187,20 @@ function bindAnimations(
     for (const step of animation.steps) for (const item of step.items) itemNames(item).forEach(check);
     // Routes and state (WBS 6.1.1–6.1.3): the timeline, with its diagnostics.
     const built = builder.build(animation, diagram, animation.name ?? `Animation ${index + 1}`);
-    timelines[animation.id] = built.timeline;
+    // A page can open as a card, which holds a copy of its content: an animation and its diagram
+    // on either side of a page's edge cannot play together (A5-01). The step list stays.
+    const together = pageOf.get(animation.id) === pageOf.get(diagram.id);
+    if (!together) {
+      diagnostics.push(
+        diagnostic(
+          'DL0513',
+          `animation and diagram \`${animation.target}\` are not in the same page; it is shown as a step list`,
+          animation.span,
+          { related: [diagram.span], suggestion: 'put the animation in the same page as its diagram' },
+        ),
+      );
+    }
+    timelines[animation.id] = { ...built.timeline, playable: together };
     diagnostics.push(...built.diagnostics);
   }
   return { targets, timelines };
@@ -214,16 +228,20 @@ function collect(blocks: readonly Block[]): {
   trees: TreeBlock[];
   diagrams: DiagramBlock[];
   animations: AnimationBlock[];
+  /** The innermost page holding each diagram and animation; absent outside every page. */
+  pageOf: Map<NodeId, NodeId | undefined>;
 } {
   const pages: PageBlock[] = [];
   const trees: TreeBlock[] = [];
   const diagrams: DiagramBlock[] = [];
   const animations: AnimationBlock[] = [];
-  const visit = (list: readonly Block[]): void => {
+  const pageOf = new Map<NodeId, NodeId | undefined>();
+  const visit = (list: readonly Block[], page: NodeId | undefined): void => {
     for (const block of list) {
+      if (block.type === 'diagram' || block.type === 'animation') pageOf.set(block.id, page);
       if (block.type === 'page') {
         pages.push(block);
-        visit(block.children);
+        visit(block.children, block.id);
       } else if (block.type === 'tree') {
         trees.push(block);
       } else if (block.type === 'diagram') {
@@ -233,8 +251,8 @@ function collect(blocks: readonly Block[]): {
       }
     }
   };
-  visit(blocks);
-  return { pages, trees, diagrams, animations };
+  visit(blocks, undefined);
+  return { pages, trees, diagrams, animations, pageOf };
 }
 
 /** Tree nodes in document order (iterative, so deep trees cannot overflow the stack). */

@@ -127,7 +127,9 @@ Notes on reading:
 - `clear PC`: `PC cleared`;
 - `highlight ALU`: `ALU highlighted`.
 
-The parts are joined with `; ` and prefixed with `Step n:`. An empty step reads `Step n: pause`.
+The parts are joined with `; ` and prefixed with `Step n:`, where `n` is the step's position in the list (as the controls count it), not the number written; the two differ only after DL0505 or DL0506 (A5-03). An empty step reads `Step n: pause`.
+
+**Same page.** An animation and its diagram must be in the same page, or both outside every page: a page can open as a card, which shows a copy of its content. Otherwise the animation gives **DL0513** and is shown as its step list (A5-01).
 
 ### 2.6 Values
 
@@ -152,6 +154,7 @@ This keeps FR-72 open: later, an `expr` kind can be added to the value union wit
 | DL0503 | error | An item names an element that is not in the diagram (with a suggestion). The item is dropped. Reported by the link pass, which knows the diagram; a `start:` value for an unknown element is dropped the same way. |
 | DL0511 | error | A line is neither a step, a continuation, `start:` nor a comment. It is ignored. An **item** that does not follow the grammar (e.g. `PC MAR`, `caption Fetch` without quotes) gives DL0511 too, but only that item is dropped: the other items of the step still play. |
 | DL0512 | warning | A continuation line before any step. It is treated as step 1. |
+| DL0513 | warning | The animation and its diagram are in different pages (or one is in a page and the other is not). A page can open as a card, which shows a copy of its content, so the two cannot play together; the animation is shown as its step list. |
 
 ## 3. Examples
 

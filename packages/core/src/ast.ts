@@ -394,6 +394,8 @@ export interface Timeline {
   readonly holdMs: number;
   readonly start: StateSnapshot;
   readonly steps: readonly TimelineStep[];
+  /** False when the animation and its diagram are in different pages (DL0513): list only. */
+  readonly playable: boolean;
 }
 
 export interface TimelineStep {

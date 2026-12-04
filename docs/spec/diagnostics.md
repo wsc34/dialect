@@ -94,6 +94,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0510 | info | computed values are not supported yet; shown as `{text}` | `set PC = { PC + 1 }` | The label `PC + 1` |
 | DL0511 | error | line not understood | `then PC -> MAR` | The rest of the animation |
 | DL0512 | warning | continuation line before any step; treated as step 1 | an indented first line | The item, in step 1 |
+| DL0513 | warning | animation and diagram `{id}` are not in the same page; it is shown as a step list | an animation in `:::page` for a diagram outside it, or the reverse | The animation's step list, with values; no player (A5-01) |
 | DL0601 | error | no route from `{from}` to `{to}` | `1: PC -> CIR` with no connecting path | The step without that item |
 | DL0602 | error | {n} equally short routes from `{from}` to `{to}`: {routes}; add `via` | `Client -> Server` in the network sample | The transfer, on the first route |
 | DL0603 | error | `{connection}` only goes `{a} → {b}` | `Main Memory -> MAR` over the address bus | The step without that item |

@@ -238,11 +238,14 @@ function drawn(d: DiagramBlock, id: string, name: string, ctx: RenderContext): s
 
 export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: RenderContext): string {
   const name = a.name ?? `Animation ${ctx.animationNumbers.get(a.id) ?? 1}`;
-  const start = a.start.length
-    ? `<p class="dl-start">Start: ${a.start.map((s) => `${text(s.target.text)} = ${text(displayText(s.value))}`).join(', ')}</p>`
-    : '';
   // The precomputed timeline (FR-71), escaped as an attribute: no script element is emitted.
   const timeline = ctx.links.timelines[a.id];
+  // The start state as the animation uses it: values for elements it does not know are dropped
+  // (DL0503), as the player drops them (A5-07).
+  const given = timeline
+    ? changes({}, timeline.start, names(a))
+    : a.start.map((s) => `${text(s.target.text)} = ${text(displayText(s.value))}`).join(', ');
+  const start = given ? `<p class="dl-start">Start: ${given}.</p>` : '';
   const steps = a.steps
     .map((s, n) => {
       const caption = s.items.find((i) => i.kind === 'caption');
@@ -263,9 +266,12 @@ export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: Rende
       return `<li>${what}${after ? `. <span class="dl-step-after">After: ${after}.</span>` : ''}</li>`;
     })
     .join('');
-  const data = timeline ? ` data-timeline="${attr(serialiseTimeline(timeline))}"` : '';
+  // Across a page's edge it cannot play (DL0513): no binding, so the runtime leaves the list.
+  const bind = timeline?.playable !== false;
+  const data = timeline && bind ? ` data-timeline="${attr(serialiseTimeline(timeline))}"` : '';
+  const target = bind ? ` data-for="${ctx.ids.internal(diagramId)}"` : '';
   return (
-    `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}"${data}>` +
+    `<dl-animation id="${ctx.ids.internal(a.id)}"${target} data-duration="${a.durationMs}" data-hold="${a.holdMs}"${data}>` +
     `<div class="dl-animation"><p class="dl-animation-name">${text(name)}</p>${start}<ol class="dl-steps">${steps}</ol>${notUnderstood(ctx, a.id)}</div>` +
     `</dl-animation>\n`
   );

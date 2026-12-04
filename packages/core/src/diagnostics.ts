@@ -58,6 +58,7 @@ const severities = {
   DL0510: 'info',
   DL0511: 'error',
   DL0512: 'warning',
+  DL0513: 'warning',
   // Routing and state
   DL0601: 'error',
   DL0602: 'error',
