@@ -7,6 +7,8 @@
  * Off-screen pause (WBS 6.2.6, FR-70): when the drawing leaves the viewport the active animation
  * pauses, and it does not resume by itself.
  *
+ * Print (WBS 6.3.1, FR-92): before printing, the active animation goes back to its start state.
+ *
  * Tabs follow the ARIA tabs pattern: one tab stop, arrow keys, Home and End, and selection
  * follows focus (switching is instant).
  */
@@ -44,6 +46,8 @@ export class DiagramAnimations {
     figure
       .querySelector('.dl-diagram-scroll')
       ?.addEventListener('click', () => this.active?.controls.playOrPause());
+    // A printout shows the start state, with the step list under it (FR-92, WBS 6.3.1).
+    figure.ownerDocument.defaultView?.addEventListener('beforeprint', () => this.active?.player.reset());
     // Off-screen, the animation pauses, and stays paused until asked to play (FR-70).
     if (typeof IntersectionObserver === 'function') {
       new IntersectionObserver((entries) => {

@@ -19,6 +19,7 @@ import type {
   PageBlock,
   PageLink,
   SourceFallbackBlock,
+  StateSnapshot,
   StepItem,
   TreeBlock,
   TreeNode,
@@ -240,21 +241,68 @@ export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: Rende
   const start = a.start.length
     ? `<p class="dl-start">Start: ${a.start.map((s) => `${text(s.target.text)} = ${text(displayText(s.value))}`).join(', ')}</p>`
     : '';
-  const steps = a.steps
-    .map((s) => {
-      const caption = s.items.find((i) => i.kind === 'caption');
-      const body = caption ? text(caption.text) : s.items.length ? s.items.map(itemText).join('; ') : 'pause';
-      return `<li>${body}</li>`;
-    })
-    .join('');
   // The precomputed timeline (FR-71), escaped as an attribute: no script element is emitted.
   const timeline = ctx.links.timelines[a.id];
+  const steps = a.steps
+    .map((s, n) => {
+      const caption = s.items.find((i) => i.kind === 'caption');
+      const run = timeline?.steps[n];
+      if (!run) {
+        const body = caption
+          ? text(caption.text)
+          : s.items.length
+            ? s.items.map(itemText).join('; ')
+            : 'pause';
+        return `<li>${body}</li>`;
+      }
+      // For print and without JavaScript (WBS 6.3.1, FR-92, FR-93, A1-21): what moves, with its
+      // value, then the state the step leaves.
+      const before = n === 0 ? timeline.start : (timeline.steps[n - 1]?.after ?? {});
+      const what = caption ? `${text(caption.text)} (${text(run.summary)})` : text(run.summary);
+      const after = changes(before, run.after, names(a));
+      return `<li>${what}${after ? `. <span class="dl-step-after">After: ${after}.</span>` : ''}</li>`;
+    })
+    .join('');
   const data = timeline ? ` data-timeline="${attr(serialiseTimeline(timeline))}"` : '';
   return (
     `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}"${data}>` +
     `<div class="dl-animation"><p class="dl-animation-name">${text(name)}</p>${start}<ol class="dl-steps">${steps}</ol>${notUnderstood(ctx, a.id)}</div>` +
     `</dl-animation>\n`
   );
+}
+
+/** Element display names by key, from the names the animation itself uses. */
+function names(a: AnimationBlock): Map<string, string> {
+  const m = new Map<string, string>();
+  const add = (n: { key: string; text: string }): void => {
+    if (!m.has(n.key)) m.set(n.key, n.text);
+  };
+  for (const s of a.start) add(s.target);
+  for (const step of a.steps) {
+    for (const i of step.items) {
+      if (i.kind === 'transfer' || i.kind === 'signal') {
+        add(i.from);
+        add(i.to);
+      } else if (i.kind === 'set') add(i.assignment.target);
+      else if (i.kind === 'clear' || i.kind === 'highlight') add(i.target);
+    }
+  }
+  return m;
+}
+
+/** The values a step changed, in words: "MAR = 0, Temp empty"; empty if nothing changed. */
+function changes(before: StateSnapshot, after: StateSnapshot, names: ReadonlyMap<string, string>): string {
+  const own = (o: StateSnapshot, k: string): string | undefined =>
+    Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
+  const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])];
+  return keys
+    .filter((k) => own(before, k) !== own(after, k))
+    .map((k) => {
+      const v = own(after, k);
+      const name = text(names.get(k) ?? k);
+      return v === undefined || v === '' ? `${name} empty` : `${name} = ${text(v)}`;
+    })
+    .join(', ');
 }
 
 /** A block shown as its source text (FR-18). */

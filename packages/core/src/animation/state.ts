@@ -48,6 +48,8 @@ interface StepResult {
   readonly highlights: readonly string[];
   /** The explicit caption, or the generated one (D-030). */
   readonly caption: string;
+  /** What happens, in words with the values that move ("3 moves R1 → R2"), or "pause". */
+  readonly summary: string;
   readonly after: StateSnapshot;
   readonly diagnostics: readonly Diagnostic[];
 }
@@ -183,8 +185,15 @@ export function applyStep(
     else after.set(key, action.value);
   }
 
-  const generated = `Step ${step.number}: ${parts.length > 0 ? parts.join('; ') : 'pause'}`;
-  return { tokens, highlights, caption: caption ?? generated, after: Object.fromEntries(after), diagnostics };
+  const summary = parts.length > 0 ? parts.join('; ') : 'pause';
+  return {
+    tokens,
+    highlights,
+    caption: caption ?? `Step ${step.number}: ${summary}`,
+    summary,
+    after: Object.fromEntries(after),
+    diagnostics,
+  };
 }
 
 /** Runs every step from the start state: the state after each step, and all diagnostics. */

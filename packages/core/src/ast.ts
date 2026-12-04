@@ -399,6 +399,8 @@ export interface Timeline {
 export interface TimelineStep {
   /** Explicit or generated (D-030); also announced in the live region. */
   readonly caption: string;
+  /** What happens, with the values that move: the static step list (WBS 6.3.1). */
+  readonly summary: string;
   readonly tokens: readonly Token[];
   /** Element keys highlighted for the whole step. */
   readonly highlights: readonly string[];

@@ -1014,7 +1014,8 @@ html:has(dialog.dl-card[open]) {
 
 /* Print (WBS 4.3.1, FR-92, D-035): everything expanded, controls hidden, light colours (the dark
    tokens are screen-only). Pages print as sections where they were written; the runtime puts
-   card content back for the printout. Diagrams follow in 6.3.1. */
+   card content back for the printout. A diagram prints in its start state, followed by its
+   step list (6.3.1). */
 @media print {
   .dl-page,
   .dl-figure {
@@ -1029,6 +1030,13 @@ html:has(dialog.dl-card[open]) {
   }
   dl-tree[data-layout='chart'][data-dl-ready] > .dl-tree {
     display: block;
+  }
+  /* An animated diagram prints its start state and the step list; no controls (6.3.1). */
+  .dl-controls,
+  .dl-animation-tabs,
+  .dl-token,
+  .dl-diagram-text {
+    display: none;
   }
   .dl-disclosure,
   .dl-card-icon,

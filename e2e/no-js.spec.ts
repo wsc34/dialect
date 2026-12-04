@@ -2,8 +2,8 @@
  * Without JavaScript (WBS 4.3.2, FR-93, D-033): every component built so far leaves all of its
  * text readable. For each gallery fixture, every text node of the compiled output has a box on
  * screen, once the reader has opened any collapsed section (a native `<details>`, which needs no
- * script). Nothing is left in a `<template>`. Diagrams' static SVG follows in 6.3.1; until then a
- * diagram shows its source lists, which this test covers too.
+ * script). Nothing is left in a `<template>`. Animated diagrams' static SVG and step list are
+ * checked in `animation-static.spec.ts` (WBS 6.3.1).
  */
 import { readdirSync } from 'node:fs';
 import { expect, test } from './support/harness.js';

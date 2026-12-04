@@ -28,7 +28,10 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
     expect(html).toContain(
       '<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300" data-timeline="{&quot;v&quot;:1,',
     );
-    expect(html).toContain('<li>read: CU → Main Memory</li>'.replace('<li>', '<li>MAR → Main Memory; '));
+    // The static step list shows the value that moves and the state after (6.3.1, A1-21).
+    expect(html).toContain(
+      '<li>0 moves MAR → Main Memory; read moves CU → Main Memory. <span class="dl-step-after">After: Main Memory = 0.</span></li>',
+    );
   });
 
   it('matches the HTML snapshot', async () => {

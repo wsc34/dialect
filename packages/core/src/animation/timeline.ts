@@ -70,7 +70,13 @@ export class TimelineBuilder {
         const { points, offsets, length } = keyframes(route?.points ?? []);
         return { kind: t.kind, label: t.label, from: t.from, to: t.to, points, offsets, length };
       });
-      return { caption: result.caption, tokens, highlights: result.highlights, after: result.after };
+      return {
+        caption: result.caption,
+        summary: result.summary,
+        tokens,
+        highlights: result.highlights,
+        after: result.after,
+      };
     });
     return {
       timeline: {

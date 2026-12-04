@@ -260,6 +260,7 @@ describe('timeline: an empty step pauses (FR-60)', () => {
     ) as [Timeline];
     expect(t.steps[1]).toEqual({
       caption: 'Step 2: pause',
+      summary: 'pause',
       tokens: [],
       highlights: [],
       after: t.steps[0]?.after,
