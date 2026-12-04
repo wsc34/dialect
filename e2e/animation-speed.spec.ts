@@ -15,7 +15,11 @@ async function controls(page: Page): Promise<Locator> {
   return group;
 }
 
-/** Milliseconds from pressing Play to the second step starting: one step's length. */
+/**
+ * One step's length: from the second step starting to the third. The first step is not used,
+ * since an engine can stall once on the first pill (a font loading, code warming up), and the
+ * player then starts afresh rather than jump ahead (A5-02).
+ */
 async function stepLength(page: Page, group: Locator): Promise<number> {
   await group.locator('.dl-step-count').evaluate((count) => {
     const w = window as unknown as { marks: Record<string, number> };
@@ -25,10 +29,10 @@ async function stepLength(page: Page, group: Locator): Promise<number> {
     }).observe(count, { childList: true, characterData: true, subtree: true });
   });
   await group.getByRole('button', { name: 'Play' }).click();
-  await expect(group.locator('.dl-step-count')).toHaveText('Step 2 of 5', { timeout: 5000 });
+  await expect(group.locator('.dl-step-count')).toHaveText('Step 3 of 5', { timeout: 9000 });
   return page.evaluate(() => {
     const m = (window as unknown as { marks: Record<string, number> }).marks;
-    return (m['Step 2 of 5'] ?? 0) - (m['Step 1 of 5'] ?? 0);
+    return (m['Step 3 of 5'] ?? 0) - (m['Step 2 of 5'] ?? 0);
   });
 }
 
