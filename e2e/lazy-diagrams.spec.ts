@@ -9,7 +9,7 @@
  */
 import MarkdownIt from 'markdown-it';
 import type { Page } from '@playwright/test';
-import { compile } from '../packages/core/dist/index.js';
+import { compile } from '../packages/core/src/index.js';
 import { expect, test } from './support/harness.js';
 
 const COUNT = 30;
