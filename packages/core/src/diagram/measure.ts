@@ -2,8 +2,8 @@
  * Text width at build time (WBS 5.2.1, ADR 003): diagram labels are measured from the UI face's
  * advance widths (`font-metrics.ts`), so layout needs no browser and is deterministic
  * (NFR-09). Kerning is ignored, which errs on the wide side. Engines that draw hinted text
- * (Chromium on Linux) round each glyph's advance and draw 2 to 3.5 % wider; the 12 px label padding
- * absorbs up to 5 % of the widest one-line label (240 px), and 5.2.3 wraps long labels (D-085). A character the subset lacks is
+ * (Chromium on Linux) round each glyph's advance to whole pixels and draw a few pixels wider; the
+ * 12 px label padding absorbs that (checked up to 6 px), and 5.2.3 wraps long labels (D-085). A character the subset lacks is
  * drawn from a system font whose width is unknown, so it is counted as a full em: symbols such
  * as `↔` are about that wide, and a label may be loose but never overflows.
  */
