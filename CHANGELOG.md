@@ -11,6 +11,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- Diagram graph model (WBS 5.1.1): elements with containment, directed links and arcs, and buses with taps, shared by layout and routing. `demo/fixtures/network.md`: the two-route network sample.
 - No-JS check (WBS 4.3.2): every gallery fixture is tested with JavaScript off in three engines.
 - `demo/fixtures/forced-light.md`: a document that forces the light theme.
 - Print (WBS 4.3.1): the tree prints fully expanded without controls, card pages print as sections, tables print whole, and colours are always light on paper. An open card no longer prints over the page.

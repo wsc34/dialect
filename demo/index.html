@@ -26,6 +26,7 @@
 <li><a href="#g-front-matter-and-attributes">front-matter-and-attributes.md</a></li>
 <li><a href="#g-long-page">long-page.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
+<li><a href="#g-network">network.md</a></li>
 <li><a href="#g-orphan-page">orphan-page.md</a></li>
 <li><a href="#g-tables">tables.md</a></li>
 </ul></nav>
@@ -779,6 +780,42 @@ The **processor**, **main memory**, the **address**, **data** and **control buse
 </table></div>
 </section></dl-page>
 </section></dl-page>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-network" aria-labelledby="g-network-title">
+<h2 id="g-network-title">network.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-network-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-network-title g-network-source"><code># Network: two routes
+
+A client reaches a server through a small network. Router A connects to both Router B and Router C, and each of those connects to the server, so there are two equally short routes. An animation will have to say which one a packet takes, with `via Router B` or `via Router C`. The network is drawn left to right (`layout=flow`), not on bus rails.
+
+```diagram id=network layout=flow title=&quot;Client and server joined by three routers&quot;
+box Client
+box Router A
+box Router B
+box Router C
+box Server
+wire Client &lt;-&gt; Router A
+wire Router A &lt;-&gt; Router B
+wire Router A &lt;-&gt; Router C
+wire Router B &lt;-&gt; Server   # two equally short routes from Client to Server:
+wire Router C &lt;-&gt; Server   # a transfer must say &quot;via Router B&quot; or &quot;via Router C&quot;
+```
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Network: two routes</h4>
+<p>A client reaches a server through a small network. Router A connects to both Router B and Router C, and each of those connects to the server, so there are two equally short routes. An animation will have to say which one a packet takes, with <code>via Router B</code> or <code>via Router C</code>. The network is drawn left to right (<code>layout=flow</code>), not on bus rails.</p>
+<dl-diagram id="dl_network_diagram0" data-diagram-id="network" data-layout="flow"><figure class="dl-figure"><figcaption>Client and server joined by three routers</figcaption><ul class="dl-elements"><li>Client</li><li>Router A</li><li>Router B</li><li>Router C</li><li>Server</li></ul><ul class="dl-connections"><li>Client ↔ Router A</li><li>Router A ↔ Router B</li><li>Router A ↔ Router C</li><li>Router B ↔ Server</li><li>Router C ↔ Server</li></ul></figure></dl-diagram>
 
 </div>
 </div>
