@@ -25,6 +25,7 @@ import {
   type RenderContext,
 } from './render/blocks.js';
 import { makeIds, type Ids } from './render/html.js';
+import { displayText } from './values.js';
 import { enhanceTables } from './render/tables.js';
 
 /** What the core needs from the host's Markdown engine (ADR 005, as amended by D-056). */
@@ -83,12 +84,14 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     links = { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] };
   }
   const animationNumbers = new Map<string, number>();
+  const diagramStart = new Map<string, Map<string, string>>();
   const ctx: RenderContext = {
     links,
     pages: new Map(links.pages.map((p) => [p.pageId, p])),
     animationNumbers,
     ids,
     notUnderstood: droppedLines(source, doc.blocks, [...doc.diagnostics, ...links.diagnostics]),
+    diagramStart,
   };
 
   // Flatten: prose chunks between pieces.
@@ -105,7 +108,14 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
         pieces.push({ kind: 'close', page: block });
         prose.push('');
       } else {
-        if (block.type === 'animation') animationNumbers.set(block.id, animationNumbers.size + 1);
+        if (block.type === 'animation') {
+          animationNumbers.set(block.id, animationNumbers.size + 1);
+          // The first animation bound to a diagram gives its static start state (FR-56).
+          const target = links.animationTargets[block.id];
+          if (target !== undefined && !diagramStart.has(target)) {
+            diagramStart.set(target, new Map(block.start.map((a) => [a.target.key, displayText(a.value)])));
+          }
+        }
         pieces.push({ kind: 'block', block });
         prose.push('');
       }

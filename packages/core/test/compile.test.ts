@@ -23,7 +23,7 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
     );
     expect(html).toContain('<dl-page id="4-7-fundamentals-of-computer-organisation-and-architecture">');
     expect(html).toMatch(/<table>[\s\S]*<\/table>/);
-    expect(html).toContain('<figcaption>Diagram of CPU and Main Memory</figcaption>');
+    expect(html).toMatch(/<figcaption id="[^"]+-name">Diagram of CPU and Main Memory<\/figcaption>/);
     expect(html).toContain(
       '<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300">',
     );
@@ -184,8 +184,9 @@ describe('compile: author content is escaped everywhere (FR-06, NFR-06)', () => 
   });
 
   it('creates no landmarks in the static markup (D-057)', () => {
+    // A named section or form is a region landmark; a labelled diagram image is not.
     expect(compile(fixture('aqa-7517.md'), host).html).not.toMatch(
-      /<(nav|main|aside|header|footer)\b|aria-labelledby=/,
+      /<(nav|main|aside|header|footer)\b|<(section|form)\b[^>]*aria-label/,
     );
   });
 });

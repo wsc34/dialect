@@ -554,6 +554,123 @@ html:has(dialog.dl-card[open]) {
   font-family: var(--dl-font-ui);
   font-size: var(--dl-text-sm);
 }
+/* Diagram SVG (WBS 5.3.1, design-system.md §6). Drawn at 1:1 and never scaled down: a wide
+   diagram scrolls inside its figure. */
+.dl-figure-drawn {
+  padding: 0;
+  background: none;
+}
+.dl-diagram-scroll {
+  overflow-x: auto;
+}
+.dl-diagram-svg {
+  display: block;
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-xs);
+}
+.dl-diagram-svg text {
+  dominant-baseline: central;
+  fill: var(--dl-ink);
+}
+.dl-diagram-bg {
+  fill: var(--dl-paper);
+}
+.dl-container > rect {
+  fill: var(--dl-surface-sunk);
+  stroke: var(--dl-stroke);
+  stroke-width: var(--dl-stroke-element);
+}
+.dl-container > text {
+  font-weight: var(--dl-weight-strong);
+}
+.dl-element > rect {
+  fill: var(--dl-surface);
+  stroke: var(--dl-stroke);
+  stroke-width: var(--dl-stroke-element);
+}
+.dl-element > text {
+  text-anchor: middle;
+}
+.dl-halo {
+  fill: none;
+  stroke: var(--dl-paper);
+  stroke-width: var(--dl-halo);
+}
+.dl-wire {
+  fill: none;
+  stroke: var(--dl-stroke);
+  stroke-width: var(--dl-stroke-wire);
+}
+.dl-bus-rail {
+  fill: none;
+  stroke: var(--dl-bus);
+  stroke-width: var(--dl-stroke-bus);
+  stroke-linecap: round;
+}
+.dl-bus-tap {
+  fill: none;
+  stroke: var(--dl-bus);
+  stroke-width: var(--dl-stroke-tap);
+}
+.dl-arrowhead {
+  fill: var(--dl-stroke);
+}
+.dl-arrowhead-bus,
+.dl-junction {
+  fill: var(--dl-bus);
+}
+.dl-diagram-svg .dl-bus-label {
+  font-weight: var(--dl-weight-strong);
+  text-anchor: end;
+  fill: var(--dl-bus);
+}
+.dl-badge > rect {
+  fill: var(--dl-surface);
+  stroke: var(--dl-stroke);
+  stroke-width: 1;
+}
+.dl-diagram-svg .dl-badge > text {
+  font-family: var(--dl-font-mono);
+  font-size: 12px;
+  font-weight: var(--dl-weight-strong);
+  text-anchor: middle;
+}
+/* The text alternative (elements and connections): read by assistive technology, not shown. */
+.dl-diagram-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  .dl-diagram-bg,
+  .dl-container > rect,
+  .dl-element > rect,
+  .dl-badge > rect {
+    fill: Canvas;
+  }
+  .dl-halo {
+    stroke: Canvas;
+  }
+  .dl-container > rect,
+  .dl-element > rect,
+  .dl-badge > rect,
+  .dl-wire,
+  .dl-bus-rail,
+  .dl-bus-tap {
+    stroke: CanvasText;
+  }
+  .dl-diagram-svg text,
+  .dl-diagram-svg .dl-bus-label,
+  .dl-arrowhead,
+  .dl-arrowhead-bus,
+  .dl-junction {
+    fill: CanvasText;
+  }
+}
+
 .dl-figure > figcaption,
 .dl-animation-name {
   margin: 0 0 var(--dl-space-2);

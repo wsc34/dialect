@@ -11,6 +11,8 @@ Needs fontTools and brotli, as for subset-fonts.py:
 Writes packages/core/src/diagram/font-metrics.ts: for each weight the layout uses (400 for
 labels, 600 for container and bus labels), the advance of every character the subset covers,
 in font units. Kerning is left out: it narrows text, so the estimate errs on the wide side.
+Also the advance of the mono face (value badges, WBS 5.3.1), which is the same for every
+character; the script fails if it is not.
 """
 import io
 import os
@@ -19,6 +21,7 @@ from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = os.path.join(ROOT, 'packages', 'core', 'styles', 'fonts', 'atkinson-hyperlegible-next.woff2')
+MONO = os.path.join(ROOT, 'packages', 'core', 'styles', 'fonts', 'atkinson-hyperlegible-mono.woff2')
 OUT = os.path.join(ROOT, 'packages', 'core', 'src', 'diagram', 'font-metrics.ts')
 WEIGHTS = (400, 600)
 
@@ -60,6 +63,12 @@ def main():
         upm, table = advances(weight)
         lines.append(f"export const ADVANCES_{weight} =\n  '{encode(table)}';")
     lines.insert(6, f'export const UNITS_PER_EM = {upm};')
+    mono = TTFont(MONO)
+    widths = {mono['hmtx'][name][0] for name in mono.getBestCmap().values()}
+    if len(widths) != 1 or mono['head'].unitsPerEm != upm:
+        raise SystemExit(f'the mono face is not monospaced in {upm} units: {sorted(widths)}')
+    lines.append('/** Advance of every character of the mono face (value badges). */')
+    lines.append(f'export const MONO_ADVANCE = {widths.pop()};')
     with io.open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(lines) + '\n')
     print('wrote', os.path.relpath(OUT, ROOT))

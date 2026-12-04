@@ -49,6 +49,19 @@ for (const width of [320, 1280]) {
   });
 }
 
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`diagrams: long labels and wrapped rows, ${colorScheme} (FR-52, FR-58)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    for (const id of ['g-diagram-edge-cases', 'g-bus-layout']) {
+      await openFixture(page, id);
+      await page.evaluate(() => document.fonts.ready);
+      const figure = page.locator(`#${id} .dl-figure-drawn`).first();
+      await expect(figure).toHaveScreenshot(`${id.slice(2)}-${colorScheme}.png`);
+    }
+  });
+}
+
 test('forced dark theme on a light system (FR-05)', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 900 });

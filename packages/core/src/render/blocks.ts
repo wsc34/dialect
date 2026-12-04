@@ -23,7 +23,10 @@ import type {
   TreeBlock,
   TreeNode,
 } from '../ast.js';
+import { layoutBus } from '../diagram/bus.js';
+import { buildGraph } from '../diagram/graph.js';
 import { displayText } from '../values.js';
+import { renderDiagramSvg } from './diagram.js';
 import { attr, ident, text, type Ids } from './html.js';
 
 export interface RenderContext {
@@ -37,6 +40,11 @@ export interface RenderContext {
    * as written, so readers never silently lose content (diagnostics are hidden in production).
    */
   readonly notUnderstood: ReadonlyMap<string, readonly string[]>;
+  /**
+   * Start values per diagram block id, from the first animation bound to it: the static
+   * diagram shows them as badges (FR-56, D-026).
+   */
+  readonly diagramStart: ReadonlyMap<string, ReadonlyMap<string, string>>;
 }
 
 function notUnderstood(ctx: RenderContext, id: string): string {
@@ -134,16 +142,40 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
     ),
   ];
   const dataId = d.diagramId !== undefined ? ` data-diagram-id="${ident(d.diagramId)}"` : '';
-  return (
-    `<dl-diagram id="${ctx.ids.internal(d.id)}"${dataId} data-layout="${d.layout}">` +
-    `<figure class="dl-figure"><figcaption>${text(name)}</figcaption>` +
+  const id = ctx.ids.internal(d.id);
+  const lists =
     (top.length ? `<ul class="dl-elements">${top.map(element).join('')}</ul>` : '') +
     (connections.length
       ? `<ul class="dl-connections">${connections.map((c) => `<li>${c}</li>`).join('')}</ul>`
-      : '') +
+      : '');
+  // The bus template is drawn (5.3.1), and the lists become its text alternative (5.3.2).
+  // Other layouts keep the lists until they are drawn (5.4.x).
+  const svg = d.layout === 'bus' && top.length > 0 ? drawn(d, id, name, ctx) : undefined;
+  const body =
+    svg === undefined
+      ? lists
+      : `<div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="${id}-name">${svg}</div><div class="dl-diagram-text" id="${id}-text">${lists}</div>`;
+  return (
+    `<dl-diagram id="${id}"${dataId} data-layout="${d.layout}">` +
+    `<figure class="dl-figure${svg === undefined ? '' : ' dl-figure-drawn'}"><figcaption id="${id}-name">${text(name)}</figcaption>` +
+    body +
     notUnderstood(ctx, d.id) +
     `</figure></dl-diagram>\n`
   );
+}
+
+/** The diagram's SVG, or undefined if it cannot be laid out (the lists are shown instead). */
+function drawn(d: DiagramBlock, id: string, name: string, ctx: RenderContext): string | undefined {
+  try {
+    return renderDiagramSvg(layoutBus(buildGraph(d)), {
+      id,
+      label: name,
+      describedBy: `${id}-text`,
+      values: ctx.diagramStart.get(d.id) ?? new Map(),
+    });
+  } catch {
+    return undefined;
+  }
 }
 
 export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: RenderContext): string {

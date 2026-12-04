@@ -11,6 +11,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Plain-text titles: an emphasis opener that took the place of a matched one on the delimiter stack could be skipped, so `.*(a**,***&lt;**` kept literal asterisks where markdown-it renders emphasis (found by the differential property test).
 
 ### Added
+- Diagrams are drawn as inline SVG in their start state (WBS 5.3.1): containers, components, wires, bus rails and taps with halos and junctions, and value badges from the first bound animation's `start:`. Wide diagrams scroll inside a keyboard-reachable group.
 - Diagram label fitting (WBS 5.2.3): long labels wrap inside their element or are cut with "…", keeping the full text; `--system-fonts` layouts measure 15 % wider.
 - Bus template routing (WBS 5.2.2): rails in declared order with labels, taps with junctions and arrowheads, and wires that run straight, over the top or under the row, never through an element or a label. A demo sample with wrapped rows (`bus-layout.md`).
 - Bus template placement (WBS 5.2.1): components and containers are sized from their labels and placed in aligned rows; labels are measured at build time from the UI font's advance widths.
