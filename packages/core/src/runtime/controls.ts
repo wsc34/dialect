@@ -5,6 +5,10 @@
  *
  * Buttons that cannot act are `aria-disabled`, not `disabled`, so focus never drops to the page
  * when, say, the last step ends under the keyboard.
+ *
+ * Captions (WBS 6.2.4, FR-68): the step on show's caption is under the buttons, and a polite
+ * live region announces each step's caption once, as the step starts, and says where step back
+ * and reset went. It holds text only: nothing in it is focusable or moves focus.
  */
 import { icon } from './icon.js';
 import type { Player } from './player.js';
@@ -24,6 +28,8 @@ export class Controls {
   private readonly forward: HTMLButtonElement;
   private readonly reset: HTMLButtonElement;
   private readonly count: HTMLSpanElement;
+  private readonly caption: HTMLParagraphElement;
+  private readonly live: HTMLDivElement;
 
   constructor(
     doc: Document,
@@ -35,7 +41,17 @@ export class Controls {
     this.root.setAttribute('role', 'group');
     this.root.setAttribute('aria-label', name);
     this.toggle = button(doc, 'dl-control-play', () => this.playOrPause());
-    this.back = button(doc, 'dl-control-back', () => player.stepBack(), 'Back', 'Step back', ICON.back);
+    this.back = button(
+      doc,
+      'dl-control-back',
+      () => {
+        player.stepBack();
+        this.announce(player.current === 0 ? 'Back to the start' : player.captionOf(player.current));
+      },
+      'Back',
+      'Step back',
+      ICON.back,
+    );
     this.forward = button(
       doc,
       'dl-control-forward',
@@ -44,11 +60,36 @@ export class Controls {
       'Next step',
       ICON.forward,
     );
-    this.reset = button(doc, 'dl-control-reset', () => player.reset(), 'Reset', undefined, ICON.reset);
+    this.reset = button(
+      doc,
+      'dl-control-reset',
+      () => {
+        player.reset();
+        this.announce('Back to the start');
+      },
+      'Reset',
+      undefined,
+      ICON.reset,
+    );
     this.count = doc.createElement('span');
     this.count.className = 'dl-step-count';
-    this.root.append(this.toggle, this.back, this.forward, this.reset, this.count);
+    this.caption = doc.createElement('p');
+    this.caption.className = 'dl-caption';
+    this.live = doc.createElement('div');
+    this.live.className = 'dl-live';
+    this.live.setAttribute('aria-live', 'polite');
+    this.live.setAttribute('aria-atomic', 'true');
+    this.root.append(this.toggle, this.back, this.forward, this.reset, this.count, this.caption, this.live);
     this.update();
+  }
+
+  /** A step has started: announce its caption, once (FR-68). */
+  stepStarted(caption: string): void {
+    this.announce(caption);
+  }
+
+  private announce(text: string): void {
+    this.live.textContent = text;
   }
 
   /** Plays, or pauses if playing: the play button and a click on the drawing. */
@@ -70,6 +111,7 @@ export class Controls {
     disable(this.back, p.current === 0);
     disable(this.forward, p.position >= p.length);
     disable(this.reset, p.current === 0 && !p.isPlaying && !p.isPaused);
+    this.caption.textContent = p.captionOf(p.current);
     this.count.textContent =
       p.current === 0
         ? `${p.length} ${p.length === 1 ? 'step' : 'steps'}`

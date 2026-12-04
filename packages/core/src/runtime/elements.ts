@@ -132,17 +132,18 @@ class DlAnimation extends DialectElement {
       const n = Number(v);
       return Number.isFinite(n) && n >= 0 ? n : fallback;
     };
-    const hooks: { update?: () => void } = {};
+    const hooks: { update?: () => void; step?: (caption: string) => void } = {};
     const player = new Player(
       svg,
       host.querySelector('.dl-diagram-text'),
       readTimeline(this.dataset['timeline']),
       { travel: ms(this.dataset['duration'], 900), hold: ms(this.dataset['hold'], 300) },
-      { onChange: () => hooks.update?.() },
+      { onChange: () => hooks.update?.(), onStep: (_, caption) => hooks.step?.(caption) },
     );
     const name = this.querySelector('.dl-animation-name')?.textContent ?? 'Animation';
     const controls = new Controls(this.ownerDocument, name, player);
     hooks.update = () => controls.update();
+    hooks.step = (caption) => controls.stepStarted(caption);
     // Under the drawing, with a tab per animation when there are several (FR-61).
     DiagramAnimations.of(figure as HTMLElement).add({ host: this, name, player, controls });
     this.player = player;

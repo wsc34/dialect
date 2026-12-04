@@ -15,6 +15,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- Step captions (WBS 6.2.4): the caption of the step on show appears under the controls, and each step's caption is announced to screen readers as it starts; step back and reset say where they went.
 - Several animations on one diagram (WBS 6.2.3): a tab for each above the controls; each plays from its own start state, and switching stops the other. A new demo sample shows the fetch and the execution of an instruction on one CPU diagram.
 - Playback controls (WBS 6.2.2): under each animated diagram, Play/Pause, Back, Next and Reset buttons and a step count; clicking the drawing plays or pauses. Once finished, Play becomes Replay and starts again from the beginning. On screen the controls replace the written step list.
 - Animation player (WBS 6.2.1): tokens travel along their routes as labelled pills, all of a step's tokens setting off and arriving together; each destination shows its new value on arrival with a brief highlight ring, and `highlight` rings an element for the whole step. The diagram's text description keeps its values in step.

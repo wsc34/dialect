@@ -404,7 +404,8 @@ button.dl-chart-node:hover {
   font-size: var(--dl-text-xs);
   font-weight: var(--dl-weight-regular);
 }
-.dl-chart-status {
+.dl-chart-status,
+.dl-live {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -910,6 +911,16 @@ html:has(dialog.dl-card[open]) {
 }
 .dl-controls[hidden] {
   display: none;
+}
+/* The step's caption (FR-68): under the controls, one line kept free so nothing jumps. */
+.dl-caption {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--dl-ink-muted);
+  font-family: var(--dl-font-prose);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .dl-step-count {
   color: var(--dl-ink-muted);

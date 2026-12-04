@@ -103,6 +103,11 @@ export class Player {
     return this.data.steps.length;
   }
 
+  /** The caption of step `n` (1-based); empty for 0, the start. */
+  captionOf(n: number): string {
+    return this.data.steps[n - 1]?.caption ?? '';
+  }
+
   /** The step on show: the one running, else the last completed (0 before the first). */
   get current(): number {
     return this.inStep ? this.done + 1 : this.done;
