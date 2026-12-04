@@ -149,3 +149,23 @@ There is one Major finding. An animation in a `:::page` that is bound to a diagr
 - **Accessibility of the controls.** Visible text is in every accessible name. Disabled buttons stay focusable (`aria-disabled`). The tabs are one tab stop with arrow keys, Home and End. The live region is polite and atomic, speaks once per step, and is silent in a hidden panel. Values follow the badges in the diagram's description.
 - **Escaping, CSP and determinism** across every animation position, under hostile input (D1, P1).
 - **Budgets.** Runtime JS 11.9 of 30 KB, with zero runtime dependencies.
+
+## Remediation (after the gate, D-106)
+
+The gate was approved on 2026-12-04, and the open questions were left to Claude (D-107). Status of each finding:
+
+| ID | Status | Where |
+|----|--------|-------|
+| A5-01 | Fixed | DL0513 at build time (the animation keeps its step list, unbound); one shared IntersectionObserver and `beforeprint` listener; entries whose element left the page are dropped. `packages/core/test/animation/remediation.test.ts`, `e2e/animation-remediation.spec.ts` (`bb3abc3`). |
+| A5-02 | Fixed | Phases chain on the exact clock; a 0 ms hold is skipped; the speed test holds to ±5 %; a 100 ms, no-hold case checks phase starts (Chromium, WebKit) (`907598b`). |
+| A5-03 | Fixed | Generated captions numbered by position; rule in `grammar-animation.md` (`bb3abc3`). |
+| A5-04 | Partly done; rest deferred | `docs/design/review/M5/` produced. The screen-reader and Safari/iOS passes move to the M7 gate (D-107, R-08). |
+| A5-05 | Fixed | Traceability sizes and status, ADR 004's Decision, the grammar's status; the `play()` comment now holds (A5-08) (`381972c`). |
+| A5-06 | Fixed | Print shows the first animation's start state (`bb3abc3`). |
+| A5-07 | Fixed | The "Start:" line comes from the timeline (`bb3abc3`). |
+| A5-08 | Fixed | `play()` settles on end, pause or reset (`bb3abc3`). |
+| A5-09 | Accepted | Recorded on ADR 004 (D-106). |
+| A5-10 | Open | Checked in desktop Firefox during the M7 manual pass (D-107). |
+| A5-11 | Process | The D-107 visual changes ran the baselines workflow before pushing and commit their baselines under the same package. |
+| A5-12 | Fixed before the gate | `fd87c46`, `55af60b`. |
+
