@@ -2,8 +2,13 @@
  * Value badge geometry (FR-57, A4-02, D-097). A badge is a pill over its element's top-right
  * corner. It is never wider than `BADGE.maxWidth`, so it covers a fixed corner of the top edge
  * that the layout keeps free of ports: no line ever runs under a badge, whatever the value.
+ *
+ * Shared by the build-time renderer and the browser player (WBS 6.2.1), so it lives with the
+ * runtime: pure, and free of the DOM.
  */
-import { MONO_ADVANCE, UNITS_PER_EM } from './font-metrics.js';
+
+/** Advance of every character of the mono face, per em (the generated font metrics' value). */
+export const MONO_EM = 0.632;
 
 export const BADGE = {
   size: 12,
@@ -27,14 +32,11 @@ export const BADGE_CORNER = BADGE.maxWidth - BADGE.overhang;
 export function badgeText(value: string, width: number): string {
   const chars = [...value];
   const room = Math.min(width, BADGE.maxWidth) - 2 * BADGE.pad;
-  const fits = Math.max(1, Math.floor((room * UNITS_PER_EM) / (MONO_ADVANCE * BADGE.size)));
+  const fits = Math.max(1, Math.floor(room / (MONO_EM * BADGE.size)));
   return chars.length <= fits ? value : `${chars.slice(0, Math.max(1, fits - 1)).join('')}…`;
 }
 
 export function badgeWidth(value: string): number {
   const chars = [...value].length;
-  return Math.max(
-    BADGE.minWidth,
-    Math.ceil((chars * MONO_ADVANCE * BADGE.size) / UNITS_PER_EM) + 2 * BADGE.pad,
-  );
+  return Math.max(BADGE.minWidth, Math.ceil(chars * MONO_EM * BADGE.size) + 2 * BADGE.pad);
 }

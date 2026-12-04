@@ -13,7 +13,7 @@
  *   one page never share a marker.
  */
 import type { DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
-import { BADGE, badgeText, badgeWidth } from '../diagram/badge.js';
+import { BADGE, badgeText, badgeWidth } from '../runtime/badge.js';
 import { attr, text } from './html.js';
 
 const LINE_HEIGHT = 16;

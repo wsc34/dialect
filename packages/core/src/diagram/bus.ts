@@ -21,7 +21,7 @@
  * that is not one of their ends' containers. Deterministic (NFR-09).
  */
 import type { BusLabel, DiagramLayout, ElementBox, Point, Segment } from '../ast.js';
-import { BADGE_CORNER } from './badge.js';
+import { BADGE_CORNER } from '../runtime/badge.js';
 import { ancestors, type DiagramGraph, type GraphLink } from './graph.js';
 import { fitLabel, measure } from './labels.js';
 import { PLACE, placeBus, type Grid, type PlacedBox, type Placement, type Reservations } from './place.js';

@@ -11,6 +11,7 @@
 import { LazyUpgrader, ROOT_MARGIN, type Upgradable } from './lazy.js';
 import { holdCardPage } from './cards.js';
 import { ChartController } from './chart.js';
+import { Player, readTimeline } from './player.js';
 import { TreeController } from './tree.js';
 
 const READY = 'data-dl-ready';
@@ -108,8 +109,51 @@ class DlDiagram extends DialectElement {
   protected enhance(): void {}
 }
 
+/**
+ * Animation (WBS 6.2.1): replays its precomputed timeline on its diagram (player.ts). Without
+ * JavaScript, or on a diagram shown as lists, the static step list is the content.
+ */
 class DlAnimation extends DialectElement {
-  protected enhance(): void {}
+  private player: Player | undefined;
+
+  protected enhance(): void {
+    const figure = this.ownerDocument.getElementById(this.dataset['for'] ?? '');
+    const svg = figure?.querySelector('svg.dl-diagram-svg');
+    if (!figure || !(svg instanceof SVGSVGElement)) return; // not drawn: nothing to animate
+    const ms = (v: string | undefined, fallback: number): number => {
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    };
+    this.player = new Player(
+      svg,
+      figure.querySelector('.dl-diagram-text'),
+      readTimeline(this.dataset['timeline']),
+      {
+        travel: ms(this.dataset['duration'], 900),
+        hold: ms(this.dataset['hold'], 300),
+      },
+    );
+  }
+
+  /** Plays the remaining steps, resumes, or replays from the start once finished (FR-66). */
+  play(): Promise<void> {
+    this.upgradeNow();
+    return this.player?.play() ?? Promise.resolve();
+  }
+
+  pause(): void {
+    this.player?.pause();
+  }
+
+  /** Back to the start state at once (D-029). */
+  reset(): void {
+    this.player?.reset();
+  }
+
+  /** Steps completed. */
+  get position(): number {
+    return this.player?.position ?? 0;
+  }
 }
 
 /** `dl-page` first: card content moves into its template before anything inside it starts. */

@@ -64,3 +64,7 @@ These are headless engine results. A real Safari and iOS check is still planned 
 - The runtime is small: no geometry code, just keyframes in and promises out (helps NFR-02, FR-71).
 - Every token in a step shares one clock, by construction, which addresses R-03. The cross-engine timing test (6.3.2) keeps checking it.
 - If a future template introduces curved routes, the compiler samples them into more keyframes. The runtime does not change.
+
+## Amendment (WBS 6.2.1, D-098)
+
+The hold is not an `endDelay` on the token animations. A step has two phases on the shared clock: **travel** (the token animations, with one `startTime`), then **hold** (an animation with no keyframes, lasting the hold). The `after` state and the arrival ring are written between them, so a destination shows its new value when the token arrives (FR-63), not when the hold ends. Pause, resume, reset and the playback rate act on whichever phase is running, so nothing else changes. An empty step runs a travel-length wait and then the hold (FR-60).

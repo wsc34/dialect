@@ -169,7 +169,13 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
       : `<div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="${id}-name">${svg}</div>` +
         // Read only as the image's description (a referenced node is read even when hidden), so
         // browse mode does not read it a second time.
-        `<p class="dl-diagram-text" id="${id}-text" aria-hidden="true">${describe(d, children, values, connections)}</p>`;
+        `<p class="dl-diagram-text" id="${id}-text" aria-hidden="true">${describe(
+          d,
+          children,
+          values,
+          connections,
+          Object.values(ctx.links.timelines).some((t) => t.diagramId === d.id),
+        )}</p>`;
   return (
     `<dl-diagram id="${id}"${dataId} data-layout="${d.layout}">` +
     `<figure class="dl-figure${svg === undefined ? '' : ' dl-figure-drawn'}"><figcaption id="${id}-name">${text(name)}</figcaption>` +
@@ -182,26 +188,31 @@ export function renderDiagram(d: DiagramBlock, ctx: RenderContext): string {
 /**
  * The diagram's description in sentences (WBS 5.3.2, FR-55): "Elements: CPU, containing CU,
  * PC (value 0) and MAR; Main Memory. Connections: wire from PC to MAR; …." Containment nests in
- * brackets below the top level. Values are in `.dl-value` spans, which the player updates.
+ * brackets below the top level. Values are in `.dl-value-of` slots, which the player updates.
  */
 function describe(
   d: DiagramBlock,
   children: ReadonlyMap<string, readonly ElementDecl[]>,
   values: ReadonlyMap<string, string>,
   connections: readonly string[],
+  animated: boolean,
 ): string {
+  // In an animated diagram each name is marked, so the player can put a value after it
+  // (WBS 6.2.1). Nothing empty is emitted: a description reads hidden text too.
   const one = (e: ElementDecl, nested: boolean): string => {
     const value = values.get(e.name.key);
+    const key = attr(e.name.key);
+    const name = animated
+      ? `<span class="dl-name" data-element="${key}">${text(e.name.text)}</span>`
+      : text(e.name.text);
     const shown =
       value !== undefined && value !== ''
-        ? ` (value <span class="dl-value" data-element="${attr(e.name.key)}">${text(value)}</span>)`
+        ? `<span class="dl-value-of" data-element="${key}"> (value <span class="dl-value">${text(value)}</span>)</span>`
         : '';
     const inner = children.get(e.name.key);
-    if (!inner?.length) return `${text(e.name.text)}${shown}`;
+    if (!inner?.length) return `${name}${shown}`;
     const contents = `containing ${list(inner.map((c) => one(c, true)))}`;
-    return nested
-      ? `${text(e.name.text)}${shown} (${contents})`
-      : `${text(e.name.text)}${shown}, ${contents}`;
+    return nested ? `${name}${shown} (${contents})` : `${name}${shown}, ${contents}`;
   };
   const top = d.elements.filter((e) => e.parent === undefined);
   const elements = `Elements: ${top.map((e) => one(e, false)).join('; ')}.`;

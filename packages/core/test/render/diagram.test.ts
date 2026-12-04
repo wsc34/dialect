@@ -10,7 +10,8 @@ import { compile, type MarkdownHost } from '../../src/compile.js';
 import { layoutBus } from '../../src/diagram/bus.js';
 import { buildGraph } from '../../src/diagram/graph.js';
 import { parse } from '../../src/parse/document.js';
-import { BADGE, badgeWidth } from '../../src/diagram/badge.js';
+import { MONO_ADVANCE, UNITS_PER_EM } from '../../src/diagram/font-metrics.js';
+import { BADGE, badgeWidth, MONO_EM } from '../../src/runtime/badge.js';
 import { renderDiagramSvg } from '../../src/render/diagram.js';
 
 const markdownIt = new MarkdownIt();
@@ -26,6 +27,12 @@ function diagramsIn(blocks: readonly Block[]): DiagramBlock[] {
 
 const svgOf = (html: string): string[] =>
   [...html.matchAll(/<svg class="dl-diagram-svg"[\s\S]*?<\/svg>/g)].map((m) => m[0]);
+
+/** Text as assistive technology reads it: hidden value slots left out, tags removed. */
+const readable = (html: string): string =>
+  html
+    .replace(/<span [^>]*\bhidden>[^<]*<span class="dl-value"><\/span>\)<\/span>/g, '')
+    .replace(/<[^>]+>/g, '');
 
 describe('diagram SVG: reference sample', () => {
   const html = compile(fixture('aqa-7517.md'), host).html;
@@ -128,6 +135,7 @@ describe('diagram SVG', () => {
   });
 
   it('sizes a badge to its value in the mono face, with a minimum', () => {
+    expect(MONO_EM).toBe(MONO_ADVANCE / UNITS_PER_EM); // the runtime's copy of the generated metric
     expect(badgeWidth('0')).toBe(BADGE.minWidth);
     expect(badgeWidth('LDA 25')).toBe(Math.ceil(6 * 0.632 * 12) + 2 * BADGE.pad);
   });
@@ -154,7 +162,7 @@ describe('diagram text alternative (WBS 5.3.2, FR-55)', () => {
   it('describes the reference sample in sentences, with its start values', () => {
     const html = compile(fixture('aqa-7517.md'), host).html;
     const p = /<p class="dl-diagram-text" id="([^"]+)" aria-hidden="true">([\s\S]*?)<\/p>/.exec(html);
-    expect(p?.[2]?.replace(/<[^>]+>/g, '')).toBe(REFERENCE);
+    expect(readable(p?.[2] ?? '')).toBe(REFERENCE);
     expect(html).toContain(`aria-describedby="${p?.[1] ?? ''}"`);
   });
 
@@ -175,10 +183,16 @@ describe('diagram text alternative (WBS 5.3.2, FR-55)', () => {
       host,
     ).html;
     const p = /<p class="dl-diagram-text"[^>]*>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? '';
-    expect(p.replace(/<[^>]+>/g, '')).toBe(
+    expect(readable(p)).toBe(
       'Elements: CPU, containing Regs (containing R0 and R1 (value 7)) and ALU. Connections: wire from ALU to R0.',
     );
-    expect(p).toContain('<span class="dl-value" data-element="r1">7</span>');
+    expect(p).toContain(
+      '<span class="dl-value-of" data-element="r1"> (value <span class="dl-value">7</span>)</span>',
+    );
+    // Every name of an animated diagram is marked for the player; nothing empty is emitted,
+    // since a description reads hidden text too.
+    expect(p).toContain('<span class="dl-name" data-element="alu">ALU</span>');
+    expect(p).not.toContain('hidden');
   });
 });
 

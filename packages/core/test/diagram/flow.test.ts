@@ -11,7 +11,7 @@ import { FLOW, flowDrawable, layoutFlow, type FlowOptions } from '../../src/diag
 import { buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { PLACE } from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
-import { BADGE, badgeText, badgeWidth } from '../../src/diagram/badge.js';
+import { BADGE, badgeText, badgeWidth } from '../../src/runtime/badge.js';
 import { scan, type FenceNode } from '../../src/scan.js';
 
 const EPS = 0.5;

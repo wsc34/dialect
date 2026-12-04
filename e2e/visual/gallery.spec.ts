@@ -65,6 +65,33 @@ for (const colorScheme of ['light', 'dark'] as const) {
   });
 }
 
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`animation mid-step: token pills and the highlight ring, ${colorScheme} (FR-73)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openFixture(page, 'g-animation-state');
+    await page.evaluate(() => document.fonts.ready);
+    const animation = page.locator('#g-animation-state dl-animation');
+    await animation.scrollIntoViewIfNeeded();
+    await expect(animation).toHaveAttribute('data-dl-ready', '');
+    // Step 3, halfway: a signal pill and a value pill on the move, and Temp highlighted.
+    await animation.evaluate(async (el) => {
+      const a = el as HTMLElement & { play(): Promise<void>; pause(): void; position: number };
+      void a.play();
+      while (a.position < 2) {
+        for (const x of document.getAnimations()) x.finish();
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      a.pause();
+      for (const x of document.getAnimations()) x.currentTime = 450;
+    });
+    await expect(page.locator('#g-animation-state .dl-token')).toHaveCount(2);
+    await expect(page.locator('#g-animation-state .dl-figure-drawn')).toHaveScreenshot(
+      `animation-mid-step-${colorScheme}.png`,
+    );
+  });
+}
+
 test('forced dark theme on a light system (FR-05)', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 900 });

@@ -12,7 +12,7 @@ import { BUS, layoutBus, type LayoutOptions } from '../../src/diagram/bus.js';
 import { ancestors, buildGraph, type DiagramGraph } from '../../src/diagram/graph.js';
 import { PLACE } from '../../src/diagram/place.js';
 import { parseDiagram } from '../../src/parse/diagram.js';
-import { BADGE, badgeText, badgeWidth } from '../../src/diagram/badge.js';
+import { BADGE, badgeText, badgeWidth } from '../../src/runtime/badge.js';
 import { parse } from '../../src/parse/document.js';
 import { scan, type FenceNode } from '../../src/scan.js';
 

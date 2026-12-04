@@ -806,6 +806,24 @@ html:has(dialog.dl-card[open]) {
   font-weight: var(--dl-weight-strong);
   text-anchor: middle;
 }
+/* Animation (WBS 6.2.1): token pills above every stroke, and the arrival and highlight ring
+   with a soft fill (design system: tokens, arrival). */
+.dl-token > rect {
+  fill: var(--dl-token);
+}
+.dl-diagram-svg .dl-token > text {
+  font-family: var(--dl-font-mono);
+  font-size: 12px;
+  font-weight: var(--dl-weight-strong);
+  text-anchor: middle;
+  fill: var(--dl-on-token);
+}
+.dl-arrived > rect,
+.dl-highlighted > rect {
+  fill: var(--dl-highlight-soft);
+  stroke: var(--dl-highlight);
+  stroke-width: 2;
+}
 /* The text alternative (elements and connections): read by assistive technology, not shown. */
 .dl-diagram-text {
   position: absolute;
@@ -837,8 +855,17 @@ html:has(dialog.dl-card[open]) {
   .dl-diagram-svg .dl-bus-label,
   .dl-arrowhead,
   .dl-arrowhead-bus,
-  .dl-junction {
+  .dl-junction,
+  .dl-token > rect {
     fill: CanvasText;
+  }
+  .dl-diagram-svg .dl-token > text {
+    fill: Canvas;
+  }
+  .dl-arrived > rect,
+  .dl-highlighted > rect {
+    fill: Canvas;
+    stroke: Highlight;
   }
 }
 
