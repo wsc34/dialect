@@ -156,6 +156,12 @@ class DlAnimation extends DialectElement {
     this.setAttribute('data-dl-player', replaced ? 'all' : '');
   }
 
+  /** A card closing takes its content out of the page: pause, and stay paused (FR-70). */
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.player?.pause();
+  }
+
   /** Plays the remaining steps, resumes, or replays from the start once finished (FR-66). */
   play(): Promise<void> {
     this.upgradeNow();

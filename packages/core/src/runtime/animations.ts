@@ -4,6 +4,9 @@
  * labelled row of tabs above the controls chooses one: choosing stops the other and shows the
  * chosen animation's start state, so each plays independently from its own start.
  *
+ * Off-screen pause (WBS 6.2.6, FR-70): when the drawing leaves the viewport the active animation
+ * pauses, and it does not resume by itself.
+ *
  * Tabs follow the ARIA tabs pattern: one tab stop, arrow keys, Home and End, and selection
  * follows focus (switching is instant).
  */
@@ -41,6 +44,12 @@ export class DiagramAnimations {
     figure
       .querySelector('.dl-diagram-scroll')
       ?.addEventListener('click', () => this.active?.controls.playOrPause());
+    // Off-screen, the animation pauses, and stays paused until asked to play (FR-70).
+    if (typeof IntersectionObserver === 'function') {
+      new IntersectionObserver((entries) => {
+        if (entries.some((e) => !e.isIntersecting)) this.active?.player.pause();
+      }).observe(figure);
+    }
   }
 
   add(entry: Entry): void {
