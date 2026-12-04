@@ -57,8 +57,8 @@ Test locations:
 | FR-60 | M | 1.2.3, 2.2.5, 6.1.3 | `packages/core/test/parse/animation.test.ts` (parsing) ✓, `core/timeline/empty-step.test.ts` |
 | FR-61 | M | 6.2.3 | `e2e/multi-animation.spec.ts` |
 | FR-62 | M | 6.1.2 | `core/route/routing.test.ts` |
-| FR-63 | M | 6.1.1 | `core/state/transfers.test.ts` |
-| FR-64 | M | 6.1.1 | `core/state/conflicts.test.ts` |
+| FR-63 | M | 6.1.1 | `packages/core/test/animation/state.test.ts` (copy semantics; reference sample: PC = 0 and MAR = 0 after step 1; swap in one step; empty source DL0605; set, clear, highlight; 300-run property: pure, deterministic, signals change nothing) ✓ |
+| FR-64 | M | 6.1.1 | `packages/core/test/animation/state.test.ts` (reference step 2: Main Memory holds `0`, both tokens arrive, one DL0606; signals do not compete; set/clear override with DL0607) ✓, diagnostic snapshots `aqa-7517.txt`, `animation-state.txt` ✓ |
 | FR-65 | M | 6.1.3, 6.2.1, 6.3.2 | `core/timeline/timing.test.ts`, `e2e/animation-timing.spec.ts` |
 | FR-66 | M | 6.2.2 | `e2e/animation-controls.spec.ts` |
 | FR-67 | S | 6.2.7 | `e2e/animation-speed.spec.ts` |
@@ -66,7 +66,7 @@ Test locations:
 | FR-69 | M | 6.2.5 | `e2e/animation-reduced-motion.spec.ts` |
 | FR-70 | M | 6.2.6 | `e2e/animation-offscreen.spec.ts` |
 | FR-71 | S | 6.1.3 | `core/timeline/serialise.test.ts`, `ci:bundle-analysis` |
-| FR-72 | M | 1.2.4, 2.2.5, 6.1.1 | `packages/core/test/types/value-extensibility.test-d.ts` ✓, `packages/core/test/parse/animation.test.ts` (`{ … }` parses as a reserved label, DL0510) ✓ |
+| FR-72 | M | 1.2.4, 2.2.5, 6.1.1 | `packages/core/test/types/value-extensibility.test-d.ts` ✓, `packages/core/test/parse/animation.test.ts` (`{ … }` parses as a reserved label, DL0510) ✓; the state machine reads values only through `displayText` (`packages/core/src/animation/state.ts`) ✓ |
 | FR-73 | M | 6.2.1 | `e2e/visual/mid-animation.spec.ts`, `core/design/contrast.test.ts` |
 | FR-80 | M | 2.1.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓ |
 | FR-81 | M | 7.1.1 | `mdit/parity.test.ts` |

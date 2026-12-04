@@ -1,1 +1,2 @@
-
+aqa-7517.md:47:1 info DL0606 2 values arrive at "Main Memory" in step 2; it holds "0" (first listed)
+  suggestion: use "~>" for a token that only signals, so it does not compete for the value

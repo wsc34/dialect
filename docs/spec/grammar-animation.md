@@ -108,14 +108,14 @@ Notes on reading:
 
 ### 2.4 Signals (`~>`)
 
-`"read": CU ~> Main Memory` sends a token along the route exactly like a transfer, and the destination is highlighted on arrival. **No state changes:** the destination keeps its value. Signals follow the same routing and timing rules as transfers. Section 4 explains why this exists.
+`"read": CU ~> Main Memory` sends a token along the route exactly like a transfer, and the destination is highlighted on arrival. **No state changes:** the destination keeps its value. A signal from an empty source without a label is shown as `?`, with no DL0605, because it changes nothing (D-094). Signals follow the same routing and timing rules as transfers. Section 4 explains why this exists.
 
 ### 2.5 Actions
 
 | Action | Effect | When it applies |
 |--------|--------|-----------------|
 | `set X = v` | X holds `v` | At the end of travel, with the arrivals. If a `set` and a transfer write the same element in one step, `set` wins, with **DL0607** (info). |
-| `clear X` | X becomes empty | At the end of travel. If a `clear` and a transfer target the same element, `clear` wins, with DL0607. |
+| `clear X` | X becomes empty | At the end of travel. If a `clear` and a transfer target the same element, `clear` wins, with DL0607. Between a `set` and a `clear` of one element in one step, the last listed wins (D-094). |
 | `highlight X` | X is highlighted for the whole step | From the start of the step to the end of the hold. |
 | `caption "…"` | The step's caption | Shown and announced at the start of the step. Only the first caption in a step is used; more give **DL0507** (warning). |
 

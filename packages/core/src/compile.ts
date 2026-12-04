@@ -25,7 +25,7 @@ import {
   type RenderContext,
 } from './render/blocks.js';
 import { makeIds, type Ids } from './render/html.js';
-import { displayText } from './values.js';
+import { startState } from './animation/state.js';
 import { enhanceTables } from './render/tables.js';
 
 /** What the core needs from the host's Markdown engine (ADR 005, as amended by D-056). */
@@ -113,7 +113,7 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
           // The first animation bound to a diagram gives its static start state (FR-56).
           const target = links.animationTargets[block.id];
           if (target !== undefined && !diagramStart.has(target)) {
-            diagramStart.set(target, new Map(block.start.map((a) => [a.target.key, displayText(a.value)])));
+            diagramStart.set(target, new Map(Object.entries(startState(block.start))));
           }
         }
         pieces.push({ kind: 'block', block });

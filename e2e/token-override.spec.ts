@@ -11,8 +11,10 @@ test('overriding --dl-accent recolours the clickable tree item', async ({ page, 
     route.fulfill({ contentType: 'text/css', body: ':root { --dl-accent: rgb(11, 110, 79); }' }),
   );
   await page.goto('/demo/index.html');
-  const item = page.locator('#g-aqa-7517 dl-tree .dl-has-page');
-  await item.scrollIntoViewIfNeeded();
+  const host = page.locator('#g-aqa-7517 dl-tree');
+  await host.scrollIntoViewIfNeeded(); // trees start as they come into view
+  await expect(host).toHaveAttribute('data-dl-ready', '');
+  const item = host.locator('.dl-chart-view .dl-has-page');
   await expect(item).toHaveCSS('color', 'rgb(28, 90, 166)'); // the default accent
   await page.evaluate(
     () =>

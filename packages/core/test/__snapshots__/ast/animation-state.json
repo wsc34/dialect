@@ -1,0 +1,971 @@
+{
+  "file": "animation-state.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Animation state rules\n\nAn animation changes what each element holds, one step at a time. Every item in a step reads the values as they were when the step began, and every change lands when the tokens arrive. A transfer copies: the source keeps its value.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 258
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "swap",
+      "layout": "bus",
+      "title": "Two registers and a temporary store",
+      "elements": [
+        {
+          "name": {
+            "text": "Registers",
+            "key": "registers",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 325
+              },
+              "end": {
+                "line": 6,
+                "column": 14,
+                "offset": 334
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "R1",
+            "key": "r1",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 16,
+                "offset": 336
+              },
+              "end": {
+                "line": 6,
+                "column": 18,
+                "offset": 338
+              }
+            }
+          },
+          "parent": "registers"
+        },
+        {
+          "name": {
+            "text": "R2",
+            "key": "r2",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 20,
+                "offset": 340
+              },
+              "end": {
+                "line": 6,
+                "column": 22,
+                "offset": 342
+              }
+            }
+          },
+          "parent": "registers"
+        },
+        {
+          "name": {
+            "text": "Temp",
+            "key": "temp",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 24,
+                "offset": 344
+              },
+              "end": {
+                "line": 6,
+                "column": 28,
+                "offset": 348
+              }
+            }
+          },
+          "parent": "registers"
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "R1",
+            "key": "r1",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 6,
+                "offset": 354
+              },
+              "end": {
+                "line": 7,
+                "column": 8,
+                "offset": 356
+              }
+            }
+          },
+          "to": {
+            "text": "R2",
+            "key": "r2",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 13,
+                "offset": 361
+              },
+              "end": {
+                "line": 7,
+                "column": 15,
+                "offset": 363
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 7,
+              "column": 6,
+              "offset": 354
+            },
+            "end": {
+              "line": 7,
+              "column": 15,
+              "offset": 363
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "R2",
+            "key": "r2",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 6,
+                "offset": 369
+              },
+              "end": {
+                "line": 8,
+                "column": 8,
+                "offset": 371
+              }
+            }
+          },
+          "to": {
+            "text": "Temp",
+            "key": "temp",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 13,
+                "offset": 376
+              },
+              "end": {
+                "line": 8,
+                "column": 17,
+                "offset": 380
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 8,
+              "column": 6,
+              "offset": 369
+            },
+            "end": {
+              "line": 8,
+              "column": 17,
+              "offset": 380
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Temp",
+            "key": "temp",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 6,
+                "offset": 386
+              },
+              "end": {
+                "line": 9,
+                "column": 10,
+                "offset": 390
+              }
+            }
+          },
+          "to": {
+            "text": "R1",
+            "key": "r1",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 15,
+                "offset": 395
+              },
+              "end": {
+                "line": 9,
+                "column": 17,
+                "offset": 397
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 9,
+              "column": 6,
+              "offset": 386
+            },
+            "end": {
+              "line": 9,
+              "column": 17,
+              "offset": 397
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 258
+        },
+        "end": {
+          "line": 11,
+          "column": 1,
+          "offset": 402
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nBecause every item reads the old values, one step can swap R1 and R2. Step 2 sends two values to Temp at once: both tokens are shown arriving, Temp keeps the first one listed, and an info diagnostic says so. Step 3 uses a signal (`~>`), which travels and highlights without changing anything, and `set` and `clear`, which win over a transfer into the same element.\n\n",
+      "span": {
+        "start": {
+          "line": 11,
+          "column": 1,
+          "offset": 402
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "offset": 769
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "swap",
+      "name": "Swap and conflicts",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "R1",
+            "key": "r1",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 8,
+                "offset": 824
+              },
+              "end": {
+                "line": 15,
+                "column": 10,
+                "offset": 826
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "3",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 13,
+                "offset": 829
+              },
+              "end": {
+                "line": 15,
+                "column": 14,
+                "offset": 830
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 8,
+              "offset": 824
+            },
+            "end": {
+              "line": 15,
+              "column": 14,
+              "offset": 830
+            }
+          }
+        },
+        {
+          "target": {
+            "text": "R2",
+            "key": "r2",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 16,
+                "offset": 832
+              },
+              "end": {
+                "line": 15,
+                "column": 18,
+                "offset": 834
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "8",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 21,
+                "offset": 837
+              },
+              "end": {
+                "line": 15,
+                "column": 22,
+                "offset": 838
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 16,
+              "offset": 832
+            },
+            "end": {
+              "line": 15,
+              "column": 22,
+              "offset": 838
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 4,
+                    "offset": 842
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 6,
+                    "offset": 844
+                  }
+                }
+              },
+              "to": {
+                "text": "R2",
+                "key": "r2",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 10,
+                    "offset": 848
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 12,
+                    "offset": 850
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 4,
+                  "offset": 842
+                },
+                "end": {
+                  "line": 16,
+                  "column": 12,
+                  "offset": 850
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "R2",
+                "key": "r2",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 14,
+                    "offset": 852
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 16,
+                    "offset": 854
+                  }
+                }
+              },
+              "to": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 20,
+                    "offset": 858
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 22,
+                    "offset": 860
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 14,
+                  "offset": 852
+                },
+                "end": {
+                  "line": 16,
+                  "column": 22,
+                  "offset": 860
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 1,
+              "offset": 839
+            },
+            "end": {
+              "line": 16,
+              "column": 22,
+              "offset": 860
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 4,
+                    "offset": 864
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 6,
+                    "offset": 866
+                  }
+                }
+              },
+              "to": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 10,
+                    "offset": 870
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 14,
+                    "offset": 874
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 4,
+                  "offset": 864
+                },
+                "end": {
+                  "line": 17,
+                  "column": 14,
+                  "offset": 874
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "R2",
+                "key": "r2",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 16,
+                    "offset": 876
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 18,
+                    "offset": 878
+                  }
+                }
+              },
+              "to": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 22,
+                    "offset": 882
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 26,
+                    "offset": 886
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 16,
+                  "offset": 876
+                },
+                "end": {
+                  "line": 17,
+                  "column": 26,
+                  "offset": 886
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 17,
+              "column": 1,
+              "offset": 861
+            },
+            "end": {
+              "line": 17,
+              "column": 26,
+              "offset": 886
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "signal",
+              "what": {
+                "kind": "label",
+                "text": "check",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 4,
+                    "offset": 890
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 11,
+                    "offset": 897
+                  }
+                }
+              },
+              "from": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 13,
+                    "offset": 899
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 15,
+                    "offset": 901
+                  }
+                }
+              },
+              "to": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 19,
+                    "offset": 905
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 23,
+                    "offset": 909
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 4,
+                  "offset": 890
+                },
+                "end": {
+                  "line": 18,
+                  "column": 23,
+                  "offset": 909
+                }
+              }
+            },
+            {
+              "kind": "set",
+              "assignment": {
+                "target": {
+                  "text": "R2",
+                  "key": "r2",
+                  "span": {
+                    "start": {
+                      "line": 18,
+                      "column": 29,
+                      "offset": 915
+                    },
+                    "end": {
+                      "line": 18,
+                      "column": 31,
+                      "offset": 917
+                    }
+                  }
+                },
+                "value": {
+                  "kind": "label",
+                  "text": "0",
+                  "span": {
+                    "start": {
+                      "line": 18,
+                      "column": 34,
+                      "offset": 920
+                    },
+                    "end": {
+                      "line": 18,
+                      "column": 35,
+                      "offset": 921
+                    }
+                  }
+                },
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 29,
+                    "offset": 915
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 35,
+                    "offset": 921
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 25,
+                  "offset": 911
+                },
+                "end": {
+                  "line": 18,
+                  "column": 35,
+                  "offset": 921
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 37,
+                    "offset": 923
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 39,
+                    "offset": 925
+                  }
+                }
+              },
+              "to": {
+                "text": "R2",
+                "key": "r2",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 43,
+                    "offset": 929
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 45,
+                    "offset": 931
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 37,
+                  "offset": 923
+                },
+                "end": {
+                  "line": 18,
+                  "column": 45,
+                  "offset": 931
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 57,
+                    "offset": 943
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 61,
+                    "offset": 947
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 47,
+                  "offset": 933
+                },
+                "end": {
+                  "line": 18,
+                  "column": 61,
+                  "offset": 947
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 18,
+              "column": 1,
+              "offset": 887
+            },
+            "end": {
+              "line": 18,
+              "column": 61,
+              "offset": 947
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "clear",
+              "target": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 10,
+                    "offset": 957
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 14,
+                    "offset": 961
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 4,
+                  "offset": 951
+                },
+                "end": {
+                  "line": 19,
+                  "column": 14,
+                  "offset": 961
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 1,
+              "offset": 948
+            },
+            "end": {
+              "line": 19,
+              "column": 14,
+              "offset": 961
+            }
+          }
+        },
+        {
+          "number": 5,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Temp",
+                "key": "temp",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 4,
+                    "offset": 965
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 8,
+                    "offset": 969
+                  }
+                }
+              },
+              "to": {
+                "text": "R1",
+                "key": "r1",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 12,
+                    "offset": 973
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 14,
+                    "offset": 975
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 4,
+                  "offset": 965
+                },
+                "end": {
+                  "line": 20,
+                  "column": 14,
+                  "offset": 975
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 1,
+              "offset": 962
+            },
+            "end": {
+              "line": 20,
+              "column": 14,
+              "offset": 975
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 1,
+          "offset": 769
+        },
+        "end": {
+          "line": 22,
+          "column": 1,
+          "offset": 980
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nStep 5 moves a value out of an empty element: the token is labelled `?`, R1 keeps its value, and a warning is given.\n",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 1,
+          "offset": 980
+        },
+        "end": {
+          "line": 24,
+          "column": 1,
+          "offset": 1098
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

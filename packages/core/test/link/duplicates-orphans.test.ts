@@ -53,8 +53,9 @@ describe('link: orphan pages (FR-13, D-012, D-013)', () => {
     expect(r.nodeTargets).toEqual({});
   });
 
-  it('reports nothing for the reference sample and the nested-pages sample', () => {
-    expect(link(fixture('aqa-7517.md')).diagnostics).toEqual([]);
+  it('reports no page problems for the reference sample and the nested-pages sample', () => {
+    // The reference sample's only diagnostic is its animation's DL0606 (FR-64).
+    expect(link(fixture('aqa-7517.md')).diagnostics.map((d) => d.code)).toEqual(['DL0606']);
     expect(link(fixture('nested-pages.md')).diagnostics).toEqual([]);
   });
 });

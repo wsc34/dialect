@@ -1,0 +1,5 @@
+animation-state.md:17:1 info DL0606 2 values arrive at "Temp" in step 2; it holds "8" (first listed)
+  suggestion: use "~>" for a token that only signals, so it does not compete for the value
+animation-state.md:18:25 info DL0607 "set R2 = 0" overrides the transfer into "R2" in step 3
+animation-state.md:20:4 warning DL0605 "Temp" is empty; token shown as "?"
+  suggestion: give "Temp" a value in "start:" or an earlier step, or label the token: "value": Temp -> R1

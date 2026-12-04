@@ -40,6 +40,8 @@ test('holds card content in an inert template until opened (FR-35)', async ({ pa
 });
 
 test('opens as a modal card with focus on its title (FR-30)', async ({ page }) => {
+  const host = page.locator(`${SAMPLE} dl-tree`);
+  await host.scrollIntoViewIfNeeded(); // trees start as they come into view
   await expect(trigger(page)).toHaveAttribute('aria-haspopup', 'dialog');
   await openCard(page);
   const dialog = page.getByRole('dialog', { name: TITLE });

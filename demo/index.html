@@ -18,6 +18,7 @@
 <li><a href="#g-aqa-7517">aqa-7517.md</a></li>
 <li><a href="#g-animation-binding">animation-binding.md</a></li>
 <li><a href="#g-animation-edge-cases">animation-edge-cases.md</a></li>
+<li><a href="#g-animation-state">animation-state.md</a></li>
 <li><a href="#g-bus-layout">bus-layout.md</a></li>
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
@@ -38,8 +39,9 @@
 <main id="g-main">
 <section class="g-fixture" id="g-aqa-7517" aria-labelledby="g-aqa-7517-title">
 <h2 id="g-aqa-7517-title">aqa-7517.md</h2>
-<p class="g-summary">No diagnostics</p>
-
+<p class="g-summary">0 errors, 0 warnings, 1 info</p>
+<ul class="g-diagnostics"><li class="g-info"><code>aqa-7517.md:47:1 info DL0606 2 values arrive at &quot;Main Memory&quot; in step 2; it holds &quot;0&quot; (first listed)
+  suggestion: use &quot;~&gt;&quot; for a token that only signals, so it does not compete for the value</code></li></ul>
 <div class="g-columns">
 <div class="g-column">
 <h3 id="g-aqa-7517-source">Source</h3>
@@ -242,6 +244,54 @@ start: PC = 0
 <p>Step 3 is empty, so the animation pauses for one step (DL0508). Step 2 sends a signal (<code>~&gt;</code>): it travels like a transfer, but the destination keeps its value. Step 4 writes its transfer right to left, which works with a warning (DL0504). There is no step 6 (DL0505). Step 7 sets a computed value, shown as its text for now (DL0510).</p>
 <dl-diagram id="dl_animation-edge-cases_diagram0" data-diagram-id="cpu" data-layout="bus"><figure class="dl-figure dl-figure-drawn"><figcaption id="dl_animation-edge-cases_diagram0-name">Diagram of CPU and Main Memory</figcaption><div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="dl_animation-edge-cases_diagram0-name"><svg class="dl-diagram-svg" viewBox="0 0 605 228" width="605" height="228" role="img" aria-label="Diagram of CPU and Main Memory" aria-describedby="dl_animation-edge-cases_diagram0-text" focusable="false"><defs><marker id="dl_animation-edge-cases_diagram0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead" d="M0 0L10 5L0 10z"/></marker><marker id="dl_animation-edge-cases_diagram0-arrow-bus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead-bus" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dl-diagram-bg" width="605" height="228"/><g class="dl-container" data-element="cpu"><rect x="55" y="16" width="392" height="92" rx="14"/><text x="67" y="34">CPU</text></g><g class="dl-element" data-element="cu"><rect x="71" y="52" width="56" height="40" rx="8"/><text><tspan x="99" y="72">CU</tspan></text></g><g class="dl-element" data-element="pc"><rect x="143" y="52" width="56" height="40" rx="8"/><text><tspan x="171" y="72">PC</tspan></text></g><g class="dl-element" data-element="mar"><rect x="223" y="52" width="56" height="40" rx="8"/><text><tspan x="251" y="72">MAR</tspan></text></g><g class="dl-element" data-element="mdr"><rect x="295" y="52" width="56" height="40" rx="8"/><text><tspan x="323" y="72">MDR</tspan></text></g><g class="dl-element" data-element="cir"><rect x="375" y="52" width="56" height="40" rx="8"/><text><tspan x="403" y="72">CIR</tspan></text></g><g class="dl-element" data-element="main memory"><rect x="487" y="36" width="102" height="72" rx="8"/><text><tspan x="538" y="72">Main Memory</tspan></text></g><path class="dl-halo" d="M199 72L223 72"/><path class="dl-wire" data-segment="w0" d="M199 72L223 72" marker-end="url(#dl_animation-edge-cases_diagram0-arrow)"/><path class="dl-halo" d="M351 72L375 72"/><path class="dl-wire" data-segment="w1" d="M351 72L375 72" marker-end="url(#dl_animation-edge-cases_diagram0-arrow)"/><path class="dl-halo" d="M235 148L529 148"/><path class="dl-bus-rail" data-segment="r0" d="M235 148L529 148"/><path class="dl-halo" d="M307 176L554 176"/><path class="dl-bus-rail" data-segment="r1" d="M307 176L554 176"/><path class="dl-halo" d="M83 204L580 204"/><path class="dl-bus-rail" data-segment="r2" d="M83 204L580 204"/><path class="dl-halo" d="M251 92L251 148"/><path class="dl-bus-tap" data-segment="t0.0" d="M251 92L251 148"/><path class="dl-halo" d="M513 108L513 148"/><path class="dl-bus-tap" data-segment="t0.1" d="M513 108L513 148" marker-start="url(#dl_animation-edge-cases_diagram0-arrow-bus)"/><path class="dl-halo" d="M323 92L323 176"/><path class="dl-bus-tap" data-segment="t1.0" d="M323 92L323 176"/><path class="dl-halo" d="M538 108L538 176"/><path class="dl-bus-tap" data-segment="t1.1" d="M538 108L538 176"/><path class="dl-halo" d="M99 92L99 204"/><path class="dl-bus-tap" data-segment="t2.0" d="M99 92L99 204"/><path class="dl-halo" d="M564 108L564 204"/><path class="dl-bus-tap" data-segment="t2.1" d="M564 108L564 204"/><circle class="dl-junction" cx="251" cy="148" r="3.5"/><circle class="dl-junction" cx="513" cy="148" r="3.5"/><circle class="dl-junction" cx="323" cy="176" r="3.5"/><circle class="dl-junction" cx="538" cy="176" r="3.5"/><circle class="dl-junction" cx="99" cy="204" r="3.5"/><circle class="dl-junction" cx="564" cy="204" r="3.5"/><text class="dl-bus-label" data-bus="address" x="227" y="148">address</text><text class="dl-bus-label" data-bus="data" x="299" y="176">data ⇄</text><text class="dl-bus-label" data-bus="control" x="75" y="204">control ⇄</text><g class="dl-badge" data-badge="pc"><rect x="187" y="43.5" width="18" height="17" rx="4"/><text x="196" y="52">0</text></g></svg></div><p class="dl-diagram-text" id="dl_animation-edge-cases_diagram0-text" aria-hidden="true">Elements: CPU, containing CU, PC (value <span class="dl-value" data-element="pc">0</span>), MAR, MDR and CIR; Main Memory. Connections: wire from PC to MAR; wire from MDR to CIR; address bus from MAR to Main Memory; data bus between MDR and Main Memory; control bus between CU and Main Memory.</p></figure></dl-diagram>
 <dl-animation id="dl_animation-edge-cases_animation0" data-for="dl_animation-edge-cases_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Fetch, with edge cases</p><p class="dl-start">Start: PC = 0</p><ol class="dl-steps"><li>Copy the address</li><li>MAR → Main Memory; read: CU → Main Memory (signal)</li><li>pause</li><li>Main Memory → MDR</li><li>MDR → CIR</li><li>PC set to PC + 1</li></ol></div></dl-animation>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-animation-state" aria-labelledby="g-animation-state-title">
+<h2 id="g-animation-state-title">animation-state.md</h2>
+<p class="g-summary">0 errors, 1 warnings, 2 info</p>
+<ul class="g-diagnostics"><li class="g-info"><code>animation-state.md:17:1 info DL0606 2 values arrive at &quot;Temp&quot; in step 2; it holds &quot;8&quot; (first listed)
+  suggestion: use &quot;~&gt;&quot; for a token that only signals, so it does not compete for the value</code></li><li class="g-info"><code>animation-state.md:18:25 info DL0607 &quot;set R2 = 0&quot; overrides the transfer into &quot;R2&quot; in step 3</code></li><li class="g-warning"><code>animation-state.md:20:4 warning DL0605 &quot;Temp&quot; is empty; token shown as &quot;?&quot;
+  suggestion: give &quot;Temp&quot; a value in &quot;start:&quot; or an earlier step, or label the token: &quot;value&quot;: Temp -&gt; R1</code></li></ul>
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-animation-state-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-animation-state-title g-animation-state-source"><code># Animation state rules
+
+An animation changes what each element holds, one step at a time. Every item in a step reads the values as they were when the step began, and every change lands when the tokens arrive. A transfer copies: the source keeps its value.
+
+```diagram id=swap title=&quot;Two registers and a temporary store&quot;
+box Registers: R1, R2, Temp
+wire R1 &lt;-&gt; R2
+wire R2 &lt;-&gt; Temp
+wire Temp &lt;-&gt; R1
+```
+
+Because every item reads the old values, one step can swap R1 and R2. Step 2 sends two values to Temp at once: both tokens are shown arriving, Temp keeps the first one listed, and an info diagnostic says so. Step 3 uses a signal (`~&gt;`), which travels and highlights without changing anything, and `set` and `clear`, which win over a transfer into the same element.
+
+```animation for=swap name=&quot;Swap and conflicts&quot;
+start: R1 = 3, R2 = 8
+1: R1 -&gt; R2; R2 -&gt; R1
+2: R1 -&gt; Temp; R2 -&gt; Temp
+3: &quot;check&quot;: R1 ~&gt; Temp; set R2 = 0; R1 -&gt; R2; highlight Temp
+4: clear Temp
+5: Temp -&gt; R1
+```
+
+Step 5 moves a value out of an empty element: the token is labelled `?`, R1 keeps its value, and a warning is given.
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Animation state rules</h4>
+<p>An animation changes what each element holds, one step at a time. Every item in a step reads the values as they were when the step began, and every change lands when the tokens arrive. A transfer copies: the source keeps its value.</p>
+<dl-diagram id="dl_animation-state_diagram0" data-diagram-id="swap" data-layout="bus"><figure class="dl-figure dl-figure-drawn"><figcaption id="dl_animation-state_diagram0-name">Two registers and a temporary store</figcaption><div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="dl_animation-state_diagram0-name"><svg class="dl-diagram-svg" viewBox="0 0 281 148" width="281" height="148" role="img" aria-label="Two registers and a temporary store" aria-describedby="dl_animation-state_diagram0-text" focusable="false"><defs><marker id="dl_animation-state_diagram0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead" d="M0 0L10 5L0 10z"/></marker><marker id="dl_animation-state_diagram0-arrow-bus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead-bus" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dl-diagram-bg" width="281" height="148"/><g class="dl-container" data-element="registers"><rect x="16" y="16" width="249" height="116" rx="14"/><text x="28" y="34">Registers</text></g><g class="dl-element" data-element="r1"><rect x="32" y="76" width="56" height="40" rx="8"/><text><tspan x="60" y="96">R1</tspan></text></g><g class="dl-element" data-element="r2"><rect x="112" y="76" width="56" height="40" rx="8"/><text><tspan x="140" y="96">R2</tspan></text></g><g class="dl-element" data-element="temp"><rect x="192" y="76" width="57" height="40" rx="8"/><text><tspan x="220.5" y="96">Temp</tspan></text></g><path class="dl-halo" d="M88 96L112 96"/><path class="dl-wire" data-segment="w0" d="M88 96L112 96" marker-start="url(#dl_animation-state_diagram0-arrow)" marker-end="url(#dl_animation-state_diagram0-arrow)"/><path class="dl-halo" d="M168 96L192 96"/><path class="dl-wire" data-segment="w1" d="M168 96L192 96" marker-start="url(#dl_animation-state_diagram0-arrow)" marker-end="url(#dl_animation-state_diagram0-arrow)"/><path class="dl-halo" d="M221 76L221 60L60 60L60 76"/><path class="dl-wire" data-segment="w2" d="M221 76L221 60L60 60L60 76" marker-start="url(#dl_animation-state_diagram0-arrow)" marker-end="url(#dl_animation-state_diagram0-arrow)"/><g class="dl-badge" data-badge="r1"><rect x="76" y="67.5" width="18" height="17" rx="4"/><text x="85" y="76">3</text></g><g class="dl-badge" data-badge="r2"><rect x="156" y="67.5" width="18" height="17" rx="4"/><text x="165" y="76">8</text></g></svg></div><p class="dl-diagram-text" id="dl_animation-state_diagram0-text" aria-hidden="true">Elements: Registers, containing R1 (value <span class="dl-value" data-element="r1">3</span>), R2 (value <span class="dl-value" data-element="r2">8</span>) and Temp. Connections: wire between R1 and R2; wire between R2 and Temp; wire between Temp and R1.</p></figure></dl-diagram>
+<p>Because every item reads the old values, one step can swap R1 and R2. Step 2 sends two values to Temp at once: both tokens are shown arriving, Temp keeps the first one listed, and an info diagnostic says so. Step 3 uses a signal (<code>~&gt;</code>), which travels and highlights without changing anything, and <code>set</code> and <code>clear</code>, which win over a transfer into the same element.</p>
+<dl-animation id="dl_animation-state_animation0" data-for="dl_animation-state_diagram0" data-duration="900" data-hold="300"><div class="dl-animation"><p class="dl-animation-name">Swap and conflicts</p><p class="dl-start">Start: R1 = 3, R2 = 8</p><ol class="dl-steps"><li>R1 → R2; R2 → R1</li><li>R1 → Temp; R2 → Temp</li><li>check: R1 → Temp (signal); R2 set to 0; R1 → R2; Temp highlighted</li><li>Temp cleared</li><li>Temp → R1</li></ol></div></dl-animation>
+<p>Step 5 moves a value out of an empty element: the token is labelled <code>?</code>, R1 keeps its value, and a warning is given.</p>
 
 </div>
 </div>

@@ -23,6 +23,7 @@ import type {
 } from './ast.js';
 import { diagnostic } from './diagnostics.js';
 import { nearest, SuggestionBudget } from './suggest.js';
+import { runSteps } from './animation/state.js';
 
 const MAX_SLUG_LENGTH = 64;
 
@@ -178,6 +179,8 @@ function bindAnimations(
     };
     for (const a of animation.start) check(a.target);
     for (const step of animation.steps) for (const item of step.items) itemNames(item).forEach(check);
+    // State rules (WBS 6.1.1): empty sources, values competing for one element, overrides.
+    diagnostics.push(...runSteps(animation.start, animation.steps, (key) => known.has(key)).diagnostics);
   }
   return targets;
 }

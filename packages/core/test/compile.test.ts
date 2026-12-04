@@ -15,7 +15,8 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
   const result = compile(fixture('aqa-7517.md'), host, { file: 'aqa-7517.md' });
 
   it('renders readable static HTML: tree links, the page with its table, diagram and animation', () => {
-    expect(result.diagnostics).toEqual([]);
+    // Step 2 sends two values to Main Memory: one info diagnostic (FR-64, D-024).
+    expect(result.diagnostics.map((d) => d.code)).toEqual(['DL0606']);
     expect(result.proseFallback).toBe(false);
     const { html } = result;
     expect(html).toContain(

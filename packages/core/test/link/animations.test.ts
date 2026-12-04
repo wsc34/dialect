@@ -16,7 +16,8 @@ describe('link: animation binding (FR-14)', () => {
       readFileSync(new URL('../../../../demo/fixtures/aqa-7517.md', import.meta.url), 'utf8'),
     );
     expect(result.animationTargets).toEqual({ animation0: 'diagram0' });
-    expect(result.diagnostics).toEqual([]);
+    // Step 2 sends two values to Main Memory (FR-64): the state rules' one info diagnostic.
+    expect(result.diagnostics.map((d) => d.code)).toEqual(['DL0606']);
   });
 
   it('binds across the document, before or after the diagram, and inside pages', () => {
@@ -95,6 +96,7 @@ describe('link: animation binding (FR-14)', () => {
         'box MAR',
         '```',
         '```animation for=d',
+        'start: MAR = 5',
         '1: mar -> main  memory',
         '```',
       ),
