@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- Animation steps no longer lose a frame per phase: each phase starts at the exact end of the one before, so short paces keep time (M5 audit A5-02).
 - An animation in a page bound to a diagram outside it (or the reverse) added another set of controls each time the card opened; it now gives the warning DL0513 and shows its step list (M5 audit A5-01).
 - Generated step captions are numbered by position, so they match the step counter after a gap in the written numbers (A5-03).
 - Printing shows a diagram's first animation at its start, whichever animation tab was open (A5-06); the static "Start:" line leaves out elements the diagram lacks (A5-07).

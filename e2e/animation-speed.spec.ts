@@ -46,13 +46,13 @@ test('2× halves a step and 0.5× doubles it (FR-67)', async ({ page, guard }) =
   let group = await controls(page);
   await group.getByLabel('Speed').selectOption('2');
   const fast = await stepLength(page, group);
-  expect(fast).toBeGreaterThan(450); // 1200 ms ÷ 2 = 600 ms
-  expect(fast).toBeLessThan(950);
+  expect(fast).toBeGreaterThanOrEqual(600 * 0.95); // 1200 ms ÷ 2, within ±5 % (A5-02)
+  expect(fast).toBeLessThanOrEqual(600 * 1.05);
   group = await controls(page);
   await group.getByLabel('Speed').selectOption('0.5');
   const slow = await stepLength(page, group);
-  expect(slow).toBeGreaterThan(2100); // 1200 ms × 2 = 2400 ms
-  expect(slow).toBeLessThan(3200);
+  expect(slow).toBeGreaterThanOrEqual(2400 * 0.95); // 1200 ms × 2, within ±5 %
+  expect(slow).toBeLessThanOrEqual(2400 * 1.05);
 });
 
 test('a change mid-step applies to every token at once, so they still arrive together', async ({

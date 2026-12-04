@@ -80,6 +80,12 @@ export class Player {
   private running: Animation[] = [];
   /** Callers of `play()` waiting for playback to end, pause or reset (A5-08). */
   private waiting: (() => void)[] = [];
+  /**
+   * When the last phase ended exactly, on the document timeline: the next phase starts there, not
+   * at the frame its predecessor's promise resolved in, so no step loses a frame per phase
+   * (A5-02, FR-65). Null when playback did not run straight on (a new play, a pause, a step).
+   */
+  private next: number | null = null;
   /** Playback rate (FR-67): 0.5, 1 or 2. */
   private rate = 1;
   private readonly layer: SVGGElement;
@@ -223,6 +229,7 @@ export class Player {
 
   private async loop(): Promise<void> {
     this.looping = true;
+    this.next = null; // a new run starts now
     const generation = this.generation;
     this.changed();
     try {
@@ -295,25 +302,37 @@ export class Player {
       ARRIVED,
     );
 
-    await this.phase([this.wait(this.timing.hold)]);
+    if (this.timing.hold > 0) await this.phase([this.wait(this.timing.hold)]);
     this.unmark();
   }
 
   /** Starts `animations` together and waits for all of them; throws `Stopped` if cancelled. */
   private async phase(animations: Animation[]): Promise<void> {
-    const now = document.timeline.currentTime;
+    const now = toMs(document.timeline.currentTime);
+    // Straight on from the last phase's exact end, if that was within a frame or two; else now.
+    const start = now !== null && this.next !== null && now - this.next < CHAIN_MS ? this.next : now;
     for (const a of animations) {
       a.playbackRate = this.rate;
-      if (now !== null) a.startTime = now;
+      if (start !== null) a.startTime = start;
       if (this.paused) a.pause();
     }
     this.running = animations;
+    this.next = null;
     try {
       await Promise.all(animations.map((a) => a.finished));
     } catch {
       throw new Stopped();
     }
     if (this.running !== animations) throw new Stopped();
+    // The exact end: start time plus the effect's length at the rate it finished at. A pause or a
+    // change of speed moves the start time, so this still holds.
+    const first = animations[0];
+    const begun = toMs(first?.startTime ?? null);
+    const end = Number(first?.effect?.getComputedTiming().endTime ?? NaN);
+    this.next =
+      first && begun !== null && Number.isFinite(end) && first.playbackRate > 0
+        ? begun + end / first.playbackRate
+        : null;
   }
 
   /** An animation that changes nothing and lasts `ms`: a pausable wait on the shared clock. */
@@ -385,6 +404,14 @@ export class Player {
     for (const el of this.marked) el.classList.remove(HIGHLIGHTED, ARRIVED);
     this.marked.clear();
   }
+}
+
+/** How late a phase may start and still continue the last one's clock: about two frames. */
+const CHAIN_MS = 40;
+
+/** A timeline time in milliseconds (a number in every engine today; CSSNumberish allows more). */
+function toMs(t: CSSNumberish | null): number | null {
+  return typeof t === 'number' && Number.isFinite(t) ? t : null;
 }
 
 /** Read at each step, so a change of the setting applies from the next step. */

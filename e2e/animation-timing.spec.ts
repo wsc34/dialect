@@ -110,3 +110,55 @@ test('duration= and hold= set the pace of an animation (FR-65: 600 + 200 ms)', a
     expect(ms).toBeLessThanOrEqual(800 * 1.05);
   }
 });
+
+test('at the shortest pace, steps follow each other on the clock with no frame lost (A5-02)', async ({
+  page,
+  guard,
+  browserName,
+}) => {
+  void guard;
+  // Firefox delivers `finished` 100–300 ms late when the test machine is busy (every step, under
+  // parallel workers), so no step is on time to measure there; run alone, its steps after the
+  // first are exactly 100 ms apart, as in the other engines. The chaining code is shared.
+  test.skip(browserName === 'firefox', 'finished is delivered late under parallel test load');
+  await page.goto('/demo/index.html');
+  // 100 ms of travel and no hold: a frame lost per step would show as about +16 %.
+  await page.evaluate(() => {
+    const host = document.querySelector('#g-routing dl-animation');
+    host?.setAttribute('data-duration', '100');
+    host?.setAttribute('data-hold', '0');
+  });
+  await page.locator('#g-routing dl-diagram').scrollIntoViewIfNeeded();
+  const group = page.locator('#g-routing').getByRole('group', { name: 'Routing' });
+  await expect(group).toBeVisible();
+  await page.evaluate(() => {
+    const starts = new Set<number>();
+    (window as unknown as { phaseStarts: Set<number> }).phaseStarts = starts;
+    const svg = document.querySelector('#g-routing svg.dl-diagram-svg');
+    const scan = (): void => {
+      for (const a of document.getAnimations()) {
+        const target = (a.effect as KeyframeEffect | null)?.target;
+        if (target instanceof Element && svg?.contains(target) && typeof a.startTime === 'number')
+          starts.add(a.startTime);
+      }
+      requestAnimationFrame(scan);
+    };
+    scan();
+  });
+  await group.getByRole('button', { name: 'Play' }).click();
+  await expect(group.getByRole('button', { name: 'Replay' })).toBeVisible({ timeout: 5000 });
+  const starts = await page.evaluate(() =>
+    [...(window as unknown as { phaseStarts: Set<number> }).phaseStarts].sort((a, b) => a - b),
+  );
+  expect(starts).toHaveLength(4); // one phase per step
+  // Unchained, every step would lose a frame: at least 116 ms each at 60 Hz. Chained, a step that
+  // starts on time lasts exactly 100 ms. A phase that starts more than two frames late (a stalled
+  // or throttled page, such as Firefox loading the first pill's font, or a background window
+  // under test load) starts afresh rather than jump ahead, so not every gap need be exact.
+  const gaps = starts.slice(1).map((t, i) => t - (starts[i] as number));
+  for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(95);
+  expect(
+    gaps.some((gap) => gap <= 105),
+    JSON.stringify(gaps),
+  ).toBe(true);
+});
