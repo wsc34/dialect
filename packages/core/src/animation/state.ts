@@ -16,7 +16,16 @@
  * Values reach the state as display text through `displayText` (values.ts), the only code that
  * knows the value kinds (FR-72). An empty element is absent from the state.
  */
-import type { Assignment, Diagnostic, Name, StateSnapshot, Step, StepItem } from '../ast.js';
+import type {
+  Assignment,
+  Diagnostic,
+  Name,
+  Signal,
+  StateSnapshot,
+  Step,
+  StepItem,
+  Transfer,
+} from '../ast.js';
 import { diagnostic } from '../diagnostics.js';
 import { displayText } from '../values.js';
 
@@ -43,6 +52,9 @@ interface StepResult {
   readonly diagnostics: readonly Diagnostic[];
 }
 
+/** Whether a transfer or signal has a route; one that has none is dropped (DL0601, DL0603). */
+type Travels = (item: Transfer | Signal) => boolean;
+
 /** Whether an element key is in the bound diagram; items naming others are skipped (DL0503). */
 type Knows = (key: string) => boolean;
 
@@ -59,7 +71,12 @@ export function startState(start: readonly Assignment[], knows: Knows = () => tr
 }
 
 /** Applies `step` to `before`. Items naming an element the diagram lacks are skipped. */
-export function applyStep(before: StateSnapshot, step: Step, knows: Knows = () => true): StepResult {
+export function applyStep(
+  before: StateSnapshot,
+  step: Step,
+  knows: Knows = () => true,
+  travels: Travels = () => true,
+): StepResult {
   const diagnostics: Diagnostic[] = [];
   const tokens: StepToken[] = [];
   const highlights: string[] = [];
@@ -75,7 +92,7 @@ export function applyStep(before: StateSnapshot, step: Step, knows: Knows = () =
     switch (item.kind) {
       case 'transfer':
       case 'signal': {
-        if (!ok(item.from, item.to, ...item.via)) return;
+        if (!ok(item.from, item.to, ...item.via) || !travels(item)) return;
         const held = Object.hasOwn(before, item.from.key) ? before[item.from.key] : undefined; // own keys only: names are author text
         const label = item.what ? displayText(item.what) : (held ?? EMPTY_TOKEN);
         const empty = !item.what && held === undefined;
@@ -175,6 +192,7 @@ export function runSteps(
   start: readonly Assignment[],
   steps: readonly Step[],
   knows: Knows = () => true,
+  travels: Travels = () => true,
 ): {
   readonly start: StateSnapshot;
   readonly steps: readonly StepResult[];
@@ -184,7 +202,7 @@ export function runSteps(
   const results: StepResult[] = [];
   let state = first;
   for (const step of steps) {
-    const r = applyStep(state, step, knows);
+    const r = applyStep(state, step, knows, travels);
     results.push(r);
     state = r.after;
   }

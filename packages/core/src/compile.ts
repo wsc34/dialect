@@ -81,7 +81,7 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     links = link(doc);
   } catch {
     internal.push(internalError(START, 'the document is shown without page links'));
-    links = { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] };
+    links = { pages: [], nodeTargets: {}, animationTargets: {}, timelines: {}, diagnostics: [] };
   }
   const animationNumbers = new Map<string, number>();
   const diagramStart = new Map<string, Map<string, string>>();
@@ -211,7 +211,7 @@ function lastResort(source: string, host: MarkdownHost, options: CompileOptions)
     html: enhanceTables(renderChunk(source, host)),
     diagnostics,
     document,
-    links: { pages: [], nodeTargets: {}, animationTargets: {}, diagnostics: [] },
+    links: { pages: [], nodeTargets: {}, animationTargets: {}, timelines: {}, diagnostics: [] },
     proseFallback: true,
   };
 }

@@ -300,6 +300,8 @@ export interface LinkResult {
   readonly nodeTargets: Readonly<Record<NodeId, string>>;
   /** Animation block id -> diagram block id. Unbound animations are absent. */
   readonly animationTargets: Readonly<Record<NodeId, NodeId>>;
+  /** Animation block id -> its precomputed timeline (FR-71). Unbound animations are absent. */
+  readonly timelines: Readonly<Record<NodeId, Timeline>>;
   readonly diagnostics: readonly Diagnostic[];
 }
 
@@ -404,13 +406,46 @@ export interface TimelineStep {
   readonly after: StateSnapshot;
 }
 
+/**
+ * A timeline as the runtime receives it (ADR 004, FR-71): JSON in the `data-timeline` attribute
+ * of `<dl-animation>`. Compact, with no ids or names the player does not use. `v` is the format
+ * version. Element keys are author text: read them as data (own keys, or a Map), never as
+ * object properties.
+ */
+export interface TimelineData {
+  readonly v: 1;
+  readonly start: StateSnapshot;
+  readonly steps: readonly {
+    readonly caption: string;
+    readonly highlights: readonly string[];
+    readonly after: StateSnapshot;
+    readonly tokens: readonly {
+      /** `t` transfer, `s` signal. */
+      readonly k: 't' | 's';
+      readonly label: string;
+      readonly from: string;
+      readonly to: string;
+      /** Corner points as `[x, y]`, in layout units; empty if the token does not travel. */
+      readonly points: readonly (readonly [number, number])[];
+      readonly offsets: readonly number[];
+    }[];
+  }[];
+}
+
 export interface Token {
   readonly kind: 'transfer' | 'signal';
   readonly label: string;
   /** Destination element key, highlighted on arrival. */
   readonly to: string;
-  /** The route: segment ids in travel order, each with its direction. */
-  readonly route: readonly { readonly segment: string; readonly reverse: boolean }[];
+  /** The source element key. */
+  readonly from: string;
+  /**
+   * The route's corner points in layout units, in travel order (ADR 004). Empty when the
+   * diagram is not drawn or the token does not move (source and destination are one element).
+   */
+  readonly points: readonly Point[];
+  /** Per point, the distance so far divided by `length`: the keyframe offsets (ADR 004). */
+  readonly offsets: readonly number[];
   /** Total route length; speed = length / durationMs, so every token arrives together. */
   readonly length: number;
 }

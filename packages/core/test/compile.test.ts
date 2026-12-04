@@ -26,7 +26,7 @@ describe('compile: reference sample (2.5.1 acceptance)', () => {
     expect(html).toMatch(/<table>[\s\S]*<\/table>/);
     expect(html).toMatch(/<figcaption id="[^"]+-name">Diagram of CPU and Main Memory<\/figcaption>/);
     expect(html).toContain(
-      '<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300">',
+      '<dl-animation id="dl_animation0" data-for="dl_diagram0" data-duration="900" data-hold="300" data-timeline="{&quot;v&quot;:1,',
     );
     expect(html).toContain('<li>read: CU → Main Memory</li>'.replace('<li>', '<li>MAR → Main Memory; '));
   });

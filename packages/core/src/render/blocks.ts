@@ -23,6 +23,7 @@ import type {
   TreeBlock,
   TreeNode,
 } from '../ast.js';
+import { serialiseTimeline } from '../animation/timeline.js';
 import { layoutOf } from '../diagram/layout.js';
 import { buildGraph } from '../diagram/graph.js';
 import { displayText } from '../values.js';
@@ -235,8 +236,11 @@ export function renderAnimation(a: AnimationBlock, diagramId: string, ctx: Rende
       return `<li>${body}</li>`;
     })
     .join('');
+  // The precomputed timeline (FR-71), escaped as an attribute: no script element is emitted.
+  const timeline = ctx.links.timelines[a.id];
+  const data = timeline ? ` data-timeline="${attr(serialiseTimeline(timeline))}"` : '';
   return (
-    `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}">` +
+    `<dl-animation id="${ctx.ids.internal(a.id)}" data-for="${ctx.ids.internal(diagramId)}" data-duration="${a.durationMs}" data-hold="${a.holdMs}"${data}>` +
     `<div class="dl-animation"><p class="dl-animation-name">${text(name)}</p>${start}<ol class="dl-steps">${steps}</ol>${notUnderstood(ctx, a.id)}</div>` +
     `</dl-animation>\n`
   );
