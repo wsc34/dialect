@@ -158,3 +158,40 @@ describe('diagram text alternative (WBS 5.3.2, FR-55)', () => {
     expect(p).toContain('<span class="dl-value" data-element="r1">7</span>');
   });
 });
+
+describe('diagram SVG: reserved syntax (WBS 5.4.2, FR-54, FR-57)', () => {
+  const draw = (lines: string[], info = 'id=d'): { svg: string[]; codes: string[] } => {
+    const r = compile(['```diagram ' + info, ...lines, '```', ''].join('\n'), host);
+    return { svg: svgOf(r.html), codes: r.diagnostics.map((d) => d.code) };
+  };
+  const plain = draw([
+    'box CPU: PC, MAR',
+    'box Main Memory',
+    'wire PC -> MAR',
+    'bus data: MAR <-> Main Memory',
+  ]);
+
+  it('draws `layout=tree` and `layout=grid` exactly as `bus` (DL0408)', () => {
+    for (const layout of ['tree', 'grid']) {
+      const r = draw(
+        ['box CPU: PC, MAR', 'box Main Memory', 'wire PC -> MAR', 'bus data: MAR <-> Main Memory'],
+        `id=d layout=${layout}`,
+      );
+      expect(r.codes).toEqual(['DL0408']);
+      expect(r.svg).toEqual(plain.svg);
+    }
+  });
+
+  it('ignores manual placement (DL0409) and draws addressed memory as the element (DL0410)', () => {
+    const r = draw([
+      'box CPU: PC, MAR',
+      'box Main Memory',
+      'at PC: row 1, col 2',
+      'wire PC -> MAR',
+      'bus data: MAR <-> Main Memory[0]',
+    ]);
+    expect(r.codes).toEqual(['DL0409', 'DL0410']);
+    expect(r.svg).toEqual(plain.svg);
+    expect(plain.svg).toHaveLength(1);
+  });
+});
