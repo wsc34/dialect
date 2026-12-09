@@ -23,6 +23,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "e2e": "playwright test",
+    "perf": "node scripts/perf.mjs",
     "contrast": "node docs/design/check-contrast.mjs",
     "check:size": "pnpm build && node scripts/check-size.mjs",
     "check:licences": "node scripts/check-licences.mjs",

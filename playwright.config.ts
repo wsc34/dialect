@@ -22,11 +22,15 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     trace: 'retain-on-failure',
   },
-  projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-  ],
+  // The NFR-04 measurements (e2e/perf/, WBS 8.1.1) run alone, in their own project, only with
+  // `pnpm perf` (which sets DL_PERF): parallel workers would distort them.
+  projects: process.env['DL_PERF']
+    ? [{ name: 'perf', testMatch: /perf\/.*\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } }]
+    : [
+        { name: 'chromium', testIgnore: /perf\//, use: { ...devices['Desktop Chrome'] } },
+        { name: 'firefox', testIgnore: /perf\//, use: { ...devices['Desktop Firefox'] } },
+        { name: 'webkit', testIgnore: /perf\//, use: { ...devices['Desktop Safari'] } },
+      ],
   webServer: {
     command: `node e2e/support/server.mjs ${PORT}`,
     url: `http://127.0.0.1:${PORT}/demo/index.html`,

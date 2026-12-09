@@ -26,6 +26,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- A performance suite on a generated stress document (`pnpm perf`, WBS 8.1.1): every NFR-04 budget is measured in Chromium with the CPU slowed 4×, in CI too; see `docs/performance.md`.
 - Diagram styles (FR-94): `diagram-style: blueprint` in front matter, or `--diagram-style blueprint` on the CLI, draws diagrams and tree charts as white lines on a deep-blue sheet; `classic` stays the default.
 - Three gallery styles to choose from (Notebook, Workbench, Showcase); `pnpm gallery:styles` builds all three into `dist/gallery-styles/` (D-119).
 - A GitHub Pages workflow for the gallery (WBS 7.3.3), off until the repository variable `DEPLOY_PAGES` is set.
