@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs",
+    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs && node scripts/build-cli.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm check:exports && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",

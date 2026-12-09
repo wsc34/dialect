@@ -28,7 +28,7 @@ Test locations:
 | FR-13 | M | 2.3.2, 3.3.6 | `packages/core/test/link/duplicates-orphans.test.ts` (`demo/fixtures/orphan-page.md`) ✓, `e2e/inline-pages.spec.ts` (collapsed by default, Enter and Space toggle, with and without JS; opened for printing) ✓ |
 | FR-14 | M | 2.3.3 | `packages/core/test/link/animations.test.ts` (`demo/fixtures/animation-binding.md`) ✓ |
 | FR-15 | M | 1.2.4, 2.4.1 | `packages/core/test/format.test.ts` (snapshots of every fixture in `test/__snapshots__/diagnostics/`) ✓, `packages/core/test/diagnostics.test.ts` (catalogue sync, suggestions) ✓ |
-| FR-16 | M | 2.4.1, 7.2.3 | `packages/core/test/format.test.ts` (format) ✓, `cli/exit-codes.test.ts` |
+| FR-16 | M | 2.4.1, 7.2.3 | `packages/core/test/format.test.ts` (format) ✓, `packages/cli/test/cli.test.ts` (stderr format, exit 0 with warnings, info and errors without `--strict`, exit 2 for usage, input/output and Markdown engine failures) ✓; `--strict` in 7.2.3 |
 | FR-17 | S | 7.2.3 | `e2e/dev-panel.spec.ts`, `cli/production-no-diagnostics.test.ts` |
 | FR-18 | M | 2.2.1, 2.4.2 | `packages/core/test/scan/scan.differential.test.ts` (scanner never throws, round-trips) ✓, `packages/core/test/robustness/fault-injection.test.ts` (DL0901 per stage) ✓, `packages/core/test/robustness/fuzz.test.ts` ✓ |
 | FR-20 | M | 1.2.1, 2.2.2 | `packages/core/test/parse/tree.test.ts` ✓, `packages/core/test/inline.differential.test.ts` ✓ (AS-5 titles) |
@@ -72,10 +72,10 @@ Test locations:
 | FR-81 | M | 7.1.1 | `packages/markdown-it/test/markdown-it.test.ts` (every gallery fixture through `md.use(dialect)` equals the core's HTML snapshot byte for byte; the author's plugins and options apply to the prose; one env, so reference links cross Dialect blocks; `md.parse` and `md.renderInline` unchanged; diagnostics in `env` and `onDiagnostics`; URL corpus, A1-15) ✓ |
 | FR-82 | S | 7.1.2 | `packages/remark/test/remark.test.ts` (every gallery fixture: the tree, diagram and animation elements equal markdown-it's byte for byte, the prose is one pass with no fallback, and the output is stable and snapshotted; GFM tables, strikethrough, task lists and autolinks; remark and rehype plugins apply; raw HTML dropped unless allowed; the A1-15 URL corpus, including a URL added by a rehype plugin) ✓ |
 | FR-83 | W | — | — |
-| FR-84 | M | 7.2.1 | `e2e/single-file-offline.spec.ts` |
+| FR-84 | M | 7.2.1 | `e2e/cli-single-file.spec.ts` (the reference sample built by the real CLI, opened from `file://` with every request blocked: tree, card, table, diagram and animation work, no CSP violation, no console error, axe clean; three engines) ✓, `packages/cli/test/cli.test.ts` (the CSP allows exactly the one inline script and style by SHA-256; no inline `style=""`, handlers, links or external sources) ✓ |
 | FR-85 | M | 7.2.2 | `e2e/site-csp.spec.ts`, `cli/site.test.ts` |
 | FR-86 | S | 7.2.4 | `e2e/watch-reload.spec.ts` |
-| FR-87 | M | 4.1.1, 7.2.1 | `packages/core/test/fonts.test.ts` (coverage of each subset, licences beside the fonts) ✓, `e2e/fonts.spec.ts` (same-origin font requests only; `dialect-system-fonts.css` requests none) ✓, `scripts/size-budgets.json` (both stylesheets) ✓; inlining and the CLI flag: `cli/fonts.test.ts` (planned, 7.2.1) |
+| FR-87 | M | 4.1.1, 7.2.1 | `packages/core/test/fonts.test.ts` (coverage of each subset, licences beside the fonts) ✓, `e2e/fonts.spec.ts` (same-origin font requests only; `dialect-system-fonts.css` requests none) ✓, `scripts/size-budgets.json` (both stylesheets) ✓; inlining and the CLI flag: `cli/fonts.test.ts` (planned, 7.2.1), `packages/cli/test/cli.test.ts` + `e2e/cli-single-file.spec.ts` (single file: fonts inlined as `data:` URLs with the copyright notices and OFL text in the stylesheet, and they load offline; `--system-fonts` inlines none, loads none and is over 50 KB smaller) ✓ |
 | FR-88 | M | 2.5.2, 7.3.1–7.3.3 | `e2e/gallery/*.spec.ts`, `ci:pages-deploy` |
 | FR-90 | M | 3.1.1, 4.1.2 | `e2e/token-override.spec.ts` (a reader's stylesheet recolours the output) ✓, `docs/theming.md` checked against `tokens.css` by `styles.test.ts` ✓, `scripts/check-colours.mjs` (`pnpm lint:colours`, self-tested) ✓, `packages/core/test/styles.test.ts` ✓ |
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
