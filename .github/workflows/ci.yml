@@ -35,6 +35,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm check:size
+      # The packages as published: packed, installed into an empty project, used (WBS 8.3.2).
+      - run: pnpm pack:smoke
 
   e2e:
     name: browser tests (Chromium, Firefox, WebKit)

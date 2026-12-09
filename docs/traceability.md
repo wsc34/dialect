@@ -99,7 +99,7 @@ Test locations:
 | NFR-10 | M | 2.1.1, 2.1.2 | `pnpm typecheck` ✓, `pnpm lint` ✓, `pnpm check:exports` (`scripts/check-dead-exports.mjs`, with a self-test; in `pnpm check`) ✓ |
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px ✓ |
-| NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
+| NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓; `THIRD_PARTY_NOTICES.md` and each package's `LICENSE`, generated and kept current by `scripts/build-notices.mjs --check` in `pnpm check:licences` ✓; `scripts/build-cli.mjs` fails if third-party code is bundled into the CLI ✓; `scripts/pack-smoke.mjs` in CI (the packed packages installed and used) ✓ |
 | NFR-14 | M | 8.3.1, every package | `scripts/check-docs.mjs`, run by `pnpm check` (every Must FR referenced from a user docs page; every relative link between them resolves) ✓; the pages: `docs/guide.md` (syntax guide), `docs/spec/` (grammars, diagnostics reference), `docs/api.md` (API), `docs/theming.md` (tokens), `packages/cli/README.md` (CLI), `CHANGELOG.md` ✓ |
 | NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | M3: `docs/design/review/M3/` (light and dark screenshots of every component, notes, fixes DR3-01 and DR3-02; made by `scripts/design-review.mjs`) ✓; M4, M5: screenshot reviews |
 

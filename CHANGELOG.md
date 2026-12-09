@@ -28,6 +28,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- Packaging: the packages publish `dist` with type declarations, the runtime files are exported from `@dialect-md/core`, and each package has its licence and metadata; `THIRD_PARTY_NOTICES.md` lists the bundled fonts and the CLI's dependencies (WBS 8.3.2).
 - Documentation: a guide to writing with Dialect, an API reference generated from the types, a real README, and a check that every Must requirement is documented and every link between the docs resolves (WBS 8.3.1).
 - Accessibility checks below the DOM: the tree as a screen reader receives it, and swiping a card away with real touch input; and a script for the manual screen-reader and iPhone checks (WBS 8.2.2).
 - Security tests: an XSS corpus across every syntax position, checked on the compiled HTML and in three browsers with and without the CSP (WBS 8.2.1).

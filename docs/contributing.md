@@ -21,6 +21,8 @@ pnpm exec playwright install   # once, for the browser tests
 | `pnpm gallery` | Builds, then regenerates the developer harness `demo/index.html` that the browser tests use. |
 | `pnpm docs:api` | Regenerates [the API reference](api.md) from the exported types and their doc comments. `pnpm check` fails if it is out of date. |
 | `pnpm contrast` | Checks the colour tokens against WCAG contrast. |
+| `pnpm notices` | Regenerates `THIRD_PARTY_NOTICES.md` and the packages' `LICENSE` copies. `pnpm check:licences` fails if they are out of date. |
+| `pnpm pack:smoke` | Packs the four packages as they would be published, installs them into an empty project and uses them (after `pnpm build`; needs the npm registry). |
 
 Visual baselines are made on CI, so they match its fonts: run the `Visual baselines` workflow, review the images, and commit `e2e/__screenshots__/`.
 

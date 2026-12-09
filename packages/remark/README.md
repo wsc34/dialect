@@ -20,4 +20,4 @@ Load `dialect.css` and `dialect.js` (from `@dialect-md/core`'s build) on the pag
 - **Safety.** Raw HTML is dropped unless you set `allowDangerousHtml: true`. `javascript:`, `vbscript:`, `file:` and non-image `data:` URLs are removed from the output after every plugin has run.
 - **Peer dependencies:** `unified`, `remark-parse`, `remark-gfm`, `remark-rehype`, `rehype-stringify`.
 
-See `docs/adr/005-adapters-first.md` for the design.
+See the [guide](https://github.com/wsc34/dialect/blob/main/docs/guide.md), the [API reference](https://github.com/wsc34/dialect/blob/main/docs/api.md) and [ADR 005](https://github.com/wsc34/dialect/blob/main/docs/adr/005-adapters-first.md) for the design.

@@ -2,7 +2,27 @@
   "name": "@dialect-md/cli",
   "version": "0.0.0",
   "description": "The dialect command: builds Dialect Markdown into self-contained HTML.",
+  "keywords": [
+    "markdown",
+    "dialect",
+    "diagram",
+    "animation",
+    "tree",
+    "education",
+    "accessibility",
+    "cli",
+    "static-site-generator"
+  ],
   "license": "MIT",
+  "homepage": "https://wsc34.github.io/dialect/",
+  "bugs": {
+    "url": "https://github.com/wsc34/dialect/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsc34/dialect.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
   "private": true,
   "bin": {
@@ -11,16 +31,28 @@
   "exports": {
     ".": "./src/main.ts"
   },
+  "files": [
+    "bin",
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json"
+    }
+  },
   "engines": {
     "node": ">=24"
   },
   "dependencies": {
-    "@dialect-md/core": "workspace:*",
-    "@dialect-md/markdown-it": "workspace:*",
     "markdown-it": "^15.0.3",
     "sanitize-html": "^2.18.2"
   },
   "devDependencies": {
+    "@dialect-md/core": "workspace:*",
+    "@dialect-md/markdown-it": "workspace:*",
     "@types/sanitize-html": "^2.16.2"
   }
 }

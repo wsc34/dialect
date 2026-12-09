@@ -9,7 +9,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs && node scripts/build-cli.mjs && node scripts/build-site-gallery.mjs",
+    "build": "node scripts/clean.mjs && tsc -p packages/core/tsconfig.build.json && tsc -p packages/markdown-it/tsconfig.build.json && tsc -p packages/remark/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs && node scripts/build-cli.mjs && node scripts/build-site-gallery.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
     "gallery:site": "pnpm build",
     "gallery:styles": "pnpm build && node scripts/build-site-gallery.mjs --style notebook --out dist/gallery-styles/notebook && node scripts/build-site-gallery.mjs --style workbench --out dist/gallery-styles/workbench && node scripts/build-site-gallery.mjs --style showcase --out dist/gallery-styles/showcase",
@@ -28,7 +28,9 @@
     "check:docs": "node scripts/build-api-docs.mjs --check && node scripts/check-docs.mjs",
     "contrast": "node docs/design/check-contrast.mjs",
     "check:size": "pnpm build && node scripts/check-size.mjs",
-    "check:licences": "node scripts/check-licences.mjs",
+    "check:licences": "node scripts/check-licences.mjs && node scripts/build-notices.mjs --check",
+    "notices": "node scripts/build-notices.mjs",
+    "pack:smoke": "node scripts/pack-smoke.mjs",
     "check:exports": "node scripts/check-dead-exports.mjs --self-test"
   },
   "devDependencies": {

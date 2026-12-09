@@ -2,12 +2,50 @@
   "name": "@dialect-md/markdown-it",
   "version": "0.0.0",
   "description": "Dialect for markdown-it: trees, page cards, diagrams and animations in md.render().",
+  "keywords": [
+    "markdown",
+    "dialect",
+    "diagram",
+    "animation",
+    "tree",
+    "education",
+    "accessibility",
+    "markdown-it",
+    "markdown-it-plugin"
+  ],
   "license": "MIT",
+  "homepage": "https://wsc34.github.io/dialect/",
+  "bugs": {
+    "url": "https://github.com/wsc34/dialect/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wsc34/dialect.git",
+    "directory": "packages/markdown-it"
+  },
   "type": "module",
   "private": true,
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    },
+    "types": "./dist/index.d.ts"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "dependencies": {
     "@dialect-md/core": "workspace:*"

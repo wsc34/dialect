@@ -19,4 +19,4 @@ Load `dialect.css` and `dialect.js` (from `@dialect-md/core`'s build) on the pag
 - **Safety.** Raw HTML is escaped unless you set `html: true`. `md.validateLink` must refuse `javascript:` URLs (markdown-it's default does); the plugin throws if it does not.
 - **GFM.** Tables come with markdown-it; task lists and bare-URL autolinks are markdown-it settings or plugins of your choice.
 
-See `docs/adr/005-adapters-first.md` for the design.
+See the [guide](https://github.com/wsc34/dialect/blob/main/docs/guide.md), the [API reference](https://github.com/wsc34/dialect/blob/main/docs/api.md) and [ADR 005](https://github.com/wsc34/dialect/blob/main/docs/adr/005-adapters-first.md) for the design.
