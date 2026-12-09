@@ -3,6 +3,9 @@
 // `pnpm check`; the traceability matrix points here.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
+import { spawnSync } from 'node:child_process';
+
+const ignored = (path) => spawnSync('git', ['check-ignore', '-q', path]).status === 0;
 
 /** The user documentation: what a reader of the library is pointed at. */
 const PAGES = [
@@ -41,7 +44,8 @@ const matrix = readFileSync('docs/traceability.md', 'utf8');
 for (const [, named] of matrix.matchAll(/`((?:packages|e2e|scripts|docs|demo)\/[^`\s*]+)[^`]*`/g)) {
   if (named.includes('…')) continue; // shorthand in prose, not a path
   const path = named.replace(/\/$/, '');
-  if (!existsSync(path)) problems.push(`docs/traceability.md: ${path} does not exist`);
+  // Generated outputs (git-ignored, such as the perf figures) exist only after their run.
+  if (!existsSync(path) && !ignored(path)) problems.push(`docs/traceability.md: ${path} does not exist`);
 }
 
 if (problems.length) {
