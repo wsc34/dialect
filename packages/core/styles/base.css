@@ -437,6 +437,69 @@ button.dl-chart-node:hover {
   }
 }
 
+/* Before the runtime starts (WBS 8.1.2, D-122). With scripting on, a tree or card page the
+   runtime has not started yet begins in about the shape it will have, so nothing shifts when it
+   starts (CLS): a chart shows its root and first level, an outline the levels its open= depth
+   shows, and a card page is hidden. If the runtime never runs (`dl-js` never set: a host page
+   with the stylesheet and no runtime), everything shows after 4 s; an element that fails to
+   start shows in full (A2-03). Without scripting, and in print, nothing here applies (FR-93). */
+@media screen and (scripting: enabled) {
+  :where(dl-tree:not([data-dl-ready], [data-dl-failed], [data-layout='outline']))
+    .dl-tree
+    > ul
+    > li
+    > ul
+    > li
+    > ul,
+  :where(dl-tree[data-layout='outline'][data-open='1']:not([data-dl-ready], [data-dl-failed]))
+    .dl-tree
+    > ul
+    > li
+    > ul
+    > li
+    > ul,
+  :where(dl-tree[data-layout='outline'][data-open='2']:not([data-dl-ready], [data-dl-failed]))
+    .dl-tree
+    > ul
+    > li
+    > ul
+    > li
+    > ul
+    > li
+    > ul,
+  :where(dl-tree[data-layout='outline'][data-open='3']:not([data-dl-ready], [data-dl-failed]))
+    .dl-tree
+    > ul
+    > li
+    > ul
+    > li
+    > ul
+    > li
+    > ul
+    > li
+    > ul,
+  dl-page:not([data-dl-ready], [data-dl-failed]) {
+    max-height: 0;
+    margin-block: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  html:not(.dl-js)
+    :is(
+      :where(dl-tree:not([data-dl-ready], [data-dl-failed])) .dl-tree ul,
+      dl-page:not([data-dl-ready], [data-dl-failed])
+    ) {
+    animation: dl-reveal 0s 4s forwards;
+  }
+}
+@keyframes dl-reveal {
+  to {
+    max-height: none;
+    overflow: visible;
+    visibility: visible;
+  }
+}
+
 /* Cards (runtime, WBS 3.3.1): with JavaScript, card pages open as dialogs instead of showing
    inline; print still shows them as sections (FR-92). Only pages the runtime has taken
    (data-dl-held) are hidden, so a page it failed to take still shows (A2-03). */

@@ -4,7 +4,7 @@
  * printed); a figure over its budget fails the test. The budgets are set for GitHub Actions'
  * ubuntu-latest, where CI runs this alone (`pnpm perf`); figures from other machines are a guide.
  *
- *   (a) CLI build ≤ 3 s                     (b) LCP ≤ 1.5 s, TBT ≤ 200 ms on load (and CLS)
+ *   (a) CLI build ≤ 3 s                     (b) LCP ≤ 1.5 s, TBT ≤ 200 ms, CLS ≤ 0.1 on load
  *   (c) click to card ≤ 100 ms, INP ≤ 200 ms (d) median ≥ 55 fps, no long task > 50 ms, animating
  *   (e) no card, diagram or animation is built before it is needed
  */
@@ -19,6 +19,7 @@ const BUDGET = {
   buildMs: 3000,
   lcpMs: 1500,
   tbtMs: 200,
+  cls: 0.1, // "good" in Core Web Vitals; NFR-04 sets none, D-122 adopts it (A2-15)
   clickToCardMs: 100,
   inpMs: 200,
   medianFps: 55,
@@ -156,8 +157,7 @@ test('(b, e) loads within budget, and builds nothing before it is needed', async
   // (b)
   expect(load.lcpMs).toBeLessThanOrEqual(BUDGET.lcpMs);
   expect(load.tbtMs).toBeLessThanOrEqual(BUDGET.tbtMs);
-  // CLS is recorded, not gated: NFR-04 sets no budget for it (A2-15 asks for the figure). WBS 8.1.2
-  // works on it (D-121).
+  expect(load.cls).toBeLessThanOrEqual(BUDGET.cls);
   expect(figures['buildMs'] as number).toBeLessThanOrEqual(BUDGET.buildMs); // (a)
 });
 

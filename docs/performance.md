@@ -9,7 +9,7 @@ Run it with `pnpm perf` after `pnpm build`. It runs `e2e/perf/stress.spec.ts` on
 | (a) | CLI build | ≤ 3 s | `dialect build stress.md`, the whole command including Node start-up; the best of three runs |
 | (b) | Largest Contentful Paint | ≤ 1.5 s | The last `largest-contentful-paint` entry, 3 s after `load` |
 | (b) | Total Blocking Time | ≤ 200 ms | Long tasks after First Contentful Paint (time over 50 ms each), cross-checked with long animation frames' blocking time; the larger counts |
-| (b) | Cumulative Layout Shift | recorded (A2-15) | The largest session window of layout shifts without recent input |
+| (b) | Cumulative Layout Shift | ≤ 0.1 (A2-15, D-122) | The largest session window of layout shifts without recent input |
 | (c) | Click to card visible | ≤ 100 ms | From the click's timestamp to the frame after the dialog is open with its content, over three cards; the slowest counts |
 | (c) | Interaction to Next Paint | ≤ 200 ms | The longest Event Timing interaction while opening and closing cards and stepping an animation in a card |
 | (d) | Frame rate while animating | median ≥ 55 fps | `requestAnimationFrame` intervals for 3 s after Play |
@@ -18,10 +18,11 @@ Run it with `pnpm perf` after `pnpm build`. It runs `e2e/perf/stress.spec.ts` on
 
 ## Figures
 
-Development machine (Windows 11, Chromium, CPU 4× slower), 2026-12-09, for orientation; CI's figures go into the release audit:
+CI (`ubuntu-latest`, Chromium, CPU 4× slower), the reference machine. The first row is WBS 8.1.1, before the fix; the second is the development machine (Windows 11) after WBS 8.1.2, as a guide until CI's figures for it go into the release audit:
 
-| Build | LCP | TBT | CLS | Click to card | INP | Median fps | Longest task animating | Started on load |
-|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| 241 ms | 516 ms | 0 ms | **0.204** | 39 ms | 56 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
+| | Build | LCP | TBT | CLS | Click to card | INP | Median fps | Longest task animating | Started on load |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| CI, 8.1.1 | 227 ms | 616 ms | 23 ms | 0.197 | 57 ms | 64 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
+| Local, 8.1.2 | 242 ms | 184 ms | 0 ms | **0.049** | 43 ms | 56 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
 
-**Layout shift (A2-15, D-121).** NFR-04 sets no budget for CLS, so it is recorded, not gated. The shift is the tree: its static list is fully expanded (FR-93), 300 nodes tall, until the runtime turns it into a chart, and the content below moves up. WBS 8.1.2 works on it; Core Web Vitals call 0.1 or less "good".
+**Layout shift (A2-15, WBS 8.1.2, D-122).** The shift was the tree: its static list is fully expanded (FR-93), 300 nodes tall, until the runtime turns it into a chart, and everything below moved up. Now, when scripting is on, the stylesheet starts each tree and card page in about the shape the runtime will give it: a chart shows its root and first level, an outline the levels its `open=` depth shows (1 to 3), and a card page is hidden. Nothing changes without scripting or in print. Two safeguards keep content from being hidden for good: an element whose start fails is marked `data-dl-failed` and shows in full (A2-03), and if the runtime never runs at all (it sets `dl-js` on `<html>` when it starts), everything shows after 4 s. `e2e/prestart.spec.ts` checks all four cases in the three engines. CLS is now gated at 0.1, Core Web Vitals' "good".

@@ -29,8 +29,11 @@ const upgrader = new LazyUpgrader<DialectElement>(
           { rootMargin: ROOT_MARGIN },
         )
     : undefined,
-  (error, target) =>
-    console.error(`Dialect: <${target.localName}> could not start; showing its static form.`, error),
+  (error, target) => {
+    // The stylesheet shows a failed element's static form in full (D-122).
+    target.setAttribute('data-dl-failed', '');
+    console.error(`Dialect: <${target.localName}> could not start; showing its static form.`, error);
+  },
 );
 
 abstract class DialectElement extends HTMLElement implements Upgradable {
