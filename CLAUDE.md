@@ -44,7 +44,7 @@ A Markdown extension library that compiles notes written in an easy code form in
 - `pnpm e2e`: Playwright browser tests (run `pnpm build` first; `pnpm exec playwright install` once). Visual baselines: run the `Visual baselines` workflow, review, commit `e2e/__screenshots__/`
 - `pnpm test`: Vitest (unit + `*.test-d.ts` type tests via `tsconfig.typetests.json`)
 - `pnpm build`: compile `@dialect-md/core` to `packages/core/dist`, the stylesheet to `dist/runtime/dialect.css`, the browser runtime to `dist/runtime/dialect.js`, and the CLI to `packages/cli/dist/` (run it with `node packages/cli/bin/dialect.js build file.md`)
-- `pnpm gallery`: build, then regenerate the developer harness `demo/index.html` from `demo/fixtures/*.md` (the browser tests use it). The public gallery is built by `pnpm build` into `dist/gallery/` with the CLI (D-114)
+- `pnpm gallery`: build, then regenerate the developer harness `demo/index.html` from `demo/fixtures/*.md` (the browser tests use it). The public gallery is built by `pnpm build` into `dist/gallery/` with the CLI (D-114); `pnpm gallery:styles` builds the three style previews (D-119)
 - `pnpm lint:colours`: no colour values outside `packages/core/styles/tokens.css` (FR-90)
 - `pnpm contrast`: WCAG check of the design tokens
 - `pnpm check:size`, `pnpm check:licences`: size budgets and licence allowlist (also run in CI)

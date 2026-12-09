@@ -175,7 +175,7 @@ There is one Major finding. **Site mode follows links out of its input folder**:
 | A6-06 | Done by the user | 2026-12-09, Obsidian: the reference sample reads as its Markdown, with the tables rendered and every title, heading, cell and step line visible as text. FR-04 met. |
 | A6-07 | Fixed | The matrix gives the budgets; `pnpm check:size` gives the figures. The FR-87 row and the status line are updated. |
 | A6-08 | Fixed | The `use`-time guard tests five spellings; `markdown-it.test.ts`. |
-| A6-09 | Fixed | Eighteen URL properties; `srcDoc` always dropped; `remark.test.ts`. |
+| A6-09 | Fixed | Sixteen URL properties; `srcDoc` always dropped; `remark.test.ts`. |
 | A6-10 | Fixed | `pages.yml` runs on `workflow_run` of CI (success, push, `main`) or by hand, checks out the CI's commit, `persist-credentials: false`. |
 | A6-11 | Carried to M7 | Site-mode details, with the hardening packages (8.x). |
 | A6-12 | Answered | The user accepted D-114 and asked for style options (D-118). |

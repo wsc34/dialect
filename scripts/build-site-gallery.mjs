@@ -6,7 +6,7 @@
 //
 // The developer harness demo/index.html (scripts/build-gallery.mjs) stays: the browser tests use it.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const fixtures = new URL('../demo/fixtures/', import.meta.url);
 const src = new URL('../dist/gallery-src/', import.meta.url);
@@ -169,11 +169,74 @@ const dialect = (...args) => {
     process.exit(1);
   }
 };
-rmSync(new URL('../dist/gallery/', import.meta.url), { recursive: true, force: true });
-dialect('dist/gallery-src', '--site', '-o', 'dist/gallery', '--strict');
-dialect('dist/gallery-edge-src', '--site', '-o', 'dist/gallery/edge-cases', '--dev');
+/** The gallery's look: one of demo/gallery-styles/*.css (D-118). `--style name` overrides it. */
+const STYLE_DEFAULT = 'notebook';
+const flag = process.argv.indexOf('--style');
+const style = flag > 0 ? process.argv[flag + 1] : STYLE_DEFAULT;
+const outArg = process.argv.indexOf('--out');
+const out = outArg > 0 ? process.argv[outArg + 1] : 'dist/gallery';
+const styles = new URL('../demo/gallery-styles/', import.meta.url);
+if (style.startsWith('_') || !readdirSync(styles).includes(`${style}.css`)) {
+  console.error(`gallery: no style "${style}" in demo/gallery-styles/`);
+  process.exit(2);
+}
+
+rmSync(new URL(`../${out}/`, import.meta.url), { recursive: true, force: true });
+dialect('dist/gallery-src', '--site', '-o', out, '--strict');
+dialect('dist/gallery-edge-src', '--site', '-o', `${out}/edge-cases`, '--dev');
 // Not --dev: a panel saying "no problems" would be noise on a page about reading without Dialect.
-dialect('dist/gallery-plain-src', '--site', '-o', 'dist/gallery/edge-cases', '--strict');
+dialect('dist/gallery-plain-src', '--site', '-o', `${out}/edge-cases`, '--strict');
+
+/**
+ * The gallery's frame, added to the pages the CLI built (its own markup, never author text): a
+ * header bar, the sample and its source in two regions, and the gallery stylesheet beside
+ * Dialect's (same origin, so the strict CSP allows it).
+ */
+const frame = (html, home, isIndex) => {
+  let page = html
+    .replace(
+      /(<link rel="stylesheet" href="([^"]*)dialect\.css">)/,
+      '$1\n<link rel="stylesheet" href="$2gallery.css">',
+    )
+    .replace(
+      '<body>\n<main class="dl-document">\n',
+      `<body class="g ${isIndex ? 'g-index' : 'g-page'}">\n<a class="g-skip" href="#main">Skip to the content</a>\n<header class="g-bar"><a class="g-home" href="${home}">Dialect <span>gallery</span></a></header>\n<main class="dl-document" id="main">\n`,
+    );
+  if (isIndex)
+    return page
+      .replace(/<ul>/g, '<ul class="g-cards">')
+      .replace(/(<li><a [^>]*>[\s\S]*?<\/a>): ([\s\S]*?)<\/li>/g, '$1 <span class="g-what">$2</span></li>');
+  const cut = page.lastIndexOf('<hr>\n<h2>');
+  const end = page.lastIndexOf('</main>');
+  if (cut < 0)
+    return page
+      .replace('<main class="dl-document" id="main">\n', '$&<div class="g-layout g-alone">\n')
+      .replace('</main>', '</div>\n</main>');
+  const start = page.indexOf('\n', page.indexOf('<main')) + 1;
+  const sample = page.slice(start, cut);
+  // The source panel scrolls, so keyboard users must be able to focus it (WCAG 2.1.1).
+  const rest = page
+    .slice(cut + '<hr>\n'.length, end)
+    .replace(/^<h2>([^<]*)<\/h2>/, '<h2 id="source">$1</h2>')
+    .replace(/<pre>/g, '<pre tabindex="0" aria-label="Markdown source">');
+  return `${page.slice(0, start)}<div class="g-layout">\n<article class="g-sample">\n${sample}</article>\n<section class="g-source" aria-labelledby="source">\n${rest}</section>\n</div>\n${page.slice(end)}`;
+};
+const root = new URL(`../${out}/`, import.meta.url);
+for (const [dir, home] of [
+  ['', 'index.html'],
+  ['edge-cases/', '../index.html'],
+]) {
+  const at = new URL(dir, root);
+  const css = [
+    readFileSync(new URL('_common.css', styles), 'utf8'),
+    readFileSync(new URL(`${style}.css`, styles), 'utf8'),
+  ];
+  writeFileSync(new URL('_dialect/gallery.css', at), css.join('\n').replace(/^@import [^\n]*\n/m, ''));
+  for (const name of readdirSync(at).filter((n) => n.endsWith('.html'))) {
+    const file = new URL(name, at);
+    writeFileSync(file, frame(readFileSync(file, 'utf8'), home, dir === '' && name === 'index.html'));
+  }
+}
 console.log(
-  `gallery: ${SAMPLES.length} samples and ${EDGE_CASES.length + 1} edge cases -> dist/gallery/ via dialect build --site`,
+  `gallery: ${SAMPLES.length} samples and ${EDGE_CASES.length + 1} edge cases -> ${out}/ via dialect build --site, style ${style}`,
 );

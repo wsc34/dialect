@@ -1,0 +1,103 @@
+/* Gallery style "Workbench" (D-118): the brief's original layout. On a wide screen the sample
+   and its source sit side by side, the source in its own scrolling panel that stays in view;
+   narrower, the source follows the sample. The index is a two-column grid. Tokens only (FR-90). */
+@import url('_common.css');
+body.g {
+  margin: 0;
+  background: var(--dl-paper);
+}
+.g-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: var(--dl-space-2) var(--dl-space-6);
+  background: var(--dl-surface);
+  border-bottom: 1px solid var(--dl-line);
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+}
+.g-home {
+  color: var(--dl-ink);
+  font-weight: var(--dl-weight-strong);
+  text-decoration: none;
+}
+.g-home span {
+  color: var(--dl-accent);
+}
+body.g main.dl-document {
+  box-sizing: border-box;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: var(--dl-space-6);
+}
+.g-index main.dl-document {
+  max-width: 64rem;
+}
+.g-source {
+  margin-top: var(--dl-space-8);
+  font-family: var(--dl-font-ui);
+}
+.g-source h2 {
+  margin-top: 0;
+  font-size: var(--dl-text-base);
+}
+.g-source pre {
+  margin: 0;
+  padding: var(--dl-space-4);
+  overflow: auto;
+  background: var(--dl-surface-sunk);
+  border: 1px solid var(--dl-line);
+  border-radius: var(--dl-radius-md);
+  font-size: var(--dl-text-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 72rem) {
+  .g-layout:not(.g-alone) {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--dl-space-8);
+    align-items: start;
+  }
+  .g-source {
+    position: sticky;
+    top: var(--dl-space-12);
+    margin-top: 0;
+    max-height: calc(100vh - var(--dl-space-12) - var(--dl-space-6));
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--dl-space-6);
+    border-left: 1px solid var(--dl-line);
+  }
+  .g-source pre {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+.g-cards {
+  list-style: none;
+  padding: 0;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--dl-space-4);
+}
+.g-cards li {
+  padding: var(--dl-space-4);
+  background: var(--dl-surface);
+  border: 1px solid var(--dl-line);
+  border-left: 4px solid var(--dl-accent);
+  border-radius: var(--dl-radius-md);
+  color: var(--dl-ink-muted);
+  font-size: var(--dl-text-sm);
+}
+.g-cards a {
+  display: block;
+  margin-bottom: var(--dl-space-1);
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-base);
+  font-weight: var(--dl-weight-strong);
+}

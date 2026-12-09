@@ -1,0 +1,32 @@
+/* Shared by every gallery style (D-118): the skip link, the header bar's focus, and the measure
+   for prose inside the gallery's regions (the base stylesheet sets it on direct children of
+   .dl-document only). Tokens only (FR-90). */
+.g-skip {
+  position: absolute;
+  left: var(--dl-space-3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--dl-space-2) var(--dl-space-4);
+  background: var(--dl-accent);
+  color: var(--dl-on-accent);
+  font-family: var(--dl-font-ui);
+  border-radius: var(--dl-radius-md);
+}
+.g-skip:focus {
+  top: var(--dl-space-3);
+}
+.g-bar a:focus-visible,
+.g-cards a:focus-visible,
+.g-source pre:focus-visible {
+  outline: none;
+  box-shadow: var(--dl-focus-ring);
+  border-radius: var(--dl-radius-sm);
+}
+.g-sample > :where(p, ul, ol, blockquote, pre, table, h1, h2, h3, h4, h5, h6),
+.g-source > :where(p, ul, ol, blockquote, h2, h3) {
+  max-width: var(--dl-measure);
+}
+/* An index card: the title on its own line, then what the sample shows. */
+.g-cards .g-what {
+  display: block;
+}
