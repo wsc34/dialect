@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { main, USAGE, type Io } from '../src/main.js';
 import { markdownHost } from '../src/host.js';
+import { outputClash, rewriteLinks } from '../src/site.js';
 
 vi.mock('../src/host.js', async (load) => {
   const real = await load<typeof import('../src/host.js')>();
@@ -443,5 +444,62 @@ describe('site mode stays inside its input (M6 audit A6-01, A6-02, A6-05)', () =
     expect(readFileSync(join(out, 'sub', 'p.html'), 'utf8')).toMatch(/<li><code>sub\/p\.md:1:9<\/code>/);
     run('build', join(root, 'sub', 'p.md'), '-o', join(out, 'single.html'), '--dev');
     expect(readFileSync(join(out, 'single.html'), 'utf8')).toMatch(/<li><code>p\.md:1:9<\/code>/);
+  });
+});
+
+describe('site mode details (M6 audit A6-11)', () => {
+  const folder = (files: Record<string, string>): string => {
+    const root = mkdtempSync(join(dir, 'a611-'));
+    for (const [name, text] of Object.entries(files)) {
+      mkdirSync(join(root, name, '..'), { recursive: true });
+      writeFileSync(join(root, name), text);
+    }
+    return root;
+  };
+
+  it('(a) refuses two inputs that would be written to one page, whatever the letter case', () => {
+    expect(outputClash({ pages: ['a.md', 'a.MD'], images: [] })).toBe(
+      'a.md and a.MD would both be written to a.html (letter case is ignored on many systems); rename one',
+    );
+    expect(outputClash({ pages: ['A.md', 'a.md'], images: [] })).toMatch(/^A\.md and a\.md would both/);
+    expect(outputClash({ pages: ['x.md'], images: ['img/a.png', 'IMG/A.PNG'] })).toMatch(
+      /^img\/a\.png and IMG/,
+    );
+    expect(outputClash({ pages: ['_Dialect/x.md'], images: [] })).toBe(
+      '_Dialect/x.md: the _dialect folder is kept for the runtime files',
+    );
+    expect(outputClash({ pages: ['a.md', 'b.md', 'sub/a.md'], images: ['a.png'] })).toBeUndefined();
+    // And the CLI stops with it, before writing anything.
+    const root = folder({ 'index.md': '# Home\n', '_DIALECT/x.md': '# X\n' });
+    const r = run('build', root, '--site', '-o', join(root, '..', `${root.slice(-6)}-out`));
+    expect(r.code).toBe(2);
+    expect(r.stderr).toBe(
+      'dialect: error: _DIALECT/x.md: the _dialect folder is kept for the runtime files\n',
+    );
+  });
+
+  it('(b) leaves a link with an encoded slash alone: a server reads it as one file name', () => {
+    const pages = new Set(['index.md', 'sub/b.md']);
+    expect(rewriteLinks('<a href="sub%2Fb.md">x</a>', 'index.md', pages)).toBe('<a href="sub%2Fb.md">x</a>');
+    expect(rewriteLinks('<a href="sub%5cb.md">x</a>', 'index.md', pages)).toBe('<a href="sub%5cb.md">x</a>');
+    expect(rewriteLinks('<a href="sub/b.md">x</a>', 'index.md', pages)).toBe('<a href="sub/b.html">x</a>');
+  });
+
+  it('(c) warns about a link that matches a page only if letter case is ignored, and leaves it', () => {
+    const told: [string, string][] = [];
+    const html = rewriteLinks(
+      '<a href="SUB/B.MD#x">x</a>',
+      'index.md',
+      new Set(['index.md', 'sub/b.md']),
+      (h, p) => told.push([h, p]),
+    );
+    expect(html).toBe('<a href="SUB/B.MD#x">x</a>');
+    expect(told).toEqual([['SUB/B.MD#x', 'sub/b.md']]);
+    const root = folder({ 'index.md': '[b](SUB/B.MD)\n', 'sub/b.md': '# B\n' });
+    const r = run('build', root, '--site', '-o', join(root, '..', `${root.slice(-6)}-out`));
+    expect(r.code).toBe(0);
+    expect(r.stderr).toMatch(
+      /dialect: warning: \S*index\.md: the link "SUB\/B\.MD" matches sub\/b\.md only if letter case is ignored; left as it is\n/,
+    );
   });
 });

@@ -29,7 +29,9 @@ export const BADGE_CORNER = BADGE.maxWidth - BADGE.overhang;
  * `value` as drawn in a badge on an element `width` wide: cut with "…" so the badge is no wider
  * than the element or `BADGE.maxWidth` (A4-02, D-097). The full value is the badge's `<title>`.
  */
-export function badgeText(value: string, width: number): string {
+export function badgeText(raw: string, width: number): string {
+  // One line, always: WebKit's renderer crashed drawing a line separator in a token (WBS 8.2.1).
+  const value = raw.replace(/[\u0085\u2028\u2029]/g, ' ');
   const chars = [...value];
   const room = Math.min(width, BADGE.maxWidth) - 2 * BADGE.pad;
   const fits = Math.max(1, Math.floor(room / (MONO_EM * BADGE.size)));

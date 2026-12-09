@@ -24,7 +24,7 @@ const layoutValue: AttributeSpec<TreeLayout> = {
 };
 const treeAttributes = { open: openValue, layout: layoutValue } as const;
 
-const ITEM = /^([-*+])(?:([ \t]+)(.*))?$/;
+const ITEM = /^([-*+])(?:([ \t]+)(.*))?$/s; // `s`: see scan.ts
 
 interface Node {
   readonly id: NodeId;

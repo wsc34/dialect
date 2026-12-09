@@ -23,7 +23,15 @@ import {
 import { markdownHost } from './host.js';
 import { devPanel } from './dev.js';
 import { loadAssets, pageTitle, singleFilePage, sitePage } from './page.js';
-import { assetsHref, findFiles, pagePath, rewriteLinks, writeAssets, writePage } from './site.js';
+import {
+  assetsHref,
+  findFiles,
+  outputClash,
+  pagePath,
+  rewriteLinks,
+  writeAssets,
+  writePage,
+} from './site.js';
 import { startWatching, type Watching } from './watch.js';
 
 export interface Io {
@@ -234,8 +242,8 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
     return fail(io, `cannot read ${input}: ${ioMessage(error)}`);
   }
   if (files.pages.length === 0) return fail(io, `no .md files in ${input}`);
-  const clash = files.pages.find((p) => p.split('/')[0] === '_dialect');
-  if (clash !== undefined) return fail(io, `${clash}: the _dialect folder is kept for the runtime files`);
+  const clash = outputClash(files);
+  if (clash !== undefined) return fail(io, clash);
 
   const pages = new Set(files.pages);
   const all: Diagnostic[] = [];
@@ -245,7 +253,11 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
     const compiled = compileFile(join(inDir, ...md.split('/')), shown, options, io);
     if (typeof compiled === 'number') return compiled;
     all.push(...compiled.diagnostics);
-    const body = rewriteLinks(compiled.body, md, pages);
+    const body = rewriteLinks(compiled.body, md, pages, (href, page) =>
+      io.stderr(
+        `dialect: warning: ${shown}: the link "${href}" matches ${page} only if letter case is ignored; left as it is\n`,
+      ),
+    );
     const title = pageTitle(body, posixBase(md));
     const shownBody = options.dev ? devPanel(compiled.diagnostics, md) + body : body;
     built.push([pagePath(md), sitePage(shownBody, assetsHref(md), { title })]);

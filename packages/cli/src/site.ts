@@ -10,7 +10,7 @@ import { dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 export const ASSETS_DIR = '_dialect';
 
 /** Images an author's pages may show; copied so relative image links keep working. */
-const IMAGE = /\.(?:png|jpe?g|gif|webp|avif|svg)$/i;
+export const IMAGE = /\.(?:png|jpe?g|gif|webp|avif|svg)$/i;
 
 export interface SiteFiles {
   /** Markdown files, as relative paths with `/`. */
@@ -56,6 +56,29 @@ const within = (root: string, path: string): boolean => {
   return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
 };
 
+/**
+ * Why the files cannot be built as one site, or `undefined` (A6-11a). Two inputs that would be
+ * written to one output path when letter case is ignored (`a.md` and `a.MD`, or `A.md` and
+ * `a.md`) would replace each other on Windows or macOS, or on a host that ignores case, so the
+ * build stops instead of silently keeping one. `_dialect/`, in any case, holds the runtime files.
+ */
+export function outputClash(files: SiteFiles): string | undefined {
+  const seen = new Map<string, string>();
+  for (const [input, output] of [
+    ...files.pages.map((p) => [p, pagePath(p)] as const),
+    ...files.images.map((i) => [i, i] as const),
+  ]) {
+    const key = output.toLowerCase();
+    if (key.split('/')[0] === ASSETS_DIR)
+      return `${input}: the ${ASSETS_DIR} folder is kept for the runtime files`;
+    const other = seen.get(key);
+    if (other !== undefined)
+      return `${other} and ${input} would both be written to ${output} (letter case is ignored on many systems); rename one`;
+    seen.set(key, input);
+  }
+  return undefined;
+}
+
 /** `notes/a.md` -> `notes/a.html`. */
 export const pagePath = (md: string): string => md.replace(/\.md$/i, '.html');
 
@@ -65,16 +88,25 @@ export const assetsHref = (md: string): string => '../'.repeat(md.split('/').len
 /**
  * Rewrites relative links to other Markdown files of the site so they point at their pages:
  * `href="b.md#part"` becomes `href="b.html#part"`. Only links that resolve to a page being built
- * change; absolute URLs, fragments and links to anything else are left as they are.
+ * change; absolute URLs, fragments and links to anything else are left as they are. So are links
+ * with an encoded slash (`sub%2Fb.md`): a server reads that as one file name, not a folder
+ * (A6-11b). A link that names a page only if letter case is ignored (`SUB/B.MD` for `sub/b.md`)
+ * is left too, since it breaks on a host that minds case, and `caseOnly` is told (A6-11c).
  */
-export function rewriteLinks(html: string, from: string, pages: ReadonlySet<string>): string {
+export function rewriteLinks(
+  html: string,
+  from: string,
+  pages: ReadonlySet<string>,
+  caseOnly?: (href: string, page: string) => void,
+): string {
+  const byLowerCase = new Map([...pages].map((p) => [p.toLowerCase(), p]));
   return html.replace(
     /(<a\b[^>]*?\shref=")([^"]*)(")/g,
     (whole, open: string, href: string, close: string) => {
       if (/^(?:[a-z][a-z0-9+.-]*:|\/|#|\?)/i.test(href)) return whole;
       const cut = href.search(/[?#]/);
       const path = cut === -1 ? href : href.slice(0, cut);
-      if (!/\.md$/i.test(path)) return whole;
+      if (!/\.md$/i.test(path) || /%2f|%5c/i.test(path)) return whole;
       let decoded: string;
       try {
         decoded = decodeURIComponent(path.replace(/&amp;/g, '&'));
@@ -82,7 +114,11 @@ export function rewriteLinks(html: string, from: string, pages: ReadonlySet<stri
         return whole;
       }
       const target = posix.normalize(posix.join(posix.dirname(from), decoded));
-      if (!pages.has(target)) return whole;
+      if (!pages.has(target)) {
+        const page = byLowerCase.get(target.toLowerCase());
+        if (page !== undefined) caseOnly?.(href, page);
+        return whole;
+      }
       return open + pagePath(path) + (cut === -1 ? '' : href.slice(cut)) + close;
     },
   );

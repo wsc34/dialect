@@ -107,6 +107,18 @@ describe('scan vs markdown-it (CommonMark reference)', () => {
       { numRuns: 4000 },
     );
   });
+
+  it('agrees on line and paragraph separators, which end no line (WBS 8.2.1)', () => {
+    for (const sep of ['\u2028', '\u2029', '\u0085']) {
+      for (const source of [
+        `\`\`\`tree layout="a${sep}b"\nRoot\n- x\n\`\`\`\n`,
+        `\`\`\`diagram title=a${sep}b\nbox A\n\`\`\`\n`,
+        `\`\`\`text ${sep}\n:::page X\n\`\`\`tree\nR\n\`\`\`\n:::\n\`\`\`\n`,
+      ]) {
+        expect(ours(source)).toEqual(reference(source));
+      }
+    }
+  });
 });
 
 describe('scan properties', () => {

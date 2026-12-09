@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
-const SKIP = new Set(['node_modules', '.git', 'dist', 'coverage', 'fonts']);
+const SKIP = new Set(['node_modules', '.git', 'dist', 'coverage', 'fonts', '.out', 'test-results']); // .out, test-results: generated test output (the XSS corpus writes control characters on purpose)
 const EXTENSIONS = /\.(ts|js|mjs|cjs|json|md|txt|css|html|yml|yaml)$/;
 
 /** Tab, LF and CR are allowed; every other C0, DEL, C1 and bidi control is not. */

@@ -10,9 +10,10 @@
  * for a single file that one file.
  */
 import { watch as fsWatch, type FSWatcher } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, realpath } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { extname, join, normalize, relative, sep } from 'node:path';
+import { extname, isAbsolute, join, normalize, relative, sep } from 'node:path';
+import { IMAGE } from './site.js';
 
 export interface WatchOptions {
   /** The folder or file to watch. */
@@ -22,7 +23,10 @@ export interface WatchOptions {
   readonly root: string;
   /** The page to open first, relative to `root` with `/`. */
   readonly start: string;
-  /** Serve only this file (single-file mode), not the rest of `root`. */
+  /**
+   * Serve only this file (single-file mode), and images under `root` so the page's relative
+   * images show in the preview as they do from disk (A6-11d); not the rest of `root`.
+   */
   readonly only?: string;
   /** Not watched, when inside the input (the output folder). */
   readonly ignore?: string;
@@ -161,11 +165,19 @@ async function serve(
   const file = normalize(join(root, path));
   const rel = relative(root, file);
   const outside = rel.startsWith('..') || path.includes('\0');
-  if (outside || (options.only !== undefined && rel.split(sep).join('/') !== options.only)) {
+  const relPath = rel.split(sep).join('/');
+  if (outside || (options.only !== undefined && relPath !== options.only && !IMAGE.test(relPath))) {
     res.writeHead(403).end();
     return;
   }
   try {
+    // Follow no link out of the root (A6-01): compare real paths, so a linked file or folder
+    // inside the root cannot serve something outside it.
+    const real = relative(await realpath(root), await realpath(file));
+    if (real.startsWith('..') || isAbsolute(real)) {
+      res.writeHead(403).end();
+      return;
+    }
     const body = await readFile(file);
     const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream';
     const out = type.startsWith('text/html') ? withReload(body.toString('utf8')) : body;

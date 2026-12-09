@@ -16,7 +16,7 @@ dialect build notes.md --watch         # rebuild on save, with a preview that re
 
 The output is one self-contained file: the stylesheet, fonts and runtime are inlined, and a Content Security Policy allows only them. It opens from disk with no network.
 
-With `--site`, every `.md` file in the folder becomes an `.html` page at the same path, the runtime files are written once to `site/_dialect/`, images are copied, and relative links between the Markdown files are rewritten to the pages. The pages work under a `script-src 'self'` Content Security Policy. Hidden folders and `node_modules` are skipped.
+With `--site`, every `.md` file in the folder becomes an `.html` page at the same path, the runtime files are written once to `site/_dialect/`, images are copied, and relative links between the Markdown files are rewritten to the pages. The pages work under a `script-src 'self'` Content Security Policy. Hidden folders and `node_modules` are skipped, and so are symbolic links and junctions. The build stops if two files would be written to one page when letter case is ignored (`notes.md` and `Notes.md`), since many systems and hosts ignore case. A link whose letter case differs from its file's (`NOTES.md` for `notes.md`) is left as it is, with a warning, and a link with an encoded slash (`sub%2Fnotes.md`) is never rewritten.
 
 Diagnostics go to stderr as `file:line:col severity code message`, with any suggestion on the next line. The exit code is 0 when the page was built (problems in the document fall back to readable text), 1 with `--strict` when a document has an error (the pages are still written), and 2 when the input cannot be read, the output cannot be written or the options are wrong.
 

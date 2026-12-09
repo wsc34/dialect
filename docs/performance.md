@@ -18,11 +18,12 @@ Run it with `pnpm perf` after `pnpm build`. It runs `e2e/perf/stress.spec.ts` on
 
 ## Figures
 
-CI (`ubuntu-latest`, Chromium, CPU 4× slower), the reference machine. The first row is WBS 8.1.1, before the fix; the second is the development machine (Windows 11) after WBS 8.1.2, as a guide until CI's figures for it go into the release audit:
+CI (`ubuntu-latest`, Chromium, CPU 4× slower), the reference machine. The first row is WBS 8.1.1, before the fix; the second is CI after WBS 8.1.2; the third the development machine (Windows 11), as a guide:
 
 | | Build | LCP | TBT | CLS | Click to card | INP | Median fps | Longest task animating | Started on load |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | CI, 8.1.1 | 227 ms | 616 ms | 23 ms | 0.197 | 57 ms | 64 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
+| CI, 8.1.2 | 241 ms | 208 ms | 35 ms | **0.040** | 50 ms | 120 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
 | Local, 8.1.2 | 242 ms | 184 ms | 0 ms | **0.049** | 43 ms | 56 ms | 59.9 | 0 ms | 1 of 15 diagrams, 1 of 30 animations |
 
 **Layout shift (A2-15, WBS 8.1.2, D-122).** The shift was the tree: its static list is fully expanded (FR-93), 300 nodes tall, until the runtime turns it into a chart, and everything below moved up. Now, when scripting is on, the stylesheet starts each tree and card page in about the shape the runtime will give it: a chart shows its root and first level, an outline the levels its `open=` depth shows (1 to 3), and a card page is hidden. Nothing changes without scripting or in print. Two safeguards keep content from being hidden for good: an element whose start fails is marked `data-dl-failed` and shows in full (A2-03), and if the runtime never runs at all (it sets `dl-js` on `<html>` when it starts), everything shows after 4 s. `e2e/prestart.spec.ts` checks all four cases in the three engines. CLS is now gated at 0.1, Core Web Vitals' "good".

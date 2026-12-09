@@ -11,6 +11,9 @@ import type { Name, SourceSpan } from '../ast.js';
 import type { ContentLine } from '../scan.js';
 import { cleanText, textKey } from '../text.js';
 
+/** Characters that break a line in some renderer although CommonMark ends no line at them. */
+const LINE_BREAKING = /[\u0085\u2028\u2029]/;
+
 type Arrow = '->' | '<-' | '<->' | '~>';
 
 export type Token =
@@ -68,7 +71,9 @@ export function lex(text: string, options: LexOptions = {}): Token[] {
           i++;
           break;
         } else {
-          value += d;
+          // A name is one line of text: a line or paragraph separator becomes a space (WBS 8.2.1;
+          // WebKit's renderer crashed drawing one in a token label).
+          value += LINE_BREAKING.test(d) ? ' ' : d;
           i++;
         }
       }

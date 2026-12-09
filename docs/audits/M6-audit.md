@@ -177,7 +177,7 @@ There is one Major finding. **Site mode follows links out of its input folder**:
 | A6-08 | Fixed | The `use`-time guard tests five spellings; `markdown-it.test.ts`. |
 | A6-09 | Fixed | Sixteen URL properties; `srcDoc` always dropped; `remark.test.ts`. |
 | A6-10 | Fixed | `pages.yml` runs on `workflow_run` of CI (success, push, `main`) or by hand, checks out the CI's commit, `persist-credentials: false`. |
-| A6-11 | Carried to M7 | Site-mode details, with the hardening packages (8.x). |
+| A6-11 | Fixed in WBS 8.2.1 (D-123) | (a) `outputClash` stops a site build when two inputs map to one output path ignoring letter case, or use `_dialect/` in any case; (b) links with `%2F` or `%5C` are left alone; (c) a link that matches a page only ignoring case is left, with a warning line; (d) single-file `--watch` serves images under the page's folder. The preview server now also compares real paths and refuses anything outside its root, A6-01's last part. `cli.test.ts`, `watch.test.ts` (a junction out of the folder gives 403). |
 | A6-12 | Answered | The user accepted D-114 and asked for style options (D-118). |
 | A6-13 | No action | |
 

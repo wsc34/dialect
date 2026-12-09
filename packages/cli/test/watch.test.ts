@@ -1,7 +1,7 @@
 /**
  * Watch mode (WBS 7.2.4, FR-86, D-113): rebuilds on change, the preview server, live reload.
  */
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -131,6 +131,27 @@ describe('dialect build notes.md --watch', () => {
     expect((await get(url.href, `localhost:${url.port}`)).status).toBe(200);
     const script = await get(new URL('/__dialect/reload.js', url).href);
     expect(script.body).toContain("new EventSource('/__dialect/events')");
+  });
+
+  it('serves the images beside the page too, so they show in the preview (A6-11d)', async () => {
+    mkdirSync(join(dir, 'img'), { recursive: true });
+    writeFileSync(join(dir, 'img', 'fig.png'), Buffer.from([137, 80, 78, 71]));
+    writeFileSync(join(dir, 'i.md'), '# I\n\n![fig](img/fig.png)\n');
+    const { watching } = start('build', 'i.md', '--watch', '--port', '0');
+    const url = new URL(await watching.ready);
+    expect((await get(new URL('/img/fig.png', url).href)).status).toBe(200);
+    expect((await get(new URL('/i.md', url).href)).status).toBe(403);
+  });
+
+  it('serves nothing through a link out of its folder (A6-01)', async () => {
+    const outside = mkdtempSync(join(tmpdir(), 'dialect-outside-'));
+    writeFileSync(join(outside, 'private.png'), Buffer.from([137, 80, 78, 71]));
+    const base = mkdtempSync(join(dir, 'linked-'));
+    symlinkSync(outside, join(base, 'linkdir'), 'junction'); // a junction needs no privilege on Windows
+    writeFileSync(join(base, 'l.md'), '# L\n');
+    const { watching } = start('build', join(base, 'l.md'), '--watch', '--port', '0');
+    const url = new URL(await watching.ready);
+    expect((await get(new URL('/linkdir/private.png', url).href)).status).toBe(403);
   });
 });
 

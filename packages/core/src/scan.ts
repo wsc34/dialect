@@ -80,8 +80,11 @@ export interface ScanResult {
 }
 
 const DIALECT_LANGUAGES: ReadonlySet<string> = new Set(['tree', 'diagram', 'animation']);
-const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})(.*)$/;
-const PAGE_OPEN = /^ {0,3}(:{3,})[ \t]*page(?:[ \t]+(.*?))?[ \t]*$/i;
+// `s` on the patterns that read a line's rest: lines end only at \n and \r (CommonMark), but `.`
+// would stop at U+2028/U+2029, and a fence with one in its info string was not seen at all, so
+// its content could be read as Dialect syntax although the host shows it as code (WBS 8.2.1).
+const FENCE_OPEN = /^( {0,3})(`{3,}|~{3,})(.*)$/s;
+const PAGE_OPEN = /^ {0,3}(:{3,})[ \t]*page(?:[ \t]+(.*?))?[ \t]*$/is;
 const OTHER_DIRECTIVE_OPEN = /^ {0,3}(:{3,})[ \t]*[A-Za-z][\w-]*/;
 const DIRECTIVE_CLOSE = /^ {0,3}(:{3,})[ \t]*$/;
 const FRONT_MATTER_OPEN = /^---[ \t]*$/;

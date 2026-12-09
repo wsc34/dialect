@@ -9,7 +9,7 @@ import type { FrontMatterNode } from './scan.js';
 /** The drawing styles for diagrams and tree charts (D-120), the default first. */
 export const DIAGRAM_STYLES: readonly DiagramStyle[] = ['classic', 'blueprint'];
 
-const LINE = /^([A-Za-z][\w-]*)[ \t]*:[ \t]*(.*?)[ \t]*$/;
+const LINE = /^([A-Za-z][\w-]*)[ \t]*:[ \t]*(.*?)[ \t]*$/s; // `s`: a line may hold U+2028/2029 (8.2.1)
 
 export function readFrontMatter(node: FrontMatterNode | undefined): {
   frontMatter: FrontMatter;
@@ -74,6 +74,6 @@ export function readFrontMatter(node: FrontMatterNode | undefined): {
 }
 
 function unquote(value: string): string {
-  const m = /^(["'])(.*)\1$/.exec(value);
+  const m = /^(["'])(.*)\1$/s.exec(value);
   return m ? (m[2] ?? '') : value;
 }

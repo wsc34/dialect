@@ -44,7 +44,7 @@ name-char     = ? any character except whitespace and : , ; " [ ] = # < > ~ ?
 ```
 
 - **Bare names.** A bare name is one or more words separated by spaces: `Main Memory`, `Router A`, `4-bit adder`.
-- **Quoted names.** Names that need any of `: , ; " [ ] = #`, contain an arrow token (`->`, `<-`, `<->`, `~>`), or use the word `via` must be quoted, e.g. `"Bus: I/O"`. In quotes, `\"` and `\\` are escapes.
+- **Quoted names.** Names that need any of `: , ; " [ ] = #`, contain an arrow token (`->`, `<-`, `<->`, `~>`), or use the word `via` must be quoted, e.g. `"Bus: I/O"`. In quotes, `\"` and `\\` are escapes. A name is one line of text: a line or paragraph separator in it (U+2028, U+2029, U+0085) becomes a space (WBS 8.2.1).
 - **Names are not Markdown.** They render as plain text.
 - **Identity.** Two names refer to the same element when their **name keys** match: NFC, trimmed, whitespace collapsed, lower-cased (as for titles, without the Markdown stripping). The display text is the spelling at the first declaration.
 

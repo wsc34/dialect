@@ -5,6 +5,8 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- A line separator (U+2028) in a fence or page line no longer hides the block from Dialect, and in an animation's token text no longer crashes WebKit (WBS 8.2.1).
+- Site mode stops when two files would become one page ignoring letter case, warns about links whose case differs from their file, leaves links with an encoded slash alone; the watch preview serves a page's images, and nothing through a link out of its folder (A6-11, A6-01).
 - Site mode no longer follows symbolic links or junctions out of the input folder (M6 audit A6-01), and `-o` cannot overwrite the input under another spelling of its name (A6-02).
 - With `--allow-html`, author HTML left open no longer wraps a tree, card or diagram (A6-03).
 - The CLI links `www.` addresses as GFM does (A6-04); the `--dev` panel names files the same on every machine (A6-05).
@@ -26,6 +28,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- Security tests: an XSS corpus across every syntax position, checked on the compiled HTML and in three browsers with and without the CSP (WBS 8.2.1).
 - Trees and card pages start in about their final shape before the runtime runs, so the page no longer shifts as it starts (CLS 0.2 to 0.05 on the stress document; WBS 8.1.2).
 - A performance suite on a generated stress document (`pnpm perf`, WBS 8.1.1): every NFR-04 budget is measured in Chromium with the CPU slowed 4×, in CI too; see `docs/performance.md`.
 - Diagram styles (FR-94): `diagram-style: blueprint` in front matter, or `--diagram-style blueprint` on the CLI, draws diagrams and tree charts as white lines on a deep-blue sheet; `classic` stays the default.
