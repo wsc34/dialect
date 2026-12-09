@@ -22,6 +22,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- A GitHub Pages workflow for the gallery (WBS 7.3.3), off until the repository variable `DEPLOY_PAGES` is set.
 - Edge cases in the gallery (WBS 7.3.2): each of the brief's edge cases built with `--dev`, so its diagnostics show, and the reference sample as a viewer without Dialect shows it. A test checks every fixture still reads in full through plain markdown-it (FR-04).
 - The public gallery (WBS 7.3.1): `pnpm build` builds the five samples of the brief with the CLI into `dist/gallery/`, each page showing the sample and then its Markdown source. New samples: a network packet's journey with `via`, and one pass of bubble sort.
 - `dialect build notes.md --watch` (WBS 7.2.4): rebuilds on every save and serves a preview on 127.0.0.1 that reloads itself; works with `--site` too. `--port` picks the port.
