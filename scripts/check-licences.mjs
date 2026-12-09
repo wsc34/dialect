@@ -21,7 +21,8 @@ if (!pnpmEntry) throw new Error('Run this through pnpm: pnpm check:licences');
 const [cmd, pre] = /\.[cm]?js$/.test(pnpmEntry) ? [process.execPath, [pnpmEntry]] : [pnpmEntry, []];
 const report = (prod) =>
   JSON.parse(
-    execFileSync(cmd, [...pre, 'licenses', 'list', '--json', ...(prod ? ['--prod'] : [])], {
+    // -r: every workspace package's dependencies, so the adapters' and the CLI's count as shipped.
+    execFileSync(cmd, [...pre, '-r', 'licenses', 'list', '--json', ...(prod ? ['--prod'] : [])], {
       encoding: 'utf8',
     }) || '{}',
   );

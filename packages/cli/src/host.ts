@@ -5,20 +5,29 @@
  * - autolinks: `linkify` (linkify-it ships with markdown-it, so no new dependency);
  * - task lists: a small core rule below, instead of a plugin dependency.
  *
- * Raw HTML stays escaped (`html: false`, D-016); `--allow-html` (WBS 7.2.3) is the only way in.
+ * Raw HTML stays escaped (`html: false`, D-016) unless `allowHtml` is set (`--allow-html`,
+ * FR-07): then markdown-it passes it through and every prose render is sanitised before the core
+ * sees it (D-112).
  */
 import dialect, { type DialectOptions } from '@dialect-md/markdown-it';
 import MarkdownIt from 'markdown-it';
+import { sanitize } from './sanitize.js';
 
 type Md = InstanceType<typeof MarkdownIt>;
 type Rule = Parameters<Md['core']['ruler']['push']>[1];
 type State = Parameters<Rule>[0];
 type Token = State['tokens'][number];
 
-export function markdownHost(options: DialectOptions = {}): Md {
-  const md = new MarkdownIt({ html: false, linkify: true });
+export function markdownHost(options: DialectOptions = {}, allowHtml = false): Md {
+  const md = new MarkdownIt({ html: allowHtml, linkify: true });
   // Before text_join, so an escaped `\[x]` (a separate token until then) is not a box.
   md.core.ruler.before('text_join', 'dialect_task_lists', taskLists);
+  if (allowHtml) {
+    // The plugin renders the prose through md.render as it is when the plugin is applied, so
+    // wrapping it first puts the sanitiser between the engine and the core.
+    const render = md.render.bind(md);
+    md.render = (src, env) => sanitize(render(src, env));
+  }
   return md.use(dialect, options);
 }
 

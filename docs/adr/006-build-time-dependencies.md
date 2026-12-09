@@ -53,6 +53,8 @@ These are development tools that are never distributed with Dialect, so they put
 
 **Amendment (WBS 7.1.2, D-109):** `unified`, `remark-parse`, `remark-gfm`, `remark-rehype` and `rehype-stringify` are peer dependencies of `@dialect-md/remark`, as listed above, and also workspace dev dependencies so the adapter's tests can run. All are MIT; `pnpm audit` reports no vulnerabilities, and none has an install script.
 
+**Amendment (WBS 7.2.3, D-112):** `sanitize-html` is now a dependency of `@dialect-md/cli`, as planned above (with `@types/sanitize-html` as a dev dependency). It brings `htmlparser2`, `postcss` and small helpers; all are MIT, BSD-2-Clause or BSD-3-Clause, none has an install script, and `pnpm audit` reports no vulnerabilities. The CLI bundle keeps it external. The licence check now covers every workspace package's dependencies (`pnpm -r licenses list`): before, only the root's were read, so nothing counted as shipped.
+
 ## Consequences
 
 - An install for authors (CLI) is small: markdown-it, sanitize-html and our own packages.

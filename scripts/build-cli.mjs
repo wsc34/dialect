@@ -1,7 +1,7 @@
 // Builds the CLI (WBS 7.2.1): packages/cli/src/bin.ts -> packages/cli/dist/dialect.js, one ES
-// module for Node with the core and the markdown-it adapter bundled in (markdown-it itself stays a
-// dependency), and the built runtime assets copied to packages/cli/dist/assets/. Run after the
-// core's build (`pnpm build` does both).
+// module for Node with the core and the markdown-it adapter bundled in (markdown-it and
+// sanitize-html stay dependencies), and the built runtime assets copied to
+// packages/cli/dist/assets/. Run after the core's build (`pnpm build` does both).
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { build } from 'esbuild';
 
@@ -25,7 +25,7 @@ await build({
   platform: 'node',
   format: 'esm',
   target: 'node24',
-  external: ['markdown-it'],
+  external: ['markdown-it', 'sanitize-html'],
   define: { DIALECT_VERSION: JSON.stringify(version) },
   legalComments: 'none',
   banner: { js: '/* Dialect CLI | MIT */' },

@@ -5,14 +5,15 @@
  *     dialect build notes/ --site -o site/ [--system-fonts]
  *
  * `main` does the work and returns the exit code; `bin.ts` connects it to the process. Exit codes:
- * 0 built (warnings and info do not fail a build, FR-16); 2 usage, input/output or Markdown
- * engine failure (A1-20). `--strict` (exit 1 on errors) arrives in WBS 7.2.3.
+ * 0 built (warnings and info never fail a build, FR-16); 1 built, but `--strict` and the documents
+ * have errors; 2 usage, input/output or Markdown engine failure (A1-20).
  */
 import { cpSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { countBySeverity, formatDiagnostics, type Diagnostic } from '@dialect-md/core';
 import { markdownHost } from './host.js';
+import { devPanel } from './dev.js';
 import { loadAssets, pageTitle, singleFilePage, sitePage } from './page.js';
 import { assetsHref, findFiles, pagePath, rewriteLinks, writeAssets, writePage } from './site.js';
 
@@ -37,6 +38,9 @@ Options:
                      or with --site the output folder (required)
   --site             Build every .md file in a folder into a site
   --system-fonts     Use system fonts instead of the bundled ones
+  --strict           Exit with code 1 if any document has an error
+  --dev              Show each page's diagnostics in a panel at its top
+  --allow-html       Keep raw HTML, through an allowlist sanitiser
   -h, --help         Show this help
   -v, --version      Show the version
 `;
@@ -45,6 +49,9 @@ interface Options {
   readonly out: string | undefined;
   readonly site: boolean;
   readonly systemFonts: boolean;
+  readonly strict: boolean;
+  readonly dev: boolean;
+  readonly allowHtml: boolean;
 }
 
 export function main(argv: readonly string[], io: Io): number {
@@ -58,6 +65,9 @@ export function main(argv: readonly string[], io: Io): number {
         out: { type: 'string', short: 'o' },
         site: { type: 'boolean' },
         'system-fonts': { type: 'boolean' },
+        strict: { type: 'boolean' },
+        dev: { type: 'boolean' },
+        'allow-html': { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -83,6 +93,9 @@ export function main(argv: readonly string[], io: Io): number {
     out: values.out,
     site: values.site === true,
     systemFonts: values['system-fonts'] === true,
+    strict: values.strict === true,
+    dev: values.dev === true,
+    allowHtml: values['allow-html'] === true,
   };
 
   let isDir: boolean;
@@ -110,14 +123,15 @@ function buildFile(input: string, options: Options, io: Io): number {
     : resolve(io.cwd, options.out ?? input.slice(0, input.length - extname(input).length) + '.html');
   if (outPath === inPath) return fail(io, `the output would overwrite the input: ${input}`);
 
-  const compiled = compileFile(inPath, input, io);
+  const compiled = compileFile(inPath, input, options, io);
   if (typeof compiled === 'number') return compiled;
 
   let page: string;
   try {
     const assets = loadAssets(io.assets, options.systemFonts);
     const title = pageTitle(compiled.body, basename(input).replace(/\.[^.]*$/, ''));
-    page = singleFilePage(compiled.body, assets, { title });
+    const body = options.dev ? devPanel(compiled.diagnostics, input) + compiled.body : compiled.body;
+    page = singleFilePage(body, assets, { title });
   } catch (error) {
     return fail(io, `cannot load the runtime files: ${message(error)}`);
   }
@@ -132,7 +146,7 @@ function buildFile(input: string, options: Options, io: Io): number {
       return fail(io, `cannot write ${options.out ?? relative(io.cwd, outPath)}: ${ioMessage(error)}`);
     }
   }
-  return done(io, toStdout ? 'stdout' : relative(io.cwd, outPath), compiled.diagnostics);
+  return done(io, toStdout ? 'stdout' : relative(io.cwd, outPath), compiled.diagnostics, options);
 }
 
 /** A static site (WBS 7.2.2, FR-85): one page per `.md` file, shared runtime files. */
@@ -156,12 +170,13 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
   const built: [string, string][] = [];
   for (const md of files.pages) {
     const shown = relative(io.cwd, join(inDir, ...md.split('/'))) || md;
-    const compiled = compileFile(join(inDir, ...md.split('/')), shown, io);
+    const compiled = compileFile(join(inDir, ...md.split('/')), shown, options, io);
     if (typeof compiled === 'number') return compiled;
     all.push(...compiled.diagnostics);
     const body = rewriteLinks(compiled.body, md, pages);
     const title = pageTitle(body, posixBase(md));
-    built.push([pagePath(md), sitePage(body, assetsHref(md), { title })]);
+    const shownBody = options.dev ? devPanel(compiled.diagnostics, shown) + body : body;
+    built.push([pagePath(md), sitePage(shownBody, assetsHref(md), { title })]);
   }
 
   try {
@@ -180,7 +195,7 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
     return fail(io, `cannot write to ${out}: ${ioMessage(error)}`);
   }
   const where = `${built.length} ${built.length === 1 ? 'page' : 'pages'} in ${relative(io.cwd, outDir) || '.'}`;
-  return done(io, where, all);
+  return done(io, where, all, options);
 }
 
 interface Compiled {
@@ -189,7 +204,7 @@ interface Compiled {
 }
 
 /** Reads and compiles one file, printing its diagnostics; an exit code on failure. */
-function compileFile(path: string, shown: string, io: Io): Compiled | number {
+function compileFile(path: string, shown: string, options: Options, io: Io): Compiled | number {
   let source: string;
   try {
     source = readFileSync(path, 'utf8');
@@ -199,7 +214,10 @@ function compileFile(path: string, shown: string, io: Io): Compiled | number {
   let diagnostics: readonly Diagnostic[] = [];
   let body: string;
   try {
-    const md = markdownHost({ file: basename(path), onDiagnostics: (d) => (diagnostics = d) });
+    const md = markdownHost(
+      { file: basename(path), onDiagnostics: (d) => (diagnostics = d) },
+      options.allowHtml,
+    );
     body = md.render(source.startsWith('\u{FEFF}') ? source.slice(1) : source); // a byte-order mark
   } catch (error) {
     // The core passes on errors thrown by the Markdown engine itself (A1-20).
@@ -211,9 +229,13 @@ function compileFile(path: string, shown: string, io: Io): Compiled | number {
 
 const posixBase = (md: string): string => (md.split('/').pop() ?? md).replace(/\.md$/i, '');
 
-function done(io: Io, where: string, diagnostics: readonly Diagnostic[]): number {
+function done(io: Io, where: string, diagnostics: readonly Diagnostic[], options: Options): number {
   const c = countBySeverity(diagnostics);
   io.stderr(`dialect: built ${where} (${c.error} errors, ${c.warning} warnings, ${c.info} info)\n`);
+  if (options.strict && c.error > 0) {
+    io.stderr(`dialect: --strict: failing because of ${c.error} ${c.error === 1 ? 'error' : 'errors'}\n`);
+    return 1;
+  }
   return 0;
 }
 

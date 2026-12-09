@@ -1102,3 +1102,36 @@ html:has(dialog.dl-card[open]) {
     break-after: avoid;
   }
 }
+
+/* The CLI's --dev diagnostics panel (WBS 7.2.3, FR-17): a disclosure at the top of the page.
+   Never in a production build. Severity is written as a word, not shown by colour alone. */
+.dl-dev {
+  margin: 0 0 var(--dl-space-6);
+  border: 1px solid var(--dl-stroke);
+  border-left: 4px solid var(--dl-danger);
+  border-radius: var(--dl-radius-md);
+  background: var(--dl-surface-sunk);
+  font-family: var(--dl-font-ui);
+  font-size: var(--dl-text-sm);
+  line-height: var(--dl-leading-ui);
+}
+.dl-dev > summary {
+  min-height: var(--dl-target-min);
+  padding: var(--dl-space-2) var(--dl-space-3);
+  font-weight: var(--dl-weight-strong);
+  cursor: pointer;
+}
+.dl-dev > summary:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--dl-focus-ring);
+}
+.dl-dev ol {
+  margin: 0;
+  padding: 0 var(--dl-space-3) var(--dl-space-3) var(--dl-space-8);
+}
+.dl-dev li + li {
+  margin-top: var(--dl-space-2);
+}
+.dl-dev :where(code) {
+  font-family: var(--dl-font-mono);
+}
