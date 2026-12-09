@@ -1,5 +1,6 @@
-// The public demo gallery (WBS 7.3.1, FR-88, D-114), built by the CLI: an index page and one page
-// per sample, each showing the rendered sample and then its Markdown source. The pages are
+// The public demo gallery (WBS 7.3.1, 7.3.2; FR-88; D-114, D-116), built by the CLI: an index page
+// and one page per sample, each showing the rendered sample and then its Markdown source. The
+// edge cases are a second build with --dev, into dist/gallery/edge-cases/. The pages are
 // generated into dist/gallery-src/ and built with `dialect build --site --strict` into
 // dist/gallery/, which WBS 7.3.3 deploys. Run `pnpm build` first (`pnpm gallery:site` does both).
 //
@@ -39,31 +40,103 @@ const SAMPLES = [
   ],
 ];
 
+/** The edge cases of brief §8 (WBS 7.3.2): [fixture, title, what it shows]. Built with --dev. */
+const EDGE_CASES = [
+  [
+    'orphan-page',
+    'A page with no matching node',
+    'The page is shown where it was written, collapsed, and the diagnostic suggests the nearest title.',
+  ],
+  [
+    'duplicate-pages',
+    'Duplicate titles',
+    'The first page wins; the second is shown inline, so nothing is lost, with an error naming both lines.',
+  ],
+  [
+    'animation-binding',
+    'An animation pointing at a missing diagram',
+    'A `for=` that names no diagram, a duplicate diagram id and an unknown element: each is reported with a suggestion, and the animation is shown as its readable steps.',
+  ],
+  [
+    'routing',
+    'An ambiguous route without `via`',
+    'Two equally short routes: the error lists both and the first is used, so the animation still plays.',
+  ],
+  [
+    'animation-edge-cases',
+    'An empty step, and other animation slips',
+    'An empty step pauses for one step; a missing step number, a backwards arrow and a computed value are each reported.',
+  ],
+  [
+    'diagram-edge-cases',
+    'Very long labels, and reserved syntax',
+    'Long labels are kept in full; syntax reserved for later versions is ignored with a note, and a misspelt keyword is shown as written.',
+  ],
+  ['deep-tree', 'A deep tree', 'A tree more than five levels deep, in outline and chart form.'],
+];
+
 /** A code fence longer than any run of backticks in `text`. */
 const fenceFor = (text) => '`'.repeat(Math.max(3, ...[...text.matchAll(/`+/g)].map((m) => m[0].length + 1)));
 
-rmSync(src, { recursive: true, force: true });
-mkdirSync(src, { recursive: true });
+const read = (name) => readFileSync(new URL(`${name}.md`, fixtures), 'utf8').replace(/\r\n/g, '\n');
 
-for (const [name, , what] of SAMPLES) {
-  const source = readFileSync(new URL(`${name}.md`, fixtures), 'utf8').replace(/\r\n/g, '\n');
+/** A sample's page: the sample, then its source, then a link back. */
+const page = (source, intro, back) => {
   const fence = fenceFor(source);
-  const page = `${source.trimEnd()}
+  return `${source.trimEnd()}
 
 ---
 
 ## Markdown source
 
-${what} This is the file it was built from, exactly as written: it reads as ordinary Markdown without Dialect.
+${intro} This is the file it was built from, exactly as written: it reads as ordinary Markdown without Dialect.
 
 ${fence}markdown
 ${source.trimEnd()}
 ${fence}
 
-[Back to the gallery](index.md)
+[Back to the gallery](${back})
 `;
-  writeFileSync(new URL(`${name}.md`, src), page);
+};
+
+/**
+ * The reference sample as any Markdown viewer shows it without Dialect (GitHub, an editor's
+ * preview): its tree, diagram and animation fences become plain code blocks, and its `:::page`
+ * fences plain lines of text, which is what a CommonMark renderer makes of them.
+ */
+const withoutDialect = (source) =>
+  source
+    .replace(/^(\s*`{3,})(tree|diagram|animation)\b.*$/gm, '$1text')
+    .replace(/^(:{3,})/gm, (m) => '\\' + m);
+
+const edgeSrc = new URL('../dist/gallery-edge-src/', import.meta.url);
+const plainSrc = new URL('../dist/gallery-plain-src/', import.meta.url);
+for (const dir of [src, edgeSrc, plainSrc]) {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
 }
+
+for (const [name, , what] of SAMPLES)
+  writeFileSync(new URL(`${name}.md`, src), page(read(name), what, 'index.md'));
+
+const DEV = 'This page is built with `--dev`, so the panel at its top lists everything Dialect found.';
+for (const [name, , what] of EDGE_CASES)
+  writeFileSync(new URL(`${name}.md`, edgeSrc), page(read(name), `${what} ${DEV}`, '../index.html'));
+
+const reference = read('aqa-7517');
+writeFileSync(
+  new URL('without-dialect.md', plainSrc),
+  `${withoutDialect(reference).trimEnd()}
+
+---
+
+## Without Dialect
+
+This is the reference sample as a Markdown viewer without Dialect shows it, for example on GitHub: the tree, diagram and animation are code blocks you can still read, the page is ordinary text, and every title, table cell and step is there. (Only the tables differ from a plain viewer: Dialect adds header markup for screen readers.) [The same file with Dialect](../aqa-7517.html).
+
+[Back to the gallery](../index.html)
+`,
+);
 
 writeFileSync(
   new URL('index.md', src),
@@ -74,18 +147,33 @@ Dialect turns notes written in plain Markdown into collapsible trees, pop-out pa
 ${SAMPLES.map(([name, title, what]) => `- [${title}](${name}.md): ${what}`).join('\n')}
 
 Everything works offline and under a strict Content Security Policy, by keyboard, with reduced motion, and in print. Without JavaScript, every page still reads as a document.
+
+## Edge cases
+
+Mistakes in a document never break the page: each broken part falls back to readable text, and the build says what went wrong and how to fix it. These pages are built with \`--dev\`, which shows those messages in a panel at the top.
+
+${EDGE_CASES.map(([name, title]) => `- [${title}](edge-cases/${name}.html)`).join('\n')}
+- [The reference sample without Dialect](edge-cases/without-dialect.html): how the file reads in any Markdown viewer.
 `,
 );
 
-// Quiet when it works (only the summary line); everything when it does not (--strict fails on errors).
-try {
-  execFileSync(
-    process.execPath,
-    ['packages/cli/bin/dialect.js', 'build', 'dist/gallery-src', '--site', '-o', 'dist/gallery', '--strict'],
-    { stdio: ['ignore', 'ignore', 'pipe'], encoding: 'utf8' },
-  );
-} catch (error) {
-  process.stderr.write(String(error.stderr ?? error));
-  process.exit(1);
-}
-console.log('gallery: demo/fixtures (5 samples) -> dist/gallery/ via dialect build --site');
+/** Runs the CLI; quiet when it works, everything when it does not. */
+const dialect = (...args) => {
+  try {
+    execFileSync(process.execPath, ['packages/cli/bin/dialect.js', 'build', ...args], {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      encoding: 'utf8',
+    });
+  } catch (error) {
+    process.stderr.write(String(error.stderr ?? error));
+    process.exit(1);
+  }
+};
+rmSync(new URL('../dist/gallery/', import.meta.url), { recursive: true, force: true });
+dialect('dist/gallery-src', '--site', '-o', 'dist/gallery', '--strict');
+dialect('dist/gallery-edge-src', '--site', '-o', 'dist/gallery/edge-cases', '--dev');
+// Not --dev: a panel saying "no problems" would be noise on a page about reading without Dialect.
+dialect('dist/gallery-plain-src', '--site', '-o', 'dist/gallery/edge-cases', '--strict');
+console.log(
+  `gallery: ${SAMPLES.length} samples and ${EDGE_CASES.length + 1} edge cases -> dist/gallery/ via dialect build --site`,
+);
