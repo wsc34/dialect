@@ -2,7 +2,8 @@
  * The CLI's Markdown host (WBS 7.2.1, D-110): markdown-it with the Dialect plugin, plus the GFM
  * parts markdown-it leaves out by default (FR-01):
  *
- * - autolinks: `linkify` (linkify-it ships with markdown-it, so no new dependency);
+ * - autolinks: `linkify` (linkify-it ships with markdown-it, so no new dependency), with
+ *   GFM's `www.` links and without its bare domains (A6-04);
  * - task lists: a small core rule below, instead of a plugin dependency.
  *
  * Raw HTML stays escaped (`html: false`, D-016) unless `allowHtml` is set (`--allow-html`,
@@ -22,13 +23,49 @@ export function markdownHost(options: DialectOptions = {}, allowHtml = false): M
   const md = new MarkdownIt({ html: allowHtml, linkify: true });
   // Before text_join, so an escaped `\[x]` (a separate token until then) is not a box.
   md.core.ruler.before('text_join', 'dialect_task_lists', taskLists);
+  // GFM's extended autolinks include `www.example.com` but not a bare `example.com` (A6-04):
+  // linkify-it finds both only in fuzzy mode, so the bare ones are put back as text.
+  md.linkify.set({ fuzzyLink: true });
+  md.core.ruler.after('linkify', 'dialect_www_only', wwwOnly);
   if (allowHtml) {
     // The plugin renders the prose through md.render as it is when the plugin is applied, so
     // wrapping it first puts the sanitiser between the engine and the core.
     const render = md.render.bind(md);
-    md.render = (src, env) => sanitize(render(src, env));
+    md.render = (src, env) => sanitizeEach(render(src, env));
   }
   return md.use(dialect, options);
+}
+
+/**
+ * The core renders all the prose in one pass, with a placeholder paragraph where each Dialect
+ * block goes (ADR 005). Sanitising each stretch between placeholders on its own closes any tag
+ * the author left open there, so author HTML cannot wrap a tree, card or diagram (A6-03): an
+ * unclosed `<a>` or `<details>` ends before the next block instead of swallowing it.
+ */
+const PLACEHOLDER = /(<p(?:\s[^>]*)?>\s*dlblockmarker(?:q*)\d+\s*<\/p>\n?)/i;
+const sanitizeEach = (html: string): string =>
+  html
+    .split(new RegExp(PLACEHOLDER.source, 'gi'))
+    .map((part, i) => (i % 2 === 1 ? part : sanitize(part)))
+    .join('');
+
+/** Undoes a fuzzy autolink with no scheme and no `www.`: GFM leaves `example.com` as text. */
+function wwwOnly(state: State): void {
+  for (const block of state.tokens) {
+    const children = block.children;
+    if (!children) continue;
+    for (let i = children.length - 1; i >= 0; i--) {
+      const open = children[i] as Token;
+      if (open.type !== 'link_open' || open.markup !== 'linkify') continue;
+      const text = children[i + 1];
+      const close = children[i + 2];
+      if (!text || close?.type !== 'link_close') continue;
+      const shown = text.content;
+      if (/^[a-z][a-z0-9+.-]*:/i.test(shown) || /^www\./i.test(shown) || shown.includes('@')) continue;
+      children.splice(i + 2, 1);
+      children.splice(i, 1);
+    }
+  }
 }
 
 const BOX = /^\[([ xX])\] /;

@@ -40,10 +40,19 @@ export interface DialectEnv {
 
 const APPLIED = Symbol.for('@dialect-md/markdown-it');
 
+/** Spellings a safe `validateLink` refuses (ADR 005; A6-08: not only the lowercase one). */
+const UNSAFE_LINKS = [
+  'javascript:alert(1)',
+  'JAVASCRIPT:alert(1)',
+  'JavaScript:alert(1)',
+  'vbscript:msgbox(1)',
+  'data:text/html,<script>alert(1)</script>',
+];
+
 export default function dialect(md: MarkdownIt, options: DialectOptions = {}): void {
   const host = md as MarkdownIt & { [APPLIED]?: true };
   if (host[APPLIED]) return; // `use` twice: one wrapper is enough
-  if (md.validateLink('javascript:alert(1)')) {
+  if (UNSAFE_LINKS.some((url) => md.validateLink(url))) {
     throw new TypeError(
       '@dialect-md/markdown-it: md.validateLink accepts javascript: URLs; Dialect needs one that refuses them (ADR 005)',
     );

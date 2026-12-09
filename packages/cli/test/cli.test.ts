@@ -5,7 +5,7 @@
  * check of a real build from `file://` is e2e/cli-single-file.spec.ts.
  */
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -181,6 +181,15 @@ describe('the Markdown host (FR-01, D-110)', () => {
   });
   it('makes no checkbox from an escaped or later bracket', () => {
     expect(render('- \\[x] escaped\n- text [x] later\n')).not.toContain('<input');
+  });
+  it('links www. addresses as GFM does, but not bare domains or file names (A6-04)', () => {
+    expect(render('See www.example.com now.')).toContain(
+      '<a href="http://www.example.com">www.example.com</a>',
+    );
+    expect(render('Visit WWW.Example.org/path?x=1.')).toContain('>WWW.Example.org/path?x=1</a>');
+    expect(render('Mail me@example.com.')).toContain('<a href="mailto:me@example.com">');
+    for (const plain of ['See example.com now.', 'File notes.md and a.b.', 'Version 1.2.3.'])
+      expect(render(plain)).not.toContain('<a ');
   });
 });
 
@@ -362,5 +371,77 @@ describe('dialect build <folder> --site (FR-85)', () => {
     const r = run('build', root, '--site', '-o', root);
     expect(r.code).toBe(2);
     expect(r.stderr).toMatch(/the output folder would be the input folder/);
+  });
+});
+
+describe('site mode stays inside its input (M6 audit A6-01, A6-02, A6-05)', () => {
+  const make = (): { root: string; outside: string; out: string } => {
+    const base = mkdtempSync(join(dir, 'links-'));
+    const root = join(base, 'in');
+    const outside = join(base, 'private');
+    mkdirSync(root);
+    mkdirSync(outside);
+    writeFileSync(join(root, 'index.md'), '# Home\n');
+    writeFileSync(join(outside, 'secret.md'), '# Secret\n');
+    writeFileSync(join(outside, 'secret.png'), Buffer.from([137, 80, 78, 71]));
+    return { root, outside, out: join(base, 'out') };
+  };
+  const exists = (p: string): boolean => {
+    try {
+      readFileSync(p);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  /** A file symlink needs a privilege on Windows; a junction does not. */
+  const fileLink = (target: string, path: string): boolean => {
+    try {
+      symlinkSync(target, path, 'file');
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  it('does not follow a linked folder (a junction on Windows) out of the input', () => {
+    const { root, outside, out } = make();
+    symlinkSync(outside, join(root, 'linkdir'), 'junction');
+    expect(run('build', root, '--site', '-o', out).code).toBe(0);
+    expect(exists(join(out, 'index.html'))).toBe(true);
+    expect(exists(join(out, 'linkdir', 'secret.html'))).toBe(false);
+    expect(exists(join(out, 'linkdir', 'secret.png'))).toBe(false);
+  });
+
+  it('does not build or copy a linked file', () => {
+    const { root, outside, out } = make();
+    const md = fileLink(join(outside, 'secret.md'), join(root, 'secret.md'));
+    const png = fileLink(join(outside, 'secret.png'), join(root, 'secret.png'));
+    if (!md || !png) return; // no symlink privilege here: CI on Linux runs it
+    expect(run('build', root, '--site', '-o', out).code).toBe(0);
+    expect(exists(join(out, 'secret.html'))).toBe(false);
+    expect(exists(join(out, 'secret.png'))).toBe(false);
+  });
+
+  it('refuses an output that is the input under another spelling', () => {
+    write('case.md', '# Case\n');
+    const before = read('case.md');
+    const caseless = exists(join(dir, 'CASE.MD'));
+    const r = run('build', 'case.md', '-o', 'CASE.MD');
+    if (caseless) {
+      expect(r.code).toBe(2);
+      expect(r.stderr).toBe('dialect: error: the output would overwrite the input: case.md\n');
+    }
+    expect(read('case.md')).toBe(before);
+  });
+
+  it('names files in the --dev panel the same on every machine', () => {
+    const { root, out } = make();
+    mkdirSync(join(root, 'sub'));
+    writeFileSync(join(root, 'sub', 'p.md'), ':::page Orphan\nText.\n:::\n');
+    run('build', root, '--site', '-o', out, '--dev');
+    expect(readFileSync(join(out, 'sub', 'p.html'), 'utf8')).toMatch(/<li><code>sub\/p\.md:1:9<\/code>/);
+    run('build', join(root, 'sub', 'p.md'), '-o', join(out, 'single.html'), '--dev');
+    expect(readFileSync(join(out, 'single.html'), 'utf8')).toMatch(/<li><code>p\.md:1:9<\/code>/);
   });
 });

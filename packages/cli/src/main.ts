@@ -173,7 +173,8 @@ function buildFile(input: string, options: Options, io: Io): number {
   const inPath = resolve(io.cwd, input);
   const toStdout = options.out === '-';
   const outPath = toStdout ? '-' : resolve(io.cwd, outFile(input, options));
-  if (outPath === inPath) return fail(io, `the output would overwrite the input: ${input}`);
+  if (outPath === inPath || sameFile(outPath, inPath))
+    return fail(io, `the output would overwrite the input: ${input}`);
 
   const compiled = compileFile(inPath, input, options, io);
   if (typeof compiled === 'number') return compiled;
@@ -182,7 +183,9 @@ function buildFile(input: string, options: Options, io: Io): number {
   try {
     const assets = loadAssets(io.assets, options.systemFonts);
     const title = pageTitle(compiled.body, basename(input).replace(/\.[^.]*$/, ''));
-    const body = options.dev ? devPanel(compiled.diagnostics, input) + compiled.body : compiled.body;
+    const body = options.dev
+      ? devPanel(compiled.diagnostics, basename(inPath)) + compiled.body
+      : compiled.body;
     page = singleFilePage(body, assets, { title });
   } catch (error) {
     return fail(io, `cannot load the runtime files: ${message(error)}`);
@@ -205,7 +208,8 @@ function buildFile(input: string, options: Options, io: Io): number {
 function buildSite(input: string, out: string, options: Options, io: Io): number {
   const inDir = resolve(io.cwd, input);
   const outDir = resolve(io.cwd, out);
-  if (outDir === inDir) return fail(io, `the output folder would be the input folder: ${input}`);
+  if (outDir === inDir || sameFile(outDir, inDir))
+    return fail(io, `the output folder would be the input folder: ${input}`);
 
   let files;
   try {
@@ -227,7 +231,7 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
     all.push(...compiled.diagnostics);
     const body = rewriteLinks(compiled.body, md, pages);
     const title = pageTitle(body, posixBase(md));
-    const shownBody = options.dev ? devPanel(compiled.diagnostics, shown) + body : body;
+    const shownBody = options.dev ? devPanel(compiled.diagnostics, md) + body : body;
     built.push([pagePath(md), sitePage(shownBody, assetsHref(md), { title })]);
   }
 
@@ -314,4 +318,15 @@ function ioMessage(error: unknown): string {
   if (code === 'EISDIR') return 'it is a directory';
   if (code === 'EACCES' || code === 'EPERM') return 'permission denied';
   return message(error);
+}
+
+/**
+ * `a` and `b` are one file or folder, however spelt (A6-02): on Windows and macOS `ERR.MD` is
+ * `err.md`, and a link or a short name can reach it too. A path that does not exist is no clash.
+ */
+function sameFile(a: string, b: string): boolean {
+  if (a === '-' || !existsSync(a) || !existsSync(b)) return false;
+  const x = statSync(a, { bigint: true });
+  const y = statSync(b, { bigint: true });
+  return x.dev === y.dev && x.ino === y.ino;
 }

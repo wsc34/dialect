@@ -9,3 +9,6 @@ test-results/
 blob-report/
 .fonts-venv/
 e2e/.out/
+
+# Editor settings (Obsidian opened on the fixtures, FR-04 check)
+.obsidian/

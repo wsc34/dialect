@@ -225,3 +225,32 @@ describe('--allow-html (FR-07, D-112)', () => {
     expect(allowed).not.toContain('alert(1)</script>');
   });
 });
+
+describe('--allow-html cannot wrap Dialect output (M6 audit A6-03)', () => {
+  const TREE = '```tree\n- Topic\n```\n';
+  const PAGE = ':::page Topic\nInside the card.\n:::\n';
+  const DIAGRAM = '```diagram\nbox A\nbox B\nwire A -> B\n```\n';
+  /** Every tag named `tag` opened before `at` in `html` is closed before it. */
+  const closedBefore = (html: string, tag: string, at: string): boolean => {
+    const head = html.slice(0, html.indexOf(at));
+    const open = head.match(new RegExp(`<${tag}[\\s>]`, 'gi'))?.length ?? 0;
+    const close = head.match(new RegExp(`</${tag}>`, 'gi'))?.length ?? 0;
+    return html.includes(at) && open === close;
+  };
+
+  it.each([
+    ['a', '<a href="https://example.com/phish">'],
+    ['details', '<details><summary>More</summary>'],
+    ['table', '<table><tr><td>'],
+  ])('an unclosed <%s> ends before the next block', (tag, opener) => {
+    const html = markdownHost({}, true).render(`${opener}\n\n${TREE}\n${PAGE}\n${DIAGRAM}`);
+    expect(closedBefore(html, tag, '<dl-tree')).toBe(true);
+    expect(closedBefore(html, tag, '<dl-diagram')).toBe(true);
+    expect(html).toContain('Inside the card.');
+  });
+
+  it('a stray closing tag after a block does not close Dialect markup', () => {
+    const html = markdownHost({}, true).render(`${TREE}\n</dl-tree></div></section>\n\nAfter.\n`);
+    expect(html.match(/<\/dl-tree>/g)?.length).toBe(1);
+  });
+});

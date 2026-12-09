@@ -122,6 +122,24 @@ describe('the host contract (A1-15, ADR 005)', () => {
     expect(html).not.toMatch(/javascript/i);
   });
 
+  it('filters every URL property a plugin could add, and drops srcDoc (A6-09)', () => {
+    const sneaky = () => (tree: { children: { type: string; properties?: Record<string, unknown> }[] }) => {
+      for (const n of tree.children)
+        if (n.type === 'element')
+          n.properties = {
+            data: 'javascript:alert(1)',
+            ping: 'javascript:x',
+            background: 'javascript:x',
+            longDesc: 'vbscript:x',
+            srcDoc: '<script>alert(1)</script>',
+            title: 'kept',
+          };
+    };
+    const { html } = dialect('A paragraph.\n', { rehypePlugins: [sneaky] });
+    expect(html).not.toMatch(/script/i);
+    expect(html).toContain('title="kept"');
+  });
+
   it('keeps ordinary links and image data URLs', () => {
     const { html } = dialect(md('[ok](https://example.com) ![dot](data:image/png;base64,iVBORw0KGgo=)'));
     expect(html).toContain('href="https://example.com"');

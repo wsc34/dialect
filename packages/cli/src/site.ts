@@ -3,8 +3,8 @@
  * the same relative path, the runtime files are written once to `_dialect/`, images are copied
  * across, and relative links between the Markdown files are rewritten to the pages.
  */
-import { cpSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, isAbsolute, join, posix, relative, sep } from 'node:path';
+import { cpSync, lstatSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, join, posix, relative, resolve } from 'node:path';
 
 /** The folder in the output that holds the shared runtime files. */
 export const ASSETS_DIR = '_dialect';
@@ -21,23 +21,40 @@ export interface SiteFiles {
 
 /**
  * The files to build under `inDir`, sorted. Hidden files and folders, `node_modules` and the
- * output folder (if it is inside the input) are left out.
+ * output folder (if it is inside the input) are left out. So are symbolic links and Windows
+ * junctions, and anything whose real path is outside the input (A6-01): a link would build or
+ * copy, and so publish, a file the author never put in the folder.
  */
 export function findFiles(inDir: string, outDir: string): SiteFiles {
-  const skipOut = relative(inDir, outDir);
-  const inside = skipOut !== '' && !skipOut.startsWith('..') && !isAbsolute(skipOut);
+  const root = realpathSync(inDir);
+  const out = resolve(outDir);
   const pages: string[] = [];
   const images: string[] = [];
-  for (const entry of readdirSync(inDir, { recursive: true, encoding: 'utf8' }).sort()) {
-    const parts = entry.split(sep);
-    if (parts.some((p) => p.startsWith('.') || p === 'node_modules')) continue;
-    if (inside && (entry === skipOut || entry.startsWith(skipOut + sep))) continue;
-    const path = parts.join('/');
-    if (/\.md$/i.test(path) && statSync(join(inDir, entry)).isFile()) pages.push(path);
-    else if (IMAGE.test(path) && statSync(join(inDir, entry)).isFile()) images.push(path);
-  }
-  return { pages, images };
+  const walk = (dir: string, parts: readonly string[]): void => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || entry.name === 'node_modules') continue;
+      const full = join(dir, entry.name);
+      if (entry.isSymbolicLink() || lstatSync(full).isSymbolicLink()) continue;
+      if (!within(root, realpathSync(full))) continue;
+      const rel = [...parts, entry.name];
+      if (entry.isDirectory()) {
+        if (resolve(full) !== out) walk(full, rel);
+      } else if (entry.isFile()) {
+        const path = rel.join('/');
+        if (/\.md$/i.test(path)) pages.push(path);
+        else if (IMAGE.test(path)) images.push(path);
+      }
+    }
+  };
+  walk(inDir, []);
+  return { pages: pages.sort(), images: images.sort() };
 }
+
+/** `path` is `root` or inside it. */
+const within = (root: string, path: string): boolean => {
+  const rel = relative(root, path);
+  return rel === '' || (!rel.startsWith('..') && !isAbsolute(rel));
+};
 
 /** `notes/a.md` -> `notes/a.html`. */
 export const pagePath = (md: string): string => md.replace(/\.md$/i, '.html');

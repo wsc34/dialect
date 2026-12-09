@@ -54,8 +54,31 @@ export function remarkHost(
   return { renderBlocks: (markdown) => String(processor.processSync(markdown)) };
 }
 
-/** Properties that hold a URL in the HTML remark makes (hast property names). */
-const URL_PROPERTIES = ['href', 'src', 'cite', 'action', 'formAction', 'poster', 'srcSet', 'xLinkHref'];
+/**
+ * Properties that hold a URL (hast property names): those remark makes, and those an author's
+ * rehype plugin could add (A6-09).
+ */
+const URL_PROPERTIES = [
+  'href',
+  'src',
+  'cite',
+  'action',
+  'formAction',
+  'poster',
+  'srcSet',
+  'xLinkHref',
+  'data',
+  'ping',
+  'background',
+  'longDesc',
+  'codeBase',
+  'manifest',
+  'profile',
+  'itemId',
+];
+
+/** Properties dropped whatever they hold: a whole document, scripts included (A6-09). */
+const DROPPED_PROPERTIES = ['srcDoc'];
 
 /** As markdown-it's `validateLink` (A1-15). */
 const BAD_PROTOCOL = /^(?:vbscript|javascript|file|data):/;
@@ -87,6 +110,7 @@ function safeUrls() {
           const urls = Array.isArray(value) ? value.map(String) : value === undefined ? [] : [String(value)];
           if (urls.some((u) => !safeUrl(u))) Reflect.deleteProperty(node.properties, name);
         }
+        for (const name of DROPPED_PROPERTIES) Reflect.deleteProperty(node.properties, name);
       }
       if (node.children) stack.push(...node.children);
     }

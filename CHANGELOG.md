@@ -5,6 +5,10 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- Site mode no longer follows symbolic links or junctions out of the input folder (M6 audit A6-01), and `-o` cannot overwrite the input under another spelling of its name (A6-02).
+- With `--allow-html`, author HTML left open no longer wraps a tree, card or diagram (A6-03).
+- The CLI links `www.` addresses as GFM does (A6-04); the `--dev` panel names files the same on every machine (A6-05).
+- The adapters' URL checks are stricter (A6-08, A6-09), and the Pages workflow deploys only after CI passes (A6-10).
 - Two values swapped between neighbouring boxes no longer hide each other on the wire: each token keeps to its own side (DR5-01).
 - Animation steps no longer lose a frame per phase: each phase starts at the exact end of the one before, so short paces keep time (M5 audit A5-02).
 - An animation in a page bound to a diagram outside it (or the reverse) added another set of controls each time the card opened; it now gives the warning DL0513 and shows its step list (M5 audit A5-01).

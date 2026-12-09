@@ -225,4 +225,14 @@ describe('URLs in prose (A1-15, ADR 005 host contract)', () => {
     permissive.validateLink = () => true;
     expect(() => permissive.use(dialect)).toThrow(/validateLink accepts javascript: URLs/);
   });
+
+  it('refuses a validateLink that blocks only lowercase javascript: (A6-08)', () => {
+    const lowercaseOnly = new MarkdownIt();
+    lowercaseOnly.validateLink = (url) => !url.startsWith('javascript:');
+    expect(() => lowercaseOnly.use(dialect)).toThrow(/validateLink/);
+    const noVbscript = new MarkdownIt();
+    const own = noVbscript.validateLink.bind(noVbscript);
+    noVbscript.validateLink = (url) => url.startsWith('vbscript:') || own(url);
+    expect(() => noVbscript.use(dialect)).toThrow(/validateLink/);
+  });
 });
