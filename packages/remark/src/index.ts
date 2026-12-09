@@ -23,6 +23,7 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified, type PluggableList } from 'unified';
 
+/** Options for `dialect`: those of `compile`, and the remark and rehype plugins for the prose. */
 export interface DialectRemarkOptions extends CompileOptions {
   /** remark plugins for the prose, run after remark-gfm. */
   readonly remarkPlugins?: PluggableList;

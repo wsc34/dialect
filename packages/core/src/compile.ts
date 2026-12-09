@@ -42,6 +42,7 @@ export interface MarkdownHost {
   renderBlocks(markdown: string): string;
 }
 
+/** Options for `compile`. */
 export interface CompileOptions {
   /** File name for diagnostics. */
   readonly file?: string;
@@ -57,6 +58,7 @@ export interface CompileOptions {
   readonly diagramStyle?: DiagramStyle;
 }
 
+/** The compiled document: its HTML body and every diagnostic, sorted. */
 export interface CompileResult {
   readonly html: string;
   readonly diagnostics: readonly Diagnostic[];

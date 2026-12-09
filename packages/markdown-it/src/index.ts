@@ -23,6 +23,7 @@ import type MarkdownItClass from 'markdown-it';
 /** A markdown-it instance. */
 type MarkdownIt = InstanceType<typeof MarkdownItClass>;
 
+/** Options for the plugin: those of `compile`, and a diagnostics callback. */
 export interface DialectOptions extends CompileOptions {
   /** Called after each render with its diagnostics, for example to print them. */
   readonly onDiagnostics?: (diagnostics: readonly Diagnostic[], result: CompileResult) => void;
@@ -49,6 +50,11 @@ const UNSAFE_LINKS = [
   'data:text/html,<script>alert(1)</script>',
 ];
 
+/**
+ * The markdown-it plugin: `md.use(dialect, options)`. After it, `md.render` compiles Dialect
+ * blocks and renders the prose with this same `md`, so its options and plugins apply. Throws if
+ * `md.validateLink` accepts `javascript:` URLs.
+ */
 export default function dialect(md: MarkdownIt, options: DialectOptions = {}): void {
   const host = md as MarkdownIt & { [APPLIED]?: true };
   if (host[APPLIED]) return; // `use` twice: one wrapper is enough

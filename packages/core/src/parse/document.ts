@@ -18,11 +18,16 @@ import { parseAnimation } from './animation.js';
 import { parseDiagram } from './diagram.js';
 import { parseTree } from './tree.js';
 
+/** Options for `parse`. */
 export interface ParseOptions {
   /** File name, carried into the document for diagnostics. */
   readonly file?: string;
 }
 
+/**
+ * Parses a document into its blocks, with diagnostics. Does not link or render: see `link` and
+ * `compile`. Never throws because of the document.
+ */
 export function parse(source: string, options: ParseOptions = {}): DialectDocument {
   const scanned = scan(source);
   const fm = readFrontMatter(scanned.frontMatter);

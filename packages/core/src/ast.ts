@@ -27,16 +27,25 @@ export interface SourcePos {
   readonly offset: number;
 }
 
+/** A range in the source file, from `start` up to (not including) `end`. */
 export interface SourceSpan {
   readonly start: SourcePos;
   readonly end: SourcePos;
 }
 
+/**
+ * How serious a diagnostic is. `error`: something could not be shown as written; `warning`: shown,
+ * but probably not as meant; `info`: worth knowing. Only errors fail a `--strict` build.
+ */
 export type Severity = 'error' | 'warning' | 'info';
 
 /** Codes are catalogued in docs/spec/diagnostics.md. */
 export type DiagnosticCode = `DL${number}`;
 
+/**
+ * A problem found in a document: where, how serious, a stable code from the catalogue
+ * (`docs/spec/diagnostics.md`), a message and, where one can be found, a suggestion.
+ */
 export interface Diagnostic {
   readonly code: DiagnosticCode;
   readonly severity: Severity;
@@ -97,12 +106,18 @@ export interface ValueKinds {
   label: LabelValue;
 }
 
+/**
+ * A value an element holds. In v1 always a label (text); the union leaves room for computed values.
+ */
 export type Value = ValueKinds[keyof ValueKinds];
 
 // ---------------------------------------------------------------------------
 // Document and blocks
 // ---------------------------------------------------------------------------
 
+/**
+ * A parsed document: its front matter, its blocks in source order, and the parser's diagnostics.
+ */
 export interface DialectDocument {
   readonly file?: string;
   readonly frontMatter: FrontMatter;
@@ -110,6 +125,7 @@ export interface DialectDocument {
   readonly diagnostics: readonly Diagnostic[];
 }
 
+/** The front matter keys Dialect reads. Every other key is ignored. */
 export interface FrontMatter {
   /** Only `light` and `dark` are acted on (D-034); other values are reserved (DL0105). */
   readonly theme?: 'light' | 'dark';
@@ -120,6 +136,7 @@ export interface FrontMatter {
 /** The drawing styles for diagrams and tree charts (D-120). `classic` is the default. */
 export type DiagramStyle = 'classic' | 'blueprint';
 
+/** One block of a document, told apart by its `type`. */
 export type Block =
   MarkdownBlock | TreeBlock | PageBlock | DiagramBlock | AnimationBlock | SourceFallbackBlock;
 
@@ -145,6 +162,7 @@ export interface SourceFallbackBlock {
 /** `chart` (default): one focused node with its parent and children (FR-25, D-069); `outline`: the collapsible list (FR-22–FR-24). */
 export type TreeLayout = 'chart' | 'outline';
 
+/** A ` ```tree ` block: its root node, and how it is drawn. */
 export interface TreeBlock {
   readonly type: 'tree';
   readonly id: NodeId;
@@ -155,6 +173,7 @@ export interface TreeBlock {
   readonly span: SourceSpan;
 }
 
+/** A node of a tree: its title, depth (0 for the root) and children. */
 export interface TreeNode {
   readonly id: NodeId;
   readonly title: Title;
@@ -166,6 +185,7 @@ export interface TreeNode {
 
 // --- Page ------------------------------------------------------------------
 
+/** A `:::page` container: its title and its own blocks, which may include more pages. */
 export interface PageBlock {
   readonly type: 'page';
   readonly id: NodeId;
@@ -179,8 +199,10 @@ export interface PageBlock {
 
 // --- Diagram ---------------------------------------------------------------
 
+/** How a diagram is laid out: `bus` (the default) or `flow`. */
 export type LayoutName = 'bus' | 'flow';
 
+/** A ` ```diagram ` block: its elements, wires and buses, and its attributes. */
 export interface DiagramBlock {
   readonly type: 'diagram';
   readonly id: NodeId;
@@ -197,6 +219,7 @@ export interface DiagramBlock {
   readonly span: SourceSpan;
 }
 
+/** An element, declared by a `box` line or as one of its children, and the box it is inside. */
 export interface ElementDecl {
   readonly name: Name;
   /** Name key of the containing box, if any. */
@@ -206,6 +229,7 @@ export interface ElementDecl {
 /** `<-` is normalised to `->` with the endpoints swapped. */
 export type Direction = '->' | '<->';
 
+/** A `wire` between two elements, or one link of a bus. */
 export interface Connection {
   readonly from: Name;
   readonly to: Name;
@@ -213,6 +237,7 @@ export interface Connection {
   readonly span: SourceSpan;
 }
 
+/** A `bus` line: a labelled rail and the connections that drop onto it. */
 export interface Bus {
   readonly label: Name;
   readonly links: readonly Connection[];
@@ -220,6 +245,7 @@ export interface Bus {
 
 // --- Animation -------------------------------------------------------------
 
+/** An ` ```animation ` block: the diagram it is `for`, its start values and its steps. */
 export interface AnimationBlock {
   readonly type: 'animation';
   readonly id: NodeId;
@@ -235,12 +261,14 @@ export interface AnimationBlock {
   readonly span: SourceSpan;
 }
 
+/** `Name = value`, in a `start:` line or a `set` action. */
 export interface Assignment {
   readonly target: Name;
   readonly value: Value;
   readonly span: SourceSpan;
 }
 
+/** A numbered step: its items, which all happen together. */
 export interface Step {
   /** The number as written; steps run in written order (DL0505, DL0506). */
   readonly number: number;
@@ -248,6 +276,7 @@ export interface Step {
   readonly span: SourceSpan;
 }
 
+/** Something that happens in a step: a transfer, a signal, or an action. */
 export type StepItem = Transfer | Signal | SetAction | ClearAction | HighlightAction | CaptionAction;
 
 interface Movement {
@@ -270,24 +299,28 @@ export interface Signal extends Movement {
   readonly kind: 'signal';
 }
 
+/** `set X = v`: X holds `v` at the end of the step. */
 export interface SetAction {
   readonly kind: 'set';
   readonly assignment: Assignment;
   readonly span: SourceSpan;
 }
 
+/** `clear X`: X is empty at the end of the step. */
 export interface ClearAction {
   readonly kind: 'clear';
   readonly target: Name;
   readonly span: SourceSpan;
 }
 
+/** `highlight X`: X is highlighted for the whole step. */
 export interface HighlightAction {
   readonly kind: 'highlight';
   readonly target: Name;
   readonly span: SourceSpan;
 }
 
+/** `caption "…"`: the step's caption, shown and announced as it begins. */
 export interface CaptionAction {
   readonly kind: 'caption';
   readonly text: string;
@@ -298,6 +331,10 @@ export interface CaptionAction {
 // Link pass
 // ---------------------------------------------------------------------------
 
+/**
+ * What the link pass found: which pages are cards and which nodes open them, which diagram
+ * each animation plays on, and each bound animation's precomputed timeline.
+ */
 export interface LinkResult {
   /** Every titled page, in document order. */
   readonly pages: readonly PageLink[];
@@ -310,6 +347,7 @@ export interface LinkResult {
   readonly diagnostics: readonly Diagnostic[];
 }
 
+/** A titled page and how it is shown. */
 export interface PageLink {
   readonly pageId: NodeId;
   readonly slug: string;
@@ -326,11 +364,13 @@ export interface PageLink {
 // Layout and timeline (build-time output, read by the runtime)
 // ---------------------------------------------------------------------------
 
+/** A point in layout units. */
 export interface Point {
   readonly x: number;
   readonly y: number;
 }
 
+/** Where everything of a diagram is drawn, computed at build time. */
 export interface DiagramLayout {
   readonly diagramId: NodeId;
   readonly width: number;
@@ -345,6 +385,7 @@ export interface DiagramLayout {
   readonly junctions: readonly Point[];
 }
 
+/** Where a bus's label is drawn. */
 export interface BusLabel {
   /** The bus's name key. */
   readonly bus: string;
@@ -362,6 +403,7 @@ export interface BusLabel {
   readonly height: number;
 }
 
+/** Where an element is drawn, and its label as fitted. */
 export interface ElementBox {
   /** The full text: the accessible name, and a tooltip when cut short. */
   readonly label: string;
@@ -377,6 +419,7 @@ export interface ElementBox {
   readonly badge: Point;
 }
 
+/** A drawn piece of a diagram, as a polyline: a wire, a bus rail, or a tap onto a rail. */
 export interface Segment {
   readonly id: string;
   readonly kind: 'wire' | 'bus-rail' | 'bus-tap';
@@ -393,6 +436,10 @@ export interface Segment {
 /** Resolved display text per element name key. Absent key = empty element. */
 export type StateSnapshot = Readonly<Record<string, string>>;
 
+/**
+ * An animation worked out in full at build time (ADR 004): its start state and, for each step,
+ * the caption, the tokens and their routes, the highlights and the state after it.
+ */
 export interface Timeline {
   readonly animationId: NodeId;
   readonly diagramId: NodeId;
@@ -405,6 +452,7 @@ export interface Timeline {
   readonly playable: boolean;
 }
 
+/** One step of a timeline. */
 export interface TimelineStep {
   /** Explicit or generated (D-030); also announced in the live region. */
   readonly caption: string;
@@ -443,6 +491,7 @@ export interface TimelineData {
   }[];
 }
 
+/** A labelled pill that travels a route in a step. */
 export interface Token {
   readonly kind: 'transfer' | 'signal';
   readonly label: string;

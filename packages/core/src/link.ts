@@ -28,6 +28,10 @@ import { TimelineBuilder } from './animation/timeline.js';
 
 const MAX_SLUG_LENGTH = 64;
 
+/**
+ * The link pass (FR-11): matches pages to tree nodes by title, binds animations to diagrams by
+ * id, routes and times every animation, and reports what does not match.
+ */
 export function link(doc: DialectDocument): LinkResult {
   const budget = new SuggestionBudget();
   const diagnostics: Diagnostic[] = [];

@@ -68,7 +68,7 @@ Test locations:
 | FR-71 | S | 6.1.3 | `packages/core/test/animation/timeline.test.ts` (timeline serialised as `data-timeline`, under 2 KB for the reference sample, escaped, element keys kept as own data, deterministic) ✓, `packages/core/test/runtime/bundle.test.ts` (no routing code in the runtime) ✓ |
 | FR-72 | M | 1.2.4, 2.2.5, 6.1.1 | `packages/core/test/types/value-extensibility.test-d.ts` ✓, `packages/core/test/parse/animation.test.ts` (`{ … }` parses as a reserved label, DL0510) ✓; the state machine reads values only through `displayText` (`packages/core/src/animation/state.ts`) ✓ |
 | FR-73 | M | 6.2.1 | `e2e/visual/gallery.spec.ts` ("animation mid-step": token pills and the highlight ring, light and dark) ✓, `pnpm contrast` (`--dl-on-token` on `--dl-token` 15.9:1 light, 14.6:1 dark; ring 3.8:1 or more) ✓, `e2e/animation-player.spec.ts` (the arrival ring lasts the hold, pills above every stroke) ✓ |
-| FR-80 | M | 2.1.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓ |
+| FR-80 | M | 2.1.1, 8.3.1 | `scripts/check-lint-rules.mjs` (boundary cases), run by `pnpm check` ✓; API docs generated from the types: `docs/api.md` by `scripts/build-api-docs.mjs`, kept current by `pnpm check:docs` ✓ |
 | FR-81 | M | 7.1.1 | `packages/markdown-it/test/markdown-it.test.ts` (every gallery fixture through `md.use(dialect)` equals the core's HTML snapshot byte for byte; the author's plugins and options apply to the prose; one env, so reference links cross Dialect blocks; `md.parse` and `md.renderInline` unchanged; diagnostics in `env` and `onDiagnostics`; URL corpus, A1-15) ✓ |
 | FR-82 | S | 7.1.2 | `packages/remark/test/remark.test.ts` (every gallery fixture: the tree, diagram and animation elements equal markdown-it's byte for byte, the prose is one pass with no fallback, and the output is stable and snapshotted; GFM tables, strikethrough, task lists and autolinks; remark and rehype plugins apply; raw HTML dropped unless allowed; the A1-15 URL corpus, including a URL added by a rehype plugin) ✓ |
 | FR-83 | W | — | — |
@@ -100,7 +100,7 @@ Test locations:
 | NFR-11 | M | 2.1.1, 2.1.2 | `.github/workflows/ci.yml` Node 24 + 26 matrix ✓ |
 | NFR-12 | M | 3.1.3, every UI package | `e2e/visual/**` at 320, 768 and 1280 px ✓ |
 | NFR-13 | M | 2.1.2, 4.1.1, 8.3.2 | `scripts/check-licences.mjs` in CI ✓ |
-| NFR-14 | M | 8.3.1, every package | `ci:docs-links`, this matrix |
+| NFR-14 | M | 8.3.1, every package | `scripts/check-docs.mjs`, run by `pnpm check` (every Must FR referenced from a user docs page; every relative link between them resolves) ✓; the pages: `docs/guide.md` (syntax guide), `docs/spec/` (grammars, diagnostics reference), `docs/api.md` (API), `docs/theming.md` (tokens), `packages/cli/README.md` (CLI), `CHANGELOG.md` ✓ |
 | NFR-15 | M | 1.2.6, 1.2.7, 4.4.1 | M3: `docs/design/review/M3/` (light and dark screenshots of every component, notes, fixes DR3-01 and DR3-02; made by `scripts/design-review.mjs`) ✓; M4, M5: screenshot reviews |
 
 ## Coverage check

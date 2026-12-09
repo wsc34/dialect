@@ -17,17 +17,23 @@ export function sortDiagnostics(diagnostics: readonly Diagnostic[]): Diagnostic[
   );
 }
 
+/**
+ * One diagnostic as the CLI prints it: `file:line:col severity code message`, and the suggestion,
+ * if any, indented on the next line (FR-16).
+ */
 export function formatDiagnostic(d: Diagnostic, file = '<input>'): string {
   const head = `${safe(file)}:${d.span.start.line}:${d.span.start.column} ${d.severity} ${d.code} ${plain(d.message)}`;
   return d.suggestion === undefined ? head : `${head}\n  suggestion: ${plain(d.suggestion)}`;
 }
 
+/** Every diagnostic, sorted, one after another, as `formatDiagnostic` prints them. */
 export function formatDiagnostics(diagnostics: readonly Diagnostic[], file?: string): string {
   return sortDiagnostics(diagnostics)
     .map((d) => formatDiagnostic(d, file))
     .join('\n');
 }
 
+/** How many errors, warnings and infos there are. */
 export function countBySeverity(diagnostics: readonly Diagnostic[]): Record<Severity, number> {
   const counts: Record<Severity, number> = { error: 0, warning: 0, info: 0 };
   for (const d of diagnostics) counts[d.severity]++;
