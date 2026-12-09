@@ -39,6 +39,7 @@ function run(...argv: string[]): { code: number; stderr: string } {
     assets,
     version: '0',
   });
+  if (typeof code !== 'number') throw new Error('not a build without --watch');
   return { code, stderr };
 }
 const write = (name: string, text: string): string => {

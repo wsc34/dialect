@@ -3,19 +3,22 @@
  *
  *     dialect build notes.md [-o notes.html] [--system-fonts]
  *     dialect build notes/ --site -o site/ [--system-fonts]
+ *     dialect build notes.md --watch [--port 4000]
  *
  * `main` does the work and returns the exit code; `bin.ts` connects it to the process. Exit codes:
  * 0 built (warnings and info never fail a build, FR-16); 1 built, but `--strict` and the documents
- * have errors; 2 usage, input/output or Markdown engine failure (A1-20).
+ * have errors; 2 usage, input/output or Markdown engine failure (A1-20). With `--watch`, `main`
+ * returns the running watcher instead (WBS 7.2.4).
  */
-import { cpSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, join, relative, resolve } from 'node:path';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 import { countBySeverity, formatDiagnostics, type Diagnostic } from '@dialect-md/core';
 import { markdownHost } from './host.js';
 import { devPanel } from './dev.js';
 import { loadAssets, pageTitle, singleFilePage, sitePage } from './page.js';
 import { assetsHref, findFiles, pagePath, rewriteLinks, writeAssets, writePage } from './site.js';
+import { startWatching, type Watching } from './watch.js';
 
 export interface Io {
   readonly stdout: (text: string) => void;
@@ -41,6 +44,8 @@ Options:
   --strict           Exit with code 1 if any document has an error
   --dev              Show each page's diagnostics in a panel at its top
   --allow-html       Keep raw HTML, through an allowlist sanitiser
+  --watch            Rebuild on every change, with a preview that reloads itself
+  --port <n>         Port for the --watch preview on 127.0.0.1 (default 4000)
   -h, --help         Show this help
   -v, --version      Show the version
 `;
@@ -52,9 +57,11 @@ interface Options {
   readonly strict: boolean;
   readonly dev: boolean;
   readonly allowHtml: boolean;
+  readonly watch: boolean;
+  readonly port: number;
 }
 
-export function main(argv: readonly string[], io: Io): number {
+export function main(argv: readonly string[], io: Io): number | Watching {
   let args;
   try {
     args = parseArgs({
@@ -68,6 +75,8 @@ export function main(argv: readonly string[], io: Io): number {
         strict: { type: 'boolean' },
         dev: { type: 'boolean' },
         'allow-html': { type: 'boolean' },
+        watch: { type: 'boolean' },
+        port: { type: 'string' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
       },
@@ -96,7 +105,13 @@ export function main(argv: readonly string[], io: Io): number {
     strict: values.strict === true,
     dev: values.dev === true,
     allowHtml: values['allow-html'] === true,
+    watch: values.watch === true,
+    port: values.port === undefined ? 4000 : Number(values.port),
   };
+  if (!Number.isInteger(options.port) || options.port < 0 || options.port > 65535)
+    return usage(io, `--port takes a port number (got "${values.port}")`);
+  if (values.port !== undefined && !options.watch) return usage(io, '--port is for --watch');
+  if (options.watch && options.out === '-') return usage(io, '--watch writes files; -o - is not allowed');
 
   let isDir: boolean;
   try {
@@ -108,19 +123,56 @@ export function main(argv: readonly string[], io: Io): number {
     if (!isDir) return usage(io, `--site builds a folder; ${input} is a file`);
     if (options.out === undefined || options.out === '-')
       return usage(io, '--site needs an output folder: -o <folder>');
-    return buildSite(input, options.out, options, io);
+    const out = options.out;
+    const code = buildSite(input, out, options, io);
+    if (!options.watch || code === 2) return code;
+    const outDir = resolve(io.cwd, out);
+    const start = existsSync(join(outDir, 'index.html')) ? 'index.html' : firstPage(outDir);
+    return startWatching({
+      input: resolve(io.cwd, input),
+      inputIsDir: true,
+      root: outDir,
+      start,
+      ignore: outDir,
+      port: options.port,
+      build: () => void buildSite(input, out, options, io),
+      log: io.stderr,
+    });
   }
   if (isDir) return usage(io, `${input} is a folder; add --site -o <folder> to build a site`);
-  return buildFile(input, options, io);
+  const code = buildFile(input, options, io);
+  if (!options.watch || code === 2) return code;
+  const outPath = resolve(io.cwd, outFile(input, options));
+  return startWatching({
+    input: resolve(io.cwd, input),
+    inputIsDir: false,
+    root: dirname(outPath),
+    start: basename(outPath),
+    only: basename(outPath),
+    port: options.port,
+    build: () => void buildFile(input, options, io),
+    log: io.stderr,
+  });
+}
+
+/** The single-file output path as given: `-o`, or the input with `.html`. */
+const outFile = (input: string, options: Options): string =>
+  options.out ?? input.slice(0, input.length - extname(input).length) + '.html';
+
+/** The first page of a built site without an index.html, for the preview to open. */
+function firstPage(outDir: string): string {
+  const pages = readdirSync(outDir, { recursive: true, encoding: 'utf8' })
+    .map((p) => p.split(sep).join('/'))
+    .filter((p) => p.endsWith('.html') && !p.startsWith('_dialect/'))
+    .sort();
+  return pages[0] ?? '';
 }
 
 /** One self-contained page (WBS 7.2.1, FR-84). */
 function buildFile(input: string, options: Options, io: Io): number {
   const inPath = resolve(io.cwd, input);
   const toStdout = options.out === '-';
-  const outPath = toStdout
-    ? '-'
-    : resolve(io.cwd, options.out ?? input.slice(0, input.length - extname(input).length) + '.html');
+  const outPath = toStdout ? '-' : resolve(io.cwd, outFile(input, options));
   if (outPath === inPath) return fail(io, `the output would overwrite the input: ${input}`);
 
   const compiled = compileFile(inPath, input, options, io);

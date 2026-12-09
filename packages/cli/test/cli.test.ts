@@ -68,6 +68,7 @@ function run(...argv: string[]): Run {
     version: '9.9.9',
   };
   const code = main(argv, io);
+  if (typeof code !== 'number') throw new Error('not a build without --watch');
   return { code, stdout, stderr };
 }
 const write = (name: string, text: string): string => {

@@ -10,6 +10,7 @@ dialect build notes/ --site -o site/   # a static site: one page per .md file
 dialect build notes.md --strict        # exit 1 if the document has an error
 dialect build notes.md --dev           # show the diagnostics in a panel on the page
 dialect build notes.md --allow-html    # keep raw HTML, sanitised
+dialect build notes.md --watch         # rebuild on save, with a preview that reloads itself
 ```
 
 The output is one self-contained file: the stylesheet, fonts and runtime are inlined, and a Content Security Policy allows only them. It opens from disk with no network.
@@ -17,5 +18,7 @@ The output is one self-contained file: the stylesheet, fonts and runtime are inl
 With `--site`, every `.md` file in the folder becomes an `.html` page at the same path, the runtime files are written once to `site/_dialect/`, images are copied, and relative links between the Markdown files are rewritten to the pages. The pages work under a `script-src 'self'` Content Security Policy. Hidden folders and `node_modules` are skipped.
 
 Diagnostics go to stderr as `file:line:col severity code message`, with any suggestion on the next line. The exit code is 0 when the page was built (problems in the document fall back to readable text), 1 with `--strict` when a document has an error (the pages are still written), and 2 when the input cannot be read, the output cannot be written or the options are wrong.
+
+With `--watch`, the build runs again on every save, and a preview server on `http://127.0.0.1:4000/` (`--port` to change it) reloads the open page. It answers only this computer, and serves only the built output.
 
 Markdown: CommonMark and GFM (tables, strikethrough, task lists, autolinks). Raw HTML is shown as text, unless you pass `--allow-html`: then it goes through an allowlist that keeps ordinary formatting (including `<kbd>`, `<sub>`, `<sup>`, `<details>`) and removes scripts, event handlers, styles, frames, forms and unsafe URLs.
