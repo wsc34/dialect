@@ -1,6 +1,6 @@
 {
   "name": "@dialect-md/markdown-it",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Dialect for markdown-it: trees, page cards, diagrams and animations in md.render().",
   "keywords": [
     "markdown",
@@ -35,6 +35,7 @@
     "README.md"
   ],
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -51,6 +52,12 @@
     "@dialect-md/core": "workspace:*"
   },
   "peerDependencies": {
+    "@types/markdown-it": ">=14",
     "markdown-it": ">=14 <16"
+  },
+  "peerDependenciesMeta": {
+    "@types/markdown-it": {
+      "optional": true
+    }
   }
 }

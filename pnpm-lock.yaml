@@ -269,6 +269,9 @@ importers:
       '@dialect-md/core':
         specifier: workspace:*
         version: link:../core
+      '@types/markdown-it':
+        specifier: '>=14'
+        version: 14.2.0
       markdown-it:
         specifier: '>=14 <16'
         version: 15.0.3

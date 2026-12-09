@@ -4,6 +4,12 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.0.0] - release date set when it is published
+
+The first release: `@dialect-md/core`, `@dialect-md/markdown-it`, `@dialect-md/remark` and `@dialect-md/cli`. Collapsible trees and tree charts, pop-out page cards, tables, bus diagrams and click-to-play animations, written in fenced blocks that stay readable as plain Markdown; a browser runtime of about 12 KB compressed that works under a strict Content Security Policy; keyboard, screen-reader, print, reduced-motion and no-JavaScript support; and a command-line tool that builds single pages or a whole folder. See the [guide](docs/guide.md).
+
+The entries below record how it was built.
+
 ### Fixed
 - `--allow-html`: author HTML shaped like Dialect's internal placeholder is sanitised too (M7 audit A7-01).
 - Bundlers no longer drop `@dialect-md/core/dialect.js` and the stylesheets: the package declares them as side effects (A7-02).
@@ -107,3 +113,6 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Monorepo scaffold (WBS 2.1.1): pnpm workspaces, strict TypeScript, ESLint with project rules, Prettier and Vitest. Node 24+ (D-053).
 - `@dialect-md/core` AST, link and timeline types (WBS 1.2.4).
 - Specification: grammars, diagnostics catalogue, ADRs 001–006, design system and mock-ups (Phase 2).
+
+[Unreleased]: https://github.com/wsc34/dialect/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/wsc34/dialect/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 {
   "name": "@dialect-md/core",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Dialect core: parser, link pass, layout, timelines and renderer. Host-independent.",
   "keywords": [
     "markdown",
@@ -41,6 +41,7 @@
     "README.md"
   ],
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",

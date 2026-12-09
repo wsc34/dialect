@@ -1,6 +1,6 @@
 {
   "name": "@dialect-md/remark",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Dialect for unified/remark: trees, page cards, diagrams and animations, with remark plugins for the prose.",
   "keywords": [
     "markdown",
@@ -36,6 +36,7 @@
     "README.md"
   ],
   "publishConfig": {
+    "access": "public",
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@dialect-md/cli",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "The dialect command: builds Dialect Markdown into self-contained HTML.",
   "keywords": [
     "markdown",
@@ -39,6 +39,7 @@
     "README.md"
   ],
   "publishConfig": {
+    "access": "public",
     "exports": {
       "./package.json": "./package.json"
     }

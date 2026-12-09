@@ -54,3 +54,7 @@ This project is built with [Claude Code](https://claude.com/claude-code). `CLAUD
 - `claude --continue` reopens the most recent session.
 - `claude --resume dialect` reopens the session by name.
 - `claude --resume` shows a picker; Ctrl+A in it shows sessions from every folder.
+
+## Releasing
+
+See [releasing](release.md): publishing needs the maintainer's approval each time.
