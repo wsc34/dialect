@@ -9,8 +9,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs && node scripts/build-cli.mjs",
+    "build": "tsc -p packages/core/tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-runtime.mjs && node scripts/build-cli.mjs && node scripts/build-site-gallery.mjs",
     "gallery": "pnpm build && node scripts/build-gallery.mjs",
+    "gallery:site": "pnpm build",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:rules && pnpm lint:colours && pnpm check:exports && pnpm format:check && pnpm test && pnpm check:size && pnpm check:licences",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "typecheck:types": "tsc --noEmit -p tsconfig.typetests.json",

@@ -1,0 +1,832 @@
+{
+  "file": "network-packet.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Network: a packet's journey\n\nA client sends a request to a server across three routers, and the server replies. Router A is joined to both Router B and Router C, and both of those reach the server, so there are two equally short routes. Each step says which one its packet takes with `via`.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 5,
+          "column": 1,
+          "offset": 294
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "packet",
+      "layout": "flow",
+      "title": "A client and a server joined by three routers",
+      "elements": [
+        {
+          "name": {
+            "text": "Client",
+            "key": "client",
+            "span": {
+              "start": {
+                "line": 6,
+                "column": 5,
+                "offset": 385
+              },
+              "end": {
+                "line": 6,
+                "column": 11,
+                "offset": 391
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 7,
+                "column": 5,
+                "offset": 396
+              },
+              "end": {
+                "line": 7,
+                "column": 13,
+                "offset": 404
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 5,
+                "offset": 409
+              },
+              "end": {
+                "line": 8,
+                "column": 13,
+                "offset": 417
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 5,
+                "offset": 422
+              },
+              "end": {
+                "line": 9,
+                "column": 13,
+                "offset": 430
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 5,
+                "offset": 435
+              },
+              "end": {
+                "line": 10,
+                "column": 11,
+                "offset": 441
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "Client",
+            "key": "client",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 6,
+                "offset": 447
+              },
+              "end": {
+                "line": 11,
+                "column": 12,
+                "offset": 453
+              }
+            }
+          },
+          "to": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 17,
+                "offset": 458
+              },
+              "end": {
+                "line": 11,
+                "column": 25,
+                "offset": 466
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 6,
+              "offset": 447
+            },
+            "end": {
+              "line": 11,
+              "column": 25,
+              "offset": 466
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 6,
+                "offset": 472
+              },
+              "end": {
+                "line": 12,
+                "column": 14,
+                "offset": 480
+              }
+            }
+          },
+          "to": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 12,
+                "column": 19,
+                "offset": 485
+              },
+              "end": {
+                "line": 12,
+                "column": 27,
+                "offset": 493
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 12,
+              "column": 6,
+              "offset": 472
+            },
+            "end": {
+              "line": 12,
+              "column": 27,
+              "offset": 493
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router A",
+            "key": "router a",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 6,
+                "offset": 499
+              },
+              "end": {
+                "line": 13,
+                "column": 14,
+                "offset": 507
+              }
+            }
+          },
+          "to": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 13,
+                "column": 19,
+                "offset": 512
+              },
+              "end": {
+                "line": 13,
+                "column": 27,
+                "offset": 520
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 13,
+              "column": 6,
+              "offset": 499
+            },
+            "end": {
+              "line": 13,
+              "column": 27,
+              "offset": 520
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router B",
+            "key": "router b",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 6,
+                "offset": 526
+              },
+              "end": {
+                "line": 14,
+                "column": 14,
+                "offset": 534
+              }
+            }
+          },
+          "to": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 19,
+                "offset": 539
+              },
+              "end": {
+                "line": 14,
+                "column": 25,
+                "offset": 545
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 14,
+              "column": 6,
+              "offset": 526
+            },
+            "end": {
+              "line": 14,
+              "column": 25,
+              "offset": 545
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Router C",
+            "key": "router c",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 6,
+                "offset": 551
+              },
+              "end": {
+                "line": 15,
+                "column": 14,
+                "offset": 559
+              }
+            }
+          },
+          "to": {
+            "text": "Server",
+            "key": "server",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 19,
+                "offset": 564
+              },
+              "end": {
+                "line": 15,
+                "column": 25,
+                "offset": 570
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 6,
+              "offset": 551
+            },
+            "end": {
+              "line": 15,
+              "column": 25,
+              "offset": 570
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 5,
+          "column": 1,
+          "offset": 294
+        },
+        "end": {
+          "line": 17,
+          "column": 1,
+          "offset": 575
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 17,
+          "column": 1,
+          "offset": 575
+        },
+        "end": {
+          "line": 18,
+          "column": 1,
+          "offset": 576
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "packet",
+      "name": "Request and reply",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "The client sends the request to its router",
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 4,
+                  "offset": 628
+                },
+                "end": {
+                  "line": 19,
+                  "column": 56,
+                  "offset": 680
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "GET",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 58,
+                    "offset": 682
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 63,
+                    "offset": 687
+                  }
+                }
+              },
+              "from": {
+                "text": "Client",
+                "key": "client",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 65,
+                    "offset": 689
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 71,
+                    "offset": 695
+                  }
+                }
+              },
+              "to": {
+                "text": "Router A",
+                "key": "router a",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 75,
+                    "offset": 699
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 83,
+                    "offset": 707
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 58,
+                  "offset": 682
+                },
+                "end": {
+                  "line": 19,
+                  "column": 83,
+                  "offset": 707
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 1,
+              "offset": 625
+            },
+            "end": {
+              "line": 19,
+              "column": 83,
+              "offset": 707
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Router A forwards it through Router B",
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 4,
+                  "offset": 711
+                },
+                "end": {
+                  "line": 20,
+                  "column": 51,
+                  "offset": 758
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "GET",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 53,
+                    "offset": 760
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 58,
+                    "offset": 765
+                  }
+                }
+              },
+              "from": {
+                "text": "Router A",
+                "key": "router a",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 60,
+                    "offset": 767
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 68,
+                    "offset": 775
+                  }
+                }
+              },
+              "to": {
+                "text": "Router B",
+                "key": "router b",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 72,
+                    "offset": 779
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 80,
+                    "offset": 787
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 53,
+                  "offset": 760
+                },
+                "end": {
+                  "line": 20,
+                  "column": 80,
+                  "offset": 787
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 1,
+              "offset": 708
+            },
+            "end": {
+              "line": 20,
+              "column": 80,
+              "offset": 787
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Router B delivers it to the server",
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 4,
+                  "offset": 791
+                },
+                "end": {
+                  "line": 21,
+                  "column": 48,
+                  "offset": 835
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "GET",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 50,
+                    "offset": 837
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 55,
+                    "offset": 842
+                  }
+                }
+              },
+              "from": {
+                "text": "Router B",
+                "key": "router b",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 57,
+                    "offset": 844
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 65,
+                    "offset": 852
+                  }
+                }
+              },
+              "to": {
+                "text": "Server",
+                "key": "server",
+                "span": {
+                  "start": {
+                    "line": 21,
+                    "column": 69,
+                    "offset": 856
+                  },
+                  "end": {
+                    "line": 21,
+                    "column": 75,
+                    "offset": 862
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 21,
+                  "column": 50,
+                  "offset": 837
+                },
+                "end": {
+                  "line": 21,
+                  "column": 75,
+                  "offset": 862
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 21,
+              "column": 1,
+              "offset": 788
+            },
+            "end": {
+              "line": 21,
+              "column": 75,
+              "offset": 862
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "The reply takes the other route, through Router C",
+              "span": {
+                "start": {
+                  "line": 22,
+                  "column": 4,
+                  "offset": 866
+                },
+                "end": {
+                  "line": 22,
+                  "column": 63,
+                  "offset": 925
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "200 OK",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 65,
+                    "offset": 927
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 73,
+                    "offset": 935
+                  }
+                }
+              },
+              "from": {
+                "text": "Server",
+                "key": "server",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 75,
+                    "offset": 937
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 81,
+                    "offset": 943
+                  }
+                }
+              },
+              "to": {
+                "text": "Client",
+                "key": "client",
+                "span": {
+                  "start": {
+                    "line": 22,
+                    "column": 85,
+                    "offset": 947
+                  },
+                  "end": {
+                    "line": 22,
+                    "column": 91,
+                    "offset": 953
+                  }
+                }
+              },
+              "via": [
+                {
+                  "text": "Router C",
+                  "key": "router c",
+                  "span": {
+                    "start": {
+                      "line": 22,
+                      "column": 96,
+                      "offset": 958
+                    },
+                    "end": {
+                      "line": 22,
+                      "column": 104,
+                      "offset": 966
+                    }
+                  }
+                }
+              ],
+              "span": {
+                "start": {
+                  "line": 22,
+                  "column": 65,
+                  "offset": 927
+                },
+                "end": {
+                  "line": 22,
+                  "column": 104,
+                  "offset": 966
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 22,
+              "column": 1,
+              "offset": 863
+            },
+            "end": {
+              "line": 22,
+              "column": 104,
+              "offset": 966
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 1,
+          "offset": 576
+        },
+        "end": {
+          "line": 24,
+          "column": 1,
+          "offset": 971
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nSteps 1 to 3 move the request one hop at a time. Step 4 sends the reply the whole way in one step: without `via Router C` the route would be ambiguous, and the build would say so.\n",
+      "span": {
+        "start": {
+          "line": 24,
+          "column": 1,
+          "offset": 971
+        },
+        "end": {
+          "line": 26,
+          "column": 1,
+          "offset": 1152
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

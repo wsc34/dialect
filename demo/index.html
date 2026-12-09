@@ -19,6 +19,7 @@
 <li><a href="#g-animation-binding">animation-binding.md</a></li>
 <li><a href="#g-animation-edge-cases">animation-edge-cases.md</a></li>
 <li><a href="#g-animation-state">animation-state.md</a></li>
+<li><a href="#g-bubble-sort">bubble-sort.md</a></li>
 <li><a href="#g-bus-layout">bus-layout.md</a></li>
 <li><a href="#g-deep-tree">deep-tree.md</a></li>
 <li><a href="#g-diagram-edge-cases">diagram-edge-cases.md</a></li>
@@ -29,6 +30,7 @@
 <li><a href="#g-front-matter-and-attributes">front-matter-and-attributes.md</a></li>
 <li><a href="#g-long-page">long-page.md</a></li>
 <li><a href="#g-nested-pages">nested-pages.md</a></li>
+<li><a href="#g-network-packet">network-packet.md</a></li>
 <li><a href="#g-network">network.md</a></li>
 <li><a href="#g-orphan-page">orphan-page.md</a></li>
 <li><a href="#g-outline">outline.md</a></li>
@@ -294,6 +296,52 @@ Step 5 moves a value out of an empty element: the token is labelled `?`, R1 keep
 <p>Because every item reads the old values, one step can swap R1 and R2. Step 2 sends two values to Temp at once: both tokens are shown arriving, Temp keeps the first one listed, and an info diagnostic says so. Step 3 uses a signal (<code>~&gt;</code>), which travels and highlights without changing anything, and <code>set</code> and <code>clear</code>, which win over a transfer into the same element.</p>
 <dl-animation id="dl_animation-state_animation0" data-for="dl_animation-state_diagram0" data-duration="900" data-hold="300" data-timeline="{&quot;v&quot;:1,&quot;start&quot;:{&quot;r1&quot;:&quot;3&quot;,&quot;r2&quot;:&quot;8&quot;},&quot;steps&quot;:[{&quot;caption&quot;:&quot;Step 1: 3 moves R1 → R2; 8 moves R2 → R1&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;r1&quot;:&quot;8&quot;,&quot;r2&quot;:&quot;3&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;3&quot;,&quot;from&quot;:&quot;r1&quot;,&quot;to&quot;:&quot;r2&quot;,&quot;points&quot;:[[96,96],[120,96]],&quot;offsets&quot;:[0,1]},{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;8&quot;,&quot;from&quot;:&quot;r2&quot;,&quot;to&quot;:&quot;r1&quot;,&quot;points&quot;:[[120,96],[96,96]],&quot;offsets&quot;:[0,1]}]},{&quot;caption&quot;:&quot;Step 2: 8 moves R1 → Temp; 3 moves R2 → Temp&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;r1&quot;:&quot;8&quot;,&quot;r2&quot;:&quot;3&quot;,&quot;temp&quot;:&quot;8&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;8&quot;,&quot;from&quot;:&quot;r1&quot;,&quot;to&quot;:&quot;temp&quot;,&quot;points&quot;:[[96,96],[200,96]],&quot;offsets&quot;:[0,1]},{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;3&quot;,&quot;from&quot;:&quot;r2&quot;,&quot;to&quot;:&quot;temp&quot;,&quot;points&quot;:[[176,96],[200,96]],&quot;offsets&quot;:[0,1]}]},{&quot;caption&quot;:&quot;Step 3: check is signalled R1 → Temp; R2 set to 0; 8 moves R1 → R2; Temp highlighted&quot;,&quot;highlights&quot;:[&quot;temp&quot;],&quot;after&quot;:{&quot;r1&quot;:&quot;8&quot;,&quot;r2&quot;:&quot;0&quot;,&quot;temp&quot;:&quot;8&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;s&quot;,&quot;label&quot;:&quot;check&quot;,&quot;from&quot;:&quot;r1&quot;,&quot;to&quot;:&quot;temp&quot;,&quot;points&quot;:[[96,96],[200,96]],&quot;offsets&quot;:[0,1]},{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;8&quot;,&quot;from&quot;:&quot;r1&quot;,&quot;to&quot;:&quot;r2&quot;,&quot;points&quot;:[[96,96],[120,96]],&quot;offsets&quot;:[0,1]}]},{&quot;caption&quot;:&quot;Step 4: Temp cleared&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;r1&quot;:&quot;8&quot;,&quot;r2&quot;:&quot;0&quot;},&quot;tokens&quot;:[]},{&quot;caption&quot;:&quot;Step 5: ? moves Temp → R1&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;r1&quot;:&quot;8&quot;,&quot;r2&quot;:&quot;0&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;?&quot;,&quot;from&quot;:&quot;temp&quot;,&quot;to&quot;:&quot;r1&quot;,&quot;points&quot;:[[200,96],[96,96]],&quot;offsets&quot;:[0,1]}]}]}"><div class="dl-animation"><p class="dl-animation-name">Swap and conflicts</p><p class="dl-start">Start: R1 = 3, R2 = 8.</p><ol class="dl-steps"><li>3 moves R1 → R2; 8 moves R2 → R1. <span class="dl-step-after">After: R1 = 8, R2 = 3.</span></li><li>8 moves R1 → Temp; 3 moves R2 → Temp. <span class="dl-step-after">After: Temp = 8.</span></li><li>check is signalled R1 → Temp; R2 set to 0; 8 moves R1 → R2; Temp highlighted. <span class="dl-step-after">After: R2 = 0.</span></li><li>Temp cleared. <span class="dl-step-after">After: Temp empty.</span></li><li>? moves Temp → R1</li></ol></div></dl-animation>
 <p>Step 5 moves a value out of an empty element: the token is labelled <code>?</code>, R1 keeps its value, and a warning is given.</p>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-bubble-sort" aria-labelledby="g-bubble-sort-title">
+<h2 id="g-bubble-sort-title">bubble-sort.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-bubble-sort-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-bubble-sort-title g-bubble-sort-source"><code># Bubble sort: one pass
+
+Bubble sort compares each pair of neighbours and swaps them when they are in the wrong order. After one pass the largest value has moved to the end of the list.
+
+A swap is one step: both values set off together and arrive together, because every item in a step reads the values as they were when the step began. Nothing here is specific to processors: the same primitives move any values between any boxes.
+
+```diagram id=list title=&quot;A list of four numbers&quot;
+box List: Item 1, Item 2, Item 3, Item 4
+wire Item 1 &lt;-&gt; Item 2
+wire Item 2 &lt;-&gt; Item 3
+wire Item 3 &lt;-&gt; Item 4
+```
+
+```animation for=list name=&quot;First pass&quot;
+start: Item 1 = 5, Item 2 = 3, Item 3 = 8, Item 4 = 1
+1: caption &quot;Compare 5 and 3: 5 is larger&quot;; highlight Item 1; highlight Item 2
+2: caption &quot;Swap them&quot;; Item 1 -&gt; Item 2; Item 2 -&gt; Item 1
+3: caption &quot;Compare 5 and 8: already in order&quot;; highlight Item 2; highlight Item 3
+4: caption &quot;Compare 8 and 1: 8 is larger&quot;; highlight Item 3; highlight Item 4
+5: caption &quot;Swap them: 8 is now at the end&quot;; Item 3 -&gt; Item 4; Item 4 -&gt; Item 3
+```
+
+After the pass the list reads 3, 5, 1, 8. A second pass would move 5 into place, and a third would finish the sort.
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Bubble sort: one pass</h4>
+<p>Bubble sort compares each pair of neighbours and swaps them when they are in the wrong order. After one pass the largest value has moved to the end of the list.</p>
+<p>A swap is one step: both values set off together and arrive together, because every item in a step reads the values as they were when the step began. Nothing here is specific to processors: the same primitives move any values between any boxes.</p>
+<dl-diagram id="dl_bubble-sort_diagram0" data-diagram-id="list" data-layout="bus"><figure class="dl-figure dl-figure-drawn"><figcaption id="dl_bubble-sort_diagram0-name">A list of four numbers</figcaption><div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="dl_bubble-sort_diagram0-name"><svg class="dl-diagram-svg" viewBox="0 0 386 124" width="386" height="124" role="img" aria-label="A list of four numbers" aria-describedby="dl_bubble-sort_diagram0-text" focusable="false"><defs><marker id="dl_bubble-sort_diagram0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead" d="M0 0L10 5L0 10z"/></marker><marker id="dl_bubble-sort_diagram0-arrow-bus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead-bus" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dl-diagram-bg" width="386" height="124"/><g class="dl-container" data-element="list"><rect x="16" y="16" width="354" height="92" rx="14"/><text x="28" y="34">List</text></g><g class="dl-element" data-element="item 1"><rect x="32" y="52" width="61" height="40" rx="8"/><text><tspan x="62.5" y="72">Item 1</tspan></text></g><g class="dl-element" data-element="item 2"><rect x="117" y="52" width="63" height="40" rx="8"/><text><tspan x="148.5" y="72">Item 2</tspan></text></g><g class="dl-element" data-element="item 3"><rect x="204" y="52" width="63" height="40" rx="8"/><text><tspan x="235.5" y="72">Item 3</tspan></text></g><g class="dl-element" data-element="item 4"><rect x="291" y="52" width="63" height="40" rx="8"/><text><tspan x="322.5" y="72">Item 4</tspan></text></g><path class="dl-halo" d="M93 72L117 72"/><path class="dl-wire" data-segment="w0" d="M93 72L117 72" marker-start="url(#dl_bubble-sort_diagram0-arrow)" marker-end="url(#dl_bubble-sort_diagram0-arrow)"/><path class="dl-halo" d="M180 72L204 72"/><path class="dl-wire" data-segment="w1" d="M180 72L204 72" marker-start="url(#dl_bubble-sort_diagram0-arrow)" marker-end="url(#dl_bubble-sort_diagram0-arrow)"/><path class="dl-halo" d="M267 72L291 72"/><path class="dl-wire" data-segment="w2" d="M267 72L291 72" marker-start="url(#dl_bubble-sort_diagram0-arrow)" marker-end="url(#dl_bubble-sort_diagram0-arrow)"/><g class="dl-badge" data-badge="item 1"><rect x="81" y="43.5" width="18" height="17" rx="4"/><text x="90" y="52">5</text></g><g class="dl-badge" data-badge="item 2"><rect x="168" y="43.5" width="18" height="17" rx="4"/><text x="177" y="52">3</text></g><g class="dl-badge" data-badge="item 3"><rect x="255" y="43.5" width="18" height="17" rx="4"/><text x="264" y="52">8</text></g><g class="dl-badge" data-badge="item 4"><rect x="342" y="43.5" width="18" height="17" rx="4"/><text x="351" y="52">1</text></g></svg></div><p class="dl-diagram-text" id="dl_bubble-sort_diagram0-text" aria-hidden="true">Elements: <span class="dl-name" data-element="list">List</span>, containing <span class="dl-name" data-element="item 1">Item 1</span><span class="dl-value-of" data-element="item 1"> (value <span class="dl-value">5</span>)</span>, <span class="dl-name" data-element="item 2">Item 2</span><span class="dl-value-of" data-element="item 2"> (value <span class="dl-value">3</span>)</span>, <span class="dl-name" data-element="item 3">Item 3</span><span class="dl-value-of" data-element="item 3"> (value <span class="dl-value">8</span>)</span> and <span class="dl-name" data-element="item 4">Item 4</span><span class="dl-value-of" data-element="item 4"> (value <span class="dl-value">1</span>)</span>. Connections: wire between Item 1 and Item 2; wire between Item 2 and Item 3; wire between Item 3 and Item 4.</p></figure></dl-diagram>
+<dl-animation id="dl_bubble-sort_animation0" data-for="dl_bubble-sort_diagram0" data-duration="900" data-hold="300" data-timeline="{&quot;v&quot;:1,&quot;start&quot;:{&quot;item 1&quot;:&quot;5&quot;,&quot;item 2&quot;:&quot;3&quot;,&quot;item 3&quot;:&quot;8&quot;,&quot;item 4&quot;:&quot;1&quot;},&quot;steps&quot;:[{&quot;caption&quot;:&quot;Compare 5 and 3: 5 is larger&quot;,&quot;highlights&quot;:[&quot;item 1&quot;,&quot;item 2&quot;],&quot;after&quot;:{&quot;item 1&quot;:&quot;5&quot;,&quot;item 2&quot;:&quot;3&quot;,&quot;item 3&quot;:&quot;8&quot;,&quot;item 4&quot;:&quot;1&quot;},&quot;tokens&quot;:[]},{&quot;caption&quot;:&quot;Swap them&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;item 1&quot;:&quot;3&quot;,&quot;item 2&quot;:&quot;5&quot;,&quot;item 3&quot;:&quot;8&quot;,&quot;item 4&quot;:&quot;1&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;5&quot;,&quot;from&quot;:&quot;item 1&quot;,&quot;to&quot;:&quot;item 2&quot;,&quot;points&quot;:[[93,72],[117,72]],&quot;offsets&quot;:[0,1]},{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;3&quot;,&quot;from&quot;:&quot;item 2&quot;,&quot;to&quot;:&quot;item 1&quot;,&quot;points&quot;:[[117,72],[93,72]],&quot;offsets&quot;:[0,1]}]},{&quot;caption&quot;:&quot;Compare 5 and 8: already in order&quot;,&quot;highlights&quot;:[&quot;item 2&quot;,&quot;item 3&quot;],&quot;after&quot;:{&quot;item 1&quot;:&quot;3&quot;,&quot;item 2&quot;:&quot;5&quot;,&quot;item 3&quot;:&quot;8&quot;,&quot;item 4&quot;:&quot;1&quot;},&quot;tokens&quot;:[]},{&quot;caption&quot;:&quot;Compare 8 and 1: 8 is larger&quot;,&quot;highlights&quot;:[&quot;item 3&quot;,&quot;item 4&quot;],&quot;after&quot;:{&quot;item 1&quot;:&quot;3&quot;,&quot;item 2&quot;:&quot;5&quot;,&quot;item 3&quot;:&quot;8&quot;,&quot;item 4&quot;:&quot;1&quot;},&quot;tokens&quot;:[]},{&quot;caption&quot;:&quot;Swap them: 8 is now at the end&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;item 1&quot;:&quot;3&quot;,&quot;item 2&quot;:&quot;5&quot;,&quot;item 3&quot;:&quot;1&quot;,&quot;item 4&quot;:&quot;8&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;8&quot;,&quot;from&quot;:&quot;item 3&quot;,&quot;to&quot;:&quot;item 4&quot;,&quot;points&quot;:[[267,72],[291,72]],&quot;offsets&quot;:[0,1]},{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;1&quot;,&quot;from&quot;:&quot;item 4&quot;,&quot;to&quot;:&quot;item 3&quot;,&quot;points&quot;:[[291,72],[267,72]],&quot;offsets&quot;:[0,1]}]}]}"><div class="dl-animation"><p class="dl-animation-name">First pass</p><p class="dl-start">Start: Item 1 = 5, Item 2 = 3, Item 3 = 8, Item 4 = 1.</p><ol class="dl-steps"><li>Compare 5 and 3: 5 is larger (Item 1 highlighted; Item 2 highlighted)</li><li>Swap them (5 moves Item 1 → Item 2; 3 moves Item 2 → Item 1). <span class="dl-step-after">After: Item 1 = 3, Item 2 = 5.</span></li><li>Compare 5 and 8: already in order (Item 2 highlighted; Item 3 highlighted)</li><li>Compare 8 and 1: 8 is larger (Item 3 highlighted; Item 4 highlighted)</li><li>Swap them: 8 is now at the end (8 moves Item 3 → Item 4; 1 moves Item 4 → Item 3). <span class="dl-step-after">After: Item 3 = 1, Item 4 = 8.</span></li></ol></div></dl-animation>
+<p>After the pass the list reads 3, 5, 1, 8. A second pass would move 5 into place, and a third would finish the sort.</p>
 
 </div>
 </div>
@@ -930,6 +978,53 @@ The **processor**, **main memory**, the **address**, **data** and **control buse
 </table></div>
 </section></dl-page>
 </section></dl-page>
+
+</div>
+</div>
+</div>
+</section>
+<section class="g-fixture" id="g-network-packet" aria-labelledby="g-network-packet-title">
+<h2 id="g-network-packet-title">network-packet.md</h2>
+<p class="g-summary">No diagnostics</p>
+
+<div class="g-columns">
+<div class="g-column">
+<h3 id="g-network-packet-source">Source</h3>
+<pre class="g-source" tabindex="0" aria-labelledby="g-network-packet-title g-network-packet-source"><code># Network: a packet&#39;s journey
+
+A client sends a request to a server across three routers, and the server replies. Router A is joined to both Router B and Router C, and both of those reach the server, so there are two equally short routes. Each step says which one its packet takes with `via`.
+
+```diagram id=packet layout=flow title=&quot;A client and a server joined by three routers&quot;
+box Client
+box Router A
+box Router B
+box Router C
+box Server
+wire Client &lt;-&gt; Router A
+wire Router A &lt;-&gt; Router B
+wire Router A &lt;-&gt; Router C
+wire Router B &lt;-&gt; Server
+wire Router C &lt;-&gt; Server
+```
+
+```animation for=packet name=&quot;Request and reply&quot;
+1: caption &quot;The client sends the request to its router&quot;; &quot;GET&quot;: Client -&gt; Router A
+2: caption &quot;Router A forwards it through Router B&quot;; &quot;GET&quot;: Router A -&gt; Router B
+3: caption &quot;Router B delivers it to the server&quot;; &quot;GET&quot;: Router B -&gt; Server
+4: caption &quot;The reply takes the other route, through Router C&quot;; &quot;200 OK&quot;: Server -&gt; Client via Router C
+```
+
+Steps 1 to 3 move the request one hop at a time. Step 4 sends the reply the whole way in one step: without `via Router C` the route would be ambiguous, and the build would say so.
+</code></pre>
+</div>
+<div class="g-column">
+<h3>Output (static, no JavaScript)</h3>
+<div class="g-output dl-document">
+<h4>Network: a packet's journey</h4>
+<p>A client sends a request to a server across three routers, and the server replies. Router A is joined to both Router B and Router C, and both of those reach the server, so there are two equally short routes. Each step says which one its packet takes with <code>via</code>.</p>
+<dl-diagram id="dl_network-packet_diagram0" data-diagram-id="packet" data-layout="flow"><figure class="dl-figure dl-figure-drawn"><figcaption id="dl_network-packet_diagram0-name">A client and a server joined by three routers</figcaption><div class="dl-diagram-scroll" role="group" tabindex="0" aria-labelledby="dl_network-packet_diagram0-name"><svg class="dl-diagram-svg" viewBox="0 0 443 136" width="443" height="136" role="img" aria-label="A client and a server joined by three routers" aria-describedby="dl_network-packet_diagram0-text" focusable="false"><defs><marker id="dl_network-packet_diagram0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead" d="M0 0L10 5L0 10z"/></marker><marker id="dl_network-packet_diagram0-arrow-bus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="dl-arrowhead-bus" d="M0 0L10 5L0 10z"/></marker></defs><rect class="dl-diagram-bg" width="443" height="136"/><g class="dl-element" data-element="client"><rect x="16" y="48" width="58" height="40" rx="8"/><text><tspan x="45" y="68">Client</tspan></text></g><g class="dl-element" data-element="router a"><rect x="122" y="44" width="74" height="48" rx="8"/><text><tspan x="159" y="68">Router A</tspan></text></g><g class="dl-element" data-element="router b"><rect x="244" y="16" width="74" height="40" rx="8"/><text><tspan x="281" y="36">Router B</tspan></text></g><g class="dl-element" data-element="router c"><rect x="244" y="80" width="74" height="40" rx="8"/><text><tspan x="281" y="100">Router C</tspan></text></g><g class="dl-element" data-element="server"><rect x="366" y="44" width="61" height="48" rx="8"/><text><tspan x="396.5" y="68">Server</tspan></text></g><path class="dl-halo" d="M74 68L122 68"/><path class="dl-wire" data-segment="w0" d="M74 68L122 68" marker-start="url(#dl_network-packet_diagram0-arrow)" marker-end="url(#dl_network-packet_diagram0-arrow)"/><path class="dl-halo" d="M196 60L224 60L224 36L244 36"/><path class="dl-wire" data-segment="w1" d="M196 60L224 60L224 36L244 36" marker-start="url(#dl_network-packet_diagram0-arrow)" marker-end="url(#dl_network-packet_diagram0-arrow)"/><path class="dl-halo" d="M196 76L216 76L216 100L244 100"/><path class="dl-wire" data-segment="w2" d="M196 76L216 76L216 100L244 100" marker-start="url(#dl_network-packet_diagram0-arrow)" marker-end="url(#dl_network-packet_diagram0-arrow)"/><path class="dl-halo" d="M318 36L338 36L338 60L366 60"/><path class="dl-wire" data-segment="w3" d="M318 36L338 36L338 60L366 60" marker-start="url(#dl_network-packet_diagram0-arrow)" marker-end="url(#dl_network-packet_diagram0-arrow)"/><path class="dl-halo" d="M318 100L346 100L346 76L366 76"/><path class="dl-wire" data-segment="w4" d="M318 100L346 100L346 76L366 76" marker-start="url(#dl_network-packet_diagram0-arrow)" marker-end="url(#dl_network-packet_diagram0-arrow)"/></svg></div><p class="dl-diagram-text" id="dl_network-packet_diagram0-text" aria-hidden="true">Elements: <span class="dl-name" data-element="client">Client</span>; <span class="dl-name" data-element="router a">Router A</span>; <span class="dl-name" data-element="router b">Router B</span>; <span class="dl-name" data-element="router c">Router C</span>; <span class="dl-name" data-element="server">Server</span>. Connections: wire between Client and Router A; wire between Router A and Router B; wire between Router A and Router C; wire between Router B and Server; wire between Router C and Server.</p></figure></dl-diagram>
+<dl-animation id="dl_network-packet_animation0" data-for="dl_network-packet_diagram0" data-duration="900" data-hold="300" data-timeline="{&quot;v&quot;:1,&quot;start&quot;:{},&quot;steps&quot;:[{&quot;caption&quot;:&quot;The client sends the request to its router&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;router a&quot;:&quot;GET&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;GET&quot;,&quot;from&quot;:&quot;client&quot;,&quot;to&quot;:&quot;router a&quot;,&quot;points&quot;:[[74,68],[122,68]],&quot;offsets&quot;:[0,1]}]},{&quot;caption&quot;:&quot;Router A forwards it through Router B&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;router a&quot;:&quot;GET&quot;,&quot;router b&quot;:&quot;GET&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;GET&quot;,&quot;from&quot;:&quot;router a&quot;,&quot;to&quot;:&quot;router b&quot;,&quot;points&quot;:[[196,60],[224,60],[224,36],[244,36]],&quot;offsets&quot;:[0,0.388889,0.722222,1]}]},{&quot;caption&quot;:&quot;Router B delivers it to the server&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;router a&quot;:&quot;GET&quot;,&quot;router b&quot;:&quot;GET&quot;,&quot;server&quot;:&quot;GET&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;GET&quot;,&quot;from&quot;:&quot;router b&quot;,&quot;to&quot;:&quot;server&quot;,&quot;points&quot;:[[318,36],[338,36],[338,60],[366,60]],&quot;offsets&quot;:[0,0.277778,0.611111,1]}]},{&quot;caption&quot;:&quot;The reply takes the other route, through Router C&quot;,&quot;highlights&quot;:[],&quot;after&quot;:{&quot;router a&quot;:&quot;GET&quot;,&quot;router b&quot;:&quot;GET&quot;,&quot;server&quot;:&quot;GET&quot;,&quot;client&quot;:&quot;200 OK&quot;},&quot;tokens&quot;:[{&quot;k&quot;:&quot;t&quot;,&quot;label&quot;:&quot;200 OK&quot;,&quot;from&quot;:&quot;server&quot;,&quot;to&quot;:&quot;client&quot;,&quot;points&quot;:[[366,76],[346,76],[346,100],[216,100],[216,76],[196,76],[122,68],[74,68]],&quot;offsets&quot;:[0,0.058749,0.129248,0.511117,0.581615,0.640364,0.859002,1]}]}]}"><div class="dl-animation"><p class="dl-animation-name">Request and reply</p><ol class="dl-steps"><li>The client sends the request to its router (GET moves Client → Router A). <span class="dl-step-after">After: Router A = GET.</span></li><li>Router A forwards it through Router B (GET moves Router A → Router B). <span class="dl-step-after">After: Router B = GET.</span></li><li>Router B delivers it to the server (GET moves Router B → Server). <span class="dl-step-after">After: Server = GET.</span></li><li>The reply takes the other route, through Router C (200 OK moves Server → Client). <span class="dl-step-after">After: Client = 200 OK.</span></li></ol></div></dl-animation>
+<p>Steps 1 to 3 move the request one hop at a time. Step 4 sends the reply the whole way in one step: without <code>via Router C</code> the route would be ambiguous, and the build would say so.</p>
 
 </div>
 </div>

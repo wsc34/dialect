@@ -1,0 +1,1065 @@
+{
+  "file": "bubble-sort.md",
+  "frontMatter": {},
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "# Bubble sort: one pass\n\nBubble sort compares each pair of neighbours and swaps them when they are in the wrong order. After one pass the largest value has moved to the end of the list.\n\nA swap is one step: both values set off together and arrive together, because every item in a step reads the values as they were when the step began. Nothing here is specific to processors: the same primitives move any values between any boxes.\n\n",
+      "span": {
+        "start": {
+          "line": 1,
+          "column": 1,
+          "offset": 0
+        },
+        "end": {
+          "line": 7,
+          "column": 1,
+          "offset": 433
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram0",
+      "diagramId": "list",
+      "layout": "bus",
+      "title": "A list of four numbers",
+      "elements": [
+        {
+          "name": {
+            "text": "List",
+            "key": "list",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 5,
+                "offset": 487
+              },
+              "end": {
+                "line": 8,
+                "column": 9,
+                "offset": 491
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "Item 1",
+            "key": "item 1",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 11,
+                "offset": 493
+              },
+              "end": {
+                "line": 8,
+                "column": 17,
+                "offset": 499
+              }
+            }
+          },
+          "parent": "list"
+        },
+        {
+          "name": {
+            "text": "Item 2",
+            "key": "item 2",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 19,
+                "offset": 501
+              },
+              "end": {
+                "line": 8,
+                "column": 25,
+                "offset": 507
+              }
+            }
+          },
+          "parent": "list"
+        },
+        {
+          "name": {
+            "text": "Item 3",
+            "key": "item 3",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 27,
+                "offset": 509
+              },
+              "end": {
+                "line": 8,
+                "column": 33,
+                "offset": 515
+              }
+            }
+          },
+          "parent": "list"
+        },
+        {
+          "name": {
+            "text": "Item 4",
+            "key": "item 4",
+            "span": {
+              "start": {
+                "line": 8,
+                "column": 35,
+                "offset": 517
+              },
+              "end": {
+                "line": 8,
+                "column": 41,
+                "offset": 523
+              }
+            }
+          },
+          "parent": "list"
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "Item 1",
+            "key": "item 1",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 6,
+                "offset": 529
+              },
+              "end": {
+                "line": 9,
+                "column": 12,
+                "offset": 535
+              }
+            }
+          },
+          "to": {
+            "text": "Item 2",
+            "key": "item 2",
+            "span": {
+              "start": {
+                "line": 9,
+                "column": 17,
+                "offset": 540
+              },
+              "end": {
+                "line": 9,
+                "column": 23,
+                "offset": 546
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 9,
+              "column": 6,
+              "offset": 529
+            },
+            "end": {
+              "line": 9,
+              "column": 23,
+              "offset": 546
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Item 2",
+            "key": "item 2",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 6,
+                "offset": 552
+              },
+              "end": {
+                "line": 10,
+                "column": 12,
+                "offset": 558
+              }
+            }
+          },
+          "to": {
+            "text": "Item 3",
+            "key": "item 3",
+            "span": {
+              "start": {
+                "line": 10,
+                "column": 17,
+                "offset": 563
+              },
+              "end": {
+                "line": 10,
+                "column": 23,
+                "offset": 569
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 6,
+              "offset": 552
+            },
+            "end": {
+              "line": 10,
+              "column": 23,
+              "offset": 569
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "Item 3",
+            "key": "item 3",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 6,
+                "offset": 575
+              },
+              "end": {
+                "line": 11,
+                "column": 12,
+                "offset": 581
+              }
+            }
+          },
+          "to": {
+            "text": "Item 4",
+            "key": "item 4",
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 17,
+                "offset": 586
+              },
+              "end": {
+                "line": 11,
+                "column": 23,
+                "offset": 592
+              }
+            }
+          },
+          "direction": "<->",
+          "span": {
+            "start": {
+              "line": 11,
+              "column": 6,
+              "offset": 575
+            },
+            "end": {
+              "line": 11,
+              "column": 23,
+              "offset": 592
+            }
+          }
+        }
+      ],
+      "buses": [],
+      "span": {
+        "start": {
+          "line": 7,
+          "column": 1,
+          "offset": 433
+        },
+        "end": {
+          "line": 13,
+          "column": 1,
+          "offset": 597
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 13,
+          "column": 1,
+          "offset": 597
+        },
+        "end": {
+          "line": 14,
+          "column": 1,
+          "offset": 598
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "list",
+      "name": "First pass",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "Item 1",
+            "key": "item 1",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 8,
+                "offset": 645
+              },
+              "end": {
+                "line": 15,
+                "column": 14,
+                "offset": 651
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "5",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 17,
+                "offset": 654
+              },
+              "end": {
+                "line": 15,
+                "column": 18,
+                "offset": 655
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 8,
+              "offset": 645
+            },
+            "end": {
+              "line": 15,
+              "column": 18,
+              "offset": 655
+            }
+          }
+        },
+        {
+          "target": {
+            "text": "Item 2",
+            "key": "item 2",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 20,
+                "offset": 657
+              },
+              "end": {
+                "line": 15,
+                "column": 26,
+                "offset": 663
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "3",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 29,
+                "offset": 666
+              },
+              "end": {
+                "line": 15,
+                "column": 30,
+                "offset": 667
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 20,
+              "offset": 657
+            },
+            "end": {
+              "line": 15,
+              "column": 30,
+              "offset": 667
+            }
+          }
+        },
+        {
+          "target": {
+            "text": "Item 3",
+            "key": "item 3",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 32,
+                "offset": 669
+              },
+              "end": {
+                "line": 15,
+                "column": 38,
+                "offset": 675
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "8",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 41,
+                "offset": 678
+              },
+              "end": {
+                "line": 15,
+                "column": 42,
+                "offset": 679
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 32,
+              "offset": 669
+            },
+            "end": {
+              "line": 15,
+              "column": 42,
+              "offset": 679
+            }
+          }
+        },
+        {
+          "target": {
+            "text": "Item 4",
+            "key": "item 4",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 44,
+                "offset": 681
+              },
+              "end": {
+                "line": 15,
+                "column": 50,
+                "offset": 687
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "1",
+            "span": {
+              "start": {
+                "line": 15,
+                "column": 53,
+                "offset": 690
+              },
+              "end": {
+                "line": 15,
+                "column": 54,
+                "offset": 691
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 15,
+              "column": 44,
+              "offset": 681
+            },
+            "end": {
+              "line": 15,
+              "column": 54,
+              "offset": 691
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Compare 5 and 3: 5 is larger",
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 4,
+                  "offset": 695
+                },
+                "end": {
+                  "line": 16,
+                  "column": 42,
+                  "offset": 733
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 1",
+                "key": "item 1",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 54,
+                    "offset": 745
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 60,
+                    "offset": 751
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 44,
+                  "offset": 735
+                },
+                "end": {
+                  "line": 16,
+                  "column": 60,
+                  "offset": 751
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 2",
+                "key": "item 2",
+                "span": {
+                  "start": {
+                    "line": 16,
+                    "column": 72,
+                    "offset": 763
+                  },
+                  "end": {
+                    "line": 16,
+                    "column": 78,
+                    "offset": 769
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 62,
+                  "offset": 753
+                },
+                "end": {
+                  "line": 16,
+                  "column": 78,
+                  "offset": 769
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 16,
+              "column": 1,
+              "offset": 692
+            },
+            "end": {
+              "line": 16,
+              "column": 78,
+              "offset": 769
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Swap them",
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 4,
+                  "offset": 773
+                },
+                "end": {
+                  "line": 17,
+                  "column": 23,
+                  "offset": 792
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Item 1",
+                "key": "item 1",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 25,
+                    "offset": 794
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 31,
+                    "offset": 800
+                  }
+                }
+              },
+              "to": {
+                "text": "Item 2",
+                "key": "item 2",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 35,
+                    "offset": 804
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 41,
+                    "offset": 810
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 25,
+                  "offset": 794
+                },
+                "end": {
+                  "line": 17,
+                  "column": 41,
+                  "offset": 810
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Item 2",
+                "key": "item 2",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 43,
+                    "offset": 812
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 49,
+                    "offset": 818
+                  }
+                }
+              },
+              "to": {
+                "text": "Item 1",
+                "key": "item 1",
+                "span": {
+                  "start": {
+                    "line": 17,
+                    "column": 53,
+                    "offset": 822
+                  },
+                  "end": {
+                    "line": 17,
+                    "column": 59,
+                    "offset": 828
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 17,
+                  "column": 43,
+                  "offset": 812
+                },
+                "end": {
+                  "line": 17,
+                  "column": 59,
+                  "offset": 828
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 17,
+              "column": 1,
+              "offset": 770
+            },
+            "end": {
+              "line": 17,
+              "column": 59,
+              "offset": 828
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Compare 5 and 8: already in order",
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 4,
+                  "offset": 832
+                },
+                "end": {
+                  "line": 18,
+                  "column": 47,
+                  "offset": 875
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 2",
+                "key": "item 2",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 59,
+                    "offset": 887
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 65,
+                    "offset": 893
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 49,
+                  "offset": 877
+                },
+                "end": {
+                  "line": 18,
+                  "column": 65,
+                  "offset": 893
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 3",
+                "key": "item 3",
+                "span": {
+                  "start": {
+                    "line": 18,
+                    "column": 77,
+                    "offset": 905
+                  },
+                  "end": {
+                    "line": 18,
+                    "column": 83,
+                    "offset": 911
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 18,
+                  "column": 67,
+                  "offset": 895
+                },
+                "end": {
+                  "line": 18,
+                  "column": 83,
+                  "offset": 911
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 18,
+              "column": 1,
+              "offset": 829
+            },
+            "end": {
+              "line": 18,
+              "column": 83,
+              "offset": 911
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Compare 8 and 1: 8 is larger",
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 4,
+                  "offset": 915
+                },
+                "end": {
+                  "line": 19,
+                  "column": 42,
+                  "offset": 953
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 3",
+                "key": "item 3",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 54,
+                    "offset": 965
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 60,
+                    "offset": 971
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 44,
+                  "offset": 955
+                },
+                "end": {
+                  "line": 19,
+                  "column": 60,
+                  "offset": 971
+                }
+              }
+            },
+            {
+              "kind": "highlight",
+              "target": {
+                "text": "Item 4",
+                "key": "item 4",
+                "span": {
+                  "start": {
+                    "line": 19,
+                    "column": 72,
+                    "offset": 983
+                  },
+                  "end": {
+                    "line": 19,
+                    "column": 78,
+                    "offset": 989
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 19,
+                  "column": 62,
+                  "offset": 973
+                },
+                "end": {
+                  "line": 19,
+                  "column": 78,
+                  "offset": 989
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 19,
+              "column": 1,
+              "offset": 912
+            },
+            "end": {
+              "line": 19,
+              "column": 78,
+              "offset": 989
+            }
+          }
+        },
+        {
+          "number": 5,
+          "items": [
+            {
+              "kind": "caption",
+              "text": "Swap them: 8 is now at the end",
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 4,
+                  "offset": 993
+                },
+                "end": {
+                  "line": 20,
+                  "column": 44,
+                  "offset": 1033
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Item 3",
+                "key": "item 3",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 46,
+                    "offset": 1035
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 52,
+                    "offset": 1041
+                  }
+                }
+              },
+              "to": {
+                "text": "Item 4",
+                "key": "item 4",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 56,
+                    "offset": 1045
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 62,
+                    "offset": 1051
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 46,
+                  "offset": 1035
+                },
+                "end": {
+                  "line": 20,
+                  "column": 62,
+                  "offset": 1051
+                }
+              }
+            },
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "Item 4",
+                "key": "item 4",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 64,
+                    "offset": 1053
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 70,
+                    "offset": 1059
+                  }
+                }
+              },
+              "to": {
+                "text": "Item 3",
+                "key": "item 3",
+                "span": {
+                  "start": {
+                    "line": 20,
+                    "column": 74,
+                    "offset": 1063
+                  },
+                  "end": {
+                    "line": 20,
+                    "column": 80,
+                    "offset": 1069
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 20,
+                  "column": 64,
+                  "offset": 1053
+                },
+                "end": {
+                  "line": 20,
+                  "column": 80,
+                  "offset": 1069
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 1,
+              "offset": 990
+            },
+            "end": {
+              "line": 20,
+              "column": 80,
+              "offset": 1069
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 14,
+          "column": 1,
+          "offset": 598
+        },
+        "end": {
+          "line": 22,
+          "column": 1,
+          "offset": 1074
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nAfter the pass the list reads 3, 5, 1, 8. A second pass would move 5 into place, and a third would finish the sort.\n",
+      "span": {
+        "start": {
+          "line": 22,
+          "column": 1,
+          "offset": 1074
+        },
+        "end": {
+          "line": 24,
+          "column": 1,
+          "offset": 1191
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}
