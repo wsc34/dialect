@@ -28,6 +28,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- Accessibility checks below the DOM: the tree as a screen reader receives it, and swiping a card away with real touch input; and a script for the manual screen-reader and iPhone checks (WBS 8.2.2).
 - Security tests: an XSS corpus across every syntax position, checked on the compiled HTML and in three browsers with and without the CSP (WBS 8.2.1).
 - Trees and card pages start in about their final shape before the runtime runs, so the page no longer shifts as it starts (CLS 0.2 to 0.05 on the stress document; WBS 8.1.2).
 - A performance suite on a generated stress document (`pnpm perf`, WBS 8.1.1): every NFR-04 budget is measured in Chromium with the CPU slowed 4×, in CI too; see `docs/performance.md`.
