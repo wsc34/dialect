@@ -195,3 +195,16 @@ test('long card scrolled to the end (FR-34)', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
   await expect(page).toHaveScreenshot('card-long-scrolled.png');
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`blueprint diagram style, ${colorScheme} (D-120)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await openFixture(page, 'g-diagram-style');
+    await scrollThrough(page);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#g-diagram-style .g-output')).toHaveScreenshot(
+      `diagram-style-blueprint-${colorScheme}.png`,
+    );
+  });
+}

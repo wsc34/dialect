@@ -39,6 +39,18 @@ theme: dark     # or: light
 
 The compiled HTML is then wrapped in `<div class="dl-theme dl-theme-dark">`, which paints its own background, so a dark document stays readable inside a light page and the other way round. Cards opened from it take the same theme. On paper every document prints in the light scheme. A page can also force a scheme for everything by putting `dl-theme-light` or `dl-theme-dark` on its root element. Other values of `theme:` are reserved for future presets and give an info diagnostic (DL0105).
 
+## Diagram styles (D-120)
+
+Diagrams and tree charts come in two drawing styles. **Classic** (the default) draws outlined boxes on the page's paper. **Blueprint** draws white lines on a deep-blue sheet with a faint grid, with dashed containers and amber buses and tokens. Choose it per document in front matter:
+
+```yaml
+---
+diagram-style: blueprint     # or: classic
+---
+```
+
+or for every document in a build with `dialect build … --diagram-style blueprint` (the `diagramStyle` option of the core and both adapters). A document's own `diagram-style:` wins. The compiled HTML is then wrapped in `<div class="dl-style-blueprint">` (with a forced theme, one wrapper carries both), and cards opened from it draw their diagrams the same way. Blueprint sets the colour tokens on the drawings only, the same in light and dark, plus `--dl-bp-grid` for the grid lines; every pairing passes the contrast check. It is for screens: in print, and in forced-colours mode, diagrams are drawn in the classic style. Another value gives an info diagnostic (DL0110) and the classic style.
+
 ## Fonts (FR-87)
 
 `dialect.css` loads three self-hosted, OFL-licensed faces from `fonts/` beside it: Source Serif 4 for prose, Atkinson Hyperlegible Next for the interface and labels, and Atkinson Hyperlegible Mono for values. `dialect-system-fonts.css` is the same stylesheet without them: it loads no font file and starts each stack at its system fallback. To use your own faces, override the three `--dl-font-*` tokens.
@@ -70,6 +82,7 @@ Each colour has a light and a dark value; the light value is shown.
 | `--dl-shadow` | shadow list | Card elevation |
 | `--dl-scrim` | translucent ink | Backdrop behind an open card |
 | `--dl-scroll-shade` | translucent ink | Shade at the edge of a table that scrolls sideways |
+| `--dl-bp-grid` | translucent white | Grid lines on a blueprint drawing (D-120) |
 
 ### Type
 

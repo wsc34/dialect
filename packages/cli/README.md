@@ -10,6 +10,7 @@ dialect build notes/ --site -o site/   # a static site: one page per .md file
 dialect build notes.md --strict        # exit 1 if the document has an error
 dialect build notes.md --dev           # show the diagnostics in a panel on the page
 dialect build notes.md --allow-html    # keep raw HTML, sanitised
+dialect build notes.md --diagram-style blueprint   # diagrams on a blue sheet (front matter diagram-style: wins)
 dialect build notes.md --watch         # rebuild on save, with a preview that reloads itself
 ```
 

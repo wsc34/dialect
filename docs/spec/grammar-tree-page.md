@@ -84,7 +84,7 @@ fm-value     = dq-string | ? the rest of the line, trimmed ? ;
 Rules:
 
 - Only flat `key: value` scalars are read. Front matter is YAML, so other tools (such as Obsidian tags) can keep their own keys. Dialect **ignores keys it does not know, with no diagnostic**.
-- Dialect reads one key: `theme: light` or `theme: dark` forces the colour scheme (FR-05). Any other theme value gives **DL0105** (info: theme presets are reserved) and is ignored.
+- Dialect reads two keys. `theme: light` or `theme: dark` forces the colour scheme (FR-05); any other theme value gives **DL0105** (info: theme presets are reserved) and is ignored. `diagram-style: classic` or `diagram-style: blueprint` chooses how diagrams and tree charts are drawn (FR-94, D-120), in any letter case, and wins over the CLI's `--diagram-style`; any other value gives **DL0110** (info) and the classic style. For either key, an empty value gives **DL0104**, and the first valid line wins.
 - If a line Dialect needs to read is malformed, **DL0104** (warning) is given and the front matter is ignored. It is never rendered as content.
 - If the front matter is **never closed**, the opening `---` is not front matter at all: the document is treated as ordinary Markdown, with **DL0104** (warning). Otherwise one missing line would hide the whole document.
 

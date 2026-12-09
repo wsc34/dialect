@@ -95,6 +95,27 @@ describe('front matter (grammar §2)', () => {
     expect(fm('theme:').diagnostics.map((d) => d.code)).toEqual(['DL0104']);
   });
 
+  it('reads diagram-style (D-120): known names in any case, the first one wins', () => {
+    expect(fm('diagram-style: blueprint').frontMatter).toEqual({ diagramStyle: 'blueprint' });
+    expect(fm('theme: dark', "diagram-style: 'Classic'").frontMatter).toEqual({
+      theme: 'dark',
+      diagramStyle: 'classic',
+    });
+    expect(fm('diagram-style: blueprint', 'diagram-style: classic').frontMatter).toEqual({
+      diagramStyle: 'blueprint',
+    });
+  });
+
+  it('reports an unknown diagram style (DL0110, info) and an empty one (DL0104)', () => {
+    const r = fm('diagram-style: neon');
+    expect(r.frontMatter).toEqual({});
+    expect(r.diagnostics.map((d) => [d.code, d.severity, d.span.start.line])).toEqual([
+      ['DL0110', 'info', 2],
+    ]);
+    expect(r.diagnostics[0]?.suggestion).toBe('use `diagram-style: classic` or `diagram-style: blueprint`');
+    expect(fm('diagram-style:').diagnostics.map((d) => d.code)).toEqual(['DL0104']);
+  });
+
   it('handles a document without front matter', () => {
     expect(readFrontMatter(undefined)).toEqual({ frontMatter: {}, diagnostics: [] });
   });

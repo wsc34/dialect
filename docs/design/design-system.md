@@ -140,6 +140,11 @@ These describe the outline (`layout=outline`). The default is the chart:
 - **Wide tables** scroll inside a group with a shaded edge, which shows there is more to see. The group is a tab stop only while it overflows (with JavaScript; D-084).
 - **Markup (WBS 4.2.1, D-079).** The host's GFM table is wrapped in `<div class="dl-table" role="group" tabindex="0" aria-label="Table: <headers>">`. Header cells get `scope="col"`. **Row headers:** leave the top-left header cell empty, and the first column becomes `<th scope="row">`. Alignment from the delimiter row becomes `dl-align-left|center|right`, never a style attribute.
 
+### Diagram styles (D-120, FR-94)
+
+- **Classic** (default) is everything described below.
+- **Blueprint** keeps every shape, size and position and changes only the colours, on screen: the drawing sits on a deep-blue sheet (`#123d6a`) with a faint 16 px grid and an 8 px radius; elements are a lighter blue with pale outlines; containers are outlined with 6–4 dashes; labels are near-white; buses, bus labels and tokens are amber; the arrival ring is mint. Tree charts take the same sheet. The colours are tokens set on the drawing only (`tokens.css`), the same in light and dark, and every pairing passes the contrast check. Print and forced colours draw the classic style.
+
 ### Diagram (bus template)
 
 - **Elements.** Each component is drawn on `--dl-surface`, with a 1.5 `--dl-stroke` outline, an 8 px radius, and its label in the UI font at 13 px.

@@ -314,3 +314,37 @@ describe('compile: forced theme (WBS 4.1.2, FR-05)', () => {
     expect(compile('---\ntheme: ocean\n---\n\n# Notes\n', host).html).not.toContain('dl-theme');
   });
 });
+
+describe('compile: diagram style (D-120)', () => {
+  const doc = '# Notes\n';
+  const blueprint = '---\ndiagram-style: blueprint\n---\n\n# Notes\n';
+  it('wraps the document in the blueprint style from front matter or the option', () => {
+    expect(compile(blueprint, host).html.startsWith('<div class="dl-style-blueprint">\n')).toBe(true);
+    expect(compile(doc, host, { diagramStyle: 'blueprint' }).html).toBe(
+      `<div class="dl-style-blueprint">\n${markdownIt.render(doc)}</div>\n`,
+    );
+  });
+
+  it('lets front matter win over the option', () => {
+    const classic = '---\ndiagram-style: classic\n---\n\n# Notes\n';
+    expect(compile(classic, host, { diagramStyle: 'blueprint' }).html).not.toContain('dl-style');
+    expect(compile(blueprint, host, { diagramStyle: 'classic' }).html).toContain('dl-style-blueprint');
+  });
+
+  it('adds nothing for classic, the default, so existing output is unchanged', () => {
+    expect(compile(doc, host, { diagramStyle: 'classic' }).html).toBe(markdownIt.render(doc));
+    expect(compile(doc, host).html).toBe(markdownIt.render(doc));
+  });
+
+  it('shares one wrapper with a forced theme', () => {
+    const both = '---\ntheme: dark\ndiagram-style: blueprint\n---\n\n# Notes\n';
+    expect(
+      compile(both, host).html.startsWith('<div class="dl-theme dl-theme-dark dl-style-blueprint">\n'),
+    ).toBe(true);
+  });
+
+  it('ignores an unknown option value from a JavaScript caller', () => {
+    const odd = { diagramStyle: 'neon' } as unknown as Parameters<typeof compile>[2];
+    expect(compile(doc, host, odd).html).toBe(markdownIt.render(doc));
+  });
+});

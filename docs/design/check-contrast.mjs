@@ -13,6 +13,8 @@ const themes = {
   light: block(/:root,\s*\.dl-theme-light\s*\{([^}]*)\}/),
   dark: block(/\.dl-theme-dark\s*\{([^}]*)\}/),
 };
+// The blueprint diagram style (D-120) sets every token above on its drawings.
+themes.blueprint = { ...themes.light, ...block(/\.dl-style-blueprint :where\([^)]*\)\s*\{([^}]*)\}/) };
 
 const lum = (hex) => {
   const c = [1, 3, 5]

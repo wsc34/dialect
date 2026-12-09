@@ -833,6 +833,29 @@ html:has(dialog.dl-card[open]) {
   stroke: var(--dl-highlight);
   stroke-width: 2;
 }
+/* The blueprint diagram style (D-120; colours in tokens.css): the sheet with a faint grid under
+   the drawing, and dashed containers. Screen only, and not in forced colours. */
+@media screen and (forced-colors: none) {
+  .dl-style-blueprint .dl-diagram-svg,
+  .dl-style-blueprint .dl-chart-view {
+    background-color: var(--dl-paper);
+    background-image:
+      linear-gradient(var(--dl-bp-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--dl-bp-grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-radius: var(--dl-radius-md);
+  }
+  .dl-style-blueprint .dl-diagram-bg {
+    fill: transparent;
+  }
+  .dl-style-blueprint .dl-container > rect {
+    stroke-dasharray: 6 4;
+  }
+  .dl-style-blueprint .dl-chart-view {
+    padding: var(--dl-space-4);
+    color: var(--dl-ink);
+  }
+}
 /* The text alternative (elements and connections): read by assistive technology, not shown. */
 .dl-diagram-text {
   position: absolute;

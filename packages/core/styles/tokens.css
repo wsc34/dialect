@@ -115,6 +115,32 @@
   }
 }
 
+/* The blueprint diagram style (D-120): white lines on a deep-blue sheet, amber buses and tokens.
+   It sets the tokens on the drawings only (diagrams and tree charts), the same in light and
+   dark, since the sheet is its own background. Screen only: print keeps the classic style
+   (browsers print no backgrounds), and forced colours keep their system colours. */
+@media screen and (forced-colors: none) {
+  .dl-style-blueprint :where(.dl-diagram-svg, .dl-chart-view) {
+    --dl-paper: #123d6a;
+    --dl-surface: #16497d;
+    --dl-surface-sunk: #0f355d;
+    --dl-ink: #eef4ff;
+    --dl-ink-muted: #b9cbe4;
+    --dl-line: #2f5a87;
+    --dl-stroke: #d6e4f7;
+    --dl-accent: #a8d4ff;
+    --dl-accent-soft: #1d5288;
+    --dl-on-accent: #0c2440;
+    --dl-bus: #ffc65c;
+    --dl-token: #ffc65c;
+    --dl-on-token: #10233a;
+    --dl-highlight: #7fe3c6;
+    --dl-highlight-soft: #1b5b6b;
+    --dl-danger: #ffb3ad;
+    --dl-bp-grid: rgb(255 255 255 / 0.08);
+  }
+}
+
 :root {
   /* Type */
   --dl-font-prose: 'Dialect Serif', Charter, 'Iowan Old Style', Georgia, serif;

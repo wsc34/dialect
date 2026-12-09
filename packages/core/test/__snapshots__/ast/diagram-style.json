@@ -1,0 +1,1600 @@
+{
+  "file": "diagram-style.md",
+  "frontMatter": {
+    "diagramStyle": "blueprint"
+  },
+  "blocks": [
+    {
+      "type": "markdown",
+      "source": "\n# Diagram style: blueprint\n\nThis document asks for the blueprint style in its front matter, with `diagram-style: blueprint`. Its tree chart, diagrams and animation are drawn as white lines on a deep-blue sheet, with amber buses and tokens. The prose around them is unchanged. In print, and in forced-colours mode, the drawings use the classic style.\n\n",
+      "span": {
+        "start": {
+          "line": 4,
+          "column": 1,
+          "offset": 33
+        },
+        "end": {
+          "line": 9,
+          "column": 1,
+          "offset": 385
+        }
+      }
+    },
+    {
+      "type": "tree",
+      "id": "tree0",
+      "layout": "chart",
+      "open": 2,
+      "root": {
+        "id": "tree0.n0",
+        "title": {
+          "source": "Computer systems",
+          "text": "Computer systems",
+          "key": "computer systems",
+          "span": {
+            "start": {
+              "line": 10,
+              "column": 1,
+              "offset": 393
+            },
+            "end": {
+              "line": 10,
+              "column": 17,
+              "offset": 409
+            }
+          }
+        },
+        "depth": 0,
+        "children": [
+          {
+            "id": "tree0.n1",
+            "title": {
+              "source": "Hardware",
+              "text": "Hardware",
+              "key": "hardware",
+              "span": {
+                "start": {
+                  "line": 11,
+                  "column": 3,
+                  "offset": 412
+                },
+                "end": {
+                  "line": 11,
+                  "column": 11,
+                  "offset": 420
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n2",
+                "title": {
+                  "source": "The processor",
+                  "text": "The processor",
+                  "key": "the processor",
+                  "span": {
+                    "start": {
+                      "line": 12,
+                      "column": 5,
+                      "offset": 425
+                    },
+                    "end": {
+                      "line": 12,
+                      "column": 18,
+                      "offset": 438
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 12,
+                    "column": 3,
+                    "offset": 423
+                  },
+                  "end": {
+                    "line": 12,
+                    "column": 18,
+                    "offset": 438
+                  }
+                }
+              },
+              {
+                "id": "tree0.n3",
+                "title": {
+                  "source": "Memory",
+                  "text": "Memory",
+                  "key": "memory",
+                  "span": {
+                    "start": {
+                      "line": 13,
+                      "column": 5,
+                      "offset": 443
+                    },
+                    "end": {
+                      "line": 13,
+                      "column": 11,
+                      "offset": 449
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 13,
+                    "column": 3,
+                    "offset": 441
+                  },
+                  "end": {
+                    "line": 13,
+                    "column": 11,
+                    "offset": 449
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 11,
+                "column": 1,
+                "offset": 410
+              },
+              "end": {
+                "line": 11,
+                "column": 11,
+                "offset": 420
+              }
+            }
+          },
+          {
+            "id": "tree0.n4",
+            "title": {
+              "source": "Software",
+              "text": "Software",
+              "key": "software",
+              "span": {
+                "start": {
+                  "line": 14,
+                  "column": 3,
+                  "offset": 452
+                },
+                "end": {
+                  "line": 14,
+                  "column": 11,
+                  "offset": 460
+                }
+              }
+            },
+            "depth": 1,
+            "children": [
+              {
+                "id": "tree0.n5",
+                "title": {
+                  "source": "Operating systems",
+                  "text": "Operating systems",
+                  "key": "operating systems",
+                  "span": {
+                    "start": {
+                      "line": 15,
+                      "column": 5,
+                      "offset": 465
+                    },
+                    "end": {
+                      "line": 15,
+                      "column": 22,
+                      "offset": 482
+                    }
+                  }
+                },
+                "depth": 2,
+                "children": [],
+                "span": {
+                  "start": {
+                    "line": 15,
+                    "column": 3,
+                    "offset": 463
+                  },
+                  "end": {
+                    "line": 15,
+                    "column": 22,
+                    "offset": 482
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": {
+                "line": 14,
+                "column": 1,
+                "offset": 450
+              },
+              "end": {
+                "line": 14,
+                "column": 11,
+                "offset": 460
+              }
+            }
+          },
+          {
+            "id": "tree0.n6",
+            "title": {
+              "source": "The processor in detail",
+              "text": "The processor in detail",
+              "key": "the processor in detail",
+              "span": {
+                "start": {
+                  "line": 16,
+                  "column": 3,
+                  "offset": 485
+                },
+                "end": {
+                  "line": 16,
+                  "column": 26,
+                  "offset": 508
+                }
+              }
+            },
+            "depth": 1,
+            "children": [],
+            "span": {
+              "start": {
+                "line": 16,
+                "column": 1,
+                "offset": 483
+              },
+              "end": {
+                "line": 16,
+                "column": 26,
+                "offset": 508
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 10,
+            "column": 1,
+            "offset": 393
+          },
+          "end": {
+            "line": 10,
+            "column": 17,
+            "offset": 409
+          }
+        }
+      },
+      "span": {
+        "start": {
+          "line": 9,
+          "column": 1,
+          "offset": 385
+        },
+        "end": {
+          "line": 18,
+          "column": 1,
+          "offset": 513
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 18,
+          "column": 1,
+          "offset": 513
+        },
+        "end": {
+          "line": 19,
+          "column": 1,
+          "offset": 514
+        }
+      }
+    },
+    {
+      "type": "page",
+      "id": "page0",
+      "title": {
+        "source": "The processor in detail",
+        "text": "The processor in detail",
+        "key": "the processor in detail",
+        "span": {
+          "start": {
+            "line": 19,
+            "column": 9,
+            "offset": 522
+          },
+          "end": {
+            "line": 19,
+            "column": 32,
+            "offset": 545
+          }
+        }
+      },
+      "fenceLength": 3,
+      "children": [
+        {
+          "type": "markdown",
+          "source": "A card opened from the tree draws its diagram in the same style as the document.\n\n",
+          "span": {
+            "start": {
+              "line": 20,
+              "column": 1,
+              "offset": 546
+            },
+            "end": {
+              "line": 22,
+              "column": 1,
+              "offset": 628
+            }
+          }
+        },
+        {
+          "type": "diagram",
+          "id": "diagram0",
+          "diagramId": "registers",
+          "layout": "bus",
+          "title": "Registers inside the processor",
+          "elements": [
+            {
+              "name": {
+                "text": "CPU",
+                "key": "cpu",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 5,
+                    "offset": 695
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 8,
+                    "offset": 698
+                  }
+                }
+              }
+            },
+            {
+              "name": {
+                "text": "PC",
+                "key": "pc",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 10,
+                    "offset": 700
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 12,
+                    "offset": 702
+                  }
+                }
+              },
+              "parent": "cpu"
+            },
+            {
+              "name": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 14,
+                    "offset": 704
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 17,
+                    "offset": 707
+                  }
+                }
+              },
+              "parent": "cpu"
+            },
+            {
+              "name": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 19,
+                    "offset": 709
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 22,
+                    "offset": 712
+                  }
+                }
+              },
+              "parent": "cpu"
+            },
+            {
+              "name": {
+                "text": "CIR",
+                "key": "cir",
+                "span": {
+                  "start": {
+                    "line": 23,
+                    "column": 24,
+                    "offset": 714
+                  },
+                  "end": {
+                    "line": 23,
+                    "column": 27,
+                    "offset": 717
+                  }
+                }
+              },
+              "parent": "cpu"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "text": "PC",
+                "key": "pc",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 6,
+                    "offset": 723
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 8,
+                    "offset": 725
+                  }
+                }
+              },
+              "to": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 24,
+                    "column": 12,
+                    "offset": 729
+                  },
+                  "end": {
+                    "line": 24,
+                    "column": 15,
+                    "offset": 732
+                  }
+                }
+              },
+              "direction": "->",
+              "span": {
+                "start": {
+                  "line": 24,
+                  "column": 6,
+                  "offset": 723
+                },
+                "end": {
+                  "line": 24,
+                  "column": 15,
+                  "offset": 732
+                }
+              }
+            },
+            {
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 25,
+                    "column": 6,
+                    "offset": 738
+                  },
+                  "end": {
+                    "line": 25,
+                    "column": 9,
+                    "offset": 741
+                  }
+                }
+              },
+              "to": {
+                "text": "CIR",
+                "key": "cir",
+                "span": {
+                  "start": {
+                    "line": 25,
+                    "column": 13,
+                    "offset": 745
+                  },
+                  "end": {
+                    "line": 25,
+                    "column": 16,
+                    "offset": 748
+                  }
+                }
+              },
+              "direction": "->",
+              "span": {
+                "start": {
+                  "line": 25,
+                  "column": 6,
+                  "offset": 738
+                },
+                "end": {
+                  "line": 25,
+                  "column": 16,
+                  "offset": 748
+                }
+              }
+            }
+          ],
+          "buses": [],
+          "span": {
+            "start": {
+              "line": 22,
+              "column": 1,
+              "offset": 628
+            },
+            "end": {
+              "line": 27,
+              "column": 1,
+              "offset": 753
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 19,
+          "column": 1,
+          "offset": 514
+        },
+        "end": {
+          "line": 28,
+          "column": 1,
+          "offset": 757
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 28,
+          "column": 1,
+          "offset": 757
+        },
+        "end": {
+          "line": 29,
+          "column": 1,
+          "offset": 758
+        }
+      }
+    },
+    {
+      "type": "diagram",
+      "id": "diagram1",
+      "diagramId": "bp",
+      "layout": "bus",
+      "title": "CPU and main memory",
+      "elements": [
+        {
+          "name": {
+            "text": "CPU",
+            "key": "cpu",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 5,
+                "offset": 807
+              },
+              "end": {
+                "line": 30,
+                "column": 8,
+                "offset": 810
+              }
+            }
+          }
+        },
+        {
+          "name": {
+            "text": "CU",
+            "key": "cu",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 10,
+                "offset": 812
+              },
+              "end": {
+                "line": 30,
+                "column": 12,
+                "offset": 814
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 14,
+                "offset": 816
+              },
+              "end": {
+                "line": 30,
+                "column": 16,
+                "offset": 818
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 18,
+                "offset": 820
+              },
+              "end": {
+                "line": 30,
+                "column": 21,
+                "offset": 823
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 23,
+                "offset": 825
+              },
+              "end": {
+                "line": 30,
+                "column": 26,
+                "offset": 828
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 28,
+                "offset": 830
+              },
+              "end": {
+                "line": 30,
+                "column": 31,
+                "offset": 833
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 30,
+                "column": 33,
+                "offset": 835
+              },
+              "end": {
+                "line": 30,
+                "column": 36,
+                "offset": 838
+              }
+            }
+          },
+          "parent": "cpu"
+        },
+        {
+          "name": {
+            "text": "Main Memory",
+            "key": "main memory",
+            "span": {
+              "start": {
+                "line": 31,
+                "column": 5,
+                "offset": 843
+              },
+              "end": {
+                "line": 31,
+                "column": 16,
+                "offset": 854
+              }
+            }
+          }
+        }
+      ],
+      "wires": [
+        {
+          "from": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 32,
+                "column": 6,
+                "offset": 860
+              },
+              "end": {
+                "line": 32,
+                "column": 8,
+                "offset": 862
+              }
+            }
+          },
+          "to": {
+            "text": "MAR",
+            "key": "mar",
+            "span": {
+              "start": {
+                "line": 32,
+                "column": 12,
+                "offset": 866
+              },
+              "end": {
+                "line": 32,
+                "column": 15,
+                "offset": 869
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 32,
+              "column": 6,
+              "offset": 860
+            },
+            "end": {
+              "line": 32,
+              "column": 15,
+              "offset": 869
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 33,
+                "column": 6,
+                "offset": 875
+              },
+              "end": {
+                "line": 33,
+                "column": 9,
+                "offset": 878
+              }
+            }
+          },
+          "to": {
+            "text": "CIR",
+            "key": "cir",
+            "span": {
+              "start": {
+                "line": 33,
+                "column": 13,
+                "offset": 882
+              },
+              "end": {
+                "line": 33,
+                "column": 16,
+                "offset": 885
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 33,
+              "column": 6,
+              "offset": 875
+            },
+            "end": {
+              "line": 33,
+              "column": 16,
+              "offset": 885
+            }
+          }
+        },
+        {
+          "from": {
+            "text": "MDR",
+            "key": "mdr",
+            "span": {
+              "start": {
+                "line": 34,
+                "column": 6,
+                "offset": 891
+              },
+              "end": {
+                "line": 34,
+                "column": 9,
+                "offset": 894
+              }
+            }
+          },
+          "to": {
+            "text": "ACC",
+            "key": "acc",
+            "span": {
+              "start": {
+                "line": 34,
+                "column": 13,
+                "offset": 898
+              },
+              "end": {
+                "line": 34,
+                "column": 16,
+                "offset": 901
+              }
+            }
+          },
+          "direction": "->",
+          "span": {
+            "start": {
+              "line": 34,
+              "column": 6,
+              "offset": 891
+            },
+            "end": {
+              "line": 34,
+              "column": 16,
+              "offset": 901
+            }
+          }
+        }
+      ],
+      "buses": [
+        {
+          "label": {
+            "text": "address",
+            "key": "address",
+            "span": {
+              "start": {
+                "line": 35,
+                "column": 5,
+                "offset": 906
+              },
+              "end": {
+                "line": 35,
+                "column": 12,
+                "offset": 913
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 35,
+                    "column": 14,
+                    "offset": 915
+                  },
+                  "end": {
+                    "line": 35,
+                    "column": 17,
+                    "offset": 918
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 35,
+                    "column": 21,
+                    "offset": 922
+                  },
+                  "end": {
+                    "line": 35,
+                    "column": 32,
+                    "offset": 933
+                  }
+                }
+              },
+              "direction": "->",
+              "span": {
+                "start": {
+                  "line": 35,
+                  "column": 14,
+                  "offset": 915
+                },
+                "end": {
+                  "line": 35,
+                  "column": 32,
+                  "offset": 933
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "text": "data",
+            "key": "data",
+            "span": {
+              "start": {
+                "line": 36,
+                "column": 5,
+                "offset": 938
+              },
+              "end": {
+                "line": 36,
+                "column": 9,
+                "offset": 942
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 36,
+                    "column": 11,
+                    "offset": 944
+                  },
+                  "end": {
+                    "line": 36,
+                    "column": 14,
+                    "offset": 947
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 36,
+                    "column": 19,
+                    "offset": 952
+                  },
+                  "end": {
+                    "line": 36,
+                    "column": 30,
+                    "offset": 963
+                  }
+                }
+              },
+              "direction": "<->",
+              "span": {
+                "start": {
+                  "line": 36,
+                  "column": 11,
+                  "offset": 944
+                },
+                "end": {
+                  "line": 36,
+                  "column": 30,
+                  "offset": 963
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": {
+            "text": "control",
+            "key": "control",
+            "span": {
+              "start": {
+                "line": 37,
+                "column": 5,
+                "offset": 968
+              },
+              "end": {
+                "line": 37,
+                "column": 12,
+                "offset": 975
+              }
+            }
+          },
+          "links": [
+            {
+              "from": {
+                "text": "CU",
+                "key": "cu",
+                "span": {
+                  "start": {
+                    "line": 37,
+                    "column": 14,
+                    "offset": 977
+                  },
+                  "end": {
+                    "line": 37,
+                    "column": 16,
+                    "offset": 979
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 37,
+                    "column": 21,
+                    "offset": 984
+                  },
+                  "end": {
+                    "line": 37,
+                    "column": 32,
+                    "offset": 995
+                  }
+                }
+              },
+              "direction": "<->",
+              "span": {
+                "start": {
+                  "line": 37,
+                  "column": 14,
+                  "offset": 977
+                },
+                "end": {
+                  "line": 37,
+                  "column": 32,
+                  "offset": 995
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 29,
+          "column": 1,
+          "offset": 758
+        },
+        "end": {
+          "line": 39,
+          "column": 1,
+          "offset": 1000
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\n",
+      "span": {
+        "start": {
+          "line": 39,
+          "column": 1,
+          "offset": 1000
+        },
+        "end": {
+          "line": 40,
+          "column": 1,
+          "offset": 1001
+        }
+      }
+    },
+    {
+      "type": "animation",
+      "id": "animation0",
+      "target": "bp",
+      "name": "Fetch",
+      "durationMs": 900,
+      "holdMs": 300,
+      "start": [
+        {
+          "target": {
+            "text": "PC",
+            "key": "pc",
+            "span": {
+              "start": {
+                "line": 41,
+                "column": 8,
+                "offset": 1041
+              },
+              "end": {
+                "line": 41,
+                "column": 10,
+                "offset": 1043
+              }
+            }
+          },
+          "value": {
+            "kind": "label",
+            "text": "0",
+            "span": {
+              "start": {
+                "line": 41,
+                "column": 13,
+                "offset": 1046
+              },
+              "end": {
+                "line": 41,
+                "column": 14,
+                "offset": 1047
+              }
+            }
+          },
+          "span": {
+            "start": {
+              "line": 41,
+              "column": 8,
+              "offset": 1041
+            },
+            "end": {
+              "line": 41,
+              "column": 14,
+              "offset": 1047
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "number": 1,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "PC",
+                "key": "pc",
+                "span": {
+                  "start": {
+                    "line": 42,
+                    "column": 4,
+                    "offset": 1051
+                  },
+                  "end": {
+                    "line": 42,
+                    "column": 6,
+                    "offset": 1053
+                  }
+                }
+              },
+              "to": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 42,
+                    "column": 10,
+                    "offset": 1057
+                  },
+                  "end": {
+                    "line": 42,
+                    "column": 13,
+                    "offset": 1060
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 42,
+                  "column": 4,
+                  "offset": 1051
+                },
+                "end": {
+                  "line": 42,
+                  "column": 13,
+                  "offset": 1060
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 42,
+              "column": 1,
+              "offset": 1048
+            },
+            "end": {
+              "line": 42,
+              "column": 13,
+              "offset": 1060
+            }
+          }
+        },
+        {
+          "number": 2,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MAR",
+                "key": "mar",
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 4,
+                    "offset": 1064
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 7,
+                    "offset": 1067
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 11,
+                    "offset": 1071
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 22,
+                    "offset": 1082
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 43,
+                  "column": 4,
+                  "offset": 1064
+                },
+                "end": {
+                  "line": 43,
+                  "column": 22,
+                  "offset": 1082
+                }
+              }
+            },
+            {
+              "kind": "signal",
+              "what": {
+                "kind": "label",
+                "text": "read",
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 24,
+                    "offset": 1084
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 30,
+                    "offset": 1090
+                  }
+                }
+              },
+              "from": {
+                "text": "CU",
+                "key": "cu",
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 32,
+                    "offset": 1092
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 34,
+                    "offset": 1094
+                  }
+                }
+              },
+              "to": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 43,
+                    "column": 38,
+                    "offset": 1098
+                  },
+                  "end": {
+                    "line": 43,
+                    "column": 49,
+                    "offset": 1109
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 43,
+                  "column": 24,
+                  "offset": 1084
+                },
+                "end": {
+                  "line": 43,
+                  "column": 49,
+                  "offset": 1109
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 43,
+              "column": 1,
+              "offset": 1061
+            },
+            "end": {
+              "line": 43,
+              "column": 49,
+              "offset": 1109
+            }
+          }
+        },
+        {
+          "number": 3,
+          "items": [
+            {
+              "kind": "transfer",
+              "what": {
+                "kind": "label",
+                "text": "LDA 5",
+                "span": {
+                  "start": {
+                    "line": 44,
+                    "column": 4,
+                    "offset": 1113
+                  },
+                  "end": {
+                    "line": 44,
+                    "column": 11,
+                    "offset": 1120
+                  }
+                }
+              },
+              "from": {
+                "text": "Main Memory",
+                "key": "main memory",
+                "span": {
+                  "start": {
+                    "line": 44,
+                    "column": 13,
+                    "offset": 1122
+                  },
+                  "end": {
+                    "line": 44,
+                    "column": 24,
+                    "offset": 1133
+                  }
+                }
+              },
+              "to": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 44,
+                    "column": 28,
+                    "offset": 1137
+                  },
+                  "end": {
+                    "line": 44,
+                    "column": 31,
+                    "offset": 1140
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 44,
+                  "column": 4,
+                  "offset": 1113
+                },
+                "end": {
+                  "line": 44,
+                  "column": 31,
+                  "offset": 1140
+                }
+              }
+            },
+            {
+              "kind": "set",
+              "assignment": {
+                "target": {
+                  "text": "PC",
+                  "key": "pc",
+                  "span": {
+                    "start": {
+                      "line": 44,
+                      "column": 37,
+                      "offset": 1146
+                    },
+                    "end": {
+                      "line": 44,
+                      "column": 39,
+                      "offset": 1148
+                    }
+                  }
+                },
+                "value": {
+                  "kind": "label",
+                  "text": "1",
+                  "span": {
+                    "start": {
+                      "line": 44,
+                      "column": 42,
+                      "offset": 1151
+                    },
+                    "end": {
+                      "line": 44,
+                      "column": 43,
+                      "offset": 1152
+                    }
+                  }
+                },
+                "span": {
+                  "start": {
+                    "line": 44,
+                    "column": 37,
+                    "offset": 1146
+                  },
+                  "end": {
+                    "line": 44,
+                    "column": 43,
+                    "offset": 1152
+                  }
+                }
+              },
+              "span": {
+                "start": {
+                  "line": 44,
+                  "column": 33,
+                  "offset": 1142
+                },
+                "end": {
+                  "line": 44,
+                  "column": 43,
+                  "offset": 1152
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 44,
+              "column": 1,
+              "offset": 1110
+            },
+            "end": {
+              "line": 44,
+              "column": 43,
+              "offset": 1152
+            }
+          }
+        },
+        {
+          "number": 4,
+          "items": [
+            {
+              "kind": "transfer",
+              "from": {
+                "text": "MDR",
+                "key": "mdr",
+                "span": {
+                  "start": {
+                    "line": 45,
+                    "column": 4,
+                    "offset": 1156
+                  },
+                  "end": {
+                    "line": 45,
+                    "column": 7,
+                    "offset": 1159
+                  }
+                }
+              },
+              "to": {
+                "text": "CIR",
+                "key": "cir",
+                "span": {
+                  "start": {
+                    "line": 45,
+                    "column": 11,
+                    "offset": 1163
+                  },
+                  "end": {
+                    "line": 45,
+                    "column": 14,
+                    "offset": 1166
+                  }
+                }
+              },
+              "via": [],
+              "span": {
+                "start": {
+                  "line": 45,
+                  "column": 4,
+                  "offset": 1156
+                },
+                "end": {
+                  "line": 45,
+                  "column": 14,
+                  "offset": 1166
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": {
+              "line": 45,
+              "column": 1,
+              "offset": 1153
+            },
+            "end": {
+              "line": 45,
+              "column": 14,
+              "offset": 1166
+            }
+          }
+        }
+      ],
+      "span": {
+        "start": {
+          "line": 40,
+          "column": 1,
+          "offset": 1001
+        },
+        "end": {
+          "line": 47,
+          "column": 1,
+          "offset": 1171
+        }
+      }
+    },
+    {
+      "type": "markdown",
+      "source": "\nWithout front matter, the same document would use the classic style, unless it was built with `dialect build --diagram-style blueprint`.\n",
+      "span": {
+        "start": {
+          "line": 47,
+          "column": 1,
+          "offset": 1171
+        },
+        "end": {
+          "line": 49,
+          "column": 1,
+          "offset": 1309
+        }
+      }
+    }
+  ],
+  "diagnostics": []
+}

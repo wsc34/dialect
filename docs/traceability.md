@@ -81,6 +81,7 @@ Test locations:
 | FR-91 | M | 3.1.1, 4.1.2 | `packages/core/test/styles.test.ts` (system dark = forced dark) ✓, `e2e/color-scheme.spec.ts` (three engines) ✓ |
 | FR-92 | S | 4.3.1, 6.3.1 | `e2e/print.spec.ts` (three engines: card pages print as sections with their content and the open card does not, the tree prints expanded without chevrons, light colours on a dark system, wide tables fit; Chromium: the PDF of the gallery holds the tree and the card page's text) ✓, `e2e/animation-static.spec.ts` (three engines: printing goes back to the start state, hides the controls and shows the step list with values; Chromium: the PDF holds the steps with their values) ✓ |
 | FR-93 | M | 3.2.1, 4.3.2, 6.3.1 | trees: `e2e/tree.spec.ts` (JavaScript off) ✓; every gallery fixture, three engines: `e2e/no-js.spec.ts` (every text node has a box once native `<details>` are opened, no `<template>` left, the reference sample's tree, page and table shown) ✓, `e2e/animation-static.spec.ts` (JavaScript off: the start-state SVG with its badges, the animation's name, start and numbered steps, each with the value that moves and the state after; no controls) ✓ |
+| FR-94 | S | D-120 | `packages/core/test/attributes.test.ts`, `compile.test.ts`, `styles.test.ts` ✓; `packages/cli/test/options.test.ts` ✓; `e2e/diagram-style.spec.ts` (three engines; forced colours in Chromium) ✓; `e2e/visual/gallery.spec.ts` (blueprint, light and dark) ✓; `pnpm contrast` (blueprint pairs) ✓ |
 
 ## Non-functional requirements
 

@@ -88,6 +88,8 @@ class CardManager {
   private readonly pages = new Map<string, CardSource>();
   /** The theme forced on each page's document (FR-05): the card, outside it, takes it too. */
   private readonly themes = new Map<string, 'dl-theme-light' | 'dl-theme-dark'>();
+  /** Pages whose document draws diagrams in the blueprint style (D-120): the card does too. */
+  private readonly blueprint = new Set<string>();
   private readonly held: HeldSection[] = [];
   private parts: Parts | undefined;
   /** Page ids, bottom card first. */
@@ -167,9 +169,11 @@ class CardManager {
       : themed?.classList.contains('dl-theme-light')
         ? 'dl-theme-light'
         : undefined;
+    const blueprint = section.closest('.dl-style-blueprint') !== null;
     const register = (page: string, root: ParentNode): void => {
       this.pages.set(page, { id: page, root });
       if (theme) this.themes.set(page, theme);
+      if (blueprint) this.blueprint.add(page);
     };
     register(id, template.content);
     for (const nested of template.content.querySelectorAll<HTMLElement>('dl-page[id]')) {
@@ -361,6 +365,7 @@ class CardManager {
     const theme = this.themes.get(id);
     dialog.classList.toggle('dl-theme-light', theme === 'dl-theme-light');
     dialog.classList.toggle('dl-theme-dark', theme === 'dl-theme-dark');
+    dialog.classList.toggle('dl-style-blueprint', this.blueprint.has(id));
     // Copy inside the inert document; the copy is adopted (and upgraded) when it is inserted.
     const inert = (source.root as Node).ownerDocument ?? this.doc;
     const content = inert.createDocumentFragment();

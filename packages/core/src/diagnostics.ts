@@ -16,6 +16,7 @@ const severities = {
   DL0107: 'warning',
   DL0108: 'warning',
   DL0109: 'warning',
+  DL0110: 'info',
   // Tree
   DL0201: 'warning',
   DL0202: 'warning',

@@ -113,7 +113,12 @@ export interface DialectDocument {
 export interface FrontMatter {
   /** Only `light` and `dark` are acted on (D-034); other values are reserved (DL0105). */
   readonly theme?: 'light' | 'dark';
+  /** How diagrams and tree charts are drawn (D-120); an unknown value gives DL0110. */
+  readonly diagramStyle?: DiagramStyle;
 }
+
+/** The drawing styles for diagrams and tree charts (D-120). `classic` is the default. */
+export type DiagramStyle = 'classic' | 'blueprint';
 
 export type Block =
   MarkdownBlock | TreeBlock | PageBlock | DiagramBlock | AnimationBlock | SourceFallbackBlock;

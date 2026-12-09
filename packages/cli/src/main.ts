@@ -13,7 +13,13 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
-import { countBySeverity, formatDiagnostics, type Diagnostic } from '@dialect-md/core';
+import {
+  countBySeverity,
+  DIAGRAM_STYLES,
+  formatDiagnostics,
+  type DiagramStyle,
+  type Diagnostic,
+} from '@dialect-md/core';
 import { markdownHost } from './host.js';
 import { devPanel } from './dev.js';
 import { loadAssets, pageTitle, singleFilePage, sitePage } from './page.js';
@@ -44,6 +50,9 @@ Options:
   --strict           Exit with code 1 if any document has an error
   --dev              Show each page's diagnostics in a panel at its top
   --allow-html       Keep raw HTML, through an allowlist sanitiser
+  --diagram-style <name>
+                     Draw diagrams and tree charts as "classic" (default) or
+                     "blueprint"; a document's own diagram-style: wins
   --watch            Rebuild on every change, with a preview that reloads itself
   --port <n>         Port for the --watch preview on 127.0.0.1 (default 4000)
   -h, --help         Show this help
@@ -57,6 +66,7 @@ interface Options {
   readonly strict: boolean;
   readonly dev: boolean;
   readonly allowHtml: boolean;
+  readonly diagramStyle: DiagramStyle | undefined;
   readonly watch: boolean;
   readonly port: number;
 }
@@ -75,6 +85,7 @@ export function main(argv: readonly string[], io: Io): number | Watching {
         strict: { type: 'boolean' },
         dev: { type: 'boolean' },
         'allow-html': { type: 'boolean' },
+        'diagram-style': { type: 'string' },
         watch: { type: 'boolean' },
         port: { type: 'string' },
         help: { type: 'boolean', short: 'h' },
@@ -98,6 +109,10 @@ export function main(argv: readonly string[], io: Io): number | Watching {
     return usage(io, command === undefined ? 'no command' : `unknown command "${command}"`);
   if (input === undefined) return usage(io, 'no input file');
   if (rest.length > 0) return usage(io, `one input at a time (got ${positionals.length - 1})`);
+  const style = values['diagram-style'];
+  const diagramStyle = DIAGRAM_STYLES.find((s) => s === style);
+  if (style !== undefined && diagramStyle === undefined)
+    return usage(io, `--diagram-style takes ${DIAGRAM_STYLES.join(' or ')} (got "${style}")`);
   const options: Options = {
     out: values.out,
     site: values.site === true,
@@ -105,6 +120,7 @@ export function main(argv: readonly string[], io: Io): number | Watching {
     strict: values.strict === true,
     dev: values.dev === true,
     allowHtml: values['allow-html'] === true,
+    diagramStyle,
     watch: values.watch === true,
     port: values.port === undefined ? 4000 : Number(values.port),
   };
@@ -271,7 +287,11 @@ function compileFile(path: string, shown: string, options: Options, io: Io): Com
   let body: string;
   try {
     const md = markdownHost(
-      { file: basename(path), onDiagnostics: (d) => (diagnostics = d) },
+      {
+        file: basename(path),
+        onDiagnostics: (d) => (diagnostics = d),
+        ...(options.diagramStyle ? { diagramStyle: options.diagramStyle } : {}),
+      },
       options.allowHtml,
     );
     body = md.render(source.startsWith('\u{FEFF}') ? source.slice(1) : source); // a byte-order mark

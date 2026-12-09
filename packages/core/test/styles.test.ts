@@ -34,6 +34,20 @@ describe('runtime stylesheet (WBS 3.1.1)', () => {
     expect([...used].filter((t) => !allDeclared.has(t) && !runtimeSet.has(t))).toEqual([]);
   });
 
+  it('draws blueprint (D-120) on screen only, outside forced colours, with every colour token set', () => {
+    expect(tokens).toMatch(
+      /@media screen and \(forced-colors: none\)\s*\{\s*\.dl-style-blueprint :where\(\.dl-diagram-svg, \.dl-chart-view\)/,
+    );
+    expect(base).toMatch(
+      /@media screen and \(forced-colors: none\)\s*\{\s*\.dl-style-blueprint \.dl-diagram-svg/,
+    );
+    const set = declared(tokens, '.dl-style-blueprint :where(');
+    const colours = [...declared(tokens, '.dl-theme-dark {')].filter(
+      (t) => !/shadow|scrim|shade|focus-ring/.test(t),
+    );
+    expect(colours.filter((t) => !set.has(t))).toEqual([]);
+  });
+
   it('declares no tokens outside tokens.css', () => {
     expect([...base.matchAll(/(--dl-[\w-]+)\s*:/g)].map((m) => m[1])).toEqual([]);
   });

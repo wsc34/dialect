@@ -9,8 +9,16 @@
  *
  * Output is deterministic: the same input gives the same bytes.
  */
-import type { Block, DialectDocument, Diagnostic, LinkResult, PageBlock } from './ast.js';
+import {
+  type Block,
+  type DialectDocument,
+  type Diagnostic,
+  type DiagramStyle,
+  type LinkResult,
+  type PageBlock,
+} from './ast.js';
 import { diagnostic } from './diagnostics.js';
+import { DIAGRAM_STYLES } from './front-matter.js';
 import { sortDiagnostics } from './format.js';
 import { link } from './link.js';
 import { parse } from './parse/document.js';
@@ -42,6 +50,11 @@ export interface CompileOptions {
    * share one page (e.g. the demo gallery). Joined with `_`, which slugs never contain.
    */
   readonly idPrefix?: string;
+  /**
+   * How diagrams and tree charts are drawn when the document's front matter does not say
+   * (`diagram-style:`, D-120). Defaults to `classic`.
+   */
+  readonly diagramStyle?: DiagramStyle;
 }
 
 export interface CompileResult {
@@ -71,10 +84,16 @@ export function compile(source: string, host: MarkdownHost, options: CompileOpti
   } catch {
     return lastResort(source, host, options);
   }
-  return compileDocument(source, doc, host, ids);
+  return compileDocument(source, doc, host, ids, options.diagramStyle);
 }
 
-function compileDocument(source: string, doc: DialectDocument, host: MarkdownHost, ids: Ids): CompileResult {
+function compileDocument(
+  source: string,
+  doc: DialectDocument,
+  host: MarkdownHost,
+  ids: Ids,
+  defaultStyle: DiagramStyle | undefined,
+): CompileResult {
   const internal: Diagnostic[] = [];
   let links: LinkResult;
   try {
@@ -145,10 +164,15 @@ function compileDocument(source: string, doc: DialectDocument, host: MarkdownHos
     html += guardedPiece(piece, ctx, source, closers, internal) + (chunks[k + 1] ?? '');
   });
 
-  // A theme forced in front matter (FR-05, D-034) scopes to the document: a wrapper carries it,
-  // so the output stays a fragment that embeds anywhere. Without one, nothing is added.
+  // A theme forced in front matter (FR-05, D-034) and a diagram style other than the default
+  // (D-120) scope to the document: a wrapper carries them, so the output stays a fragment that
+  // embeds anywhere. Without either, nothing is added. Front matter wins over the option.
+  const classes: string[] = [];
   const theme = doc.frontMatter.theme;
-  if (theme !== undefined) html = `<div class="dl-theme dl-theme-${theme}">\n${html}</div>\n`;
+  if (theme !== undefined) classes.push('dl-theme', `dl-theme-${theme}`);
+  const style = doc.frontMatter.diagramStyle ?? defaultStyle ?? 'classic';
+  if (DIAGRAM_STYLES.includes(style) && style !== 'classic') classes.push(`dl-style-${style}`);
+  if (classes.length > 0) html = `<div class="${classes.join(' ')}">\n${html}</div>\n`;
 
   return {
     html,

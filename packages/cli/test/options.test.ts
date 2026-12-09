@@ -254,3 +254,27 @@ describe('--allow-html cannot wrap Dialect output (M6 audit A6-03)', () => {
     expect(html.match(/<\/dl-tree>/g)?.length).toBe(1);
   });
 });
+
+describe('--diagram-style (D-120)', () => {
+  it('draws every document in the style it names', () => {
+    expect(run('build', write('ds.md', '# Notes\n'), '--diagram-style', 'blueprint').code).toBe(0);
+    expect(read('ds.html')).toContain('<main class="dl-document">\n<div class="dl-style-blueprint">');
+  });
+
+  it("lets a document's own diagram-style win", () => {
+    write('own.md', '---\ndiagram-style: classic\n---\n\n# Notes\n');
+    run('build', 'own.md', '--diagram-style', 'blueprint');
+    expect(read('own.html')).not.toContain('dl-style-');
+  });
+
+  it('adds nothing for classic', () => {
+    run('build', write('cl.md', '# Notes\n'), '--diagram-style', 'classic');
+    expect(read('cl.html')).not.toContain('dl-style-');
+  });
+
+  it('refuses an unknown style with a usage error', () => {
+    const r = run('build', write('bad.md', '# Notes\n'), '--diagram-style', 'neon');
+    expect(r.code).toBe(2);
+    expect(r.stderr).toMatch(/^dialect: --diagram-style takes classic or blueprint \(got "neon"\)/);
+  });
+});

@@ -56,6 +56,7 @@ Messages mark author text as `code`. The plain-text form shows these marks as do
 | DL0107 | warning | closing fence with nothing to close | a lone `:::` | The line, as text |
 | DL0108 | warning | closing fence has {n} colons; expected {m} | `::::page A` … `:::::` | The page, closed at that line |
 | DL0109 | warning | code fence is never closed, so it runs to the end of the document | ` ```js ` with no closing fence | Everything after it, as code (CommonMark) |
+| DL0110 | info | diagram style `{name}` is not known; using `classic` | `diagram-style: neon` | Diagrams and tree charts in the classic style (D-120) |
 | DL0201 | warning | tree is empty | an empty ` ```tree ` | Nothing |
 | DL0202 | warning | the first line is the root; its list marker was ignored | `- AQA 7517` as the first line | The tree |
 | DL0203 | warning | line is not a list item; treated as a sibling of the previous item | `See also` with no marker | The line, as a node |
