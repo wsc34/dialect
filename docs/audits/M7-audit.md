@@ -229,3 +229,15 @@ v1's scope is complete: every Must and Should requirement has working code and a
 4. **At release (WBS 8.4.2, after the user approves):** remove `"private": true` and set 1.0.0 in all four packages; rebuild so the CLI reports 1.0.0; add `"access": "public"` to each `publishConfig`; add the `[1.0.0]` section to the CHANGELOG; confirm the licence holder line; run `pnpm check`, `pnpm e2e`, `pnpm perf` and `pnpm pack:smoke` on the release commit; then `npm publish --dry-run` for each package and a tag (A7-06).
 
 The Notes (A7-06 to A7-12; A7-06 belongs to the release step itself) can follow in v1.0.x.
+
+## Remediation (after the gate, D-127, D-128)
+
+| ID | Status | What was done |
+|----|--------|---------------|
+| A7-01 | Fixed | The CLI's placeholder pattern matches only the exact form the core renders, `<p>dlblockmarkerq…N</p>`: no attributes, no spaces, lower case (`packages/cli/src/host.ts`). Anything else, however it is spelt, goes through the sanitiser. Five new cases in `options.test.ts` (handlers, style and id; spaces; upper case; the `q` spelling; entities); two of them fail against the old pattern. |
+| A7-02 | Fixed | `"sideEffects": ["./dist/runtime/dialect.js", "*.css"]`. `pnpm pack:smoke` now bundles `import '@dialect-md/core/dialect.js'` from the installed tarball with esbuild and fails unless the bundle defines the elements (52 KB). The core README says how to import both. |
+| A7-03 | Fixed (the user chose cleaning, D-127) | Site mode passes every SVG through an allowlist of static drawing elements and attributes (`packages/cli/src/svg.ts`, `sanitize-html` in XML mode): scripts, `foreignObject`, links, animation, event handlers, outside `href`s and any `url(…)` leaving the file (also through CSS escapes or `@import`) are removed; a file with no SVG left is not copied, with a warning, and a cleaned one is named in a warning. The preview server sends `default-src 'none'; …; sandbox` and `nosniff` with every response that is not a page. Tests in `cli.test.ts` (20 vectors, the drawing kept) and `watch.test.ts`. CLI README updated. |
+| A7-04 | Fixed | README: "screen-reader tested" replaced by what is checked automatically, until the manual pass is recorded. (b) and (c) are true again after A7-01 and A7-02; (d) the core README gives the 4-second safeguard. |
+| A7-05 | Fixed | FR-06 names `e2e/xss-positions.spec.ts`; NFR-05 and NFR-07 say the M5 passes were deferred; FR-94 is marked as a post-M6 request without a WBS ID; the requirements and risk register status lines and R-05 and R-15 refreshed. `scripts/check-docs.mjs` now fails if a file the matrix names does not exist. |
+| A7-06 | Carried to 8.4.2 | The release checklist. |
+| A7-07 to A7-12 | Open (Notes) | Recorded; none blocks the release. A7-11's gallery style stays Notebook unless the user chooses otherwise. |

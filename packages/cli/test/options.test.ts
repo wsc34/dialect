@@ -249,6 +249,28 @@ describe('--allow-html cannot wrap Dialect output (M6 audit A6-03)', () => {
     expect(html).toContain('Inside the card.');
   });
 
+  it.each([
+    [
+      'handlers, style and an id',
+      '<p onclick="alert(1)" style="position:fixed;inset:0" id="topic-title">dlblockmarker0</p>',
+    ],
+    ['spaces inside', '<p> dlblockmarker1 </p>'],
+    ['upper case', '<P>DLBLOCKMARKER2</P>'],
+    ['the q spelling', '<p onmouseover="alert(1)">dlblockmarkerqq3</p>'],
+    ['entities', '<p onclick="alert(1)">dlblockmark&#101;r4</p>'],
+  ])('author HTML shaped like a placeholder is sanitised: %s (M7 audit A7-01)', (_, shaped) => {
+    const html = markdownHost({}, true).render(`${shaped}
+
+${TREE}
+${PAGE}
+${shaped}
+`);
+    expect(html).not.toMatch(/\son\w+=|\sstyle=|id="topic-title"[^>]*>dlblock/i);
+    // The real blocks still land in place.
+    expect(html).toContain('<dl-tree');
+    expect(html).toContain('Inside the card.');
+  });
+
   it('a stray closing tag after a block does not close Dialect markup', () => {
     const html = markdownHost({}, true).render(`${TREE}\n</dl-tree></div></section>\n\nAfter.\n`);
     expect(html.match(/<\/dl-tree>/g)?.length).toBe(1);

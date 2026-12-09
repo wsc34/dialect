@@ -143,6 +143,23 @@ describe('dialect build notes.md --watch', () => {
     expect((await get(new URL('/i.md', url).href)).status).toBe(403);
   });
 
+  it('serves files other than pages under a policy that runs nothing (M7 audit A7-03)', async () => {
+    mkdirSync(join(dir, 'img'), { recursive: true });
+    writeFileSync(
+      join(dir, 'img', 'evil.svg'),
+      '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+    );
+    writeFileSync(join(dir, 'v.md'), '# V\n\n![e](img/evil.svg)\n');
+    const { watching } = start('build', 'v.md', '--watch', '--port', '0');
+    const url = new URL(await watching.ready);
+    const svg = await fetch(new URL('/img/evil.svg', url));
+    expect(svg.status).toBe(200);
+    expect(svg.headers.get('content-security-policy')).toMatch(/default-src 'none'.*sandbox/);
+    expect(svg.headers.get('x-content-type-options')).toBe('nosniff');
+    // The page itself keeps its own policy, in its meta tag.
+    expect((await fetch(url)).headers.get('content-security-policy')).toBeNull();
+  });
+
   it('serves nothing through a link out of its folder (A6-01)', async () => {
     const outside = mkdtempSync(join(tmpdir(), 'dialect-outside-'));
     writeFileSync(join(outside, 'private.png'), Buffer.from([137, 80, 78, 71]));

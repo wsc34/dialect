@@ -35,6 +35,15 @@ for (const [page, body] of text) {
   }
 }
 
+// Every file the traceability matrix names as evidence exists (M7 audit A7-05): a path in
+// backticks under one of the repository's folders, with any arguments or glob cut off.
+const matrix = readFileSync('docs/traceability.md', 'utf8');
+for (const [, named] of matrix.matchAll(/`((?:packages|e2e|scripts|docs|demo)\/[^`\s*]+)[^`]*`/g)) {
+  if (named.includes('…')) continue; // shorthand in prose, not a path
+  const path = named.replace(/\/$/, '');
+  if (!existsSync(path)) problems.push(`docs/traceability.md: ${path} does not exist`);
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

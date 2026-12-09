@@ -61,7 +61,7 @@ dialect build notes.md --watch            # rebuild on save, with a live preview
 ## What it promises
 
 - **Readable without it.** Every file reads as normal Markdown; without JavaScript, every page still shows all its content; printed, everything is laid out flat.
-- **Accessible.** WCAG 2.2 AA, keyboard operable, screen-reader tested, and it respects reduced motion.
+- **Accessible.** WCAG 2.2 AA, checked with axe in three browsers; keyboard operable; built for screen readers (tree structure and live step captions checked automatically); and it respects reduced motion.
 - **Safe with untrusted notes.** Author text is always escaped, nothing runs it, and pages work under a strict Content Security Policy.
 - **Small and fast.** A runtime of about 12 KB compressed with no dependencies, built lazily: cards, diagrams and animations start only when needed.
 - **Mistakes never break a page.** A broken block shows as its source, with a message saying where and why.

@@ -32,6 +32,7 @@ import {
   writeAssets,
   writePage,
 } from './site.js';
+import { cleanSvg } from './svg.js';
 import { startWatching, type Watching } from './watch.js';
 
 export interface Io {
@@ -271,9 +272,23 @@ function buildSite(input: string, out: string, options: Options, io: Io): number
   try {
     for (const [rel, page] of built) writePage(outDir, rel, page);
     for (const image of files.images) {
+      const from = join(inDir, ...image.split('/'));
       const to = join(outDir, ...image.split('/'));
+      if (!/\.svg$/i.test(image)) {
+        mkdirSync(dirname(to), { recursive: true });
+        cpSync(from, to);
+        continue;
+      }
+      // An SVG can carry script that runs when it is opened on its own (A7-03): clean it first.
+      const { svg, changed } = cleanSvg(readFileSync(from, 'utf8'));
+      if (svg === undefined) {
+        io.stderr(`dialect: warning: ${image}: not copied: nothing safe to keep in this SVG\n`);
+        continue;
+      }
+      if (changed)
+        io.stderr(`dialect: warning: ${image}: scripts, event handlers, links or animation removed\n`);
       mkdirSync(dirname(to), { recursive: true });
-      cpSync(join(inDir, ...image.split('/')), to);
+      writeFileSync(to, svg);
     }
   } catch (error) {
     return fail(io, `cannot write to ${out}: ${ioMessage(error)}`);

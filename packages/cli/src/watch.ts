@@ -180,12 +180,21 @@ async function serve(
     }
     const body = await readFile(file);
     const type = TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream';
-    const out = type.startsWith('text/html') ? withReload(body.toString('utf8')) : body;
-    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }).end(out);
+    const html = type.startsWith('text/html');
+    const out = html ? withReload(body.toString('utf8')) : body;
+    // Anything that is not a page may run nothing and fetch nothing (A7-03): an author's SVG,
+    // served from the input folder in single-file mode, cannot run its scripts when opened.
+    const sandbox = html
+      ? {}
+      : { 'content-security-policy': NOT_A_PAGE, 'x-content-type-options': 'nosniff' };
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', ...sandbox }).end(out);
   } catch {
     res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found\n');
   }
 }
+
+/** The policy for every served file that is not a page. */
+const NOT_A_PAGE = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src 'self'; sandbox";
 
 /** The served copy of a page: the reload script added, and its CSP widened just for it. */
 export function withReload(html: string): string {

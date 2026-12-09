@@ -24,7 +24,7 @@ Load the stylesheet and the runtime on the page that shows the HTML:
 <script src="node_modules/@dialect-md/core/dist/runtime/dialect.js" defer></script>
 ```
 
-They are also exported as `@dialect-md/core/dialect.css` and `@dialect-md/core/dialect.js` for bundlers, with `dialect-system-fonts.css` (no bundled fonts) and the fonts under `@dialect-md/core/fonts/`. The runtime has no dependencies, is about 12 KB compressed, and runs under a strict Content Security Policy. Without it, the page still shows everything.
+They are also exported as `@dialect-md/core/dialect.css` and `@dialect-md/core/dialect.js` for bundlers, with `dialect-system-fonts.css` (no bundled fonts) and the fonts under `@dialect-md/core/fonts/`. The runtime has no dependencies, is about 12 KB compressed, and runs under a strict Content Security Policy. Without it, the page still shows everything: a tree's deeper levels and the card pages appear after at most 4 seconds, once the stylesheet gives up waiting for the runtime. With a bundler, import both for their side effects (`import '@dialect-md/core/dialect.js'`, `import '@dialect-md/core/dialect.css'`); the package declares them, so they are kept.
 
 ## Reference
 

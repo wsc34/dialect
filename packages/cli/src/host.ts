@@ -42,10 +42,15 @@ export function markdownHost(options: DialectOptions = {}, allowHtml = false): M
  * the author left open there, so author HTML cannot wrap a tree, card or diagram (A6-03): an
  * unclosed `<a>` or `<details>` ends before the next block instead of swallowing it.
  */
-const PLACEHOLDER = /(<p(?:\s[^>]*)?>\s*dlblockmarker(?:q*)\d+\s*<\/p>\n?)/i;
+// Only the exact form the core's placeholder renders as, `<p>dlblockmarkerq…N</p>`: no
+// attributes, no spaces, lower case (A7-01). A looser pattern let author HTML shaped like a
+// placeholder (`<p onclick=…>dlblockmarker0</p>`) skip the sanitiser. Whatever matches this is a
+// bare paragraph of letters and digits, so passing it through unsanitised is harmless even when
+// an author wrote it.
+const PLACEHOLDER = /(<p>dlblockmarkerq*\d+<\/p>\n?)/;
 const sanitizeEach = (html: string): string =>
   html
-    .split(new RegExp(PLACEHOLDER.source, 'gi'))
+    .split(new RegExp(PLACEHOLDER.source, 'g'))
     .map((part, i) => (i % 2 === 1 ? part : sanitize(part)))
     .join('');
 

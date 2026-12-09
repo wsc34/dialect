@@ -5,6 +5,9 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- `--allow-html`: author HTML shaped like Dialect's internal placeholder is sanitised too (M7 audit A7-01).
+- Bundlers no longer drop `@dialect-md/core/dialect.js` and the stylesheets: the package declares them as side effects (A7-02).
+- Site mode cleans SVG images before copying them, and the preview server serves non-page files under a sandbox policy (A7-03).
 - A line separator (U+2028) in a fence or page line no longer hides the block from Dialect, and in an animation's token text no longer crashes WebKit (WBS 8.2.1).
 - Site mode stops when two files would become one page ignoring letter case, warns about links whose case differs from their file, leaves links with an encoded slash alone; the watch preview serves a page's images, and nothing through a link out of its folder (A6-11, A6-01).
 - Site mode no longer follows symbolic links or junctions out of the input folder (M6 audit A6-01), and `-o` cannot overwrite the input under another spelling of its name (A6-02).

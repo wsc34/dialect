@@ -26,7 +26,10 @@
   },
   "type": "module",
   "private": true,
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/runtime/dialect.js",
+    "*.css"
+  ],
   "exports": {
     ".": "./src/index.ts"
   },

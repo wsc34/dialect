@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const root = resolve('.');
 const work = mkdtempSync(join(tmpdir(), 'dialect-pack-'));
@@ -79,6 +80,19 @@ console.log('imports: core, markdown-it and remark render the reference sample; 
 `,
   );
   console.log(run(process.execPath, ['smoke.mjs'], app).trim());
+  // A bundler keeps the runtime: it is imported only for its side effect (M7 audit A7-02).
+  writeFileSync(join(app, 'entry.js'), "import '@dialect-md/core/dialect.js';\n");
+  const { build } = await import(pathToFileURL(join(root, 'node_modules/esbuild/lib/main.js')).href);
+  const bundled = await build({
+    entryPoints: [join(app, 'entry.js')],
+    bundle: true,
+    write: false,
+    logLevel: 'silent',
+    absWorkingDir: app,
+  });
+  const text = bundled.outputFiles[0].text;
+  if (!text.includes('dl-tree')) throw new Error(`esbuild dropped the runtime: ${text.length} bytes`);
+  console.log(`bundler: esbuild keeps the runtime (${Math.round(text.length / 1024)} KB)`);
   const bin = join(app, 'node_modules', '@dialect-md', 'cli', 'bin', 'dialect.js');
   run(process.execPath, [bin, 'build', 'notes.md', '-o', 'out.html'], app);
   console.log(`cli: ${run(process.execPath, [bin, '--version'], app).trim()} built out.html`);

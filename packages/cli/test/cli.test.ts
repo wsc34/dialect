@@ -270,6 +270,67 @@ describe('dialect build <folder> --site (FR-85)', () => {
       ['notes.txt', 'not copied'],
     );
 
+  it('copies SVG images only after cleaning them (M7 audit A7-03)', () => {
+    const NS = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
+    const root = site(
+      ['index.md', '# Pictures\n\n![a](a.svg) ![b](b.svg) ![c](c.svg)\n'],
+      [
+        'a.svg',
+        `<?xml version="1.0"?>\n<svg ${NS} viewBox="0 0 10 10"><script>alert(document.domain)</script>` +
+          '<a href="javascript:alert(2)"><rect width="10" height="10" onclick="alert(3)" fill="url(#g)"/></a>' +
+          '<linearGradient id="g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="red"/></linearGradient>' +
+          '<foreignObject><body xmlns="http://www.w3.org/1999/xhtml"><iframe src="javascript:alert(4)"/></body></foreignObject>' +
+          '<animate attributeName="href" to="javascript:alert(5)"/><set attributeName="onload" to="alert(6)"/>' +
+          '<use xlink:href="https://evil.example/x.svg#a"/><use href="#g"/>' +
+          '<style>@import url(https://evil.example/x.css); rect { fill: url(https://evil.example/p) }</style>' +
+          '<circle r="1" style="fill:url(https://evil.example/q)"/>' +
+          '<style>rect { fill: u\\72l(https://evil.example/e) }</style><ellipse rx="1" fill="u&#114;l(https://evil.example/f)"/></svg>',
+      ],
+      [
+        'b.svg',
+        `<svg ${NS} viewBox="0 0 4 4"><path d="M0 0L4 4" stroke="black"/><text x="1" y="3">Hi &amp; bye</text></svg>`,
+      ],
+      ['c.svg', '<html><script>alert(7)</script></html>'],
+    );
+    const out = join(root, '..', 'svg-' + root.slice(-6));
+    const r = run('build', root, '--site', '-o', out);
+    expect(r.code).toBe(0);
+    const a = readFileSync(join(out, 'a.svg'), 'utf8');
+    for (const bad of [
+      '<script',
+      'alert',
+      'javascript:',
+      'onclick',
+      '<animate',
+      '<set',
+      'foreignObject',
+      'evil.example',
+      '@import',
+      '<a ',
+    ])
+      expect(a, bad).not.toContain(bad);
+    // The drawing itself survives, with SVG's mixed-case names.
+    for (const kept of [
+      'viewBox="0 0 10 10"',
+      '<linearGradient id="g" gradientUnits="userSpaceOnUse">',
+      'fill="url(#g)"',
+      '<rect width="10" height="10"',
+      '<use href="#g"',
+    ])
+      expect(a, kept).toContain(kept);
+    // A harmless file comes through with its drawing and text intact.
+    const b = readFileSync(join(out, 'b.svg'), 'utf8');
+    expect(b).toContain('<path d="M0 0L4 4" stroke="black"');
+    expect(b).toContain('Hi &amp; bye');
+    // Not an SVG at all: left out.
+    expect(() => readFileSync(join(out, 'c.svg'))).toThrow();
+    expect(r.stderr).toContain(
+      'dialect: warning: a.svg: scripts, event handlers, links or animation removed',
+    );
+    expect(r.stderr).toContain('dialect: warning: c.svg: not copied: nothing safe to keep in this SVG');
+    expect(r.stderr).not.toContain('b.svg');
+  });
+
   it('writes one page per .md file and the shared runtime once', () => {
     const root = sample();
     const r = run('build', root, '--site', '-o', join(root, '..', 'out-' + root.slice(-6)));
