@@ -21,6 +21,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 - Value badges are at most five characters wide (longer values are cut, with the full value as a tooltip), and lines never leave or enter an element's top edge under its badge (DR4-01).
 
 ### Added
+- `dialect build notes/ --site -o site/` (WBS 7.2.2): a static site with one page per Markdown file, shared runtime files in `_dialect/`, images copied, and links between the Markdown files rewritten to the pages. Works under `script-src 'self'`.
 - `dialect build notes.md` (WBS 7.2.1): one self-contained HTML file with the stylesheet, fonts and runtime inlined and a hash-based Content Security Policy; works offline from `file://`. `-o` for the output (`-` for stdout), `--system-fonts` to leave the fonts out. GFM task lists and autolinks. Clear one-line errors and exit code 2 when the input cannot be read or the Markdown engine fails.
 - `@dialect-md/remark` (WBS 7.1.2): `dialect(source, { remarkPlugins, rehypePlugins })` compiles a document with unified/remark rendering the prose, GFM included; unsafe URLs are removed after every plugin.
 - `@dialect-md/markdown-it` (WBS 7.1.1): `md.use(dialect)` renders trees, page cards, diagrams and animations in `md.render`, with the author's other plugins applied to the prose; diagnostics in `env.dialect` or an `onDiagnostics` callback. It refuses a `validateLink` that lets `javascript:` URLs through.

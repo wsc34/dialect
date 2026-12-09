@@ -1,7 +1,8 @@
 /**
- * The single-file page (WBS 7.2.1, FR-84, FR-87, D-041, D-110): the compiled document in a
- * complete HTML page with the stylesheet, fonts and runtime inlined, and a Content Security
- * Policy that allows exactly that inline style and script by their SHA-256 hashes.
+ * The pages the CLI writes (D-041). A single file (WBS 7.2.1, FR-84, FR-87, D-110) inlines the
+ * stylesheet, fonts and runtime, and its Content Security Policy allows exactly that inline
+ * style and script by their SHA-256 hashes. A site page (WBS 7.2.2, FR-85, D-111) links the
+ * shared files instead.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -53,7 +54,7 @@ export interface PageOptions {
 }
 
 /**
- * The page. `body` is the core's output (already escaped and sanitised); `title` is plain text.
+ * The single-file page. `body` is the core's output (already escaped and sanitised); `title` is plain text.
  *
  * The CSP: nothing loads from anywhere (`default-src 'none'`), except the one inline script and
  * stylesheet (by hash), fonts and images from `data:` URLs, and images the author links to.
@@ -70,6 +71,37 @@ export function singleFilePage(body: string, assets: Assets, options: PageOption
     "base-uri 'none'",
     "form-action 'none'",
   ].join('; ');
+  return shell(csp, options, `<style>${style}</style>`, body, `<script>${script}</script>`);
+}
+
+/** The CSP of a site page (FR-85, D-041): its own origin's script, style and fonts only. */
+export const SITE_CSP = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "font-src 'self'",
+  "img-src 'self' data: https:",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+/**
+ * A page of a site (WBS 7.2.2, FR-85): the shared stylesheet and runtime by relative URL from
+ * `assets` (for example `../_dialect/`), under a `script-src 'self'` policy. A server may send the
+ * same policy as a header.
+ */
+export function sitePage(body: string, assets: string, options: PageOptions): string {
+  const href = escapeAttr(assets);
+  return shell(
+    SITE_CSP,
+    options,
+    `<link rel="stylesheet" href="${href}dialect.css">\n<script src="${href}dialect.js" defer></script>`,
+    body,
+    '',
+  );
+}
+
+function shell(csp: string, options: PageOptions, head: string, body: string, end: string): string {
   return `<!doctype html>
 <html lang="${escapeAttr(options.lang ?? 'en')}">
 <head>
@@ -78,13 +110,12 @@ export function singleFilePage(body: string, assets: Assets, options: PageOption
 <meta http-equiv="Content-Security-Policy" content="${csp}">
 <meta name="generator" content="Dialect">
 <title>${escapeText(options.title)}</title>
-<style>${style}</style>
+${head}
 </head>
 <body>
 <main class="dl-document">
 ${body}</main>
-<script>${script}</script>
-</body>
+${end ? end + '\n' : ''}</body>
 </html>
 `;
 }

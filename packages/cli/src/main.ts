@@ -1,18 +1,20 @@
 /**
- * The `dialect` command (WBS 7.2.1; FR-16, FR-84, FR-87; D-110).
+ * The `dialect` command (WBS 7.2.1, 7.2.2; FR-16, FR-84, FR-85, FR-87; D-110, D-111).
  *
  *     dialect build notes.md [-o notes.html] [--system-fonts]
+ *     dialect build notes/ --site -o site/ [--system-fonts]
  *
  * `main` does the work and returns the exit code; `bin.ts` connects it to the process. Exit codes:
  * 0 built (warnings and info do not fail a build, FR-16); 2 usage, input/output or Markdown
  * engine failure (A1-20). `--strict` (exit 1 on errors) arrives in WBS 7.2.3.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, relative, resolve } from 'node:path';
+import { cpSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { countBySeverity, formatDiagnostics, type Diagnostic } from '@dialect-md/core';
 import { markdownHost } from './host.js';
-import { loadAssets, pageTitle, singleFilePage } from './page.js';
+import { loadAssets, pageTitle, singleFilePage, sitePage } from './page.js';
+import { assetsHref, findFiles, pagePath, rewriteLinks, writeAssets, writePage } from './site.js';
 
 export interface Io {
   readonly stdout: (text: string) => void;
@@ -25,15 +27,25 @@ export interface Io {
 }
 
 export const USAGE = `Usage: dialect build <file.md> [options]
+       dialect build <folder> --site -o <out folder> [options]
 
-Builds a Dialect Markdown file into one self-contained HTML file.
+Builds Dialect Markdown into HTML: one self-contained file, or with --site a
+static site with one page per .md file.
 
 Options:
-  -o, --out <file>   Output file (default: the input with .html; "-" for stdout)
-  --system-fonts     Use system fonts instead of inlining the bundled ones
+  -o, --out <path>   Output file (default: the input with .html; "-" for stdout),
+                     or with --site the output folder (required)
+  --site             Build every .md file in a folder into a site
+  --system-fonts     Use system fonts instead of the bundled ones
   -h, --help         Show this help
   -v, --version      Show the version
 `;
+
+interface Options {
+  readonly out: string | undefined;
+  readonly site: boolean;
+  readonly systemFonts: boolean;
+}
 
 export function main(argv: readonly string[], io: Io): number {
   let args;
@@ -44,6 +56,7 @@ export function main(argv: readonly string[], io: Io): number {
       strict: true,
       options: {
         out: { type: 'string', short: 'o' },
+        site: { type: 'boolean' },
         'system-fonts': { type: 'boolean' },
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'v' },
@@ -65,38 +78,46 @@ export function main(argv: readonly string[], io: Io): number {
   if (command !== 'build')
     return usage(io, command === undefined ? 'no command' : `unknown command "${command}"`);
   if (input === undefined) return usage(io, 'no input file');
-  if (rest.length > 0) return usage(io, `one input file at a time (got ${positionals.length - 1})`);
+  if (rest.length > 0) return usage(io, `one input at a time (got ${positionals.length - 1})`);
+  const options: Options = {
+    out: values.out,
+    site: values.site === true,
+    systemFonts: values['system-fonts'] === true,
+  };
 
-  const inPath = resolve(io.cwd, input);
-  const toStdout = values.out === '-';
-  const outPath = toStdout
-    ? '-'
-    : resolve(io.cwd, values.out ?? input.slice(0, input.length - extname(input).length) + '.html');
-  if (outPath === inPath) return fail(io, `the output would overwrite the input: ${input}`);
-  const name = basename(input);
-
-  let source: string;
+  let isDir: boolean;
   try {
-    source = readFileSync(inPath, 'utf8');
+    isDir = statSync(resolve(io.cwd, input)).isDirectory();
   } catch (error) {
     return fail(io, `cannot read ${input}: ${ioMessage(error)}`);
   }
-
-  let diagnostics: readonly Diagnostic[] = [];
-  let body: string;
-  try {
-    const md = markdownHost({ file: name, onDiagnostics: (d) => (diagnostics = d) });
-    body = md.render(source.startsWith('\u{FEFF}') ? source.slice(1) : source); // a byte-order mark
-  } catch (error) {
-    // The core passes on errors thrown by the Markdown engine itself (A1-20).
-    return fail(io, `the Markdown engine failed on ${input}: ${message(error)}`);
+  if (options.site) {
+    if (!isDir) return usage(io, `--site builds a folder; ${input} is a file`);
+    if (options.out === undefined || options.out === '-')
+      return usage(io, '--site needs an output folder: -o <folder>');
+    return buildSite(input, options.out, options, io);
   }
-  if (diagnostics.length > 0) io.stderr(formatDiagnostics(diagnostics, input) + '\n');
+  if (isDir) return usage(io, `${input} is a folder; add --site -o <folder> to build a site`);
+  return buildFile(input, options, io);
+}
+
+/** One self-contained page (WBS 7.2.1, FR-84). */
+function buildFile(input: string, options: Options, io: Io): number {
+  const inPath = resolve(io.cwd, input);
+  const toStdout = options.out === '-';
+  const outPath = toStdout
+    ? '-'
+    : resolve(io.cwd, options.out ?? input.slice(0, input.length - extname(input).length) + '.html');
+  if (outPath === inPath) return fail(io, `the output would overwrite the input: ${input}`);
+
+  const compiled = compileFile(inPath, input, io);
+  if (typeof compiled === 'number') return compiled;
 
   let page: string;
   try {
-    const assets = loadAssets(io.assets, values['system-fonts'] === true);
-    page = singleFilePage(body, assets, { title: pageTitle(body, name.replace(/\.[^.]*$/, '')) });
+    const assets = loadAssets(io.assets, options.systemFonts);
+    const title = pageTitle(compiled.body, basename(input).replace(/\.[^.]*$/, ''));
+    page = singleFilePage(compiled.body, assets, { title });
   } catch (error) {
     return fail(io, `cannot load the runtime files: ${message(error)}`);
   }
@@ -108,14 +129,91 @@ export function main(argv: readonly string[], io: Io): number {
       mkdirSync(dirname(outPath), { recursive: true });
       writeFileSync(outPath, page);
     } catch (error) {
-      return fail(io, `cannot write ${values.out ?? outPath}: ${ioMessage(error)}`);
+      return fail(io, `cannot write ${options.out ?? relative(io.cwd, outPath)}: ${ioMessage(error)}`);
     }
   }
-  const counts = countBySeverity(diagnostics);
-  const where = toStdout ? 'stdout' : relative(io.cwd, outPath);
-  io.stderr(
-    `dialect: built ${where} (${counts.error} errors, ${counts.warning} warnings, ${counts.info} info)\n`,
-  );
+  return done(io, toStdout ? 'stdout' : relative(io.cwd, outPath), compiled.diagnostics);
+}
+
+/** A static site (WBS 7.2.2, FR-85): one page per `.md` file, shared runtime files. */
+function buildSite(input: string, out: string, options: Options, io: Io): number {
+  const inDir = resolve(io.cwd, input);
+  const outDir = resolve(io.cwd, out);
+  if (outDir === inDir) return fail(io, `the output folder would be the input folder: ${input}`);
+
+  let files;
+  try {
+    files = findFiles(inDir, outDir);
+  } catch (error) {
+    return fail(io, `cannot read ${input}: ${ioMessage(error)}`);
+  }
+  if (files.pages.length === 0) return fail(io, `no .md files in ${input}`);
+  const clash = files.pages.find((p) => p.split('/')[0] === '_dialect');
+  if (clash !== undefined) return fail(io, `${clash}: the _dialect folder is kept for the runtime files`);
+
+  const pages = new Set(files.pages);
+  const all: Diagnostic[] = [];
+  const built: [string, string][] = [];
+  for (const md of files.pages) {
+    const shown = relative(io.cwd, join(inDir, ...md.split('/'))) || md;
+    const compiled = compileFile(join(inDir, ...md.split('/')), shown, io);
+    if (typeof compiled === 'number') return compiled;
+    all.push(...compiled.diagnostics);
+    const body = rewriteLinks(compiled.body, md, pages);
+    const title = pageTitle(body, posixBase(md));
+    built.push([pagePath(md), sitePage(body, assetsHref(md), { title })]);
+  }
+
+  try {
+    writeAssets(io.assets, outDir, options.systemFonts);
+  } catch (error) {
+    return fail(io, `cannot copy the runtime files: ${ioMessage(error)}`);
+  }
+  try {
+    for (const [rel, page] of built) writePage(outDir, rel, page);
+    for (const image of files.images) {
+      const to = join(outDir, ...image.split('/'));
+      mkdirSync(dirname(to), { recursive: true });
+      cpSync(join(inDir, ...image.split('/')), to);
+    }
+  } catch (error) {
+    return fail(io, `cannot write to ${out}: ${ioMessage(error)}`);
+  }
+  const where = `${built.length} ${built.length === 1 ? 'page' : 'pages'} in ${relative(io.cwd, outDir) || '.'}`;
+  return done(io, where, all);
+}
+
+interface Compiled {
+  readonly body: string;
+  readonly diagnostics: readonly Diagnostic[];
+}
+
+/** Reads and compiles one file, printing its diagnostics; an exit code on failure. */
+function compileFile(path: string, shown: string, io: Io): Compiled | number {
+  let source: string;
+  try {
+    source = readFileSync(path, 'utf8');
+  } catch (error) {
+    return fail(io, `cannot read ${shown}: ${ioMessage(error)}`);
+  }
+  let diagnostics: readonly Diagnostic[] = [];
+  let body: string;
+  try {
+    const md = markdownHost({ file: basename(path), onDiagnostics: (d) => (diagnostics = d) });
+    body = md.render(source.startsWith('\u{FEFF}') ? source.slice(1) : source); // a byte-order mark
+  } catch (error) {
+    // The core passes on errors thrown by the Markdown engine itself (A1-20).
+    return fail(io, `the Markdown engine failed on ${shown}: ${message(error)}`);
+  }
+  if (diagnostics.length > 0) io.stderr(formatDiagnostics(diagnostics, shown) + '\n');
+  return { body, diagnostics };
+}
+
+const posixBase = (md: string): string => (md.split('/').pop() ?? md).replace(/\.md$/i, '');
+
+function done(io: Io, where: string, diagnostics: readonly Diagnostic[]): number {
+  const c = countBySeverity(diagnostics);
+  io.stderr(`dialect: built ${where} (${c.error} errors, ${c.warning} warnings, ${c.info} info)\n`);
   return 0;
 }
 

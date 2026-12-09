@@ -6,9 +6,12 @@ The `dialect` command: builds Dialect Markdown (collapsible trees, pop-out page 
 dialect build notes.md                 # writes notes.html beside it
 dialect build notes.md -o out/a.html   # or elsewhere; -o - writes to stdout
 dialect build notes.md --system-fonts  # leave the bundled fonts out
+dialect build notes/ --site -o site/   # a static site: one page per .md file
 ```
 
 The output is one self-contained file: the stylesheet, fonts and runtime are inlined, and a Content Security Policy allows only them. It opens from disk with no network.
+
+With `--site`, every `.md` file in the folder becomes an `.html` page at the same path, the runtime files are written once to `site/_dialect/`, images are copied, and relative links between the Markdown files are rewritten to the pages. The pages work under a `script-src 'self'` Content Security Policy. Hidden folders and `node_modules` are skipped.
 
 Diagnostics go to stderr as `file:line:col severity code message`, with any suggestion on the next line. The exit code is 0 when the page was built (problems in the document fall back to readable text), and 2 when the input cannot be read, the output cannot be written or the options are wrong.
 

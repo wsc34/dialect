@@ -186,7 +186,6 @@ describe('the Markdown host (FR-01, D-110)', () => {
 describe('failures exit 2 with a clear message (FR-16, A1-20)', () => {
   it.each([
     [['build', 'missing.md'], 'dialect: error: cannot read missing.md: no such file or directory'],
-    [['build', '.'], 'dialect: error: cannot read .: it is a directory'],
     [['build', 'aqa.md', '-o', 'aqa.md'], 'dialect: error: the output would overwrite the input: aqa.md'],
   ])('%j', (argv, text) => {
     const r = run(...argv);
@@ -217,8 +216,12 @@ describe('failures exit 2 with a clear message (FR-16, A1-20)', () => {
     [[], 'no command'],
     [['make', 'a.md'], 'unknown command "make"'],
     [['build'], 'no input file'],
-    [['build', 'a.md', 'b.md'], 'one input file at a time (got 2)'],
+    [['build', 'a.md', 'b.md'], 'one input at a time (got 2)'],
     [['build', 'a.md', '--nope'], "Unknown option '--nope'"],
+    [['build', '.'], '. is a folder; add --site -o <folder> to build a site'],
+    [['build', 'aqa.md', '--site', '-o', 'x'], '--site builds a folder; aqa.md is a file'],
+    [['build', '.', '--site'], '--site needs an output folder: -o <folder>'],
+    [['build', '.', '--site', '-o', '-'], '--site needs an output folder: -o <folder>'],
   ])('usage error for %j', (argv, text) => {
     const r = run(...argv);
     expect(r.code).toBe(2);
@@ -229,5 +232,134 @@ describe('failures exit 2 with a clear message (FR-16, A1-20)', () => {
   it('prints help and version on stdout', () => {
     expect(run('--help')).toEqual({ code: 0, stdout: USAGE, stderr: '' });
     expect(run('-v')).toEqual({ code: 0, stdout: 'dialect 9.9.9\n', stderr: '' });
+  });
+});
+
+describe('dialect build <folder> --site (FR-85)', () => {
+  const site = (...files: [string, string | Buffer][]): string => {
+    const root = mkdtempSync(join(dir, 'site-'));
+    for (const [name, text] of files) {
+      mkdirSync(join(root, name, '..'), { recursive: true });
+      writeFileSync(join(root, name), text);
+    }
+    return root;
+  };
+  const sample = (): string =>
+    site(
+      [
+        'index.md',
+        '# Home\n\n[A](notes.md) [B](topics/cpu.md#card) [C](gone.md) [D](https://x.org/a.md) [E](#top) [F](my%20notes.md?x=1) ![logo](img/logo.png)\n',
+      ],
+      ['notes.md', '# Notes\n\n[home](./index.md)\n'],
+      ['my notes.md', 'Spaced.\n'],
+      ['topics/cpu.md', '# CPU\n\n[up](../index.md) [notes](../NOTES.md)\n\n:::page Orphan\nText.\n:::\n'],
+      ['img/logo.png', Buffer.from([137, 80, 78, 71])],
+      ['.hidden/secret.md', '# Hidden\n'],
+      ['node_modules/pkg/readme.md', '# Dependency\n'],
+      ['notes.txt', 'not copied'],
+    );
+
+  it('writes one page per .md file and the shared runtime once', () => {
+    const root = sample();
+    const r = run('build', root, '--site', '-o', join(root, '..', 'out-' + root.slice(-6)));
+    expect(r.code).toBe(0);
+    const out = join(root, '..', 'out-' + root.slice(-6));
+    const has = (p: string): boolean => {
+      try {
+        readFileSync(join(out, p));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    for (const p of ['index.html', 'notes.html', 'my notes.html', 'topics/cpu.html', 'img/logo.png'])
+      expect(has(p), p).toBe(true);
+    for (const p of [
+      '_dialect/dialect.js',
+      '_dialect/dialect.css',
+      '_dialect/fonts/serif.woff2',
+      '_dialect/fonts/OFL-source-serif-4.txt',
+    ])
+      expect(has(p), p).toBe(true);
+    for (const p of ['.hidden/secret.html', 'node_modules/pkg/readme.html', 'notes.txt'])
+      expect(has(p), p).toBe(false);
+    expect(r.stderr).toMatch(/dialect: built 4 pages in .+ \(0 errors, 1 warnings, 0 info\)\n$/);
+    // Diagnostics name the file by its path, with forward or back slashes as the system writes them.
+    expect(r.stderr).toMatch(/topics[\\/]cpu\.md:5:9 warning DL0303 /);
+  });
+
+  it('links each page to the shared files by relative URL, under script-src self (D-041)', () => {
+    const root = sample();
+    const out = join(root, 'out');
+    run('build', root, '--site', '-o', out);
+    const top = readFileSync(join(out, 'index.html'), 'utf8');
+    const deep = readFileSync(join(out, 'topics', 'cpu.html'), 'utf8');
+    expect(top).toContain(
+      '<link rel="stylesheet" href="_dialect/dialect.css">\n<script src="_dialect/dialect.js" defer></script>',
+    );
+    expect(deep).toContain('<link rel="stylesheet" href="../_dialect/dialect.css">');
+    expect(deep).toContain('<script src="../_dialect/dialect.js" defer></script>');
+    for (const page of [top, deep]) {
+      expect(page).toContain(
+        `content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; base-uri 'none'; form-action 'none'"`,
+      );
+      expect(page).not.toMatch(/<style|<script>|\sstyle="|\son[a-z]+=/);
+    }
+    expect(top).toContain('<title>Home</title>');
+    expect(readFileSync(join(out, 'my notes.html'), 'utf8')).toContain('<title>my notes</title>');
+  });
+
+  it('rewrites relative links between the Markdown files, and nothing else', () => {
+    const root = sample();
+    const out = join(root, 'out');
+    run('build', root, '--site', '-o', out);
+    const top = readFileSync(join(out, 'index.html'), 'utf8');
+    expect(top).toContain('href="notes.html"');
+    expect(top).toContain('href="topics/cpu.html#card"');
+    expect(top).toContain('href="my%20notes.html?x=1"');
+    expect(top).toContain('href="gone.md"'); // no such file: left alone
+    expect(top).toContain('href="https://x.org/a.md"');
+    expect(top).toContain('href="#top"');
+    expect(top).toContain('src="img/logo.png"');
+    const deep = readFileSync(join(out, 'topics', 'cpu.html'), 'utf8');
+    expect(deep).toContain('href="../index.html"');
+    expect(deep).toContain('href="../NOTES.md"'); // file names are matched exactly
+  });
+
+  it('skips its own output folder inside the input, so it can be rebuilt', () => {
+    const root = sample();
+    const out = join(root, 'out');
+    expect(run('build', root, '--site', '-o', out).code).toBe(0);
+    const again = run('build', root, '--site', '-o', out);
+    expect(again.code).toBe(0);
+    expect(again.stderr).toMatch(/built 4 pages/);
+  });
+
+  it('uses the system-fonts stylesheet, and no font files, with --system-fonts (FR-87)', () => {
+    const root = sample();
+    const out = join(root, 'out');
+    run('build', root, '--site', '-o', out, '--system-fonts');
+    expect(readFileSync(join(out, '_dialect', 'dialect.css'), 'utf8')).toContain('system fonts');
+    expect(() => readFileSync(join(out, '_dialect', 'fonts', 'serif.woff2'))).toThrow();
+  });
+
+  it.each([
+    [() => site(['a.txt', 'x']), /dialect: error: no \.md files in /],
+    [
+      () => site(['_dialect/a.md', '# A\n']),
+      /dialect: error: _dialect\/a\.md: the _dialect folder is kept for the runtime files/,
+    ],
+  ])('fails clearly: %#', (make, text) => {
+    const root = make();
+    const r = run('build', root, '--site', '-o', join(root, 'out'));
+    expect(r.code).toBe(2);
+    expect(r.stderr).toMatch(text);
+  });
+
+  it('refuses to write the site over its own input', () => {
+    const root = sample();
+    const r = run('build', root, '--site', '-o', root);
+    expect(r.code).toBe(2);
+    expect(r.stderr).toMatch(/the output folder would be the input folder/);
   });
 });

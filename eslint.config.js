@@ -60,6 +60,7 @@ export default tseslint.config(
       'coverage/**',
       'docs/design/mockups/**',
       '**/lint-fixtures/**',
+      'e2e/.out/**',
     ],
   },
   js.configs.recommended,

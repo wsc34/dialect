@@ -8,7 +8,15 @@ import { join, relative } from 'node:path';
 
 const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const TOKEN_FILE = 'packages/core/styles/tokens.css';
-const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'coverage', 'playwright-report', 'test-results']);
+const SKIP_DIRS = new Set([
+  'node_modules',
+  '.git',
+  'dist',
+  'coverage',
+  'playwright-report',
+  'test-results',
+  '.out',
+]); // .out: e2e build output (e2e/.out/)
 // Mock-up page chrome is a frozen Gate 3 artefact, not Dialect output.
 const SKIP_PATHS = ['docs/design/mockups/'];
 
