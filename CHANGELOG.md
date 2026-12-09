@@ -5,6 +5,7 @@ All notable changes to Dialect. The format follows [Keep a Changelog](https://ke
 ## [Unreleased]
 
 ### Fixed
+- Two values swapped between neighbouring boxes no longer hide each other on the wire: each token keeps to its own side (DR5-01).
 - Animation steps no longer lose a frame per phase: each phase starts at the exact end of the one before, so short paces keep time (M5 audit A5-02).
 - An animation in a page bound to a diagram outside it (or the reverse) added another set of controls each time the card opened; it now gives the warning DL0513 and shows its step list (M5 audit A5-01).
 - Generated step captions are numbered by position, so they match the step counter after a gap in the written numbers (A5-03).

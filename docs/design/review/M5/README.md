@@ -21,7 +21,7 @@ The M3 and M4 components are regenerated alongside. Changed since M4: the refere
 
 ## Observations
 
-- **DR5-01: two tokens passing on a short wire.** In a swap between neighbouring boxes (R1 and R2 above), the two pills travel the same short wire in opposite directions and overlap for most of the step, so one hides the other. The caption, the announcement and the arrival rings still say what happened. A fix is to offset tokens that travel one segment in opposite directions by half a pill height to either side; it touches the timeline precompute only (ADR 004: the runtime replays the keyframes). Recorded for M6 (D-107), not blocking.
+- **DR5-01: two tokens passing on a short wire.** In a swap between neighbouring boxes (R1 and R2 above), the two pills travel the same short wire in opposite directions and overlap for most of the step, so one hides the other. The caption, the announcement and the arrival rings still say what happened. A fix is to offset tokens that travel one segment in opposite directions by half a pill height to either side; it touches the timeline precompute only (ADR 004: the runtime replays the keyframes). Recorded for M6 (D-107), not blocking. **Fixed in M6 (D-115):** the two tokens now keep to their right-hand sides, 11 units off the wire, so they pass side by side.
 
 ## Decided at the M5 gate (D-107)
 

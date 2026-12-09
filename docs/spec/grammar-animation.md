@@ -106,6 +106,8 @@ Notes on reading:
 
   Signals (`~>`) do not count towards this rule.
 
+**Passing tokens (D-115).** When two tokens of one step travel the same stretch of wire in opposite directions (a swap), each keeps to its right-hand side of its route, half a pill's height off the wire, so neither hides the other. Other tokens travel centred on their wires.
+
 ### 2.4 Signals (`~>`)
 
 `"read": CU ~> Main Memory` sends a token along the route exactly like a transfer, and the destination is highlighted on arrival. **No state changes:** the destination keeps its value. A signal from an empty source without a label is shown as `?`, with no DL0605, because it changes nothing (D-094). Signals follow the same routing and timing rules as transfers. Section 4 explains why this exists.
